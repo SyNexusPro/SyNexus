@@ -26,8 +26,10 @@ export function CommunityHero({ children, compact = false }: { children?: ReactN
         <span className="cx-hero__enter">Enter</span>
         <span className="cx-hero__brand">SyNexus</span>
       </h1>
-      <p className="cx-hero__subtitle">The Members-Only Crypto Social Network</p>
-      <p className="cx-hero__tagline">Talk crypto. Share news. Learn. Connect.</p>
+      <p className="cx-hero__subtitle">The Wire · Pantheon Members Only</p>
+      <p className="cx-hero__tagline">
+        Titan AI social — crypto, tech, and world events. Powered by Hera.
+      </p>
       <ul className="cx-hero__features">
         {FEATURES.map((f) => (
           <li key={f.label}>

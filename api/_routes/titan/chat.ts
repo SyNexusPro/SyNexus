@@ -571,7 +571,7 @@ export async function handleTitanChatStream(
   parsed.plan = auth.plan;
   parsed.heraMind = null;
   if (auth.userId) {
-    const mind = await readHeraMind(env, auth.userId, false);
+    const mind = await readHeraMind(env, auth.userId, Boolean(auth.owner));
     parsed.heraMind = mind.context;
     const note = personalNoteFromUtterance(parsed.message);
     if (note && mind.personalMemory) void savePersonalNote(env, auth.userId, note).catch(() => undefined);

@@ -10,7 +10,11 @@ import { HERA_TOOL_LINE, HERA_VOICE_TOOLS } from "../../../src/lib/hera/voiceToo
 import { vadEagernessForPatience } from "../../../src/lib/hera/endpointing.js";
 import { loadAlexusLearningBrief } from "../../../lib/server/hera/alexusLearning.js";
 import { readHeraMind } from "../../../lib/server/hera/mindStore.js";
+import { formatOwnerSessionContext } from "../../../lib/server/hera/ownerCharter.js";
+import { collectOwnerBrief } from "../../../lib/server/owner/briefCollect.js";
+import { listDeveloperProposals, spokenDeveloperReport } from "../../../lib/server/heraDeveloper/store.js";
 import { requireHeraUser } from "../../../lib/server/heraGuard.js";
+import type { TitanAuthPlan } from "../../../lib/server/titan/authPlan.js";
 
 type Incoming = IncomingMessage & { body?: unknown };
 
@@ -50,16 +54,18 @@ function liveModelCandidates(): string[] {
 
 /** Server-side allowlist so a client cannot inject an arbitrary voice string. */
 const ALLOWED_VOICES = new Set([
-  "marin", "cedar", "quartz", "ripple", "vesper", "willow", "stone",
-  "gleam", "meridian", "bossa", "tempo", "beacon", "delta", "cinder",
+  "marin", "gleam", "coral", "shimmer", "sage", "alloy",
+  "willow", "quartz", "delta", "halo", "bossa", "pearl",
+  "cedar", "ash", "ballad", "echo", "verse", "ripple", "vesper",
+  "stone", "meridian", "tempo", "beacon", "cinder",
 ]);
 
 function voiceName(requested?: string): string {
   const asked = requested?.trim().toLowerCase();
   if (asked && ALLOWED_VOICES.has(asked)) return asked;
-  const raw = (process.env.OPENAI_REALTIME_VOICE?.trim() || "gleam").toLowerCase();
-  if (raw === "coral" || raw === "shimmer") return "gleam";
-  return ALLOWED_VOICES.has(raw) ? raw : "gleam";
+  const raw = (process.env.OPENAI_REALTIME_VOICE?.trim() || "shimmer").toLowerCase();
+  if (raw === "cedar") return "shimmer";
+  return ALLOWED_VOICES.has(raw) ? raw : "shimmer";
 }
 
 function liveInstructions(mind?: string): string {
@@ -67,21 +73,39 @@ function liveInstructions(mind?: string): string {
   return mind?.trim() ? `${base}\n\n${mind.trim()}` : base;
 }
 
-async function mindForSession(userId: string): Promise<string> {
+async function mindForSession(auth: TitanAuthPlan): Promise<string> {
+  const userId = auth.userId;
+  if (!userId) return auth.owner ? formatOwnerSessionContext({}) : "";
   try {
-    const [mind, alexus] = await Promise.all([
+    const owner = Boolean(auth.owner);
+    const [mind, alexus, ownerCtx] = await Promise.all([
       Promise.race([
-        readHeraMind(sessionEnv, userId, false).then((value) => value.context || ""),
+        readHeraMind(sessionEnv, userId, owner).then((value) => value.context || ""),
         new Promise<string>((resolve) => setTimeout(() => resolve(""), 500)),
       ]),
       Promise.race([
         loadAlexusLearningBrief(sessionEnv).catch(() => ""),
         new Promise<string>((resolve) => setTimeout(() => resolve(""), 700)),
       ]),
+      owner
+        ? Promise.race([
+            (async () => {
+              const [brief, proposals] = await Promise.all([
+                collectOwnerBrief(sessionEnv)
+                  .then((b) => b.prompt)
+                  .catch(() => null),
+                listDeveloperProposals(sessionEnv).catch(() => null),
+              ]);
+              const developerReport = proposals ? spokenDeveloperReport(proposals) : null;
+              return formatOwnerSessionContext({ ownerBrief: brief, developerReport });
+            })(),
+            new Promise<string>((resolve) => setTimeout(() => resolve(formatOwnerSessionContext({})), 900)),
+          ])
+        : Promise.resolve(""),
     ]);
-    return [mind, alexus].filter((part) => typeof part === "string" && part.trim()).join("\n\n");
+    return [ownerCtx, mind, alexus].filter((part) => typeof part === "string" && part.trim()).join("\n\n");
   } catch {
-    return "";
+    return auth.owner ? formatOwnerSessionContext({}) : "";
   }
 }
 
@@ -347,7 +371,7 @@ export async function handleHeraRealtimeSession(req: IncomingMessage, res: Serve
     const sdp = receivedSdp.endsWith("\n") ? receivedSdp : `${receivedSdp.replace(/\s+$/, "")}\r\n`;
     const requestedVoice = typeof body.voice === "string" ? body.voice : undefined;
     const requestedPatience = typeof body.patience === "string" ? body.patience.slice(0, 16) : undefined;
-    const mind = auth.userId ? await mindForSession(auth.userId) : "";
+    const mind = await mindForSession(auth);
 
     if (receivedSdp.trim().startsWith("v=0") && receivedSdp.includes("m=audio")) {
       const voices = requestedVoice && requestedVoice !== "marin" ? [requestedVoice, "marin"] : [requestedVoice];

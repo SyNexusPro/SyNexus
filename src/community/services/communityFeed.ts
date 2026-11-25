@@ -1,5 +1,6 @@
 import { supabase } from "../../lib/supabaseClient";
 import { publishAuthorizedPosts } from "../../lib/synexus/eventBus";
+import type { CommunityMediaKind } from "./communityMedia";
 
 export type CommunityPost = {
   id: string;
@@ -10,11 +11,33 @@ export type CommunityPost = {
   body: string;
   tags: string[];
   communityId: string | null;
+  mediaUrl: string | null;
+  mediaKind: CommunityMediaKind | null;
   likeCount: number;
   commentCount: number;
+  repostCount: number;
+  quoteOfId: string | null;
   createdAt: string;
   likedByMe: boolean;
   bookmarkedByMe: boolean;
+  repostedByMe: boolean;
+  /** True when this row came from The Wire desk bots. */
+  fromWire?: boolean;
+  sourceUrl?: string | null;
+};
+
+export type CommunityStory = {
+  id: string;
+  authorId: string;
+  authorName: string;
+  authorHandle: string | null;
+  authorAvatar: string | null;
+  mediaUrl: string;
+  mediaKind: CommunityMediaKind;
+  caption: string;
+  createdAt: string;
+  expiresAt: string;
+  viewedByMe: boolean;
 };
 
 export type CommunityRoom = {
@@ -42,13 +65,41 @@ type PostRow = {
   body: string;
   tags: string[] | null;
   community_id: string | null;
+  media_url: string | null;
+  media_kind: CommunityMediaKind | null;
   like_count: number;
   comment_count: number;
+  repost_count?: number | null;
+  quote_of_id?: string | null;
   created_at: string;
 };
 
-const POST_COLUMNS =
+type StoryRow = {
+  id: string;
+  author_id: string;
+  author_name: string;
+  author_handle: string | null;
+  author_avatar: string | null;
+  media_url: string;
+  media_kind: CommunityMediaKind;
+  caption: string | null;
+  created_at: string;
+  expires_at: string;
+};
+
+const POST_COLUMNS_CORE =
   "id, author_id, author_name, author_handle, author_avatar, body, tags, community_id, like_count, comment_count, created_at";
+const POST_COLUMNS =
+  "id, author_id, author_name, author_handle, author_avatar, body, tags, community_id, media_url, media_kind, like_count, comment_count, repost_count, quote_of_id, created_at";
+const POST_COLUMNS_MEDIA =
+  "id, author_id, author_name, author_handle, author_avatar, body, tags, community_id, media_url, media_kind, like_count, comment_count, created_at";
+
+const STORY_COLUMNS =
+  "id, author_id, author_name, author_handle, author_avatar, media_url, media_kind, caption, created_at, expires_at";
+
+function isMissingMediaColumn(message: string | undefined): boolean {
+  return /media_url|media_kind|community_stories|schema cache/i.test(message ?? "");
+}
 
 export const COMMUNITY_GUIDELINES_VERSION = 1;
 
@@ -76,17 +127,32 @@ function friendlyError(message: string | undefined, fallback: string): Error {
   return new Error(text || fallback);
 }
 
+async function blockedAuthorIds(userId: string): Promise<Set<string>> {
+  const { data, error } = await client()
+    .from("community_blocks")
+    .select("blocked_id")
+    .eq("blocker_id", userId);
+  if (error) {
+    if (/relation .* does not exist|schema cache/i.test(error.message)) return new Set();
+    throw friendlyError(error.message, "Could not load blocks.");
+  }
+  return new Set((data ?? []).map((r: { blocked_id: string }) => r.blocked_id));
+}
+
 async function decorate(rows: PostRow[]): Promise<CommunityPost[]> {
   if (!rows.length) return [];
   const userId = await currentUserId();
-  const ids = rows.map((r) => r.id);
+  const blocked = await blockedAuthorIds(userId);
+  const visible = rows.filter((r) => !blocked.has(r.author_id));
+  if (!visible.length) return [];
+  const ids = visible.map((r) => r.id);
   const [likes, marks] = await Promise.all([
     client().from("community_post_likes").select("post_id").eq("user_id", userId).in("post_id", ids),
     client().from("community_bookmarks").select("post_id").eq("user_id", userId).in("post_id", ids),
   ]);
   const liked = new Set((likes.data ?? []).map((r: { post_id: string }) => r.post_id));
   const marked = new Set((marks.data ?? []).map((r: { post_id: string }) => r.post_id));
-  return rows.map((r) => ({
+  return visible.map((r) => ({
     id: r.id,
     authorId: r.author_id,
     authorName: r.author_name,
@@ -95,60 +161,277 @@ async function decorate(rows: PostRow[]): Promise<CommunityPost[]> {
     body: r.body,
     tags: r.tags ?? [],
     communityId: r.community_id,
+    mediaUrl: r.media_url ?? null,
+    mediaKind: r.media_kind ?? null,
     likeCount: r.like_count,
     commentCount: r.comment_count,
+    repostCount: r.repost_count ?? 0,
+    quoteOfId: r.quote_of_id ?? null,
     createdAt: r.created_at,
     likedByMe: liked.has(r.id),
     bookmarkedByMe: marked.has(r.id),
+    repostedByMe: false,
   }));
 }
 
 export type FeedFilter =
   | { kind: "latest" }
   | { kind: "top" }
+  | { kind: "following" }
   | { kind: "room"; communityId: string }
   | { kind: "mine" }
-  | { kind: "bookmarks" };
+  | { kind: "bookmarks" }
+  | { kind: "hashtag"; tag: string }
+  | { kind: "author"; userId: string }
+  | { kind: "search"; query: string };
 
-export async function fetchFeed(filter: FeedFilter, limit = 30): Promise<CommunityPost[]> {
+type SelectPostsResult = {
+  data: unknown[] | null;
+  error: { message: string } | null;
+};
+
+async function selectPosts(columns: string, filter: FeedFilter, limit: number): Promise<SelectPostsResult> {
   if (filter.kind === "bookmarks") {
     const userId = await currentUserId();
-    const { data, error } = await client()
+    const result = await client()
       .from("community_bookmarks")
-      .select(`created_at, community_posts(${POST_COLUMNS})`)
+      .select(`created_at, community_posts(${columns})`)
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
       .limit(limit);
-    if (error) throw friendlyError(error.message, "Could not load bookmarks.");
-    const rows = (data ?? [])
-      .map((r) => (r as unknown as { community_posts: PostRow | null }).community_posts)
-      .filter((r): r is PostRow => Boolean(r));
-    return decorate(rows);
+    return { data: (result.data as unknown[] | null) ?? null, error: result.error };
   }
 
-  let query = client().from("community_posts").select(POST_COLUMNS).eq("status", "published");
+  if (filter.kind === "following") {
+    const userId = await currentUserId();
+    const { data: follows, error: followError } = await client()
+      .from("community_follows")
+      .select("following_id")
+      .eq("follower_id", userId);
+    if (followError) {
+      return { data: null, error: followError };
+    }
+    const ids = (follows ?? []).map((r: { following_id: string }) => r.following_id);
+    if (!ids.length) return { data: [], error: null };
+    const result = await client()
+      .from("community_posts")
+      .select(columns)
+      .eq("status", "published")
+      .in("author_id", ids)
+      .order("created_at", { ascending: false })
+      .limit(limit);
+    return { data: (result.data as unknown[] | null) ?? null, error: result.error };
+  }
+
+  let query = client().from("community_posts").select(columns).eq("status", "published");
   if (filter.kind === "room") query = query.eq("community_id", filter.communityId);
   if (filter.kind === "mine") query = query.eq("author_id", await currentUserId());
+  if (filter.kind === "author") query = query.eq("author_id", filter.userId);
+  if (filter.kind === "hashtag") query = query.contains("tags", [filter.tag]);
+  if (filter.kind === "search") {
+    const q = filter.query.replace(/[%_,]/g, "").trim();
+    if (q) query = query.or(`body.ilike.%${q}%,author_name.ilike.%${q}%,author_handle.ilike.%${q}%`);
+  }
   query =
     filter.kind === "top"
       ? query.order("like_count", { ascending: false }).order("created_at", { ascending: false })
       : query.order("created_at", { ascending: false });
-  const { data, error } = await query.limit(limit);
-  if (error) throw friendlyError(error.message, "Could not load the feed.");
-  const posts = await decorate((data ?? []) as PostRow[]);
+  const result = await query.limit(limit);
+  return { data: (result.data as unknown[] | null) ?? null, error: result.error };
+}
+
+type WireRow = {
+  id: string;
+  bot_slug: string;
+  body: string;
+  tags: string[] | null;
+  source_url: string | null;
+  author_name: string;
+  author_handle: string | null;
+  author_avatar: string | null;
+  created_at: string;
+};
+
+async function fetchWireItems(limit: number): Promise<CommunityPost[]> {
+  const { data, error } = await client()
+    .from("community_wire_items")
+    .select(
+      "id, bot_slug, body, tags, source_url, author_name, author_handle, author_avatar, created_at",
+    )
+    .eq("status", "published")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) {
+    if (isMissingMediaColumn(error.message) || /community_wire_items|schema cache/i.test(error.message)) {
+      return [];
+    }
+    throw friendlyError(error.message, "Could not load The Wire.");
+  }
+  return ((data ?? []) as WireRow[]).map((r) => ({
+    id: r.id,
+    authorId: `wire:${r.bot_slug}`,
+    authorName: r.author_name,
+    authorHandle: r.author_handle,
+    authorAvatar: r.author_avatar,
+    body: r.body,
+    tags: r.tags ?? [],
+    communityId: null,
+    mediaUrl: null,
+    mediaKind: null,
+    likeCount: 0,
+    commentCount: 0,
+    repostCount: 0,
+    quoteOfId: null,
+    createdAt: r.created_at,
+    likedByMe: false,
+    bookmarkedByMe: false,
+    repostedByMe: false,
+    fromWire: true,
+    sourceUrl: r.source_url,
+  }));
+}
+
+function isMissingSocialColumn(message: string | undefined): boolean {
+  return /repost_count|quote_of_id|community_follows|schema cache/i.test(message ?? "");
+}
+
+export async function fetchFeed(filter: FeedFilter, limit = 30): Promise<CommunityPost[]> {
+  let result = await selectPosts(POST_COLUMNS, filter, limit);
+  if (result.error && isMissingSocialColumn(result.error.message)) {
+    result = await selectPosts(POST_COLUMNS_MEDIA, filter, limit);
+  }
+  if (result.error && isMissingMediaColumn(result.error.message)) {
+    result = await selectPosts(POST_COLUMNS_CORE, filter, limit);
+  }
+  if (result.error) throw friendlyError(result.error.message, "Could not load the feed.");
+
+  const rows =
+    filter.kind === "bookmarks"
+      ? (result.data ?? [])
+          .map((r) => (r as unknown as { community_posts: PostRow | null }).community_posts)
+          .filter((r): r is PostRow => Boolean(r))
+      : ((result.data ?? []) as unknown as PostRow[]);
+
+  const posts = await decorate(rows);
+
+  // The Wire desk bots land in community_wire_items and merge into home / explore.
+  if (filter.kind === "latest" || filter.kind === "top") {
+    const wire = await fetchWireItems(limit);
+    const merged = [...posts, ...wire].sort((a, b) => {
+      if (filter.kind === "top") {
+        if (b.likeCount !== a.likeCount) return b.likeCount - a.likeCount;
+      }
+      return Date.parse(b.createdAt) - Date.parse(a.createdAt);
+    });
+    const sliced = merged.slice(0, limit);
+    publishAuthorizedPosts(sliced);
+    return sliced;
+  }
+
   publishAuthorizedPosts(posts);
   return posts;
 }
 
-export async function createPost(body: string, communityId: string | null): Promise<void> {
+export async function createPostWithId(
+  body: string,
+  communityId: string | null,
+  media?: { url: string; kind: CommunityMediaKind } | null,
+): Promise<string> {
   const text = body.trim();
-  if (!text) throw new Error("Write something first.");
+  if (!text && !media?.url) throw new Error("Write something or add a photo first.");
+  if (text.length > 2000) throw new Error("Posts are limited to 2,000 characters.");
+  const tags = Array.from(new Set((text.match(/#[A-Za-z0-9_]{2,24}/g) ?? []).map((t) => t.slice(1)))).slice(0, 5);
+  const { data, error } = await client()
+    .from("community_posts")
+    .insert({
+      body: text,
+      community_id: communityId,
+      tags,
+      media_url: media?.url ?? null,
+      media_kind: media?.kind ?? null,
+    })
+    .select("id")
+    .single();
+  if (error) throw friendlyError(error.message, "Could not publish your post.");
+  return data.id as string;
+}
+
+export async function createPost(
+  body: string,
+  communityId: string | null,
+  media?: { url: string; kind: CommunityMediaKind } | null,
+): Promise<void> {
+  const text = body.trim();
+  if (!text && !media?.url) throw new Error("Write something or add a photo first.");
   if (text.length > 2000) throw new Error("Posts are limited to 2,000 characters.");
   const tags = Array.from(new Set((text.match(/#[A-Za-z0-9_]{2,24}/g) ?? []).map((t) => t.slice(1)))).slice(0, 5);
   const { error } = await client()
     .from("community_posts")
-    .insert({ body: text, community_id: communityId, tags });
+    .insert({
+      body: text,
+      community_id: communityId,
+      tags,
+      media_url: media?.url ?? null,
+      media_kind: media?.kind ?? null,
+    });
   if (error) throw friendlyError(error.message, "Could not publish your post.");
+}
+
+export async function fetchStories(): Promise<CommunityStory[]> {
+  const userId = await currentUserId();
+  const { data, error } = await client()
+    .from("community_stories")
+    .select(STORY_COLUMNS)
+    .gt("expires_at", new Date().toISOString())
+    .order("created_at", { ascending: false })
+    .limit(60);
+  if (error) throw friendlyError(error.message, "Could not load Stories.");
+  const rows = (data ?? []) as StoryRow[];
+  if (!rows.length) return [];
+  const ids = rows.map((r) => r.id);
+  const { data: views } = await client()
+    .from("community_story_views")
+    .select("story_id")
+    .eq("user_id", userId)
+    .in("story_id", ids);
+  const viewed = new Set((views ?? []).map((r: { story_id: string }) => r.story_id));
+  return rows.map((r) => ({
+    id: r.id,
+    authorId: r.author_id,
+    authorName: r.author_name,
+    authorHandle: r.author_handle,
+    authorAvatar: r.author_avatar,
+    mediaUrl: r.media_url,
+    mediaKind: r.media_kind,
+    caption: r.caption ?? "",
+    createdAt: r.created_at,
+    expiresAt: r.expires_at,
+    viewedByMe: viewed.has(r.id),
+  }));
+}
+
+export async function createStory(
+  media: { url: string; kind: CommunityMediaKind },
+  caption = "",
+): Promise<void> {
+  const text = caption.trim();
+  if (text.length > 280) throw new Error("Story captions are limited to 280 characters.");
+  const { error } = await client().from("community_stories").insert({
+    media_url: media.url,
+    media_kind: media.kind,
+    caption: text,
+  });
+  if (error) throw friendlyError(error.message, "Could not publish your Story.");
+}
+
+export async function markStoryViewed(storyId: string): Promise<void> {
+  const userId = await currentUserId();
+  const { error } = await client()
+    .from("community_story_views")
+    .insert({ story_id: storyId, user_id: userId });
+  if (error && !/duplicate key/i.test(error.message)) {
+    throw friendlyError(error.message, "Could not mark Story as viewed.");
+  }
 }
 
 export async function deletePost(postId: string): Promise<void> {

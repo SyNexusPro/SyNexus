@@ -476,7 +476,7 @@ export class HeraRealtimeController {
     const headers = await authHeaders({ "Content-Type": "application/json" });
     const body = JSON.stringify({
       sdp: offerSdp,
-      voice: getHeraVoicePreference() ?? "gleam",
+      voice: getHeraVoicePreference() ?? "shimmer",
       patience: getHeraPatience(),
     });
     let res = await fetch("/api/hera/session", { method: "POST", headers, body }).catch(() => null);

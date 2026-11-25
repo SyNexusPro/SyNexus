@@ -60,13 +60,32 @@ export async function decideDeveloperProposal(
 }
 
 export function isDeveloperReportRequest(text: string): boolean {
-  return /\b(developer report|hera developer|development review|what did you (?:change|propose)|pending proposal)\b/i.test(text);
+  return /\b(developer report|hera developer|development review|what did you (?:change|propose)|pending proposal|proposed updates?|approve updates?|waiting for my approval)\b/i.test(
+    text,
+  );
 }
 
+export type DeveloperReportResult =
+  | { ok: true; spoken: string; detail: string }
+  | { ok: false; message: string };
+
 export async function fetchDeveloperReport(): Promise<{ spoken: string; detail: string } | null> {
+  const result = await fetchDeveloperReportDetailed();
+  return result.ok ? { spoken: result.spoken, detail: result.detail } : null;
+}
+
+export async function fetchDeveloperReportDetailed(): Promise<DeveloperReportResult> {
   const response = await ownerFetch("/api/owner/developer/report");
-  if (!response?.ok) return null;
-  const data = (await response.json()) as { spoken?: unknown; detail?: unknown };
-  if (typeof data.spoken !== "string" || typeof data.detail !== "string") return null;
-  return { spoken: data.spoken, detail: data.detail };
+  if (!response) return { ok: false, message: "Sign in with the owner account to load developer updates." };
+  if (response.status === 401 || response.status === 403) {
+    return { ok: false, message: "Owner session required for developer reports." };
+  }
+  if (!response.ok) {
+    return { ok: false, message: `Developer report unavailable (${response.status}).` };
+  }
+  const data = (await response.json().catch(() => ({}))) as { spoken?: unknown; detail?: unknown };
+  if (typeof data.spoken !== "string" || typeof data.detail !== "string") {
+    return { ok: false, message: "Developer report returned an empty payload." };
+  }
+  return { ok: true, spoken: data.spoken, detail: data.detail };
 }

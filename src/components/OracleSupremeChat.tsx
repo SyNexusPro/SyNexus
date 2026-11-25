@@ -43,8 +43,9 @@ import { firstSpokenSentence } from "../lib/hera/endpointing";
 import { useTranslation } from "react-i18next";
 import { useHeraVersion } from "../hooks/useHeraVersion";
 import { buildHeraSignupDemoLine, markHeraSignupDemoComplete } from "../lib/heraSignupDemo";
-import { fetchOwnerBrief, isOwnerBriefRequest } from "../lib/ownerBriefing";
-import { fetchDeveloperReport, isDeveloperReportRequest } from "../lib/heraDeveloper";
+import { fetchOwnerBriefDetailed, isOwnerBriefRequest } from "../lib/ownerBriefing";
+import { fetchDeveloperReportDetailed, isDeveloperReportRequest } from "../lib/heraDeveloper";
+import { OwnerCommandDesk } from "./owner/OwnerCommandDesk";
 
 function firstVoiceChunk(text: string): string | null {
   return firstSpokenSentence(text);
@@ -87,7 +88,10 @@ export function OracleSupremeChat({
   const [streamingTurnId, setStreamingTurnId] = useState<string | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const screenMode = variant === "hera-screen";
-  const ownerPhone = screenMode && isOwnerScreen();
+  const onOwnerHeraRoute =
+    typeof window !== "undefined" && window.location.pathname.startsWith("/owner/hera");
+  const ownerDesk = screenMode && (isOwnerScreen() || onOwnerHeraRoute);
+  const ownerPhone = ownerDesk;
   const [deskOpen, setDeskOpen] = useState(true);
   const [interfaceMode, setInterfaceMode] = useState<HeraInterfaceMode>(screenMode ? "vision" : "chat");
   const [forceAvatarState, setForceAvatarState] = useState<HeraAvatarState | null>(null);
@@ -278,13 +282,13 @@ export function OracleSupremeChat({
     ownerBriefState.current = "pending";
     let cancelled = false;
     void (async () => {
-      let brief = await fetchOwnerBrief();
-      if (!brief) {
+      let brief = await fetchOwnerBriefDetailed();
+      if (!brief.ok) {
         await new Promise((resolve) => setTimeout(resolve, 800));
-        if (!cancelled) brief = await fetchOwnerBrief();
+        if (!cancelled) brief = await fetchOwnerBriefDetailed();
       }
       if (cancelled) return;
-      if (!brief) {
+      if (!brief.ok) {
         ownerBriefState.current = "skip";
         return;
       }
@@ -342,46 +346,52 @@ export function OracleSupremeChat({
     stopTitanSpeech();
     voiceOut.stop();
     if (isOwnerBriefRequest(trimmed)) {
-      const brief = await fetchOwnerBrief();
-      if (brief) {
-        setDraft("");
-        setAwaitingDayReply(false);
-        setLastUserTopic(trimmed);
-        appendUser(trimmed);
-        appendOracle(brief.detail);
-        if (liveVoice || !voiceMode) {
-          speakTitan(brief.spoken, {
-            onStart: () => setSpeaking(true),
-            onEnd: () => setSpeaking(false),
-            onError: () => setSpeaking(false),
-          });
-        } else {
-          unlockTitanSpeech();
-          void voiceOut.speak(brief.spoken);
-        }
+      setDraft("");
+      setAwaitingDayReply(false);
+      setLastUserTopic(trimmed);
+      appendUser(trimmed);
+      const brief = await fetchOwnerBriefDetailed();
+      if (!brief.ok) {
+        appendOracle(brief.message);
+        speakReply(brief.message);
         return;
       }
+      appendOracle(brief.detail);
+      if (liveVoice || !voiceMode) {
+        speakTitan(brief.spoken, {
+          onStart: () => setSpeaking(true),
+          onEnd: () => setSpeaking(false),
+          onError: () => setSpeaking(false),
+        });
+      } else {
+        unlockTitanSpeech();
+        void voiceOut.speak(brief.spoken);
+      }
+      return;
     }
     if (isDeveloperReportRequest(trimmed)) {
-      const report = await fetchDeveloperReport();
-      if (report) {
-        setDraft("");
-        setAwaitingDayReply(false);
-        setLastUserTopic(trimmed);
-        appendUser(trimmed);
-        appendOracle(report.detail);
-        if (liveVoice || !voiceMode) {
-          speakTitan(report.spoken, {
-            onStart: () => setSpeaking(true),
-            onEnd: () => setSpeaking(false),
-            onError: () => setSpeaking(false),
-          });
-        } else {
-          unlockTitanSpeech();
-          void voiceOut.speak(report.spoken);
-        }
+      setDraft("");
+      setAwaitingDayReply(false);
+      setLastUserTopic(trimmed);
+      appendUser(trimmed);
+      const report = await fetchDeveloperReportDetailed();
+      if (!report.ok) {
+        appendOracle(report.message);
+        speakReply(report.message);
         return;
       }
+      appendOracle(report.detail);
+      if (liveVoice || !voiceMode) {
+        speakTitan(report.spoken, {
+          onStart: () => setSpeaking(true),
+          onEnd: () => setSpeaking(false),
+          onError: () => setSpeaking(false),
+        });
+      } else {
+        unlockTitanSpeech();
+        void voiceOut.speak(report.spoken);
+      }
+      return;
     }
     if (liveVoice) {
       const sent = realtime.sendText(trimmed);
@@ -575,15 +585,6 @@ export function OracleSupremeChat({
     ? lastSpoken?.text || null
     : heard || lastSpoken?.text || (realtime.listening || voiceIn.listening ? "Listening…" : null);
 
-  const deskActions = [
-    ["Daily briefing", "Give me the owner briefing for SyNexus today."],
-    ["System health", "What problems need fixing in SyNexus right now?"],
-    ["Development", "What improvements would you recommend?"],
-    ["Approve updates", "What proposed updates are waiting for my approval? Do not deploy anything."],
-    ["Business analytics", "Give me the business report you actually have."],
-    ["Security center", "What security status can you verify right now?"],
-  ] as const;
-
   if (screenMode) {
     return (
       <div className={`hera-screen${ownerPhone ? " hera-screen--owner" : ""}${ownerPhone && !deskOpen ? " hera-screen--talking" : ""}`} role="dialog" aria-modal="true" aria-label={`Talk to ${context.titanBotName}`}>
@@ -604,35 +605,21 @@ export function OracleSupremeChat({
 
         <div className={`hera-screen__dock${ownerPhone ? " hera-screen__dock--owner" : ""}`}>
           {ownerPhone ? (
-            <div className="titan-desk">
-              <div className={`titan-desk__grid${deskOpen ? "" : " titan-desk__grid--away"}`}>
-                {deskActions.map(([label, ask]) => (
-                  <button
-                    key={label}
-                    type="button"
-                    onClick={() => {
-                      setDeskOpen(false);
-                      void submitQuery(ask);
-                    }}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                className="titan-desk__mic"
-                aria-label="Talk to Hera"
-                onClick={() => {
-                  unlockTitanSpeech();
-                  if (realtime.unavailable) realtime.retry();
-                  else {
-                    realtime.setMuted(false);
-                    realtime.startListening();
-                  }
-                }}
-              />
-            </div>
+            <OwnerCommandDesk
+              open={deskOpen}
+              onCloseDesk={() => setDeskOpen(false)}
+              onAsk={(text) => void submitQuery(text)}
+              onMessage={(text) => appendOracle(text)}
+              onSpeak={(text) => speakReply(text)}
+              onMic={() => {
+                unlockTitanSpeech();
+                if (realtime.unavailable) realtime.retry();
+                else {
+                  realtime.setMuted(false);
+                  realtime.startListening();
+                }
+              }}
+            />
           ) : null}
           {voiceActivation && realtime.unavailable && !ownerPhone ? (
             <button type="button" className="hera-screen__activate" onClick={() => realtime.retry()}>

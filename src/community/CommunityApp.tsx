@@ -1,160 +1,57 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { CommunityHero } from "./CommunityHero";
+import { CommunityNav } from "./components/CommunityNav";
+import { CommunityRail } from "./components/CommunityRail";
 import { CommunitySearch } from "./components/CommunitySearch";
+import { Composer, type ComposerDraftMedia } from "./components/Composer";
+import { FeedList } from "./components/FeedList";
+import { ForgeStudio } from "./components/ForgeStudio";
+import { LiveMarkets } from "./components/LiveMarkets";
+import { NotificationsPanel } from "./components/NotificationsPanel";
+import { ProfilePanel } from "./components/ProfilePanel";
+import { StaffModPanel } from "./components/StaffModPanel";
+import { StoriesStrip } from "./components/StoriesStrip";
+import { TitanLens } from "./components/TitanLens";
+import { COMMUNITY_NAV } from "./nav";
 import {
   acceptGuidelines,
   createPost,
+  createPostWithId,
   deletePost,
   fetchFeed,
   fetchLiveQuotes,
   fetchMemberCount,
   fetchRooms,
+  fetchStories,
   hasAcceptedGuidelines,
   setBookmarked,
   setLiked,
   setRoomMembership,
-  timeAgo,
   type CommunityPost,
   type CommunityRoom,
+  type CommunityStory,
   type FeedFilter,
   type LiveQuote,
 } from "./services/communityFeed";
+import { uploadCommunityMedia } from "./services/communityMedia";
+import {
+  createPostPoll,
+  createQuotePost,
+  decorateSocialFlags,
+  setReposted,
+} from "./services/communitySocial";
+import { scanWithHeraShield } from "./services/heraShieldClient";
+import { THE_WIRE_NAME } from "../config/community";
 import { supabase } from "../lib/supabaseClient";
-
-type Section =
-  | "home"
-  | "explore"
-  | "communities"
-  | "messages"
-  | "bookmarks"
-  | "markets"
-  | "learn"
-  | "profile";
-
-const NAV: { id: Section; label: string; icon: ReactNode }[] = [
-  { id: "home", label: "Home", icon: <path d="M3 11l9-7 9 7v9h-6v-6H9v6H3v-9z" /> },
-  { id: "explore", label: "Explore", icon: <path d="M11 4a7 7 0 100 14 7 7 0 000-14zm9 16l-4-4" /> },
-  { id: "communities", label: "Communities", icon: <path d="M9 11a3 3 0 100-6 3 3 0 000 6zm7 0a2.5 2.5 0 100-5M3 19c0-3 3-5 6-5s6 2 6 5m1-5c2.5 0 5 1.5 5 4.5" /> },
-  { id: "messages", label: "Messages", icon: <path d="M4 5h16v11H9l-5 4V5z" /> },
-  { id: "bookmarks", label: "Bookmarks", icon: <path d="M6 3h12v18l-6-4-6 4V3z" /> },
-  { id: "markets", label: "Market Insights", icon: <path d="M4 19V9m6 10V5m6 14v-7m4 7H2" /> },
-  { id: "learn", label: "Learning Hub", icon: <path d="M2 9l10-5 10 5-10 5L2 9zm4 2.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" /> },
-  { id: "profile", label: "Profile", icon: <path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9c0-4 3-6 7-6s7 2 7 6" /> },
-];
-
-function Icon({ children }: { children: ReactNode }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      {children}
-    </svg>
-  );
-}
-
-function formatPrice(value: number): string {
-  if (value >= 1000) return `$${value.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
-  if (value >= 1) return `$${value.toFixed(2)}`;
-  return `$${value.toPrecision(3)}`;
-}
-
-function formatCount(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 10_000 ? 0 : 1)}K`;
-  return String(n);
-}
-
-function Avatar({ name, src }: { name: string; src: string | null }) {
-  if (src) return <img className="cx-avatar" src={src} alt="" loading="lazy" />;
-  return (
-    <span className="cx-avatar cx-avatar--initial" aria-hidden>
-      {name.trim().charAt(0).toUpperCase() || "S"}
-    </span>
-  );
-}
-
-function LiveMarkets({ quotes, error }: { quotes: LiveQuote[]; error: string | null }) {
-  return (
-    <section className="cx-panel">
-      <h2 className="cx-panel__title">
-        <span className="cx-live-dot" aria-hidden /> Live Markets
-      </h2>
-      {quotes.length ? (
-        <ul className="cx-markets">
-          {quotes.map((q) => (
-            <li key={q.symbol}>
-              <span className="cx-markets__sym">{q.symbol}</span>
-              <span className="cx-markets__price">{formatPrice(q.price)}</span>
-              <span className={`cx-markets__chg${(q.changePct ?? 0) < 0 ? " is-down" : ""}`}>
-                {q.changePct == null ? "—" : `${q.changePct > 0 ? "+" : ""}${q.changePct.toFixed(1)}%`}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="cx-muted">{error ? "Market data unavailable" : "Loading prices…"}</p>
-      )}
-    </section>
-  );
-}
-
-function PostCard({
-  post,
-  mine,
-  onToggleLike,
-  onToggleBookmark,
-  onDelete,
-}: {
-  post: CommunityPost;
-  mine: boolean;
-  onToggleLike: () => void;
-  onToggleBookmark: () => void;
-  onDelete: () => void;
-}) {
-  const hasLink = /https?:\/\//i.test(post.body);
-  return (
-    <article className="cx-post">
-      <header className="cx-post__head">
-        <Avatar name={post.authorName} src={post.authorAvatar} />
-        <div className="cx-post__who">
-          <strong>{post.authorName}</strong>
-          <span className="cx-verified" aria-label="Verified member">✓</span>
-          <span className="cx-muted">
-            {post.authorHandle ? `@${post.authorHandle} · ` : ""}
-            {timeAgo(post.createdAt)}
-          </span>
-        </div>
-        {mine ? (
-          <button type="button" className="cx-post__more" onClick={onDelete} aria-label="Delete post">
-            ✕
-          </button>
-        ) : null}
-      </header>
-      <p className="cx-post__body">{post.body}</p>
-      {post.tags.length ? (
-        <div className="cx-post__tags">
-          {post.tags.map((t) => (
-            <span key={t}>#{t}</span>
-          ))}
-        </div>
-      ) : null}
-      {hasLink ? <p className="cx-post__scan">⚠ Links are not scanned yet. Never connect your wallet to unknown sites.</p> : null}
-      <footer className="cx-post__actions">
-        <button type="button" className={post.likedByMe ? "is-on" : undefined} onClick={onToggleLike} aria-pressed={post.likedByMe}>
-          <Icon><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></Icon>
-          {post.likeCount}
-        </button>
-        <button type="button" className={post.bookmarkedByMe ? "is-on" : undefined} onClick={onToggleBookmark} aria-pressed={post.bookmarkedByMe}>
-          <Icon><path d="M6 3h12v18l-6-4-6 4V3z" /></Icon>
-          {post.bookmarkedByMe ? "Saved" : "Save"}
-        </button>
-      </footer>
-    </article>
-  );
-}
+import type { CommunitySection } from "./types";
 
 export function CommunityApp({ owner }: { owner: boolean }) {
-  const [section, setSection] = useState<Section>("home");
+  const [section, setSection] = useState<CommunitySection>("home");
   const [roomFilter, setRoomFilter] = useState<CommunityRoom | null>(null);
+  const [hashtag, setHashtag] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState<string | null>(null);
+  const [profileUserId, setProfileUserId] = useState<string | undefined>(undefined);
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [feedLoading, setFeedLoading] = useState(true);
   const [feedError, setFeedError] = useState<string | null>(null);
@@ -166,24 +63,36 @@ export function CommunityApp({ owner }: { owner: boolean }) {
   const [guidelinesOk, setGuidelinesOk] = useState<boolean | null>(null);
   const [draft, setDraft] = useState("");
   const [draftRoom, setDraftRoom] = useState<string>("");
+  const [draftMedia, setDraftMedia] = useState<ComposerDraftMedia | null>(null);
+  const [quoteOf, setQuoteOf] = useState<{ id: string; preview: string } | null>(null);
+  const [pollEnabled, setPollEnabled] = useState(false);
+  const [pollQuestion, setPollQuestion] = useState("");
+  const [pollOptions, setPollOptions] = useState<[string, string, string, string]>(["", "", "", ""]);
   const [posting, setPosting] = useState(false);
   const [composerError, setComposerError] = useState<string | null>(null);
+  const [stories, setStories] = useState<CommunityStory[]>([]);
 
   const filter: FeedFilter | null = useMemo(() => {
+    if (hashtag) return { kind: "hashtag", tag: hashtag };
+    if (searchQuery) return { kind: "search", query: searchQuery };
     if (roomFilter) return { kind: "room", communityId: roomFilter.id };
     if (section === "home") return { kind: "latest" };
     if (section === "explore") return { kind: "top" };
+    if (section === "following") return { kind: "following" };
     if (section === "bookmarks") return { kind: "bookmarks" };
-    if (section === "profile") return { kind: "mine" };
+    if (section === "profile") {
+      return profileUserId ? { kind: "author", userId: profileUserId } : { kind: "mine" };
+    }
     return null;
-  }, [section, roomFilter]);
+  }, [section, roomFilter, hashtag, searchQuery, profileUserId]);
 
   const loadFeed = useCallback(async () => {
     if (!filter) return;
     setFeedLoading(true);
     setFeedError(null);
     try {
-      setPosts(await fetchFeed(filter));
+      const rows = await fetchFeed(filter);
+      setPosts(await decorateSocialFlags(rows));
     } catch (err) {
       setFeedError(err instanceof Error ? err.message : "Could not load the feed.");
       setPosts([]);
@@ -196,12 +105,21 @@ export function CommunityApp({ owner }: { owner: boolean }) {
     void loadFeed();
   }, [loadFeed]);
 
+  const loadStories = useCallback(async () => {
+    try {
+      setStories(await fetchStories());
+    } catch {
+      setStories([]);
+    }
+  }, []);
+
   useEffect(() => {
     void supabase?.auth.getSession().then(({ data }) => setMyId(data.session?.user.id ?? null));
     void hasAcceptedGuidelines().then(setGuidelinesOk, () => setGuidelinesOk(false));
     void fetchRooms().then(setRooms, () => setRooms([]));
     void fetchMemberCount().then(setMemberCount);
-  }, []);
+    void loadStories();
+  }, [loadStories]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -212,7 +130,9 @@ export function CommunityApp({ owner }: { owner: boolean }) {
           setQuotesError(null);
         },
         (err: unknown) => {
-          if (!controller.signal.aborted) setQuotesError(err instanceof Error ? err.message : "Live markets unavailable.");
+          if (!controller.signal.aborted) {
+            setQuotesError(err instanceof Error ? err.message : "Live markets unavailable.");
+          }
         },
       );
     void load();
@@ -225,9 +145,12 @@ export function CommunityApp({ owner }: { owner: boolean }) {
     };
   }, []);
 
-  const go = (next: Section) => {
+  const go = (next: CommunitySection) => {
     setSection(next);
     setRoomFilter(null);
+    setHashtag(null);
+    setSearchQuery(null);
+    if (next !== "profile") setProfileUserId(undefined);
   };
 
   const updatePost = (id: string, patch: Partial<CommunityPost>) =>
@@ -254,6 +177,29 @@ export function CommunityApp({ owner }: { owner: boolean }) {
     }
   };
 
+  const toggleRepost = async (post: CommunityPost) => {
+    const next = !post.repostedByMe;
+    updatePost(post.id, {
+      repostedByMe: next,
+      repostCount: Math.max(0, (post.repostCount ?? 0) + (next ? 1 : -1)),
+    });
+    try {
+      await setReposted(post.id, next);
+    } catch (err) {
+      updatePost(post.id, { repostedByMe: post.repostedByMe, repostCount: post.repostCount });
+      setComposerError(err instanceof Error ? err.message : "Could not update repost.");
+    }
+  };
+
+  const beginQuote = (post: CommunityPost) => {
+    setQuoteOf({ id: post.id, preview: post.body.slice(0, 140) || "Shared media" });
+    setPollEnabled(false);
+    setSection("home");
+    setRoomFilter(null);
+    setHashtag(null);
+    setSearchQuery(null);
+  };
+
   const removePost = async (post: CommunityPost) => {
     if (!window.confirm("Delete this post?")) return;
     try {
@@ -264,12 +210,77 @@ export function CommunityApp({ owner }: { owner: boolean }) {
     }
   };
 
+  const clearDraftMedia = () => {
+    if (draftMedia?.preview.startsWith("blob:")) URL.revokeObjectURL(draftMedia.preview);
+    setDraftMedia(null);
+  };
+
+  const onPickMedia = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setComposerError(null);
+    setPosting(true);
+    try {
+      const uploaded = await uploadCommunityMedia(file);
+      if (draftMedia?.preview.startsWith("blob:")) URL.revokeObjectURL(draftMedia.preview);
+      setDraftMedia({
+        url: uploaded.url,
+        kind: uploaded.kind,
+        preview: URL.createObjectURL(file),
+      });
+    } catch (err) {
+      setComposerError(err instanceof Error ? err.message : "Could not attach that file.");
+    } finally {
+      setPosting(false);
+    }
+  };
+
   const submitPost = async () => {
     setPosting(true);
     setComposerError(null);
     try {
-      await createPost(draft, draftRoom || roomFilter?.id || null);
+      const shield = await scanWithHeraShield({
+        body: draft,
+        hasMedia: Boolean(draftMedia),
+        mediaKind: draftMedia?.kind ?? null,
+        scanProjects: true,
+      });
+      if (shield.content.verdict === "block") {
+        const reason = shield.content.findings[0]?.detail || "Hera Shield blocked this post.";
+        throw new Error(reason);
+      }
+      if (shield.projects.some((p) => p.riskBand === "CRITICAL" || p.riskBand === "HIGH")) {
+        const risky = shield.projects.find((p) => p.riskBand === "CRITICAL" || p.riskBand === "HIGH");
+        const proceed = window.confirm(
+          `Hera Shield risk note (${risky?.riskBand}): ${risky?.summary || "Elevated risk signals."}\n\nAdvisory only — nothing is certified safe. Post anyway?`,
+        );
+        if (!proceed) return;
+      }
+
+      const roomId = draftRoom || roomFilter?.id || null;
+      if (quoteOf) {
+        await createQuotePost(quoteOf.id, draft, roomId);
+        setQuoteOf(null);
+      } else if (pollEnabled && pollQuestion.trim()) {
+        const postId = await createPostWithId(
+          draft,
+          roomId,
+          draftMedia ? { url: draftMedia.url, kind: draftMedia.kind } : null,
+        );
+        await createPostPoll(postId, pollQuestion, [...pollOptions]);
+      } else {
+        await createPost(
+          draft,
+          roomId,
+          draftMedia ? { url: draftMedia.url, kind: draftMedia.kind } : null,
+        );
+      }
       setDraft("");
+      clearDraftMedia();
+      setPollEnabled(false);
+      setPollQuestion("");
+      setPollOptions(["", "", "", ""]);
       await loadFeed();
     } catch (err) {
       setComposerError(err instanceof Error ? err.message : "Could not publish your post.");
@@ -298,81 +309,82 @@ export function CommunityApp({ owner }: { owner: boolean }) {
     }
   };
 
+  const openAuthor = (userId: string) => {
+    setProfileUserId(userId);
+    setSection("profile");
+    setRoomFilter(null);
+    setHashtag(null);
+    setSearchQuery(null);
+  };
+
+  const openHashtag = (tag: string) => {
+    setHashtag(tag.replace(/^#/, ""));
+    setSearchQuery(null);
+    setRoomFilter(null);
+    setSection("explore");
+  };
+
+  const onSearch = (query: string) => {
+    if (query.startsWith("#")) {
+      openHashtag(query.slice(1));
+      return;
+    }
+    setSearchQuery(query);
+    setHashtag(null);
+    setRoomFilter(null);
+    setSection("explore");
+  };
+
   const composer = (
-    <section className="cx-composer">
-      {guidelinesOk === false ? (
-        <div className="cx-guidelines">
-          <p>
-            Before posting, agree to the community guidelines: be respectful, no scams or shilling, never ask
-            for seed phrases or private keys, and disclose if you hold what you promote.
-          </p>
-          <button type="button" className="cx-btn" onClick={() => void agree()}>
-            I agree — let me post
-          </button>
-        </div>
-      ) : (
-        <>
-          <textarea
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder="What's happening in Synexus?"
-            maxLength={2000}
-            rows={3}
-            aria-label="Write a post"
-          />
-          <div className="cx-composer__row">
-            <select value={draftRoom} onChange={(e) => setDraftRoom(e.target.value)} aria-label="Post to community">
-              <option value="">{roomFilter ? roomFilter.name : "General feed"}</option>
-              {rooms.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name}
-                </option>
-              ))}
-            </select>
-            <span className="cx-muted">{draft.length}/2000</span>
-            <button type="button" className="cx-btn" disabled={posting || !draft.trim()} onClick={() => void submitPost()}>
-              {posting ? "Posting…" : "Post"}
-            </button>
-          </div>
-        </>
-      )}
-      {composerError ? <p className="cx-error">{composerError}</p> : null}
-    </section>
+    <Composer
+      guidelinesOk={guidelinesOk}
+      draft={draft}
+      draftRoom={draftRoom}
+      draftMedia={draftMedia}
+      rooms={rooms}
+      roomFilter={roomFilter}
+      posting={posting}
+      composerError={composerError}
+      quoteOf={quoteOf}
+      pollEnabled={pollEnabled}
+      pollQuestion={pollQuestion}
+      pollOptions={pollOptions}
+      onDraftChange={setDraft}
+      onDraftRoomChange={setDraftRoom}
+      onClearMedia={clearDraftMedia}
+      onPickMedia={(e) => void onPickMedia(e)}
+      onSubmit={() => void submitPost()}
+      onAgree={() => void agree()}
+      onClearQuote={() => setQuoteOf(null)}
+      onTogglePoll={() => setPollEnabled((v) => !v)}
+      onPollQuestionChange={setPollQuestion}
+      onPollOptionChange={(index, value) =>
+        setPollOptions((prev) => {
+          const next = [...prev] as [string, string, string, string];
+          next[index] = value;
+          return next;
+        })
+      }
+    />
   );
 
   const feed = (
-    <div className="cx-feed" aria-busy={feedLoading}>
-      {feedLoading ? (
-        <>
-          <div className="community__skeleton" />
-          <div className="community__skeleton" />
-        </>
-      ) : feedError ? (
-        <p className="cx-error">{feedError}</p>
-      ) : posts.length ? (
-        posts.map((post) => (
-          <PostCard
-            key={post.id}
-            post={post}
-            mine={post.authorId === myId}
-            onToggleLike={() => void toggleLike(post)}
-            onToggleBookmark={() => void toggleBookmark(post)}
-            onDelete={() => void removePost(post)}
-          />
-        ))
-      ) : (
-        <div className="cx-empty">
-          <span className="community__sentinel" aria-hidden>◈</span>
-          <p>
-            {section === "bookmarks"
-              ? "Nothing saved yet. Tap Save on any post."
-              : section === "profile"
-                ? "You haven't posted yet."
-                : "No posts yet — be the first to start the conversation."}
-          </p>
-        </div>
-      )}
-    </div>
+    <FeedList
+      posts={posts}
+      feedLoading={feedLoading}
+      feedError={feedError}
+      section={section}
+      myId={myId}
+      canInteract={guidelinesOk === true}
+      onToggleLike={(post) => void toggleLike(post)}
+      onToggleBookmark={(post) => void toggleBookmark(post)}
+      onToggleRepost={(post) => void toggleRepost(post)}
+      onQuote={beginQuote}
+      onDelete={(post) => void removePost(post)}
+      onOpenAuthor={openAuthor}
+      onOpenHashtag={openHashtag}
+      onError={setComposerError}
+    />
   );
 
   let main: ReactNode;
@@ -382,14 +394,20 @@ export function CommunityApp({ owner }: { owner: boolean }) {
         {rooms.length ? (
           rooms.map((room) => (
             <article key={room.id} className="cx-room">
-              <span className="cx-room__icon" aria-hidden>{room.icon ?? "◈"}</span>
+              <span className="cx-room__icon" aria-hidden>
+                {room.icon ?? "◈"}
+              </span>
               <div className="cx-room__text">
                 <button type="button" className="cx-room__name" onClick={() => setRoomFilter(room)}>
                   {room.name}
                 </button>
                 <p className="cx-muted">{room.description}</p>
               </div>
-              <button type="button" className={`cx-btn${room.joined ? " cx-btn--ghost" : ""}`} onClick={() => void toggleRoom(room)}>
+              <button
+                type="button"
+                className={`cx-btn${room.joined ? " cx-btn--ghost" : ""}`}
+                onClick={() => void toggleRoom(room)}
+              >
                 {room.joined ? "Joined" : "Join"}
               </button>
             </article>
@@ -399,10 +417,14 @@ export function CommunityApp({ owner }: { owner: boolean }) {
         )}
       </div>
     );
+  } else if (section === "notifications") {
+    main = <NotificationsPanel onError={setComposerError} />;
   } else if (section === "messages") {
     main = (
       <div className="cx-empty">
-        <span className="community__sentinel" aria-hidden>✉</span>
+        <span className="community__sentinel" aria-hidden>
+          ✉
+        </span>
         <p>Private messages are coming soon, with Sentinel scam screening built in.</p>
       </div>
     );
@@ -410,28 +432,58 @@ export function CommunityApp({ owner }: { owner: boolean }) {
     main = (
       <>
         <LiveMarkets quotes={quotes} error={quotesError} />
-        <Link className="cx-btn cx-btn--block" to="/pulse">Open full market intelligence</Link>
+        <Link className="cx-btn cx-btn--block" to="/pulse">
+          Open full market intelligence
+        </Link>
       </>
+    );
+  } else if (section === "forge") {
+    main = (
+      <ForgeStudio
+        canPublish={guidelinesOk === true}
+        onPublished={() => {
+          setSection("home");
+          void loadFeed();
+        }}
+        onError={setComposerError}
+      />
+    );
+  } else if (section === "lens") {
+    main = (
+      <TitanLens
+        canPublish={guidelinesOk === true}
+        onPublished={() => {
+          setSection("home");
+          void loadFeed();
+        }}
+        onError={setComposerError}
+      />
     );
   } else if (section === "learn") {
     main = (
       <div className="cx-rooms">
         <Link className="cx-room cx-room--link" to="/blog">
-          <span className="cx-room__icon" aria-hidden>✦</span>
+          <span className="cx-room__icon" aria-hidden>
+            ✦
+          </span>
           <div className="cx-room__text">
             <strong>SyNexus Journal</strong>
             <p className="cx-muted">Wallet safety, scam spotting and market basics.</p>
           </div>
         </Link>
         <Link className="cx-room cx-room--link" to="/faq">
-          <span className="cx-room__icon" aria-hidden>?</span>
+          <span className="cx-room__icon" aria-hidden>
+            ?
+          </span>
           <div className="cx-room__text">
             <strong>FAQ</strong>
             <p className="cx-muted">How SyNexus, Sentinel and swaps work.</p>
           </div>
         </Link>
         <Link className="cx-room cx-room--link" to="/trust">
-          <span className="cx-room__icon" aria-hidden>🛡</span>
+          <span className="cx-room__icon" aria-hidden>
+            🛡
+          </span>
           <div className="cx-room__text">
             <strong>Trust & Security</strong>
             <p className="cx-muted">How we protect members and their accounts.</p>
@@ -442,11 +494,42 @@ export function CommunityApp({ owner }: { owner: boolean }) {
   } else {
     main = (
       <>
+        {section === "profile" ? <ProfilePanel userId={profileUserId} onError={setComposerError} /> : null}
+        {section === "profile" && owner && !profileUserId ? <StaffModPanel /> : null}
         {roomFilter ? (
           <div className="cx-room-bar">
-            <button type="button" className="cx-btn cx-btn--ghost" onClick={() => setRoomFilter(null)}>‹ All communities</button>
-            <strong>{roomFilter.icon} {roomFilter.name}</strong>
+            <button type="button" className="cx-btn cx-btn--ghost" onClick={() => setRoomFilter(null)}>
+              ‹ All communities
+            </button>
+            <strong>
+              {roomFilter.icon} {roomFilter.name}
+            </strong>
           </div>
+        ) : null}
+        {hashtag ? (
+          <div className="cx-room-bar">
+            <button type="button" className="cx-btn cx-btn--ghost" onClick={() => setHashtag(null)}>
+              ‹ Clear tag
+            </button>
+            <strong>#{hashtag}</strong>
+          </div>
+        ) : null}
+        {searchQuery ? (
+          <div className="cx-room-bar">
+            <button type="button" className="cx-btn cx-btn--ghost" onClick={() => setSearchQuery(null)}>
+              ‹ Clear search
+            </button>
+            <strong>Results for “{searchQuery}”</strong>
+          </div>
+        ) : null}
+        {(section === "home" || section === "explore") && !roomFilter && !hashtag && !searchQuery ? (
+          <StoriesStrip
+            stories={stories}
+            myId={myId}
+            canPost={guidelinesOk === true}
+            onChanged={() => void loadStories()}
+            onError={setComposerError}
+          />
         ) : null}
         {section !== "bookmarks" ? composer : null}
         {feed}
@@ -454,77 +537,46 @@ export function CommunityApp({ owner }: { owner: boolean }) {
     );
   }
 
-  const title = roomFilter ? roomFilter.name : NAV.find((n) => n.id === section)?.label ?? "Home";
+  const title = roomFilter
+    ? roomFilter.name
+    : hashtag
+      ? `#${hashtag}`
+      : searchQuery
+        ? `Search`
+        : (COMMUNITY_NAV.find((n) => n.id === section)?.label ?? THE_WIRE_NAME);
 
   return (
     <main className="community cx">
       <CommunityHero compact />
 
       <div className="cx-stage">
-      <div className="cx-shell">
-        <nav className="cx-nav" aria-label="Community">
-          <div className="cx-nav__brand">
-            <span className="cx-nav__mark" aria-hidden>X</span> SyNexus <em>Pro</em>
-            {owner ? <span className="cx-badge">Owner</span> : null}
+        <div className="cx-shell">
+          <CommunityNav section={section} owner={owner} onNavigate={go} />
+
+          <div className="cx-main">
+            <CommunitySearch onSearch={onSearch} />
+            {section === "home" && !roomFilter && !hashtag && !searchQuery ? (
+              <div className="cx-wire-head">
+                <h2 className="cx-main__title">{THE_WIRE_NAME}</h2>
+                <p className="cx-muted">Crypto news, product updates, and what’s new — live for members.</p>
+              </div>
+            ) : (
+              <h2 className="cx-main__title">{title}</h2>
+            )}
+            {main}
           </div>
-          {NAV.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={section === item.id ? "is-active" : undefined}
-              aria-current={section === item.id ? "page" : undefined}
-              onClick={() => go(item.id)}
-            >
-              <Icon>{item.icon}</Icon>
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </nav>
 
-        <div className="cx-main">
-          <CommunitySearch />
-          {section === "home" && !roomFilter ? null : <h2 className="cx-main__title">{title}</h2>}
-          {main}
+          <CommunityRail
+            showMarkets={section !== "markets"}
+            quotes={quotes}
+            quotesError={quotesError}
+            memberCount={memberCount}
+            activityPosts={posts}
+            showActivity={Boolean(filter)}
+            feedLoading={feedLoading}
+            feedError={feedError}
+          />
         </div>
-
-        <aside className="cx-rail">
-          {section !== "markets" ? <LiveMarkets quotes={quotes} error={quotesError} /> : null}
-          <section className="cx-panel">
-            <h2 className="cx-panel__title">Global Community</h2>
-            <p className="cx-members">
-              <strong>{memberCount != null ? formatCount(memberCount) : "—"}</strong>
-              <span>{memberCount != null ? "Members" : "Member count unavailable"}</span>
-            </p>
-          </section>
-          {filter && !feedLoading && !feedError && posts.length ? (
-            <section className="cx-panel">
-              <h2 className="cx-panel__title">Recent conversations</h2>
-              <ul className="cx-activity">
-                {posts.slice(0, 3).map((post) => (
-                  <li key={post.id}>
-                    <strong>{post.authorName}</strong>
-                    <p>{post.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : filter && !feedLoading && !feedError ? (
-            <section className="cx-panel">
-              <h2 className="cx-panel__title">Recent conversations</h2>
-              <p className="cx-muted">No conversations yet.</p>
-            </section>
-          ) : null}
-          <section className="cx-panel cx-shield">
-            <span className="cx-shield__icon" aria-hidden>
-              <Icon><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /></Icon>
-            </span>
-            <div>
-              <strong>Protected by Synexus Sentinel</strong>
-              <p className="cx-muted">Status: UNKNOWN. Link and wallet scanning is not running yet.</p>
-            </div>
-          </section>
-        </aside>
-      </div>
       </div>
     </main>
   );

@@ -19,6 +19,7 @@ import { configureTitanEventApi } from "./api/_routes/titan/event";
 import { configureTitanDailyApi } from "./api/_routes/cron/titan-daily";
 import { configureTitanDiscoveryApi } from "./api/_routes/cron/titan-discovery";
 import { configureTitanLaunchWatchApi } from "./api/_routes/cron/titan-launch-watch";
+import { configureWireDeskCron } from "./api/_routes/cron/wire-desk";
 import { configureInviteApi } from "./api/_routes/invite";
 import { configureHeraSttApi } from "./api/_routes/hera/stt";
 import { configureHeraTtsApi } from "./api/_routes/hera/tts";
@@ -34,6 +35,7 @@ import { configureHeraAssistApi } from "./api/_routes/hera/assist";
 import { configureDashboardApi } from "./api/_routes/dashboard";
 import { configureRealtimeBridge } from "./api/_routes/realtime/bridge";
 import { configureCommunityAccessApi } from "./api/_routes/community/access";
+import { configureCommunityShieldApi } from "./api/_routes/community/shield";
 import { configureMembershipApi } from "./api/_routes/membership/index";
 import { configureRevenueCatWebhook } from "./api/_routes/revenuecat/webhook";
 import { configureTradeApi } from "./api/_routes/trade/quote";
@@ -98,6 +100,7 @@ export default defineConfig(({ mode }) => {
         configureServer(server) {
           configureCheckoutApi(server, env);
           configureCommunityAccessApi(server, env);
+          configureCommunityShieldApi(server, env);
           configureMembershipApi(server, env);
           configureRevenueCatWebhook(server, env);
           configureTradeApi(server, env);
@@ -119,6 +122,7 @@ export default defineConfig(({ mode }) => {
           configureTitanDailyApi(server, env);
           configureTitanDiscoveryApi(server, env);
           configureTitanLaunchWatchApi(server, env);
+          configureWireDeskCron(server, env);
           configureInviteApi(server, env);
           configureHeraSttApi(server, env);
           configureHeraTtsApi(server, env);

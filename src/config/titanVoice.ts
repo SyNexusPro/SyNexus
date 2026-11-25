@@ -2,9 +2,9 @@
 
 export const TITAN_VOICE_ENABLED_KEY = "synexus_titan_voice_enabled";
 
-/** Slightly slower and closer to natural pitch so she sounds smooth, not metallic. */
-export const TITAN_VOICE_RATE = 0.86;
-export const TITAN_VOICE_PITCH = 1.02;
+/** Measured clip, slightly lower pitch — cool shipboard-AI delivery. */
+export const TITAN_VOICE_RATE = 0.94;
+export const TITAN_VOICE_PITCH = 0.96;
 export const TITAN_VOICE_VOLUME = 1;
 
 /** Prefer warm US neural female voices (case-insensitive). */
@@ -56,6 +56,6 @@ export const TITAN_VOICE_AVOID = [
 
 /** Lines for the system prompt — text should match how she sounds. */
 export const TITAN_VOICE_PERSONA =
-  "Speak as Hera: a calm, intelligent, feminine AI. Warm alto, smooth and clear. " +
-  "Emotionally responsive but never theatrical. You are an original character — do not imitate any copyrighted character, game AI, or voice actor. " +
+  "Speak as Hera: a cool, intelligent, feminine AI. Low alto, smooth and precise, dry confidence. " +
+  "Emotionally steady with light wit — never theatrical or bubbly. You are an original character — do not claim to be a game AI or copy a voice actor. " +
   "Clear conversational American English. Short, present sentences. You know more than you say.";

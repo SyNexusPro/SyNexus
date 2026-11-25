@@ -6,7 +6,7 @@ import { normalizeHeraVoice } from "../../config/heraVoices";
 
 const VOICE_KEY = "synexus_hera_voice";
 const VOICE_REV_KEY = "synexus_hera_voice_rev";
-const VOICE_REV = "gleam-1";
+const VOICE_REV = "shimmer-quartz-blend-1";
 
 const listeners = new Set<(voice: string | null) => void>();
 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Hera voice samples</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 15px/1.4 ui-sans-serif, system-ui; background: #0b0f16; color: #e8eef6; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 18px 48px; }
+  h1 { font-size: 1.4rem; margin: 0 0 6px; }
+  .sub { color: #9aa8bc; margin: 0 0 22px; }
+  .grid { display: grid; gap: 12px; }
+  .card { border: 1px solid rgba(140,170,210,.22); border-radius: 14px; padding: 14px; background: #121826; }
+  .card h2 { margin: 0 0 4px; font-size: 1.05rem; }
+  .card p { margin: 0 0 10px; color: #b7c3d6; font-size: .9rem; }
+  audio { width: 100%; }
+  .err { color: #ff8e8e; }
+  .play-all { margin: 0 0 18px; padding: 10px 14px; border-radius: 999px; border: 0; background: #2f7dff; color: #fff; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hera voice samples</h1>
+  <p class="sub">Same line on each voice. Reply with the number you want.</p>
+  <button class="play-all" type="button" id="playAll">Play all in order</button>
+  <div class="grid"><article class="card"><h2>1. Marin</h2><p>Warm American alto</p><audio controls preload="metadata" src="./01-marin.mp3"></audio></article>
+<article class="card"><h2>2. Gleam</h2><p>Clear and bright · closest TTS preview (coral) — live session may differ slightly</p><audio controls preload="metadata" src="./02-gleam.mp3"></audio></article>
+<article class="card"><h2>3. Coral</h2><p>Cool composure</p><audio controls preload="metadata" src="./03-coral.mp3"></audio></article>
+<article class="card"><h2>4. Shimmer</h2><p>Softer contralto</p><audio controls preload="metadata" src="./04-shimmer.mp3"></audio></article>
+<article class="card"><h2>5. Sage</h2><p>Lighter expressive</p><audio controls preload="metadata" src="./05-sage.mp3"></audio></article>
+<article class="card"><h2>6. Alloy</h2><p>Smokier husky alto</p><audio controls preload="metadata" src="./06-alloy.mp3"></audio></article>
+<article class="card"><h2>7. Willow</h2><p>Irish soft · closest TTS preview (sage) — live session may differ slightly</p><audio controls preload="metadata" src="./07-willow.mp3"></audio></article>
+<article class="card"><h2>8. Quartz</h2><p>Australian crisp · closest TTS preview (shimmer) — live session may differ slightly</p><audio controls preload="metadata" src="./08-quartz.mp3"></audio></article>
+<article class="card"><h2>9. Delta</h2><p>Southern US relaxed · closest TTS preview (marin) — live session may differ slightly</p><audio controls preload="metadata" src="./09-delta.mp3"></audio></article>
+<article class="card"><h2>10. Halo</h2><p>British feminine · closest TTS preview (alloy) — live session may differ slightly</p><audio controls preload="metadata" src="./10-halo.mp3"></audio></article></div>
+</main>
+<script>
+  const audios = [...document.querySelectorAll("audio")];
+  document.getElementById("playAll").onclick = async () => {
+    for (const a of audios) {
+      a.currentTime = 0;
+      await a.play().catch(() => {});
+      await new Promise((r) => a.addEventListener("ended", r, { once: true }));
+      await new Promise((r) => setTimeout(r, 350));
+    }
+  };
+</script>
+</body>
+</html>

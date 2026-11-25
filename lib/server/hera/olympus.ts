@@ -85,6 +85,17 @@ const DIVISIONS: {
     ],
   },
   {
+    id: "wire",
+    name: "Olympus News Division",
+    roles: [
+      { role: "Market pulse", agent: "Pulse" },
+      { role: "Chain news", agent: "Market specialist" },
+      { role: "World events", agent: null },
+      { role: "Macro brief", agent: "Market specialist" },
+      { role: "Security alerts", agent: "Aegis" },
+    ],
+  },
+  {
     id: "finance",
     name: "Financial operations",
     roles: [
@@ -192,6 +203,7 @@ export function collaboratorsFor(task: string): string[] {
   if (/code|bug|refactor|test|implement/.test(text)) add("engineering");
   if (/scam|rug|security|honeypot|privacy/.test(text)) add("cyber");
   if (/price|market|whale|mover|coin/.test(text)) add("crypto");
+  if (/wire|headline|world news|breaking/.test(text)) add("wire");
   if (/memory|research|learn/.test(text)) add("research");
   if (/fee|paper|revenue|expense/.test(text)) add("finance");
   if (!picked.size) add("governance");

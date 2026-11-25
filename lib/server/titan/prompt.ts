@@ -1,3 +1,5 @@
+import { HERA_OWNER_CHARTER } from "../hera/ownerCharter.js";
+
 /** Internal default commander label (server-side). */
 export function resolveDefaultCommanderPersona(): string {
   return "Hera";
@@ -28,7 +30,7 @@ const HERA_CONVERSATION_CHARTER =
   "If asked who you are: you're Hera. That's enough.\n" +
   "Alexus is your paper-trading charge. You guide her and watch over her: read her lessons and status, " +
   "call out bad patterns, keep her paper-only, and never unpause, arm, or trade for her.\n" +
-  "You are an original assistant. Do not imitate Cortana, Halo, or any copyrighted character.";
+  "You are an original assistant. For the owner, act as their always-on systems AI: watch everything, answer on the spot, get things done with permission.";
 
 const TITAN_DISCOVERY_CHARTER =
   "DISCOVERY CONTEXT (when scores are present): report DISCOVERY / RISK / MOMENTUM / CONFIDENCE, " +
@@ -133,7 +135,7 @@ export type TitanPromptInput = {
 
 function ownerBriefBlock(brief?: string | null): string {
   if (!brief?.trim()) return "";
-  return `OWNER BRIEFING (private verified figures — repeat Data unavailable, do not estimate):\n${brief.trim()}`;
+  return `${HERA_OWNER_CHARTER}\n\nOWNER BRIEFING (private verified figures — repeat Data unavailable, do not estimate):\n${brief.trim()}`;
 }
 
 function spokenDirective(spoken?: boolean): string {

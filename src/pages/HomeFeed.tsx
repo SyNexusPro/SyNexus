@@ -308,7 +308,7 @@ export function HomeFeed() {
         ) : (
           <>
         <SynCoinLaunchBanner />
-        {isSimple ? <BeginnerQuickStart /> : null}
+        <BeginnerQuickStart />
 
         <section id="scan" className="home-command-tools__scan">
           <ShouldIBuyPanel poolTokens={allTokens} initialScan={scanQuery} />
@@ -319,12 +319,12 @@ export function HomeFeed() {
           <>
             <section className="simple-launch-links">
               <Link to="/pulse#wallet-performance" className="simple-launch-links__card">
-                <p className="simple-launch-links__eyebrow">Step 3 · Track</p>
+                <p className="simple-launch-links__eyebrow">Track</p>
                 <h2>Wallet dashboard</h2>
                 <p>See wins, losses, and habits — your trading stats in one place.</p>
               </Link>
               <button type="button" className="simple-launch-links__card" onClick={enableHeraWakeWordFromUi}>
-                <p className="simple-launch-links__eyebrow">Bonus · Ask</p>
+                <p className="simple-launch-links__eyebrow">Ask</p>
                 <h2>Say Hera</h2>
                 <p>Turn on Listen, then say “Hera” — ask her about any coin in plain English.</p>
               </button>

@@ -1,11 +1,43 @@
 /* Scoped to the community surface so the rest of SyNexus keeps its own tokens. */
 .community {
-  --synexus-green: var(--accent, #baff2f);
-  --synexus-bg: #020403;
-  --synexus-panel: rgba(6, 14, 8, 0.9);
-  --synexus-border: rgba(157, 255, 47, 0.38);
-  --synexus-text: #f4ffe8;
-  --synexus-muted: #9bb896;
-  --synexus-danger: #ff6b6b;
-  --synexus-warning: #e4ff45;
+  /* The Wire — deep black, electric blue, ultraviolet */
+  --wire-bg: #03050c;
+  --wire-panel: rgba(8, 12, 28, 0.92);
+  --wire-border: rgba(56, 189, 248, 0.34);
+  --wire-border-strong: rgba(168, 85, 247, 0.45);
+  --wire-accent: #38bdf8;
+  --wire-accent-hot: #22d3ee;
+  --wire-uv: #a855f7;
+  --wire-uv-soft: #c084fc;
+  --wire-text: #eef4ff;
+  --wire-muted: #8b9bb8;
+  --wire-danger: #ff6b8a;
+  --wire-warning: #f5d76e;
+  --wire-ink: #02040a;
+  --wire-glow: 0 0 28px rgba(56, 189, 248, 0.28);
+  --wire-holo: linear-gradient(
+    125deg,
+    rgba(56, 189, 248, 0.55),
+    rgba(168, 85, 247, 0.45) 42%,
+    rgba(34, 211, 238, 0.5) 78%
+  );
+
+  /* Compat aliases used across community.css */
+  --synexus-green: var(--wire-accent);
+  --synexus-bg: var(--wire-bg);
+  --synexus-panel: var(--wire-panel);
+  --synexus-border: var(--wire-border);
+  --synexus-text: var(--wire-text);
+  --synexus-muted: var(--wire-muted);
+  --synexus-danger: var(--wire-danger);
+  --synexus-warning: var(--wire-warning);
+
+  --accent: var(--wire-accent);
+  --border: var(--wire-border);
+  --border-strong: var(--wire-border-strong);
+  --bg-card: var(--wire-panel);
+  --text-muted: var(--wire-muted);
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  --glow: var(--wire-glow);
+  --radius-lg: 18px;
 }

@@ -51,7 +51,8 @@ function scoreVoice(voice: SpeechSynthesisVoice): number {
   if (isUkVoice(voice)) score -= 36;
   if (label.includes("neural") || label.includes("natural") || label.includes("online")) score += 22;
   if (label.includes("google") && label.includes("us") && label.includes("english")) score += 18;
-  if (label.includes("cortana")) score += 6;
+  if (label.includes("cortana")) score += 40;
+  if (label.includes("hazel") || label.includes("catherine")) score += 12;
   if (voice.localService) score += 2;
   for (const hint of TITAN_VOICE_PREFER) {
     if (label.includes(hint) || lang.includes(hint)) score += 10;

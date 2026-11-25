@@ -1,4 +1,5 @@
 import { markOnboardingTourComplete } from "./onboardingTour";
+import { hasHeraWalkthroughBeenShown, queueHeraWalkthroughInvite } from "./heraWalkthrough";
 
 export const HERA_SIGNUP_DEMO_PENDING_KEY = "synexus_hera_signup_demo_pending";
 export const HERA_SIGNUP_DEMO_DONE_KEY = "synexus_hera_signup_demo_done";
@@ -6,7 +7,7 @@ export const HERA_SIGNUP_DEMO_EVENT = "synexus-hera-signup-demo";
 
 export function hasHeraSignupDemoBeenShown(): boolean {
   try {
-    return localStorage.getItem(HERA_SIGNUP_DEMO_DONE_KEY) === "1";
+    return localStorage.getItem(HERA_SIGNUP_DEMO_DONE_KEY) === "1" || hasHeraWalkthroughBeenShown();
   } catch {
     return false;
   }
@@ -22,19 +23,11 @@ export function markHeraSignupDemoComplete(): void {
   markOnboardingTourComplete();
 }
 
-/** Queue the one-time Hera guide after a real sign-up. No-ops if already shown. Opens Hera. */
+/** After sign-up: offer Hera's full tour — never auto-hijack the screen. */
 export function queueHeraSignupDemo(): boolean {
   if (hasHeraSignupDemoBeenShown()) return false;
-  try {
-    localStorage.setItem(HERA_SIGNUP_DEMO_PENDING_KEY, "1");
-  } catch {
-    return false;
-  }
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event(HERA_SIGNUP_DEMO_EVENT));
-    // Open Hera so she can deliver the walkthrough (lazy import keeps this module light).
-    void import("./openOracleLogin").then(({ openTitanChat }) => openTitanChat());
-  }
+  queueHeraWalkthroughInvite();
+  markOnboardingTourComplete();
   return true;
 }
 

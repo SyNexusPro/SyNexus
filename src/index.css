@@ -13616,6 +13616,74 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   font-size: 0.92rem;
 }
 
+.titan-desk__controls {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  max-height: 38dvh;
+  overflow: auto;
+  padding: 4px 2px 8px;
+}
+
+.titan-desk__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.titan-desk__links a {
+  color: #8ec5ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.titan-desk__olympus,
+.titan-desk__proposal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.titan-desk__olympus button,
+.titan-desk__proposal-actions button {
+  border: 1px solid rgba(120, 150, 190, 0.28);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: #121826;
+  color: #e8eef6;
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+.titan-desk__proposals {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.titan-desk__proposals li {
+  border: 1px solid rgba(120, 150, 190, 0.22);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(8, 12, 22, 0.9);
+}
+
+.titan-desk__proposals p,
+.titan-desk__note {
+  margin: 4px 0 0;
+  color: #b7c3d6;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 .titan-desk__mic {
   width: 64px;
   height: 64px;
@@ -15292,3 +15360,262 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   margin: 0;
 }
 
+
+/* ----- Hera cinematic walkthrough (opt-in) ----- */
+.hera-tour-cta {
+  display: grid;
+  gap: 16px;
+  padding: 22px 20px;
+  margin: 0 0 18px;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 80% at 10% 0%, rgba(61, 214, 140, 0.16), transparent 55%),
+    linear-gradient(160deg, #0c1410 0%, #0a1018 55%, #0b1220 100%);
+  border: 1px solid rgba(61, 214, 140, 0.22);
+}
+
+.hera-tour-cta__eyebrow {
+  margin: 0 0 6px;
+  color: #3dd68c;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hera-tour-cta__title {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 600;
+  color: #f2f7f3;
+  letter-spacing: -0.02em;
+}
+
+.hera-tour-cta__body {
+  margin: 0;
+  max-width: 42rem;
+  color: #a8b8c8;
+  line-height: 1.45;
+}
+
+.hera-tour-cta__btn {
+  justify-self: start;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: #3dd68c;
+  color: #04110a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hera-walk-invite {
+  position: fixed;
+  z-index: 80;
+  left: 16px;
+  right: 16px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(8, 12, 18, 0.94);
+  border: 1px solid rgba(61, 214, 140, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.hera-walk-invite__eyebrow {
+  margin: 0 0 4px;
+  color: #3dd68c;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hera-walk-invite__title {
+  margin: 0 0 4px;
+  color: #f4f7fb;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.hera-walk-invite__body {
+  margin: 0;
+  color: #a8b8c8;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.hera-walk-invite__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.hera-walk-invite__btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #3dd68c;
+  color: #04110a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hera-walk-invite__btn--ghost {
+  background: transparent;
+  color: #b7c3d6;
+  border: 1px solid rgba(120, 150, 190, 0.28);
+}
+
+.hera-walk {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: #05080e;
+  color: #e8eef6;
+  overflow: auto;
+}
+
+.hera-walk__stage {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(180px, 320px) 1fr;
+  gap: 0;
+}
+
+.hera-walk__hera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  background:
+    radial-gradient(80% 60% at 50% 40%, rgba(61, 214, 140, 0.18), transparent 70%),
+    #070b12;
+}
+
+.hera-walk__panel {
+  padding: 28px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hera-walk__eyebrow {
+  margin: 0;
+  color: #3dd68c;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hera-walk__title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.hera-walk__caption {
+  margin: 0;
+  color: #9aa8bc;
+  font-size: 1.02rem;
+}
+
+.hera-walk__visual {
+  margin: 8px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(120, 150, 190, 0.18);
+  background: #070b12;
+}
+
+.hera-walk__art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hera-walk__script {
+  margin: 0;
+  color: #c9d6e6;
+  line-height: 1.55;
+  font-size: 0.98rem;
+  max-width: 46rem;
+}
+
+.hera-walk__progress {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(120, 150, 190, 0.18);
+  overflow: hidden;
+}
+
+.hera-walk__progress span {
+  display: block;
+  height: 100%;
+  background: #3dd68c;
+  transition: width 0.35s ease;
+}
+
+.hera-walk__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.hera-walk__nav {
+  display: flex;
+  gap: 8px;
+}
+
+.hera-walk__btn {
+  border: 1px solid rgba(120, 150, 190, 0.28);
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #121826;
+  color: #e8eef6;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hera-walk__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hera-walk__btn--primary {
+  border: 0;
+  background: #3dd68c;
+  color: #04110a;
+  font-weight: 700;
+}
+
+.hera-walk__btn--ghost {
+  background: transparent;
+  color: #9aa8bc;
+}
+
+@media (max-width: 860px) {
+  .hera-walk__stage {
+    grid-template-columns: 1fr;
+  }
+
+  .hera-walk__hera {
+    min-height: 220px;
+    padding-top: 40px;
+  }
+
+  .hera-walk-invite {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}

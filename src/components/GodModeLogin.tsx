@@ -45,7 +45,14 @@ export function GodModeLogin({ redirectTo = "/pulse", compact = false }: Props) 
     setCommandKey("");
     setMessage({ tone: "success", text: result.message });
     setBusy(false);
-    window.setTimeout(() => navigate(redirectTo), 600);
+    // Hard navigation so Owner Hera remounts and re-verifies the Supabase session.
+    window.setTimeout(() => {
+      if (redirectTo.startsWith("/owner/hera") || redirectTo.startsWith("/god")) {
+        window.location.assign(redirectTo);
+        return;
+      }
+      navigate(redirectTo);
+    }, 400);
   }
 
   if (active) {
@@ -56,17 +63,17 @@ export function GodModeLogin({ redirectTo = "/pulse", compact = false }: Props) 
           Full SyNexusPro access is unlocked on this device — analytics, Sentinels, and Titan without billing.
         </p>
         <div className="god-mode-login__actions">
-          <Link to="/pulse" className="god-mode-login__cta">
-            Open Pulse
-          </Link>
-          <Link to="/analytics" className="god-mode-login__cta god-mode-login__cta--secondary">
-            Analytics
+          <Link to="/owner/hera" className="god-mode-login__cta">
+            Open Hera
           </Link>
           <Link to="/hera-developer" className="god-mode-login__cta god-mode-login__cta--secondary">
             Hera Developer
           </Link>
           <Link to="/owner/olympus" className="god-mode-login__cta god-mode-login__cta--secondary">
             Olympus
+          </Link>
+          <Link to="/owner/integrations" className="god-mode-login__cta god-mode-login__cta--secondary">
+            Integrations
           </Link>
         </div>
       </section>

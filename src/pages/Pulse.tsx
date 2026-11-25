@@ -1422,7 +1422,7 @@ export function Pulse() {
           <p className="pulse-synexus-pro-promo__label">Membership</p>
           <p className="pulse-synexus-pro-promo__price">Next Level {SYNEXUS_PRO_PRICE_LABEL}</p>
           <p className="pulse-synexus-pro-promo__headline">
-            Want the social feed? Pantheon is $20/mo — community access plus $0 SyNexus fees.
+            Want The Wire? Pantheon is $20/mo — community access plus $0 SyNexus fees.
           </p>
           <p className="pulse-synexus-pro-promo__body">
             New here? Eligible accounts can try Next Level free for {SYNEXUS_PRO_TRIAL_DAYS} days (no card). That trial

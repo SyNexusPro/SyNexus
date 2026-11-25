@@ -49,9 +49,11 @@ async function elevenLabsTts(text: string): Promise<{ buffer: ArrayBuffer; conte
 }
 
 const HERA_TTS_INSTRUCTIONS =
-  "Speak as Hera: clear, bright, and composed. North American, even tone, precise diction, light warmth, a lively calm pace. " +
-  "Connected phrases, natural breaths, even volume. Finish every word. Natural contractions. " +
-  "Not a slow alto, not bubbly, not breathy, not metallic, not robotic. Do not role-play a game character.";
+  "Speak as Hera: soft feminine contralto with a crisp precise edge — Shimmer warmth crossed with Quartz clarity. " +
+  "Soothing low middle, light Australian crispness in the consonants, never a thick accent. " +
+  "Precise diction, dry confidence, measured pace. Connected phrases, natural breaths, even volume. " +
+  "Finish every word. Natural contractions. Not bubbly, not breathy, not perkily helpful, not metallic. " +
+  "Do not role-play a game character.";
 
 async function openAiTts(text: string): Promise<{ buffer: ArrayBuffer; contentType: string } | null> {
   const key = process.env.OPENAI_API_KEY?.trim();
@@ -64,7 +66,7 @@ async function openAiTts(text: string): Promise<{ buffer: ArrayBuffer; contentTy
     },
     body: JSON.stringify({
       model: process.env.OPENAI_TTS_MODEL?.trim() || "gpt-4o-mini-tts",
-      voice: process.env.OPENAI_TTS_VOICE?.trim() || "gleam",
+      voice: process.env.OPENAI_TTS_VOICE?.trim() || "shimmer",
       instructions: process.env.OPENAI_TTS_INSTRUCTIONS?.trim() || HERA_TTS_INSTRUCTIONS,
       input: text.slice(0, 2500),
       speed: 1,

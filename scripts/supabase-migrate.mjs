@@ -43,7 +43,10 @@ function projectRefFromUrl(url) {
   }
 }
 
-const env = readEnvFile(join(root, ".env"));
+const env = {
+  ...readEnvFile(join(root, ".env")),
+  ...readEnvFile(join(root, ".env.local")),
+};
 const dbUrl =
   process.env.SUPABASE_DB_URL ||
   process.env.POSTGRES_URL ||

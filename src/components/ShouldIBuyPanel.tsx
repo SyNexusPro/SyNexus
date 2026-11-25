@@ -148,7 +148,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "" }: Props) {
       <div className="should-i-buy__scan-ring" aria-hidden />
       <div className="should-i-buy__head">
         <ResearchTokenTutorialButton />
-        <p className="should-i-buy__eyebrow">{isSimple ? "Step 1 · Scan" : "Instant read"}</p>
+        <p className="should-i-buy__eyebrow">Instant read</p>
         <h2 className="should-i-buy__title" id="should-i-buy-title">
           {isSimple ? "Should I buy this?" : "Scan a token"}
         </h2>

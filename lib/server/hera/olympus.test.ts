@@ -10,12 +10,13 @@ import {
 } from "./olympus.ts";
 import { buildOwnerPushPayload } from "../owner/heraDirect.ts";
 
-test("Olympus registers fifty roles in ten divisions under one Hera", () => {
+test("Olympus registers fifty-five roles in eleven divisions under one Hera", () => {
   const roster = workforceRoster();
-  assert.equal(roster.length, 50);
-  assert.equal(divisionIds().length, 10);
+  assert.equal(roster.length, 55);
+  assert.equal(divisionIds().length, 11);
   assert.equal(organizationReady(), true);
-  assert.equal(new Set(roster.map((role) => role.id)).size, 50);
+  assert.equal(new Set(roster.map((role) => role.id)).size, 55);
+  assert.ok(roster.some((role) => role.divisionId === "wire"));
   assert.equal(roster.some((role) => role.agent === "Hera" || role.role === "Hera"), false);
   assert.ok(roster.some((role) => role.agent === "Alexus"));
   assert.ok(roster.some((role) => role.agent === "Aegis"));

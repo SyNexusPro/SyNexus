@@ -1,0 +1,17 @@
+SyNexus welcome — record the real screens. Do not add fake trades or profit claims.
+
+Full, about 50 seconds. Same words for every frame:
+YouTube 16:9  /?promo=1&format=youtube
+Shorts, TikTok, Reels 9:16  /?promo=1&format=vertical
+X and Facebook  /?promo=1&format=social
+
+15 second cut (welcome, security, close):
+/?promo=1&cut=ad
+
+- Welcome (5s) → / 
+- Discover (8s) → /markets [markets-hero]
+- Security (8s) → / [scan-panel]
+- Alerts and community (8s) → / [sentinel-alerts]
+- Trading (8s) → /trade [trade-hero]
+- Memberships (8s) → / 
+- Enter SyNexus (5s) → / 

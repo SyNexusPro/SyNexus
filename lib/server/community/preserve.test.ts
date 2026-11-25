@@ -1,0 +1,65 @@
+/**
+ * Phase 0 preserve locks for The Wire / SyNexus Community.
+ * These assert product invariants that later phases must not regress.
+ */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import {
+  pickMembershipTier,
+  socialNetworkAllowed,
+} from "../membership/policy.js";
+import { WIRE_BOTS } from "../wire/bots.js";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
+
+test("Pantheon and owner open social; Next Level and trial do not", () => {
+  assert.equal(socialNetworkAllowed("pantheon", false), true);
+  assert.equal(socialNetworkAllowed("free", true), true);
+  assert.equal(socialNetworkAllowed("next_level", false), false);
+  const trial = pickMembershipTier({
+    owner: false,
+    pantheon: false,
+    nextLevel: false,
+    trial: true,
+  });
+  assert.equal(trial, "next_level");
+  assert.equal(socialNetworkAllowed(trial, false), false);
+});
+
+test("community config keeps The Wire name and /community path", () => {
+  const src = readFileSync(join(root, "src/config/community.ts"), "utf8");
+  assert.match(src, /THE_WIRE_NAME\s*=\s*"The Wire"/);
+  assert.match(src, /COMMUNITY_PATH\s*=\s*"\/community"/);
+});
+
+test("production Vercel project is synexus, not HiveMind", () => {
+  const project = JSON.parse(readFileSync(join(root, ".vercel/project.json"), "utf8")) as {
+    projectName?: string;
+  };
+  assert.equal(project.projectName, "synexus");
+  const vercel = readFileSync(join(root, "vercel.json"), "utf8");
+  assert.match(vercel, /\/api\/cron\/wire-desk/);
+  assert.doesNotMatch(vercel, /hivemind/i);
+});
+
+test("gateway still registers community access, shield, and wire-desk", () => {
+  const gateway = readFileSync(join(root, "api/gateway.ts"), "utf8");
+  assert.match(gateway, /\/api\/community\/access/);
+  assert.match(gateway, /\/api\/community\/shield/);
+  assert.match(gateway, /\/api\/cron\/wire-desk/);
+});
+
+test("Olympus Wire division bots remain five desk publishers", () => {
+  assert.equal(WIRE_BOTS.length, 5);
+});
+
+test("Hera face assets are preserved for later Wire integration", () => {
+  const portrait = readFileSync(
+    join(root, "src/components/hera/HeraHologramPortrait.tsx"),
+    "utf8",
+  );
+  assert.match(portrait, /HERA_FACE_SRC\s*=\s*"\/hera\/hera-face\.jpg(?:\?[^"]*)?"/);
+});

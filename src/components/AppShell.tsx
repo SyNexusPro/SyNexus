@@ -13,6 +13,7 @@ import { ProDemoBanner } from "./ProDemoBanner";
 import { BeginnerModeCoach } from "./BeginnerModeCoach";
 import { WhaleAlertToaster } from "./WhaleAlertToaster";
 import { TitanLiveAlerts } from "./TitanLiveAlerts";
+import { HeraWalkthrough } from "./HeraWalkthrough";
 import { OnboardingTour } from "./OnboardingTour";
 import { SYNEXUS_VAULT_PATH, SYNEXUS_VAULT_PRODUCT_NAME } from "../config/walletComingSoon";
 import { isTradingEnabled } from "../config/trading";
@@ -178,6 +179,7 @@ function AppShellFrame() {
           <TitanSheet />
           <HeraWakeWordHost />
           <BottomNav />
+          <HeraWalkthrough />
           <OnboardingTour />
         </>
       )}

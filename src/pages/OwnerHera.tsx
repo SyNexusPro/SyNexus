@@ -14,11 +14,13 @@ import {
   resolveOperatorName,
   type OracleConversationContext,
 } from "../lib/oracleSupremeConversation";
+import { OWNER_ACCESS_CHANGED } from "../lib/ownerAccess";
 import {
   enableOwnerHeraPush,
   pullOwnerHeraThread,
   requestHeraHomeShortcut,
   verifyOwnerHera,
+  watchOwnerHeraThread,
 } from "../lib/ownerHera";
 import { resolveTitanBotName } from "../lib/titanBotName";
 import { useOracleMarketFeed } from "../lib/useOracleMarketFeed";
@@ -39,13 +41,19 @@ export function OwnerHera() {
 
   useEffect(() => {
     let alive = true;
-    const stopMic = () => heraLiveVoice.disconnect();
+    let stopThreadWatch: (() => void) | null = null;
+    const stopMic = () => {
+      heraLiveVoice.setMuted(true);
+      heraLiveVoice.disconnect();
+    };
+    /** Off-screen: wake-word only. Never answer ambient talk while hidden. */
     const onHide = () => {
-      if (isOwnerScreen()) return;
       if (document.hidden) stopMic();
     };
     const onPageHide = () => {
-      if (isOwnerScreen()) return;
+      stopMic();
+    };
+    const onSleep = () => {
       stopMic();
     };
     const onWake = (event: Event) => {
@@ -59,12 +67,9 @@ export function OwnerHera() {
       if (isOwnerDeskShowCommand(remainder)) return;
       if (remainder.length >= 3) void heraLiveVoice.sendText(remainder);
     };
-    document.addEventListener("visibilitychange", onHide);
-    window.addEventListener("pagehide", onPageHide);
-    window.addEventListener("titan-hera-wake", onWake as EventListener);
-    const stopUpdateWatch = watchHeraSelfUpdate();
 
-    void (async () => {
+    const enterReady = async () => {
+      setStatus("checking");
       const allowed = await verifyOwnerHera();
       if (!alive) return;
       if (!allowed.ok) {
@@ -73,18 +78,37 @@ export function OwnerHera() {
       }
       await pullOwnerHeraThread();
       if (!alive) return;
+      stopThreadWatch?.();
+      stopThreadWatch = watchOwnerHeraThread();
       setStatus("ready");
       warmTitanBrain();
       void enableOwnerHeraPush(allowed.vapidPublicKey);
       void requestHeraHomeShortcut();
-    })();
+    };
+
+    const onOwnerAccess = () => {
+      void enterReady();
+    };
+
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onPageHide);
+    window.addEventListener("titan-hera-sleep", onSleep);
+    window.addEventListener("titan-hera-wake", onWake as EventListener);
+    window.addEventListener(OWNER_ACCESS_CHANGED, onOwnerAccess);
+    const stopUpdateWatch = watchHeraSelfUpdate();
+
+    if (document.hidden) stopMic();
+    void enterReady();
 
     return () => {
       alive = false;
       stopMic();
+      stopThreadWatch?.();
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener("titan-hera-sleep", onSleep);
       window.removeEventListener("titan-hera-wake", onWake as EventListener);
+      window.removeEventListener(OWNER_ACCESS_CHANGED, onOwnerAccess);
       stopUpdateWatch();
     };
   }, []);

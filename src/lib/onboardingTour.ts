@@ -1,8 +1,5 @@
 import { ONBOARDING_TOUR_KEY, ONBOARDING_TOUR_VOICE_KEY } from "../config/onboardingTour";
 
-/** Keep in sync with `HERA_SIGNUP_DEMO_PENDING_KEY` — avoid importing that module (cycle). */
-const HERA_SIGNUP_DEMO_PENDING_KEY = "synexus_hera_signup_demo_pending";
-
 export function readOnboardingTourVoice(): boolean | null {
   try {
     const v = localStorage.getItem(ONBOARDING_TOUR_VOICE_KEY);
@@ -41,27 +38,17 @@ export function wantsForcedOnboardingTour(): boolean {
   return new URLSearchParams(window.location.search).get("tour") === "1";
 }
 
-/** First visit: auto spotlight once. Skip if already done or Hera signup guide is queued. */
+/** Spotlight tour no longer auto-starts — Hera's opt-in walkthrough replaced it. */
 export function shouldAutoStartOnboardingTour(): boolean {
-  if (hasCompletedOnboardingTour()) return false;
-  try {
-    if (localStorage.getItem(HERA_SIGNUP_DEMO_PENDING_KEY) === "1") return false;
-  } catch {
-    /* ignore */
-  }
-  return true;
+  return false;
 }
 
 const REPLAY_KEY = "synexus_onboarding_replay";
 export const ONBOARDING_REPLAY_EVENT = "synexus-onboarding-replay";
 
 export function requestWelcomeReplay(): void {
-  try {
-    sessionStorage.setItem(REPLAY_KEY, "1");
-  } catch {
-    /* ignore */
-  }
-  if (typeof window !== "undefined") window.dispatchEvent(new Event(ONBOARDING_REPLAY_EVENT));
+  // Prefer Hera's cinematic walkthrough over the old spotlight cards.
+  void import("./heraWalkthrough").then(({ startHeraWalkthrough }) => startHeraWalkthrough());
 }
 
 export function hasWelcomeReplay(): boolean {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CommunityApp } from "./CommunityApp";
 import { CommunityHero } from "./CommunityHero";
+import { AppealForm } from "./components/AppealForm";
 import { MembershipPromo } from "./components/MembershipPromo";
 import {
   fetchCommunityAccess,
@@ -74,6 +75,8 @@ export function CommunityPage() {
             <Link className="cx-cta" to="/pulse">
               Sign in to enter <span aria-hidden>›</span>
             </Link>
+          ) : reason === "account_restricted" ? (
+            <AppealForm />
           ) : (
             <Link className="cx-cta cx-cta--ghost" to="/">
               Return to SyNexus
