@@ -1,6 +1,6 @@
 /**
  * RevenueCat is archived. Code and webhook routes remain for historical App Store /
- * Play entitlements and rollback, but SyNexus web billing is Paddle-only.
+ * Play entitlements and rollback. Web checkout is not wired to RevenueCat.
  *
  * Set REVENUECAT_ARCHIVED=false only if you deliberately re-enable RC lookups.
  */

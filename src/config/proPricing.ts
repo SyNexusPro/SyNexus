@@ -1,4 +1,4 @@
-/** Membership prices (USD). Keep in sync with Paddle prices and server policy. */
+/** Membership prices (USD). */
 export { SYNEXUS_BRAND_NAME, SYNEXUS_PRO_PRODUCT_NAME, SYNEXUS_PRO_SKU } from "./brand";
 
 export const SYNEXUS_NEXT_LEVEL_PRICE_USD = 10;

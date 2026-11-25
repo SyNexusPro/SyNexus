@@ -80,7 +80,7 @@ export function clearWelcomeReplay(): void {
   }
 }
 
-/** Public / Paddle verification pages — never auto-start or hijack the tour here. */
+/** Public legal pages — never auto-start or hijack the tour here. */
 const PUBLIC_PREFIXES = [
   "/terms",
   "/privacy",

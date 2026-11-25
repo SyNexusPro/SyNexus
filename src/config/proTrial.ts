@@ -1,6 +1,6 @@
 /**
  * Complimentary Next Level grant — one-time, no card.
- * This is an in-app promotional grant, not a Paddle / App Store / Play billing trial.
+ * This is an in-app promotional grant, not an App Store or Play billing trial.
  */
 export const SYNEXUS_PRO_TRIAL_DAYS = 30;
 

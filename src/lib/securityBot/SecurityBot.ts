@@ -18,7 +18,6 @@ import type {
 const PLAN_GRANT_KEY = "synexus_aegis_plan_grant";
 const TRUSTED_PLAN_SOURCES = [
   "subscription_checkout",
-  "paddle_checkout",
   "supabase_profile",
   "demo_session",
   "trial_7d",
@@ -82,7 +81,7 @@ class SecurityBotCore {
     return this.fingerprint;
   }
 
-  /** Call when Pro is legitimately granted (Paddle, profile sync, demo). */
+  /** Call when Pro is legitimately granted (profile sync, demo, or an approved store). */
   recordPlanGrant(plan: "PRO" | "FREE", source: string) {
     const grant: PlanGrant = { plan, source, at: Date.now() };
     try {

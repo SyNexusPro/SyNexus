@@ -1101,7 +1101,7 @@ export function Pulse() {
         return;
       }
       if (checkout.openedOverlay) {
-        setAuthMessage({ tone: "info", text: "Complete checkout in the Paddle window." });
+        setAuthMessage({ tone: "info", text: "Complete checkout in the payment window." });
         return;
       }
       redirectToProCheckout(checkout.url);

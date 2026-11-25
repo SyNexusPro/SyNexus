@@ -6,14 +6,13 @@ export type MembershipSnapshot = {
   owner: boolean;
   developer: boolean;
   tier: "free" | "next_level" | "pantheon";
-  source: "owner" | "paddle" | "revenuecat" | "complimentary_trial" | "none";
+  source: "owner" | "revenuecat" | "complimentary_trial" | "none";
   social: boolean;
   feeBps: number;
   feeDisclosure: string;
   trialEndsAt: string | null;
   trialEligible?: boolean;
-  paddleCustomerId?: string | null;
-  webCheckout: "paddle" | "disabled";
+  webCheckout: "disabled";
   manageSubscription?: boolean;
   verification: "live" | "unavailable";
 };

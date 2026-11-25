@@ -16,7 +16,6 @@ export const PRO_TRIAL_DURATION_MS = SYNEXUS_PRO_TRIAL_MS;
 
 const PAID_GRANT_SOURCES = new Set([
   "subscription_checkout",
-  "paddle_checkout",
   "supabase_profile",
   "owner",
   "admin",

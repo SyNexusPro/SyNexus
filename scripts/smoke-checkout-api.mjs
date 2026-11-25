@@ -1,5 +1,5 @@
 /**
- * Smoke test: /api/checkout stays a non-redirect stub (Paddle uses client overlay).
+ * Smoke test: /api/checkout stays a non-redirect 503.
  * Run: node scripts/smoke-checkout-api.mjs
  */
 const BASE = process.env.SMOKE_BASE_URL ?? "http://localhost:5173";

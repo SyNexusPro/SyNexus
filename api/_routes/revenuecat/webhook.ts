@@ -1,6 +1,6 @@
 /**
  * ARCHIVED — RevenueCat store webhook. Retained so historical App Store / Play
- * events can still be ingested if REVENUECAT_ARCHIVED=false. Web billing is Paddle.
+ * events can still be ingested if REVENUECAT_ARCHIVED=false.
  */
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { productTier, webhookAuthorized } from "../../../lib/server/membership/policy.js";
@@ -60,7 +60,7 @@ export async function handleRevenueCatWebhook(
 ): Promise<void> {
   if (req.method !== "POST") return send(res, 405, { error: "Method not allowed" });
   if (isRevenueCatArchived(env)) {
-    return send(res, 503, { error: "RevenueCat is archived. Use Paddle webhooks." });
+    return send(res, 503, { error: "RevenueCat is archived." });
   }
   const secret = env.REVENUECAT_WEBHOOK_AUTHORIZATION?.trim() ?? "";
   if (!secret) return send(res, 503, { error: "Webhook authorization is not configured." });

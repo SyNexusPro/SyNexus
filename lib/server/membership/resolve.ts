@@ -1,6 +1,5 @@
 import type { IncomingMessage } from "node:http";
 import { resolveTitanAuthPlan } from "../titan/authPlan.js";
-import { isPaddleLiveCheckoutEnabled, isPaddleServerConfigured } from "../subscription/paddleEnv.js";
 import {
   complimentaryTrialActive,
   developerAccessAllowed,
@@ -23,7 +22,7 @@ export type MembershipSnapshot = {
   owner: boolean;
   developer: boolean;
   tier: MembershipTier;
-  source: "owner" | "paddle" | "revenuecat" | "complimentary_trial" | "none";
+  source: "owner" | "revenuecat" | "complimentary_trial" | "none";
   social: boolean;
   feeBps: number;
   feeDisclosure: string;
@@ -31,8 +30,7 @@ export type MembershipSnapshot = {
   trialEligible: boolean;
   storeProductId: string | null;
   storeStatus: string | null;
-  paddleCustomerId: string | null;
-  webCheckout: "paddle" | "disabled";
+  webCheckout: "disabled";
   manageSubscription: boolean;
   verification: "live" | "unavailable";
 };
@@ -50,12 +48,11 @@ function snapshot(
     developer?: boolean;
     trialEligible?: boolean;
     manageSubscription?: boolean;
-    webCheckout?: "paddle" | "disabled";
+    webCheckout?: "disabled";
   },
-  env: Env,
+  _env: Env,
 ): MembershipSnapshot {
   const owner = partial.owner;
-  const paddleReady = isPaddleServerConfigured(env) && isPaddleLiveCheckoutEnabled(env);
   return {
     ...partial,
     developer: developerAccessAllowed(owner),
@@ -63,8 +60,8 @@ function snapshot(
     feeBps: membershipFeeBps(partial.tier, owner),
     feeDisclosure: membershipFeeBps(partial.tier, owner) === 0 ? FEE_DISCLOSURE_NONE : FEE_DISCLOSURE_PAID,
     trialEligible: partial.trialEligible ?? false,
-    manageSubscription: partial.manageSubscription ?? Boolean(partial.paddleCustomerId),
-    webCheckout: partial.webCheckout ?? (paddleReady ? "paddle" : "disabled"),
+    manageSubscription: partial.manageSubscription ?? false,
+    webCheckout: "disabled",
   };
 }
 
@@ -82,7 +79,6 @@ export async function resolveMembership(req: IncomingMessage, env: Env, now = Da
         trialEndsAt: null,
         storeProductId: null,
         storeStatus: "owner",
-        paddleCustomerId: null,
         verification: "live",
         trialEligible: false,
       },
@@ -100,7 +96,6 @@ export async function resolveMembership(req: IncomingMessage, env: Env, now = Da
         trialEndsAt: null,
         storeProductId: null,
         storeStatus: null,
-        paddleCustomerId: null,
         verification: "live",
         trialEligible: false,
       },
@@ -124,16 +119,15 @@ export async function resolveMembership(req: IncomingMessage, env: Env, now = Da
   const trial = complimentary && !pantheon && !nextLevel;
   const tier = pickMembershipTier({ owner: false, pantheon, nextLevel, trial });
 
-  const fromPaddleLedger = ledgerActive && Boolean(record?.paddleCustomerId || record?.paddleSubscriptionId);
   const fromRevenueCat = live?.pantheon === true || live?.nextLevel === true;
   let resolvedSource: MembershipSnapshot["source"] = "none";
   if (pantheon || nextLevel) {
-    resolvedSource = fromPaddleLedger ? "paddle" : fromRevenueCat ? "revenuecat" : ledgerActive ? "paddle" : "revenuecat";
+    resolvedSource = "revenuecat";
   } else if (trial) {
     resolvedSource = "complimentary_trial";
   }
 
-  if ((secret && live) || resolvedSource === "complimentary_trial" || resolvedSource === "paddle") {
+  if ((secret && live) || resolvedSource === "complimentary_trial" || (ledgerActive && (pantheon || nextLevel))) {
     await syncProfilePlan(env, auth.userId, profilePlanForTier(tier, false));
   }
 
@@ -154,10 +148,9 @@ export async function resolveMembership(req: IncomingMessage, env: Env, now = Da
       storeStatus:
         record?.storeStatus ??
         (live?.unsubscribeDetectedAt ? "canceled" : fromRevenueCat ? "active" : null),
-      paddleCustomerId: record?.paddleCustomerId ?? null,
-      verification: secret || isPaddleServerConfigured(env) ? (live || record ? "live" : "unavailable") : "unavailable",
+      verification: secret ? (live || record ? "live" : "unavailable") : "unavailable",
       trialEligible,
-      manageSubscription: Boolean(record?.paddleCustomerId),
+      manageSubscription: false,
     },
     env,
   );

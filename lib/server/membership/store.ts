@@ -11,8 +11,6 @@ create table if not exists public.membership_accounts (
   store_product_id text,
   store_status text,
   store_expires_at timestamptz,
-  paddle_customer_id text,
-  paddle_subscription_id text,
   updated_at timestamptz not null default now()
 );
 create table if not exists public.membership_webhook_events (
@@ -21,8 +19,8 @@ create table if not exists public.membership_webhook_events (
   event_type text,
   received_at timestamptz not null default now()
 );
-alter table public.membership_accounts add column if not exists paddle_customer_id text;
-alter table public.membership_accounts add column if not exists paddle_subscription_id text;
+alter table public.membership_accounts drop column if exists paddle_customer_id;
+alter table public.membership_accounts drop column if exists paddle_subscription_id;
 alter table public.membership_accounts enable row level security;
 alter table public.membership_webhook_events enable row level security;
 `;
@@ -33,8 +31,6 @@ export type MembershipRecord = {
   storeProductId: string | null;
   storeStatus: string | null;
   storeExpiresAt: string | null;
-  paddleCustomerId: string | null;
-  paddleSubscriptionId: string | null;
 };
 
 export type ApplyWebhookInput = {
@@ -46,9 +42,7 @@ export type ApplyWebhookInput = {
   expiresAt: string | null;
   /** When true, permanently consume the one-shot free-trial eligibility for this account. */
   markTrialUsed?: boolean;
-  paddleCustomerId?: string | null;
-  paddleSubscriptionId?: string | null;
-  provider?: "paddle" | "revenuecat" | "store";
+  provider?: "revenuecat" | "store";
 };
 
 export type ApplyWebhookResult = "applied" | "duplicate" | "unavailable" | "failed";
@@ -70,8 +64,6 @@ function mapRow(row: Record<string, unknown> | undefined): MembershipRecord {
     storeProductId: row?.store_product_id ? String(row.store_product_id) : null,
     storeStatus: row?.store_status ? String(row.store_status) : null,
     storeExpiresAt: row?.store_expires_at ? new Date(String(row.store_expires_at)).toISOString() : null,
-    paddleCustomerId: row?.paddle_customer_id ? String(row.paddle_customer_id) : null,
-    paddleSubscriptionId: row?.paddle_subscription_id ? String(row.paddle_subscription_id) : null,
   };
 }
 
@@ -102,8 +94,7 @@ export async function readMembershipRecord(env: Env, userId: string): Promise<Me
   try {
     await ready(sql);
     const rows = await sql<Record<string, unknown>[]>`
-      select trial_started_at, trial_used, store_product_id, store_status, store_expires_at,
-             paddle_customer_id, paddle_subscription_id
+      select trial_started_at, trial_used, store_product_id, store_status, store_expires_at
       from public.membership_accounts
       where user_id = ${userId}
       limit 1
@@ -177,8 +168,6 @@ export async function applyWebhookEvent(env: Env, input: ApplyWebhookInput): Pro
     await ready(sql);
     const { plan } = profileValues(input.status, input.productId);
     const markTrial = Boolean(input.markTrialUsed);
-    const paddleCustomerId = input.paddleCustomerId?.trim() || null;
-    const paddleSubscriptionId = input.paddleSubscriptionId?.trim() || null;
     const result = await sql.begin(async (tx) => {
       const claimed = await tx<{ event_id: string }[]>`
         insert into public.membership_webhook_events (event_id, user_id, event_type)
@@ -191,19 +180,17 @@ export async function applyWebhookEvent(env: Env, input: ApplyWebhookInput): Pro
       await tx`
         insert into public.membership_accounts (
           user_id, store_product_id, store_status, store_expires_at,
-          trial_used, trial_started_at, paddle_customer_id, paddle_subscription_id, updated_at
+          trial_used, trial_started_at, updated_at
         )
         values (
           ${input.userId}, ${input.productId}, ${input.status}, ${input.expiresAt},
           ${markTrial}, ${markTrial ? new Date().toISOString() : null},
-          ${paddleCustomerId}, ${paddleSubscriptionId}, now()
+          now()
         )
         on conflict (user_id) do update
           set store_product_id = excluded.store_product_id,
               store_status = excluded.store_status,
               store_expires_at = excluded.store_expires_at,
-              paddle_customer_id = coalesce(excluded.paddle_customer_id, public.membership_accounts.paddle_customer_id),
-              paddle_subscription_id = coalesce(excluded.paddle_subscription_id, public.membership_accounts.paddle_subscription_id),
               trial_used = public.membership_accounts.trial_used or excluded.trial_used,
               trial_started_at = coalesce(public.membership_accounts.trial_started_at, excluded.trial_started_at),
               updated_at = now()
@@ -292,8 +279,6 @@ export function createMemoryWebhookLedger() {
         storeProductId: input.productId,
         storeStatus: input.status,
         storeExpiresAt: input.expiresAt,
-        paddleCustomerId: input.paddleCustomerId ?? prior?.paddleCustomerId ?? null,
-        paddleSubscriptionId: input.paddleSubscriptionId ?? prior?.paddleSubscriptionId ?? null,
       });
       return "applied";
     },

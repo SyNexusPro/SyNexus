@@ -1,6 +1,6 @@
 /**
  * ARCHIVED — RevenueCat Web Test Store. Kept for rollback only.
- * Production web checkout is Paddle. See src/lib/revenuecatArchive.ts.
+ * Web checkout does not call these helpers. See src/lib/revenuecatArchive.ts.
  */
 import { Purchases, type Package } from "@revenuecat/purchases-js";
 import type { NativePackageId } from "./revenuecatNative";
@@ -27,7 +27,7 @@ export function webTestStoreEnabled(): boolean {
   return import.meta.env.VITE_REVENUECAT_USE_TEST_STORE === "true" && Boolean(testStoreKey());
 }
 
-/** ARCHIVED Test Store path. Prefer Paddle for web. */
+/** ARCHIVED Test Store path. Web checkout does not use it. */
 export function webPurchasesAvailable(): boolean {
   if (isRevenueCatArchived()) return false;
   return typeof window !== "undefined" && webTestStoreEnabled();

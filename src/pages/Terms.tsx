@@ -119,11 +119,10 @@ export function Terms() {
           renew, and does not include Advanced / Pantheon social access.
         </p>
         <p>
-          Recurring billing begins only when you subscribe through our web checkout or an approved store. Web
-          subscription payments are processed by <strong>Paddle</strong> (Paddle.com Market Limited / Paddle
-          Payment processors as shown on your receipt). By subscribing, you authorize us and Paddle (or any other
-          processor shown at checkout) to charge your payment method on a recurring basis until you cancel through
-          the customer portal or subscription tools linked from Pricing / Pulse. Prices, taxes, currency, and
+          Recurring billing begins only when you subscribe through our web checkout or an approved store. The
+          payment processor shown at checkout handles the charge. By subscribing, you authorize us and that
+          processor to charge your payment method on a recurring basis until you cancel through the subscription
+          tools linked from Pricing / Pulse. Prices, taxes, currency, and
           features may change with notice where required by law. Refunds are governed by our{" "}
           <Link to={SYNEXUS_REFUND_POLICY_PATH}>Refund Policy</Link>. Unless mandatory law provides otherwise,{" "}
           <strong>fees are non-refundable</strong> once a billing period begins, including partial periods. Failed

@@ -25,9 +25,8 @@ export function RefundPolicy() {
           Membership is sold as recurring subscriptions. Starter-class access is listed around{" "}
           <strong>{SYNEXUS_PRO_PRICE_LABEL}</strong>; Advanced / Pantheon-class access around{" "}
           <strong>$20/month</strong>. Pro sits between those offers. The amount charged is the localized price
-          (and any tax) shown at checkout, including monthly or yearly options. Web checkout and recurring billing
-          are processed by <strong>Paddle</strong>. Paddle or its payment partners may appear on your card or bank
-          statement.
+          (and any tax) shown at checkout, including monthly or yearly options. The payment processor shown at
+          checkout, or its payment partners, may appear on your card or bank statement.
         </p>
       </section>
 
@@ -36,7 +35,7 @@ export function RefundPolicy() {
         <p>
           Where offered, eligible verified accounts may receive a one-time{" "}
           <strong>{SYNEXUS_PRO_TRIAL_DAYS}-day complimentary Starter / Next Level grant</strong> with no payment
-          method required. This is a promotional in-app grant, not a Paddle subscription trial, and it can be used
+          method required. This is a promotional in-app grant, not a payment-provider subscription trial, and it can be used
           only once per account. You will not be charged until you subscribe. If you subscribe after the grant ends,
           your payment method will be charged the plan price shown at checkout and billing will continue on a
           recurring basis until you cancel.
@@ -46,7 +45,7 @@ export function RefundPolicy() {
       <section className="legal-section marketing-panel">
         <h2>Cancellation</h2>
         <p>
-          You may cancel Starter, Pro, or Advanced at any time through the Paddle customer portal or subscription
+          You may cancel Starter, Pro, or Advanced at any time through the subscription
           tools linked from Pricing, Pulse, and your account settings. Cancellation stops future renewals; it does
           not automatically refund charges already processed. Paid access typically continues until the end of the
           current billing period unless otherwise stated at checkout or required by law.

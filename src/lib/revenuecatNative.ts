@@ -1,6 +1,6 @@
 /**
  * ARCHIVED — RevenueCat native purchases. Kept for rollback only.
- * Web billing is Paddle. See src/lib/revenuecatArchive.ts.
+ * Web checkout does not call these helpers. See src/lib/revenuecatArchive.ts.
  */
 import { Capacitor } from "@capacitor/core";
 import { Purchases, PURCHASES_ERROR_CODE } from "@revenuecat/purchases-capacitor";

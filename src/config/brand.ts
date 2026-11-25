@@ -9,5 +9,5 @@ export const SYNEXUS_PRO_PRODUCT_NAME = "Next Level";
 /** Default display name when signup has no username. */
 export const SYNEXUS_MEMBER_DEFAULT_NAME = "SyNexus member";
 
-/** Optional plan SKU — maps to Paddle / store Next Level monthly. */
+/** Optional plan SKU — Next Level monthly. */
 export const SYNEXUS_PRO_SKU = "next_level_monthly";

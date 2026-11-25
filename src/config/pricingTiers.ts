@@ -1,7 +1,10 @@
 /**
- * Editable Paddle pricing tiers. Update names/features here;
- * price IDs come from VITE_PADDLE_* env vars (never hard-code live IDs).
+ * Public membership tiers. List prices are USD.
+ * Starter is $10/month and Advanced is $20/month.
+ * Pro sits between those offers and has no separate published price.
  */
+
+import { SYNEXUS_NEXT_LEVEL_PRICE_USD, SYNEXUS_PANTHEON_PRICE_USD } from "./proPricing";
 
 export type BillingFrequency = "month" | "year";
 
@@ -15,55 +18,19 @@ export interface Tier {
   description: string;
   features: string[];
   featured: boolean;
-  /** Membership entitlement this price grants after webhook sync. */
+  /** Membership entitlement this price grants after a store sync. */
   membership: "next_level" | "pantheon";
-  priceId: { month: string; year: string };
+  /** Null when the plan has no single published amount. */
+  priceUsd: { month: number | null; year: number | null };
 }
 
-function trim(value: string | undefined): string {
-  return (value ?? "").trim();
+function yearly(month: number | null): number | null {
+  return month == null ? null : month * 12;
 }
 
-function requiredPrice(name: string, ...candidates: Array<string | undefined>): string {
-  for (const candidate of candidates) {
-    const value = trim(candidate);
-    if (value) return value;
-  }
-  throw new Error(`Missing Paddle price id env: ${name}`);
-}
-
-/**
- * Builds tiers from env. Throws if any required price id is missing
- * so we never open checkout against a wrong/empty catalog entry.
- */
 export function readPricingTiers(): Tier[] {
-  const starterMonth = requiredPrice(
-    "VITE_PADDLE_STARTER_MONTH_PRICE_ID (or VITE_PADDLE_NEXT_LEVEL_PRICE_ID)",
-    import.meta.env.VITE_PADDLE_STARTER_MONTH_PRICE_ID as string | undefined,
-    import.meta.env.VITE_PADDLE_NEXT_LEVEL_PRICE_ID as string | undefined,
-  );
-  const starterYear = requiredPrice(
-    "VITE_PADDLE_STARTER_YEAR_PRICE_ID",
-    import.meta.env.VITE_PADDLE_STARTER_YEAR_PRICE_ID as string | undefined,
-  );
-  const proMonth = requiredPrice(
-    "VITE_PADDLE_PRO_MONTH_PRICE_ID",
-    import.meta.env.VITE_PADDLE_PRO_MONTH_PRICE_ID as string | undefined,
-  );
-  const proYear = requiredPrice(
-    "VITE_PADDLE_PRO_YEAR_PRICE_ID",
-    import.meta.env.VITE_PADDLE_PRO_YEAR_PRICE_ID as string | undefined,
-  );
-  const advancedMonth = requiredPrice(
-    "VITE_PADDLE_ADVANCED_MONTH_PRICE_ID (or VITE_PADDLE_PANTHEON_PRICE_ID)",
-    import.meta.env.VITE_PADDLE_ADVANCED_MONTH_PRICE_ID as string | undefined,
-    import.meta.env.VITE_PADDLE_PANTHEON_PRICE_ID as string | undefined,
-  );
-  const advancedYear = requiredPrice(
-    "VITE_PADDLE_ADVANCED_YEAR_PRICE_ID",
-    import.meta.env.VITE_PADDLE_ADVANCED_YEAR_PRICE_ID as string | undefined,
-  );
-
+  const starterMonth = SYNEXUS_NEXT_LEVEL_PRICE_USD;
+  const advancedMonth = SYNEXUS_PANTHEON_PRICE_USD;
   return [
     {
       name: "Starter",
@@ -78,7 +45,7 @@ export function readPricingTiers(): Tier[] {
       ],
       featured: false,
       membership: "next_level",
-      priceId: { month: starterMonth, year: starterYear },
+      priceUsd: { month: starterMonth, year: yearly(starterMonth) },
     },
     {
       name: "Pro",
@@ -93,7 +60,7 @@ export function readPricingTiers(): Tier[] {
       ],
       featured: true,
       membership: "next_level",
-      priceId: { month: proMonth, year: proYear },
+      priceUsd: { month: null, year: null },
     },
     {
       name: "Advanced",
@@ -108,16 +75,17 @@ export function readPricingTiers(): Tier[] {
       ],
       featured: false,
       membership: "pantheon",
-      priceId: { month: advancedMonth, year: advancedYear },
+      priceUsd: { month: advancedMonth, year: yearly(advancedMonth) },
     },
   ];
 }
 
-export function allTierPriceIds(tiers: Tier[]): string[] {
-  return tiers.flatMap((tier) => [tier.priceId.month, tier.priceId.year]);
+export function formatTierPrice(amount: number | null): string {
+  if (amount == null) return "Between $10 and $20";
+  return `$${amount}`;
 }
 
-/** Canonical store product id written by the webhook ledger. */
+/** Canonical store product id written by the membership ledger. */
 export function canonicalProductForTier(id: TierId, frequency: BillingFrequency): string {
   if (id === "advanced") {
     return frequency === "year" ? "the_pantheon_annual" : "the_pantheon_monthly";

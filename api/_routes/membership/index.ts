@@ -24,7 +24,7 @@ export async function handleMembershipTrial(req: IncomingMessage, res: ServerRes
   const membership = await resolveMembership(req, env);
   if (!membership.authenticated || !membership.userId) return send(res, 401, { error: "Sign in to start the trial." });
   if (membership.owner) return send(res, 200, { ...membership, trial: "owner" });
-  if (membership.source === "revenuecat" || membership.source === "paddle") {
+  if (membership.source === "revenuecat") {
     return send(res, 409, { error: "A store subscription is already active." });
   }
   if (!membership.trialEligible) {

@@ -1,9 +1,6 @@
 import { androidRequiresWebSubscription, openWebSubscription } from "./androidSubscription";
-import { isEmailVerified } from "./emailVerification";
-import { openPaddleCheckout, paddleCheckoutAvailable } from "./paddleCheckout";
-import { getCurrentUser } from "./supabaseData";
 import { SYNEXUS_PRICING_PATH } from "../config/proPricing";
-import { readPricingTiers, type BillingFrequency, type TierId } from "../config/pricingTiers";
+import { type BillingFrequency, type TierId } from "../config/pricingTiers";
 
 export type StartProCheckoutInput = {
   userId?: string | null;
@@ -24,10 +21,7 @@ function resolveTierId(plan: StartProCheckoutInput["plan"]): TierId {
   return "advanced";
 }
 
-/**
- * Opens Paddle overlay for the requested tier, or sends the user to Pricing.
- * Requires a signed-in account. Prefills only a verified email.
- */
+/** Sends the user to Pricing. Paid checkout is not offered in the app. */
 export async function startProCheckout(
   input: StartProCheckoutInput = {},
 ): Promise<StartProCheckoutResult> {
@@ -48,44 +42,9 @@ export async function startProCheckout(
     };
   }
 
-  if (paddleCheckoutAvailable()) {
-    try {
-      const user = await getCurrentUser().catch(() => null);
-      if (user && !isEmailVerified(user)) {
-        return {
-          ok: false,
-          error: "Verify your email, then return here to subscribe.",
-          needsSignIn: false,
-        };
-      }
-      // Prefill only the authenticated verified email. Never company/support fallbacks.
-      const email = user && isEmailVerified(user) ? user.email?.trim() || null : null;
-
-      const tiers = readPricingTiers();
-      const tier = tiers.find((item) => item.id === tierId) ?? tiers[tiers.length - 1];
-      if (!tier) {
-        return { ok: false, error: "Pricing tiers are not configured." };
-      }
-      await openPaddleCheckout({
-        priceId: tier.priceId[frequency],
-        tierId: tier.id,
-        frequency,
-        userId,
-        email,
-      });
-      return { ok: true, url: "", openedOverlay: true };
-    } catch (error) {
-      return {
-        ok: false,
-        error: error instanceof Error ? error.message : "Checkout could not be opened.",
-        needsSignIn: !userId,
-      };
-    }
-  }
-
   return {
     ok: true,
-    url: `${SYNEXUS_PRICING_PATH}?plan=${tierId}`,
+    url: `${SYNEXUS_PRICING_PATH}?plan=${tierId}&frequency=${frequency}`,
   };
 }
 
