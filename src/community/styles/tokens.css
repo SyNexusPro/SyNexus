@@ -1,25 +1,22 @@
-/* Scoped to the community surface so the rest of SyNexus keeps its own tokens. */
+/* Scoped to the community surface — aligned to official Ultraviolet Plasma. */
 .community {
-  /* The Wire — deep black, electric blue, ultraviolet */
-  --wire-bg: #03050c;
-  --wire-panel: rgba(8, 12, 28, 0.92);
-  --wire-border: rgba(56, 189, 248, 0.34);
-  --wire-border-strong: rgba(168, 85, 247, 0.45);
-  --wire-accent: #38bdf8;
-  --wire-accent-hot: #22d3ee;
-  --wire-uv: #a855f7;
-  --wire-uv-soft: #c084fc;
-  --wire-text: #eef4ff;
-  --wire-muted: #8b9bb8;
-  --wire-danger: #ff6b8a;
-  --wire-warning: #f5d76e;
+  --wire-bg: var(--syn-void, #020309);
+  --wire-panel: rgba(8, 18, 40, 0.94);
+  --wire-border: var(--syn-border, rgba(0, 217, 255, 0.35));
+  --wire-border-strong: var(--syn-purple-border, rgba(192, 68, 255, 0.45));
+  --wire-accent: var(--syn-neon, #00d9ff);
+  --wire-accent-hot: var(--syn-plasma, #00f5ff);
+  --wire-uv: var(--syn-ultraviolet, #9333ff);
+  --wire-uv-soft: var(--syn-violet, #c044ff);
+  --wire-text: var(--syn-text, #eaf8ff);
+  --wire-muted: var(--syn-muted, #94a9c4);
+  --wire-danger: var(--syn-danger, #ff405c);
+  --wire-warning: var(--syn-warning, #ffb020);
   --wire-ink: #02040a;
-  --wire-glow: 0 0 28px rgba(56, 189, 248, 0.28);
-  --wire-holo: linear-gradient(
-    125deg,
-    rgba(56, 189, 248, 0.55),
-    rgba(168, 85, 247, 0.45) 42%,
-    rgba(34, 211, 238, 0.5) 78%
+  --wire-glow: var(--syn-blue-glow, 0 0 28px rgba(0, 217, 255, 0.28));
+  --wire-holo: var(
+    --syn-energy-gradient,
+    linear-gradient(125deg, rgba(0, 245, 255, 0.55), rgba(147, 51, 255, 0.45) 42%, rgba(0, 140, 255, 0.5) 78%)
   );
 
   /* Compat aliases used across community.css */

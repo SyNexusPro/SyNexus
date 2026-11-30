@@ -17,6 +17,15 @@ import { sampleTokens, type Token } from "../data/tokens";
 import { searchTradeTokens } from "../services/marketDataService";
 import { EnterSynexusButton } from "../community/EnterSynexusButton";
 import { useHeraWakeWordSetting } from "../hooks/useHeraWakeWordSetting";
+import { openTitanChat } from "../lib/openOracleLogin";
+import { COMMUNITY_PATH, isCommunityEnabled } from "../config/community";
+import { SYNEXUS_PRICING_PATH } from "../config/proPricing";
+import { formatPrice } from "../community/utils/format";
+
+function formatPct(value: number): string {
+  const sign = value > 0 ? "+" : "";
+  return `${sign}${value.toFixed(2)}%`;
+}
 
 type FeatureCard = {
   id: string;
@@ -236,31 +245,121 @@ export function HomeFeed() {
     },
   ];
 
+  const highlightMovers = trendingTokens.slice(0, 3);
+  const communityOn = isCommunityEnabled();
+
   return (
-    <div className={`page page--command${isSimple ? " page--easy" : ""}`}>
-      <section className="home-command" aria-label="SyNexus home">
-        <div className="home-command__brand" data-tour="welcome-brand">
-          <img
-            className="home-command__mark"
-            src="/synexus-brand-mark.png"
-            alt="SyNexus"
-            draggable={false}
-            decoding="async"
-            fetchPriority="high"
-          />
-          <h1 className="home-command__headline">
-            {isSimple ? "Check a coin before you buy" : "One AI. Unlimited Intelligence."}
-          </h1>
-          {listenEnabled && !nativeAndroid ? <EnterSynexusButton /> : null}
-          <p className="home-command__lede">
+    <div className={`page page--command syn-command-center${isSimple ? " page--easy" : ""}`}>
+      <header className="syn-topbar" data-tour="welcome-brand">
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <img className="syn-topbar__mark" src="/synexus-brand-mark.png" alt="SyNexus" draggable={false} />
+          <div>
+            <p className="syn-brand-title" style={{ margin: 0, fontSize: "1.05rem" }}>
+              SyNexus
+            </p>
+            <p className="syn-brand-subtitle" style={{ margin: 0 }}>
+              Powered by Titan AI
+            </p>
+          </div>
+        </div>
+        {listenEnabled && !nativeAndroid ? <EnterSynexusButton /> : null}
+      </header>
+
+      <section className="syn-dashboard-grid" aria-label="Command center">
+        <aside className="syn-panel" aria-label="Hera briefing">
+          <p className="syn-brand-subtitle" style={{ margin: "0 0 8px" }}>
+            Hera
+          </p>
+          <h2 className="syn-brand-title" style={{ margin: "0 0 10px", fontSize: "1.15rem", letterSpacing: "0.04em" }}>
+            Your AI strategist, analyst, and command center
+          </h2>
+          <p style={{ margin: 0, color: "var(--syn-muted)", lineHeight: 1.45, fontSize: "0.92rem" }}>
             {isSimple
               ? "Paste a coin. Get a clear yes, wait, or don’t. Talk to Hera anytime."
-              : "Markets. Business. Security. Automation. All Connected."}
+              : "Markets. Business. Security. Automation. All connected — ask in plain English."}
           </p>
+          <p style={{ margin: "14px 0 0", color: "var(--syn-neon)", fontSize: "0.78rem", letterSpacing: "0.08em" }}>
+            ● ONLINE
+          </p>
+          <button type="button" className="syn-button" style={{ marginTop: 14 }} onClick={() => openTitanChat()}>
+            Talk to Hera
+          </button>
+        </aside>
+
+        <div className="syn-panel" style={{ display: "grid", placeItems: "center", textAlign: "center", gap: 12 }}>
+          <p className="syn-brand-subtitle" style={{ margin: 0 }}>
+            Command
+          </p>
+          <p className="syn-brand-title" style={{ margin: 0, fontSize: "1.05rem" }}>
+            Open Hera
+          </p>
+          <p style={{ margin: 0, color: "var(--syn-muted)", fontSize: "0.88rem", maxWidth: 280 }}>
+            Talk, scan, and run your desk — Hera opens in her full experience, unchanged.
+          </p>
+          <button type="button" className="syn-button" onClick={() => openTitanChat()}>
+            Enter Hera
+          </button>
         </div>
 
-        {isSimple ? null : (
-        <div className="home-feature-grid" role="list">
+        <aside className="syn-panel" aria-label="Live markets">
+          <p className="syn-brand-subtitle" style={{ margin: "0 0 12px" }}>
+            Live markets
+          </p>
+          {highlightMovers.length ? (
+            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
+              {highlightMovers.map((token) => (
+                <li
+                  key={token.id}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: 8,
+                    alignItems: "baseline",
+                    padding: "10px 12px",
+                    borderRadius: 10,
+                    border: "1px solid var(--syn-border)",
+                    background: "rgba(2, 5, 14, 0.65)",
+                  }}
+                >
+                  <strong>{token.symbol}</strong>
+                  <span>{formatPrice(token.priceUsd)}</span>
+                  <span className={token.change24hPct >= 0 ? "syn-positive" : "syn-negative"}>
+                    {formatPct(token.change24hPct)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p style={{ margin: 0, color: "var(--syn-muted)" }}>
+              {feedLoading ? "Loading live movers…" : "Live movers unavailable right now."}
+            </p>
+          )}
+        </aside>
+      </section>
+
+      <section className="syn-feature-grid" aria-label="SyNexus surfaces" style={{ margin: "18px 0" }}>
+        <Link className="syn-feature-card" to={communityOn ? COMMUNITY_PATH : "/hub"}>
+          <strong>The Wire</strong>
+          <span style={{ color: "var(--syn-muted)" }}>The social pulse of SyNexus</span>
+        </Link>
+        <Link
+          className="syn-feature-card"
+          to={communityOn ? `${COMMUNITY_PATH}?section=forge` : "/hub"}
+        >
+          <strong>The Forge</strong>
+          <span style={{ color: "var(--syn-muted)" }}>Build · Create · Deploy</span>
+        </Link>
+        <Link className="syn-feature-card syn-feature-card--pantheon" to={SYNEXUS_PRICING_PATH}>
+          <strong>
+            <span aria-hidden style={{ marginRight: 8 }}>♔</span>
+            Pantheon
+          </strong>
+          <span style={{ color: "#d29aff" }}>Elite access · Advanced AI</span>
+        </Link>
+      </section>
+
+      {isSimple ? null : (
+        <section className="home-feature-grid" role="list" aria-label="More tools">
           {featureCards.map((card) => {
             const inner = (
               <>
@@ -286,19 +385,13 @@ export function HomeFeed() {
             }
 
             return (
-              <Link
-                key={card.id}
-                className="home-feature-card"
-                role="listitem"
-                to={card.to ?? "/"}
-              >
+              <Link key={card.id} className="home-feature-card" role="listitem" to={card.to ?? "/"}>
                 {inner}
               </Link>
             );
           })}
-        </div>
-        )}
-      </section>
+        </section>
+      )}
 
       <div className="home-command-tools">
         {!toolsReady ? (

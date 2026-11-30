@@ -15,6 +15,7 @@ import { WhaleAlertToaster } from "./WhaleAlertToaster";
 import { TitanLiveAlerts } from "./TitanLiveAlerts";
 import { HeraWalkthrough } from "./HeraWalkthrough";
 import { OnboardingTour } from "./OnboardingTour";
+import { SynCommandNav } from "./SynCommandNav";
 import { SYNEXUS_VAULT_PATH, SYNEXUS_VAULT_PRODUCT_NAME } from "../config/walletComingSoon";
 import { isTradingEnabled } from "../config/trading";
 import { SecondFactorRedirect } from "../security/SecondFactorRedirect";
@@ -41,10 +42,11 @@ function AppShellFrame() {
 
   return (
     <div
-      className={`app-shell${isSimple ? " app-shell--easy" : " app-shell--advanced"}${isHome ? " app-shell--home" : ""}${heraOpen ? " app-shell--hera" : ""}`}
+      className={`app-shell syn-command-shell${isSimple ? " app-shell--easy" : " app-shell--advanced"}${isHome ? " app-shell--home" : ""}${heraOpen ? " app-shell--hera" : ""}`}
     >
       <SecondFactorRedirect />
       <OwnerConversationSync />
+      {ownerScreen ? null : <SynCommandNav />}
       <div className="app-shell__dashboard">
         {!isHome && !ownerScreen ? <ProDemoBanner /> : null}
         {ownerScreen ? null : <WhaleAlertToaster />}
