@@ -41,7 +41,7 @@ Differentiators counsel should evaluate:
 - **Client-side Aegis security bot** integrated into scans, auth, Oracle chat, and **Pro subscription tamper detection**  
 - **Easy / Advanced UI modes** — progressive disclosure for beginners vs. power users  
 - **Biometric Operator Link** — native Face ID / fingerprint re-auth using **refresh token in secure enclave** (not password storage)  
-- **Time-boxed Pro demo** with trusted grant provenance (`stripe_checkout`, `supabase_profile`, `demo_session`, `owner`)  
+- **Time-boxed Pro demo** with trusted grant provenance (`supabase_profile`, `demo_session`, `owner`)  
 - **Automated marketing pipeline** — branded video generation + multi-platform daily posting  
 
 Intelligence is **informational** (not trade execution or custody). Users sign all trades in their own wallets (Phantom, etc.).
@@ -252,7 +252,7 @@ Each section follows a standard invention disclosure format: **Problem → Solut
 
 **Problem:** Users won’t subscribe without experiencing Pro; naive localStorage PRO flags are trivially spoofed.
 
-**Solution:** 5-minute Pro demo writes a time-limited grant with source `demo_session`; Aegis validates grant provenance alongside Stripe and Supabase profile sync.
+**Solution:** 5-minute Pro demo writes a time-limited grant with source `demo_session`; Aegis validates grant provenance alongside the membership ledger and Supabase profile sync.
 
 **Key files:**
 - `src/lib/proDemo.ts`
@@ -339,7 +339,6 @@ flowchart TB
     RPC[Solana RPC]
     JUP[Jupiter Swap Links]
     SB[(Supabase)]
-    ST[Stripe]
   end
 
   UI --> Easy --> SIB
@@ -421,7 +420,7 @@ biometric prompt → load vault → refreshSession(refresh_token)
 
 ```
 Legitimate PRO sources:
-  stripe_checkout | supabase_profile | demo_session | admin | owner
+  supabase_profile | demo_session | admin | owner
 
 recordTrustedPlanGrant(plan, source) → sessionStorage
 
@@ -445,7 +444,7 @@ Keep confidential under NDA; **do not** include in open-source or marketing:
 | Owner command credentials | `.env` — `SYNEXUS_OWNER_*` |
 | Oracle briefing generation logic & prompts | `src/lib/oracleCryptoBrain.ts` |
 | Marketing API tokens | `marketing-ai/.env` |
-| Stripe webhook secrets | Vercel env |
+| Membership ledger | Supabase `membership_accounts` |
 | Supabase service role key | Server env only |
 | Verdict threshold constants | `src/lib/shouldIBuy.ts`, `tradeScorecard.ts` |
 
@@ -549,7 +548,7 @@ src/hooks/useSynexusUIMode.ts    — Easy/Advanced mode
 src/components/PulseOperatorLink.tsx — Operator Link UI
 src/config/site.ts               — Public brand copy
 marketing-ai/                    — Marketing automation pipeline
-api/checkout.ts, api/webhook.ts  — Stripe Pro billing
+lib/server/membership/            — Next Level, Pantheon, and complimentary trial
 supabase/schema.sql              — User data model
 capacitor.config.ts              — com.synexus.app
 public/synexus-*.png             — Brand assets

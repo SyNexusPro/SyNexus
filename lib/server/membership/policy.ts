@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 
 export type MembershipTier = "free" | "next_level" | "pantheon";
 
-/** Promotional in-app Next Level grant length. Not a RevenueCat / store subscription trial. */
+/** Promotional in-app Next Level grant length. Not a paid store subscription. */
 export const COMPLIMENTARY_TRIAL_DAYS = 30;
 
 export const MEMBERSHIP_FEE_BPS: Record<MembershipTier, number> = {
@@ -40,7 +40,7 @@ export function entitlementIsActive(expiresDate: string | null | undefined, now:
   return Number.isFinite(expires) && expires > now;
 }
 
-/** A RevenueCat lifetime entitlement has no expiry. A missing entitlement does not. */
+/** A lifetime entitlement has no expiry. A missing entitlement does not. */
 export function entitlementGrantsAccess(input: { present: boolean; expiresDate: string | null | undefined }, now: number): boolean {
   if (!input.present) return false;
   if (input.expiresDate == null || input.expiresDate === "") return true;

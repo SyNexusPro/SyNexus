@@ -13,10 +13,8 @@ interface ImportMetaEnv {
   readonly VITE_TRADING_ANDROID?: string;
   /** Jupiter platform-fee token account. Never a private key. */
   readonly VITE_JUPITER_FEE_ACCOUNT?: string;
-  /** Optional: Stripe Connect / Lemon Squeezy / other affiliate payout portal URL. */
+  /** Optional affiliate payout portal URL. Not a subscription checkout. */
   readonly VITE_AFFILIATE_PAYOUT_URL?: string;
-  /** RevenueCat is archived by default. Set "false" only for emergency rollback. */
-  readonly VITE_REVENUECAT_ARCHIVED?: string;
   /** Google Analytics 4 measurement ID (e.g. G-XXXXXXXXXX). */
   readonly VITE_GA_MEASUREMENT_ID?: string;
   /** AdSense home display unit slot ID (numeric string from AdSense dashboard). */

@@ -1,6 +1,5 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
-import { configureCheckoutApi } from "./api/_routes/checkout";
 import { configureOwnerUnlockApi } from "./api/_routes/ownerUnlock";
 import { configureOwnerBriefApi } from "./api/_routes/owner/brief";
 import { configureOwnerHeliusApi } from "./api/_routes/owner/helius";
@@ -37,7 +36,6 @@ import { configureRealtimeBridge } from "./api/_routes/realtime/bridge";
 import { configureCommunityAccessApi } from "./api/_routes/community/access";
 import { configureCommunityShieldApi } from "./api/_routes/community/shield";
 import { configureMembershipApi } from "./api/_routes/membership/index";
-import { configureRevenueCatWebhook } from "./api/_routes/revenuecat/webhook";
 import { configureTradeApi } from "./api/_routes/trade/quote";
 
 /** Client bundle reads only VITE_* from import.meta.env; Vercel often sets SUPABASE_* without the prefix. */
@@ -113,11 +111,9 @@ export default defineConfig(({ mode }) => {
       {
         name: "synexus-api",
         configureServer(server) {
-          configureCheckoutApi(server, env);
           configureCommunityAccessApi(server, env);
           configureCommunityShieldApi(server, env);
           configureMembershipApi(server, env);
-          configureRevenueCatWebhook(server, env);
           configureTradeApi(server, env);
           configureOwnerUnlockApi(server, env);
           configureOwnerBriefApi(server, env);

@@ -68,7 +68,7 @@ npm run android:bundle
 
 ## Google Play — policy forms
 
-- [ ] **Data safety:** declare email (account), usage/diagnostics, payment metadata (Stripe); link Privacy Policy.
+- [ ] **Data safety:** declare email (account) and usage/diagnostics; link Privacy Policy. Card-processor metadata is not collected.
 - [ ] **Financial features:** declare crypto/token information app; not a wallet or exchange.
 - [ ] **Target audience:** 18+ (matches Terms).
 - [ ] **Ads:** Yes if AdSense runs on the home feed (`VITE_ADSENSE_HOME_SLOT`).
@@ -80,7 +80,7 @@ npm run android:bundle
 - [ ] Production build passes: `npm run build`.
 - [ ] Enable HTTPS on web; short cache for `index.html`, long cache for hashed assets.
 - [ ] Error monitoring (e.g. Sentry) and basic analytics.
-- [ ] Document key rotation if Supabase or Stripe secrets leak.
+- [ ] Document key rotation if Supabase secrets leak.
 
 ## Post-launch (first week)
 

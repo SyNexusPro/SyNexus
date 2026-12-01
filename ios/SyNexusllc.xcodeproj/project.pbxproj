@@ -9,18 +9,12 @@
 /* Begin PBXBuildFile section */
 		A10000000000000000000011 /* SyNexusllcApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* SyNexusllcApp.swift */; };
 		A10000000000000000000012 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* ContentView.swift */; };
-		A10000000000000000000013 /* SubscriptionConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* SubscriptionConstants.swift */; };
-		A10000000000000000000014 /* SubscriptionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000005 /* SubscriptionStore.swift */; };
-		A10000000000000000000082 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000081 /* RevenueCat */; };
-		A10000000000000000000083 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000084 /* RevenueCatUI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000000001 /* SyNexusllcApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyNexusllcApp.swift; sourceTree = "<group>"; };
 		A10000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A10000000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A10000000000000000000004 /* SubscriptionConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionConstants.swift; sourceTree = "<group>"; };
-		A10000000000000000000005 /* SubscriptionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionStore.swift; sourceTree = "<group>"; };
 		A10000000000000000000041 /* SyNexusllc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SyNexusllc.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -29,8 +23,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000082 /* RevenueCat in Frameworks */,
-				A10000000000000000000083 /* RevenueCatUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -42,8 +34,6 @@
 			children = (
 				A10000000000000000000001 /* SyNexusllcApp.swift */,
 				A10000000000000000000002 /* ContentView.swift */,
-				A10000000000000000000004 /* SubscriptionConstants.swift */,
-				A10000000000000000000005 /* SubscriptionStore.swift */,
 				A10000000000000000000003 /* Info.plist */,
 			);
 			path = SyNexusllc;
@@ -82,8 +72,6 @@
 			);
 			name = SyNexusllc;
 			packageProductDependencies = (
-				A10000000000000000000081 /* RevenueCat */,
-				A10000000000000000000084 /* RevenueCatUI */,
 			);
 			productName = SyNexusllc;
 			productReference = A10000000000000000000041 /* SyNexusllc.app */;
@@ -113,9 +101,6 @@
 				Base,
 			);
 			mainGroup = A10000000000000000000022;
-			packageReferences = (
-				A10000000000000000000080 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
-			);
 			productRefGroup = A10000000000000000000021 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -142,8 +127,6 @@
 			files = (
 				A10000000000000000000011 /* SyNexusllcApp.swift in Sources */,
 				A10000000000000000000012 /* ContentView.swift in Sources */,
-				A10000000000000000000013 /* SubscriptionConstants.swift in Sources */,
-				A10000000000000000000014 /* SubscriptionStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -265,30 +248,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		A10000000000000000000080 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.101.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		A10000000000000000000081 /* RevenueCat */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A10000000000000000000080 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
-			productName = RevenueCat;
-		};
-		A10000000000000000000084 /* RevenueCatUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A10000000000000000000080 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
-			productName = RevenueCatUI;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A10000000000000000000050 /* Project object */;
 }

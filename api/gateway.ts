@@ -10,13 +10,11 @@ type RouteModule = { default: (req: never, res: never) => unknown };
 
 const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/analytics": () => import("./_routes/analytics.js"),
-  "/api/checkout": () => import("./_routes/checkout.js"),
   "/api/community/access": () => import("./_routes/community/access.js"),
   "/api/community/shield": () => import("./_routes/community/shield.js"),
   "/api/membership": () => import("./_routes/membership/index.js"),
   "/api/membership/trial": () => import("./_routes/membership/index.js"),
   "/api/membership/restore": () => import("./_routes/membership/index.js"),
-  "/api/revenuecat/webhook": () => import("./_routes/revenuecat/webhook.js"),
   "/api/trade/quote": () => import("./_routes/trade/quote.js"),
   "/api/trade/swap": () => import("./_routes/trade/quote.js"),
   "/api/dashboard": () => import("./_routes/dashboard.js"),

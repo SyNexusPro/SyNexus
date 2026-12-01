@@ -13,8 +13,6 @@ In **Vercel → Project → Settings → Environment Variables**, set:
 | `VITE_SUPABASE_URL` | Login, watchlists |
 | `VITE_SUPABASE_ANON_KEY` | Login |
 | `SUPABASE_SERVICE_ROLE_KEY` | `/analytics` dashboard |
-| `STRIPE_SECRET_KEY` | Pro checkout |
-| `STRIPE_WEBHOOK_SECRET` | Pro after payment |
 | `SYNEXUS_OWNER_EMAIL` | Command code |
 | `SYNEXUS_OWNER_PASSWORD` | Command code |
 | `VITE_APP_ORIGIN` | `https://synexus.pro` |

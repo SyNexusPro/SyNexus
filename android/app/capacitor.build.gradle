@@ -14,8 +14,6 @@ dependencies {
     implementation project(':capacitor-browser')
     implementation project(':capacitor-preferences')
     implementation project(':capacitor-secure-storage-plugin')
-    implementation project(':revenuecat-purchases-capacitor')
-    implementation project(':revenuecat-purchases-capacitor-ui')
 
 }
 

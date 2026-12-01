@@ -11,7 +11,6 @@ import {
   socialNetworkAllowed,
   webhookAuthorized,
 } from "./policy.js";
-import { readRevenueCatAccess } from "./revenuecat.js";
 import { signTradeQuote, tradeQuoteMatches } from "./quoteToken.js";
 
 const now = Date.parse("2026-11-15T00:00:00.000Z");
@@ -59,16 +58,9 @@ test("owner access stays separate from a pantheon purchase", () => {
 test("an expired store entitlement does not grant access", () => {
   assert.equal(entitlementGrantsAccess({ present: true, expiresDate: "2026-11-01T00:00:00.000Z" }, now), false);
   assert.equal(entitlementGrantsAccess({ present: true, expiresDate: "2026-12-01T00:00:00.000Z" }, now), true);
-  const access = readRevenueCatAccess({
-    subscriber: {
-      entitlements: {
-        next_level: { expires_date: "2026-11-01T00:00:00.000Z", product_identifier: "next_level_monthly" },
-        pantheon: { expires_date: "2026-12-01T00:00:00.000Z", product_identifier: "the_pantheon_monthly", unsubscribe_detected_at: "2026-11-10T00:00:00.000Z" },
-      },
-    },
-  }, now);
-  assert.equal(access.pantheon, true);
-  assert.equal(access.unsubscribeDetectedAt, "2026-11-10T00:00:00.000Z");
+  assert.equal(entitlementGrantsAccess({ present: false, expiresDate: null }, now), false);
+  assert.equal(productTier("the_pantheon_monthly"), "pantheon");
+  assert.equal(productTier("next_level_monthly"), "next_level");
 });
 
 test("webhook authorization fails closed", () => {

@@ -6,7 +6,7 @@ export type MembershipSnapshot = {
   owner: boolean;
   developer: boolean;
   tier: "free" | "next_level" | "pantheon";
-  source: "owner" | "revenuecat" | "complimentary_trial" | "none";
+  source: "owner" | "store" | "complimentary_trial" | "none";
   social: boolean;
   feeBps: number;
   feeDisclosure: string;

@@ -26,7 +26,7 @@ const STATE_PATH = join(__dirname, "output", "growth", "growth-state.json");
 
 const SIX_MONTH_PHASES = [
   { month: 1, focus: "Launch · Telegram · daily blog SEO", actions: ["launch:render", "blast:watch", "blog:generate"] },
-  { month: 2, focus: "Pro conversion · Sentinel authority content", actions: ["Pro CTAs in every post", "Stripe audit weekly"] },
+  { month: 2, focus: "Pro conversion · Sentinel authority content", actions: ["Pro CTAs in every post", "Review membership ledger weekly"] },
   { month: 3, focus: "Referrals · affiliate hooks · winner remix", actions: ["launch:winner", "referral blurbs in app"] },
   { month: 4, focus: "Scale top formats · Discord + YouTube", actions: ["Finish YT/TikTok auth", "Double down on winners"] },
   { month: 5, focus: "Treasury compounds · compliance reserve", actions: ["treasury:log all revenue", "Legal/audit bucket"] },
@@ -108,7 +108,7 @@ export async function runGrowthOnce({ force = false } = {}) {
   growthState.runs = [{ at: new Date().toISOString(), phase: phaseMonth }, ...(growthState.runs || [])].slice(0, 60);
   await writeGrowthState(growthState);
 
-  console.log("\n✓ Growth cycle complete. Log Stripe revenue:");
+  console.log("\n✓ Growth cycle complete. Log treasury revenue:");
   console.log("  npm run treasury:log -- --source=pro_subs --amount=9.99\n");
 }
 

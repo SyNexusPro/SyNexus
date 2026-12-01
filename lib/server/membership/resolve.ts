@@ -10,8 +10,6 @@ import {
   socialNetworkAllowed,
   type MembershipTier,
 } from "./policy.js";
-import { isRevenueCatArchived } from "./revenuecatArchive.js";
-import { fetchRevenueCatAccess } from "./revenuecat.js";
 import { readMembershipRecord, storeStatusGrantsAccess, syncProfilePlan, trialEndsAt } from "./store.js";
 
 type Env = Record<string, string | undefined>;
@@ -22,7 +20,7 @@ export type MembershipSnapshot = {
   owner: boolean;
   developer: boolean;
   tier: MembershipTier;
-  source: "owner" | "revenuecat" | "complimentary_trial" | "none";
+  source: "owner" | "store" | "complimentary_trial" | "none";
   social: boolean;
   feeBps: number;
   feeDisclosure: string;
@@ -103,31 +101,26 @@ export async function resolveMembership(req: IncomingMessage, env: Env, now = Da
     );
   }
 
-  const rcArchived = isRevenueCatArchived(env);
-  const secret = rcArchived ? "" : env.REVENUECAT_SECRET_API_KEY?.trim() || env.REVENUECAT_API_KEY?.trim() || "";
-  const live = secret ? await fetchRevenueCatAccess(auth.userId, secret, now) : null;
   const record = await readMembershipRecord(env, auth.userId);
+  const ledgerKnown = record !== null;
 
   const ledgerActive = storeStatusGrantsAccess(record?.storeStatus, record?.storeExpiresAt ?? null, now);
   const ledgerTier = ledgerActive ? productTier(record?.storeProductId) : null;
-  const ledgerPantheon = ledgerTier === "pantheon";
-  const ledgerNext = ledgerTier === "next_level";
+  const pantheon = ledgerTier === "pantheon";
+  const nextLevel = ledgerTier === "next_level";
 
   const complimentary = complimentaryTrialActive(record?.trialStartedAt ?? null, record?.trialUsed ?? false, now);
-  const pantheon = live?.pantheon === true || ledgerPantheon;
-  const nextLevel = live?.nextLevel === true || ledgerNext;
   const trial = complimentary && !pantheon && !nextLevel;
   const tier = pickMembershipTier({ owner: false, pantheon, nextLevel, trial });
 
-  const fromRevenueCat = live?.pantheon === true || live?.nextLevel === true;
   let resolvedSource: MembershipSnapshot["source"] = "none";
   if (pantheon || nextLevel) {
-    resolvedSource = "revenuecat";
+    resolvedSource = "store";
   } else if (trial) {
     resolvedSource = "complimentary_trial";
   }
 
-  if ((secret && live) || resolvedSource === "complimentary_trial" || (ledgerActive && (pantheon || nextLevel))) {
+  if (resolvedSource === "complimentary_trial" || (ledgerActive && (pantheon || nextLevel))) {
     await syncProfilePlan(env, auth.userId, profilePlanForTier(tier, false));
   }
 
@@ -143,12 +136,10 @@ export async function resolveMembership(req: IncomingMessage, env: Env, now = Da
       trialEndsAt:
         resolvedSource === "complimentary_trial"
           ? trialEndsAt(record?.trialStartedAt ?? null)
-          : record?.storeExpiresAt ?? live?.expiresAt ?? null,
-      storeProductId: record?.storeProductId ?? live?.productId ?? null,
-      storeStatus:
-        record?.storeStatus ??
-        (live?.unsubscribeDetectedAt ? "canceled" : fromRevenueCat ? "active" : null),
-      verification: secret ? (live || record ? "live" : "unavailable") : "unavailable",
+          : record?.storeExpiresAt ?? null,
+      storeProductId: record?.storeProductId ?? null,
+      storeStatus: record?.storeStatus ?? null,
+      verification: ledgerKnown ? "live" : "unavailable",
       trialEligible,
       manageSubscription: false,
     },

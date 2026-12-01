@@ -19,8 +19,6 @@ create table if not exists public.membership_webhook_events (
   event_type text,
   received_at timestamptz not null default now()
 );
-alter table public.membership_accounts drop column if exists paddle_customer_id;
-alter table public.membership_accounts drop column if exists paddle_subscription_id;
 alter table public.membership_accounts enable row level security;
 alter table public.membership_webhook_events enable row level security;
 `;
@@ -42,7 +40,7 @@ export type ApplyWebhookInput = {
   expiresAt: string | null;
   /** When true, permanently consume the one-shot free-trial eligibility for this account. */
   markTrialUsed?: boolean;
-  provider?: "revenuecat" | "store";
+  provider?: "store";
 };
 
 export type ApplyWebhookResult = "applied" | "duplicate" | "unavailable" | "failed";
@@ -158,8 +156,8 @@ export async function startComplimentaryTrial(env: Env, userId: string, now = ne
 
 /**
  * Atomically claim a webhook event and commit membership + profile updates together.
- * The event id is only persisted if the required writes succeed, so RevenueCat retries
- * remain safe after a mid-flight database failure.
+ * The event id is only persisted if the required writes succeed, so a retry
+ * remains safe after a mid-flight database failure.
  */
 export async function applyWebhookEvent(env: Env, input: ApplyWebhookInput): Promise<ApplyWebhookResult> {
   const sql = connect(env);

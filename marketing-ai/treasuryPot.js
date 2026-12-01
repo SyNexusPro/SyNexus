@@ -33,7 +33,7 @@ export async function printTreasuryReport() {
     : policy.reinvestMonths * 30;
 
   const supabaseNote = state.entries?.some((e) => e.origin === "supabase")
-    ? " (includes Stripe auto-log from Supabase)"
+    ? " (includes Supabase ledger rows)"
     : "";
 
   console.log("\n💰 SYNEXUS TREASURY POT — GROWTH PHASE");
@@ -50,7 +50,7 @@ export async function printTreasuryReport() {
   for (const [key, val] of Object.entries(policy.sixMonthTargets)) {
     console.log(`  ${key}: ${val}`);
   }
-  console.log("\nStripe Pro payments auto-log via webhook → Supabase treasury_revenue");
+  console.log("\nTreasury rows live in Supabase treasury_revenue. Card checkout is not connected.");
   console.log("Manual: npm run treasury:log -- --source=pro_subs --amount=9.99");
   console.log("");
 }

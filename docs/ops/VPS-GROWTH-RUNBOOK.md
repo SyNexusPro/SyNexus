@@ -1,12 +1,12 @@
 # SyNexus Growth Engine — VPS Runbook
 
-Run the autonomous growth loop 24/7 on a cheap VPS (~$5–7/mo). Stripe Pro payments auto-log to Supabase via the Vercel webhook; the VPS runs content (blog + video blast).
+Run the autonomous growth loop 24/7 on a cheap VPS (~$5–7/mo). The VPS runs content (blog + video blast). Card checkout is not connected.
 
 ## Architecture
 
 ```
-Stripe payment → Vercel /api/stripe/webhook → Supabase treasury_revenue
-                                                      ↓
+Supabase treasury_revenue
+        ↓
 VPS growth:watch ← reads treasury via npm run treasury:status (merges Supabase + local)
      ↓
 Blog + Telegram + X + … (marketing-ai/.env)
@@ -83,30 +83,13 @@ sudo journalctl -u synexus-growth -f
 sudo systemctl restart synexus-growth
 ```
 
-## 5. Stripe webhook (Vercel — one time)
+## 5. Treasury ledger
 
-1. **Supabase:** run the `treasury_revenue` block from `supabase/schema.sql` in the SQL editor.
+Card checkout webhooks are not part of the app. Do not add Stripe, Paddle, RevenueCat, or Square keys.
 
-2. **Vercel env vars** (Production):
-   - `STRIPE_SECRET_KEY`
-   - `STRIPE_WEBHOOK_SECRET`
-   - `STRIPE_PRICE_ID_PRO`
-   - `VITE_SUPABASE_URL`
-   - `SUPABASE_SERVICE_ROLE_KEY`
-
-3. **Stripe Dashboard → Developers → Webhooks → Add endpoint:**
-   - URL: `https://synexus.pro/api/stripe/webhook`
-   - Events:
-     - `checkout.session.completed`
-     - `invoice.payment_succeeded`
-     - `customer.subscription.deleted`
-   - Copy signing secret → `STRIPE_WEBHOOK_SECRET` on Vercel → redeploy.
-
-4. **Test locally** (optional):
+Historical `treasury_revenue` rows may still contain old processor ids. Leave those rows in place.
 
 ```bash
-stripe listen --forward-to localhost:5173/api/stripe/webhook
-stripe trigger invoice.payment_succeeded
 npm run treasury:status
 ```
 
@@ -120,13 +103,11 @@ npm run growth:status
 npm run growth:once
 ```
 
-After a real or test Pro payment:
-
 ```bash
 npm run treasury:status
 ```
 
-You should see `Total logged` increase and `(includes Stripe auto-log from Supabase)` when entries sync.
+`Total logged` is the treasury ledger. It is not a live card-processor feed.
 
 ## 7. Updates
 

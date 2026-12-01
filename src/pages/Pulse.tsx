@@ -13,7 +13,6 @@ import {
   signUpWithEmail,
   resendSignupVerificationEmail,
   restoreSessionFromRefreshToken,
-  updatePaidPlan,
   upsertSignupProfile,
   validateSignupPassword,
 } from "../lib/supabaseData";
@@ -29,7 +28,7 @@ import {
   buildOracleSupremeDailyReport,
   buildSyntheticSentinels,
 } from "../data/syntheticWatchers";
-import { recordTrustedPlanGrant, enforceStoredPlan } from "../lib/securityBot";
+import { enforceStoredPlan } from "../lib/securityBot";
 import { applyGooglePlayReviewAccess } from "../lib/googlePlayReviewAccess";
 import { isBackgroundAuthRefresh, shouldReloadOperatorSession } from "../lib/authEvents";
 import {
@@ -556,60 +555,6 @@ export function Pulse() {
     });
     setAuthMessage({ tone: "success", text: SIGNUP_WELCOME_ACTIVE });
     clearSignupWelcomeParam();
-  }, [userId]);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const checkoutStatus = params.get("checkout");
-    const checkoutPlan = normalizeStoredPlan(params.get("plan"));
-
-    if (checkoutStatus === "cancel") {
-      setAuthMessage({ tone: "info", text: "Checkout canceled. Your plan was not changed." });
-      window.history.replaceState(null, "", window.location.pathname);
-      return;
-    }
-
-    if (checkoutStatus !== "success" || checkoutPlan !== "PRO") return;
-
-    if (!hasSupabaseEnv) {
-      setAuthMessage({
-        tone: "info",
-        text: "Checkout succeeded, but Supabase is not configured to remember the subscription.",
-      });
-      return;
-    }
-
-    if (!userId) {
-      setAuthMessage({
-        tone: "success",
-        text: "Checkout succeeded. Sign in so SyNexus can remember your subscription.",
-      });
-      return;
-    }
-
-    if (userId.startsWith("demo-")) {
-      setAuthMessage({
-        tone: "success",
-        text: "Checkout succeeded. Sign in with a real account to link SyNexusPro.",
-      });
-      return;
-    }
-
-    updatePaidPlan(userId, "PRO")
-      .then(() => {
-        setPlan("PRO");
-        recordTrustedPlanGrant("PRO", "subscription_checkout");
-        localStorage.setItem(PLAN_STORAGE_KEY, "PRO");
-        notifySynexusPlanChanged();
-        setAuthMessage({
-          tone: "success",
-          text: `${formatPlanName("PRO")} saved to your SyNexus profile.`,
-        });
-        window.history.replaceState(null, "", window.location.pathname);
-      })
-      .catch(() => {
-        setAuthMessage({ tone: "error", text: USER_FRIENDLY_ERROR });
-      });
   }, [userId]);
 
   async function completeAuthWithBiometricOffer(

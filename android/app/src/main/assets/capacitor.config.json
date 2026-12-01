@@ -11,9 +11,7 @@
 		"@capacitor/app",
 		"@capacitor/browser",
 		"@capacitor/preferences",
-		"capacitor-secure-storage-plugin",
-		"@revenuecat/purchases-capacitor",
-		"@revenuecat/purchases-capacitor-ui"
+		"capacitor-secure-storage-plugin"
 	],
 	"server": {
 		"androidScheme": "https",
