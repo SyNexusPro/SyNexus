@@ -25,19 +25,19 @@ function scanStep(android: boolean): OnboardingStep {
   return android
     ? {
         id: "scan",
-        title: "Check a coin",
-        body: "Tap Scan to open your tools. Paste a coin name or its long ID to get Don’t buy, Wait, or Looks okay.",
+        title: "Analyze a token",
+        body: "Open Scan and enter a token or mint address. SyNexus returns a risk read for you to review.",
         target: "android-scan-card",
         route: "/",
         interactHint: "Tap Scan to open it, or press Next.",
       }
     : {
         id: "scan",
-        title: "Check a coin",
-        body: "Paste a coin name or its long ID here. You’ll get a plain answer — and you always approve trades in your own wallet.",
+        title: "Analyze a token",
+        body: "Enter a token or mint address. You review the risk read, and you approve every trade in your own wallet.",
         target: "scan-input",
         route: "/",
-        interactHint: "Type a coin, or tap BONK / SYN / SOL, then continue.",
+        interactHint: "Enter a token, or choose BONK, SYN, or SOL, then continue.",
       };
 }
 

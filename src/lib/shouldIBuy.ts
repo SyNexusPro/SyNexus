@@ -112,12 +112,12 @@ export function verdictBeginnerMeta(verdict: BuyVerdict): {
 } {
   switch (verdict) {
     case "AVOID":
-      return { icon: "⛔", label: "Don't buy", hint: "Too many red flags right now." };
+      return { icon: "⛔", label: "Avoid", hint: "Risk signals are elevated." };
     case "HIGH_RISK":
-      return { icon: "⚠️", label: "Very risky", hint: "Only trade if you accept big loss." };
+      return { icon: "⚠️", label: "High risk", hint: "Review the risk signals before acting." };
     case "WATCH":
-      return { icon: "👀", label: "Wait & watch", hint: "Not clear enough to buy yet." };
+      return { icon: "👀", label: "Wait", hint: "Signals are mixed. Review before acting." };
     default:
-      return { icon: "✓", label: "Looks okay", hint: "Still double-check the coin ID — start small." };
+      return { icon: "✓", label: "Within range", hint: "Verify the token or mint address before acting." };
   }
 }

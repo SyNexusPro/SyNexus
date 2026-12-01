@@ -21,14 +21,14 @@ export const RESEARCH_TOKEN_TUTORIAL_STEPS: readonly ResearchTutorialStep[] = [
   {
     id: "welcome",
     visual: "welcome",
-    caption: "Research any Solana token before you ape.",
+    caption: "Research a token before you act.",
     narration:
       "Welcome to SyNexus token research. Paste any Solana token and the Sentinels return Avoid, Watch, or OK in plain English within seconds.",
   },
   {
     id: "paste",
     visual: "paste",
-    caption: "Paste a symbol like BONK, or the full mint address.",
+    caption: "Enter a token or mint address.",
     narration:
       "How to use it: copy a token symbol like BONK, PEPE, or SOL — or paste the full mint address from DexScreener or your wallet. Drop it in the box and tap Scan.",
   },

@@ -9,7 +9,7 @@ type SynexusSymbolMarkProps = {
 export function SynexusSymbolMark({ className = "", size = "panel" }: SynexusSymbolMarkProps) {
   return (
     <div className={`synexus-symbol-box synexus-symbol-box--${size}${className ? ` ${className}` : ""}`} aria-hidden="true">
-      <img className="synexus-symbol-box__img" src="/synexus-symbol.png?v=5" alt="" />
+      <img className="synexus-symbol-box__img" src="/synexus-symbol.png?v=6" alt="" />
     </div>
   );
 }

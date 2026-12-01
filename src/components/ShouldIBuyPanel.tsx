@@ -110,7 +110,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "" }: Props) {
         setError(
           isSimple
             ? "Coin not found. Try a name like BONK, or paste the full coin ID from the chart."
-            : "Token not found. Paste a Solana mint or try a symbol like BONK.",
+            : "Token not found. Enter a token or mint address, or try a symbol such as BONK.",
         );
         return;
       }
@@ -150,12 +150,10 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "" }: Props) {
         <ResearchTokenTutorialButton />
         <p className="should-i-buy__eyebrow">Instant read</p>
         <h2 className="should-i-buy__title" id="should-i-buy-title">
-          {isSimple ? "Should I buy this?" : "Scan a token"}
+          {isSimple ? "Token analysis" : "Scan a token"}
         </h2>
         <p className="should-i-buy__lede">
-          {isSimple
-            ? "Paste a coin name or its long ID. You’ll get Don’t buy, Wait, or Looks okay — in plain English."
-            : "Paste a token mint or symbol. SyNexus returns Avoid, Watch, or OK — plus risk, whales, and liquidity."}
+          Analyze tokens, uncover risks and explore market intelligence with Hera.
         </p>
         {!unlimited ? (
           <p className="should-i-buy__demo-count" aria-live="polite">
@@ -187,8 +185,8 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "" }: Props) {
           data-tour="scan-input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={isSimple ? "Coin name or long ID (try BONK)…" : "Mint address or symbol (e.g. BONK)"}
-          aria-label={isSimple ? "Coin to check" : "Token to analyze"}
+          placeholder="Enter Token or Mint Address"
+          aria-label="Enter Token or Mint Address"
           onKeyDown={(e) => {
             if (e.key === "Enter") void handleAnalyze();
           }}

@@ -37,7 +37,7 @@ export function HeraWalkthroughVisuals({ visual }: Props) {
             [460, 250, "Shield"],
           ].map(([x, y, label]) => (
             <g key={String(label)}>
-              <circle cx={x as number} cy={y as number} r="36" fill="#101826" stroke="#3dd68c" strokeWidth="1.5" />
+              <circle cx={x as number} cy={y as number} r="36" fill="#101826" stroke="#B026FF" strokeWidth="1.5" />
               <text x={x as number} y={(y as number) + 5} textAnchor="middle" fill="#e8eef6" fontSize="13">
                 {label as string}
               </text>
@@ -60,7 +60,7 @@ export function HeraWalkthroughVisuals({ visual }: Props) {
           </text>
           <polyline
             fill="none"
-            stroke="#3dd68c"
+            stroke="#B026FF"
             strokeWidth="3"
             points="40,260 90,240 140,250 190,180 240,200 290,140 340,160 390,110 440,130 490,90 540,120 600,70"
           />
@@ -72,7 +72,7 @@ export function HeraWalkthroughVisuals({ visual }: Props) {
             points="40,200 600,200"
           />
           <rect x="420" y="40" width="180" height="86" rx="12" fill="#121826" stroke="rgba(120,150,190,0.25)" />
-          <text x="440" y="72" fill="#3dd68c" fontSize="18" fontWeight="700">
+          <text x="440" y="72" fill="#B026FF" fontSize="18" fontWeight="700">
             Looks okay
           </text>
           <text x="440" y="98" fill="#b7c3d6" fontSize="13">
@@ -85,7 +85,7 @@ export function HeraWalkthroughVisuals({ visual }: Props) {
         <svg className="hera-walk__art" viewBox="0 0 640 360" role="img" aria-label="Risk balance">
           <rect width="640" height="360" fill="#070b12" />
           {[
-            [80, 40, "#3dd68c", "Low"],
+            [80, 40, "#B026FF", "Low"],
             [180, 55, "#7ec8ff", "Elevated"],
             [300, 70, "#f0c14a", "High"],
             [430, 50, "#ff7a6a", "Critical"],
@@ -142,7 +142,7 @@ export function HeraWalkthroughVisuals({ visual }: Props) {
                 x="520"
                 y={84 + idx * 70}
                 textAnchor="end"
-                fill={String(chg).startsWith("-") ? "#ff8e8e" : "#3dd68c"}
+                fill={String(chg).startsWith("-") ? "#ff8e8e" : "#22c55e"}
                 fontSize="20"
               >
                 {chg}
@@ -158,8 +158,8 @@ export function HeraWalkthroughVisuals({ visual }: Props) {
       return (
         <svg className="hera-walk__art" viewBox="0 0 640 360" role="img" aria-label="Wallet boundary">
           <rect width="640" height="360" fill="#070b12" />
-          <rect x="70" y="80" width="220" height="200" rx="18" fill="#121826" stroke="#3dd68c" />
-          <text x="180" y="130" textAnchor="middle" fill="#3dd68c" fontSize="16">
+          <rect x="70" y="80" width="220" height="200" rx="18" fill="#121826" stroke="#B026FF" />
+          <text x="180" y="130" textAnchor="middle" fill="#B026FF" fontSize="16">
             SyNexus
           </text>
           <text x="180" y="170" textAnchor="middle" fill="#e8eef6" fontSize="14">
@@ -188,7 +188,7 @@ export function HeraWalkthroughVisuals({ visual }: Props) {
           <path
             d="M320 50 L470 110 V200 C470 270 400 310 320 330 C240 310 170 270 170 200 V110 Z"
             fill="#101826"
-            stroke="#3dd68c"
+            stroke="#B026FF"
             strokeWidth="3"
           />
           <text x="320" y="180" textAnchor="middle" fill="#e8eef6" fontSize="18">
@@ -213,8 +213,8 @@ export function HeraWalkthroughVisuals({ visual }: Props) {
           <text x="185" y="220" textAnchor="middle" fill="#b7c3d6" fontSize="13">
             Scan · ask Hera
           </text>
-          <rect x="340" y="70" width="230" height="220" rx="16" fill="#121826" stroke="#3dd68c" />
-          <text x="455" y="120" textAnchor="middle" fill="#3dd68c" fontSize="14">
+          <rect x="340" y="70" width="230" height="220" rx="16" fill="#121826" stroke="#B026FF" />
+          <text x="455" y="120" textAnchor="middle" fill="#B026FF" fontSize="14">
             PRO
           </text>
           <text x="455" y="165" textAnchor="middle" fill="#e8eef6" fontSize="22">
@@ -269,8 +269,8 @@ export function HeraWalkthroughVisuals({ visual }: Props) {
       return (
         <svg className="hera-walk__art" viewBox="0 0 640 360" role="img" aria-label="Ready">
           <rect width="640" height="360" fill="#070b12" />
-          <circle cx="320" cy="150" r="70" fill="none" stroke="#3dd68c" strokeWidth="3" />
-          <path d="M290 150 L310 170 L355 125" fill="none" stroke="#3dd68c" strokeWidth="6" strokeLinecap="round" />
+          <circle cx="320" cy="150" r="70" fill="none" stroke="#B026FF" strokeWidth="3" />
+          <path d="M290 150 L310 170 L355 125" fill="none" stroke="#B026FF" strokeWidth="6" strokeLinecap="round" />
           <text x="320" y="270" textAnchor="middle" fill="#e8eef6" fontSize="22">
             You&apos;re set
           </text>

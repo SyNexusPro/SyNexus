@@ -21,11 +21,8 @@ export function SynCommandNav() {
   return (
     <aside className="syn-navigation syn-command-nav" aria-label="Command navigation">
       <div className="syn-command-nav__brand">
-        <img src="/synexus-brand-mark.png" alt="SyNexus" width={42} height={42} />
-        <p className="syn-brand-title" style={{ margin: "10px 0 4px", fontSize: "0.95rem" }}>
-          SyNexus
-        </p>
-        <p className="syn-brand-subtitle" style={{ margin: 0 }}>
+        <img className="syn-command-nav__logo" src="/synexus-brand-mark.png" alt="SyNexus" />
+        <p className="syn-brand-subtitle" style={{ margin: "10px 0 0" }}>
           Powered by Titan AI
         </p>
       </div>

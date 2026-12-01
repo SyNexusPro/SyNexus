@@ -136,7 +136,7 @@ export function HomeTape() {
       );
     });
     if (localMatches.length > 1 && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q)) {
-      setLookupError("Several tokens use that name. Paste the mint address.");
+      setLookupError("Several tokens use that name. Enter the mint address.");
       return;
     }
     const local = localMatches[0];
@@ -153,13 +153,13 @@ export function HomeTape() {
       const hits = await withTimeout(searchTradeTokens(q));
       if (gen !== lookupGen.current) return;
       if (hits.length > 1 && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q)) {
-        setLookupError("Several tokens use that name. Paste the mint address.");
+        setLookupError("Several tokens use that name. Enter the mint address.");
         return;
       }
       const token = hits[0];
       const routeId = solanaRouteId(token?.mintAddress);
       if (!token || !routeId) {
-        setLookupError(`No token found for “${q}”. Check the symbol or paste a Solana mint address.`);
+        setLookupError(`No token found for “${q}”. Check the symbol or enter a token or mint address.`);
         return;
       }
       navigate(`/token/${encodeURIComponent(routeId)}`);
@@ -194,7 +194,7 @@ export function HomeTape() {
         <input
           className="home-tape__search"
           value={query}
-          placeholder="Search token, symbol, or mint"
+          placeholder="Enter Token or Mint Address"
           aria-label="Search tokens"
           enterKeyHint="search"
           onKeyDown={(event) => {

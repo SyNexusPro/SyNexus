@@ -6,7 +6,7 @@ import { enableHeraWakeWordFromUi } from "../lib/hera/wakeWord";
  * Flat black + static links — first paint stays responsive in WebView.
  */
 const LINKS: { id: string; title: string; body: string; to?: string; titan?: boolean }[] = [
-  { id: "scan", title: "Scan", body: "Check a token before you buy.", to: "/pulse" },
+  { id: "scan", title: "Scan", body: "Analyze a token before you act.", to: "/pulse" },
   { id: "markets", title: "Markets", body: "Prices and movers.", to: "/markets" },
   { id: "titan", title: "AI Assistant", body: "Say “Hera” to talk to her.", titan: true },
   { id: "security", title: "Cybersecurity", body: "Risk checks and alerts.", to: "/pulse" },
@@ -19,18 +19,17 @@ export function AndroidHomeStatic() {
   return (
     <div className="page page--android-static" aria-label="SyNexus home">
       <header className="android-home__brand" data-tour="welcome-brand">
+        <p className="syn-brand-subtitle">Powered by Titan AI</p>
         <img
           className="android-home__mark"
           src="/synexus-brand-mark.png"
           alt="SyNexus"
-          width={360}
-          height={120}
           decoding="async"
           fetchPriority="high"
           draggable={false}
         />
-        <h1 className="android-home__headline">Check a coin before you buy</h1>
-        <p className="android-home__lede">Paste a coin. Get a clear answer. Talk to Hera anytime.</p>
+        <h1 className="android-home__headline">Intelligence Beyond Limits.</h1>
+        <p className="android-home__lede">Discover opportunities. Decode markets. Navigate with Hera.</p>
       </header>
 
       <nav className="android-home__grid" aria-label="Features">

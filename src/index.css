@@ -1,27 +1,27 @@
 :root {
   color-scheme: dark;
 
-  /* Official Ultraviolet Plasma brand */
-  --syn-plasma: #00f5ff;
-  --syn-neon: #00d9ff;
-  --syn-electric: #008cff;
-  --syn-deep-blue: #0047ff;
-  --syn-ultraviolet: #9333ff;
-  --syn-violet: #c044ff;
-  --syn-void: #020309;
-  --syn-background: #030611;
-  --syn-surface: #060d1c;
-  --syn-elevated: #0a1428;
-  --syn-text: #eaf8ff;
-  --syn-muted: #94a9c4;
-  --syn-border: rgba(0, 217, 255, 0.35);
+  /* Ultraviolet brand */
+  --syn-plasma: #B026FF;
+  --syn-neon: #B026FF;
+  --syn-electric: #8B00FF;
+  --syn-deep-blue: #6E00CC;
+  --syn-ultraviolet: #8B00FF;
+  --syn-violet: #D6A4FF;
+  --syn-void: #000000;
+  --syn-background: #000000;
+  --syn-surface: #0c0614;
+  --syn-elevated: #12081c;
+  --syn-text: #FFFFFF;
+  --syn-muted: #C4C4CE;
+  --syn-border: rgba(176, 38, 255, 0.35);
   --syn-purple-border: rgba(192, 68, 255, 0.45);
-  --syn-energy-gradient: linear-gradient(115deg, #00f5ff 0%, #008cff 48%, #9333ff 85%, #c044ff 100%);
-  --syn-panel-gradient: linear-gradient(145deg, rgba(8, 24, 46, 0.96), rgba(2, 5, 14, 0.98));
+  --syn-energy-gradient: linear-gradient(115deg, #D6A4FF 0%, #B026FF 42%, #8B00FF 100%);
+  --syn-panel-gradient: linear-gradient(145deg, rgba(16, 4, 28, 0.96), rgba(0, 0, 0, 0.98));
   --syn-blue-glow:
-    0 0 4px rgba(0, 245, 255, 0.85),
-    0 0 12px rgba(0, 217, 255, 0.45),
-    0 0 28px rgba(0, 140, 255, 0.25);
+    0 0 4px rgba(176, 38, 255, 0.85),
+    0 0 12px rgba(176, 38, 255, 0.45),
+    0 0 28px rgba(139, 0, 255, 0.25);
   --syn-purple-glow:
     0 0 5px rgba(192, 68, 255, 0.8),
     0 0 18px rgba(147, 51, 255, 0.4),
@@ -34,14 +34,14 @@
   /* Legacy aliases → plasma (decorative green retired) */
   --bg-deep: var(--syn-void);
   --bg: var(--syn-background);
-  --bg-elevated: rgba(10, 20, 40, 0.92);
-  --bg-card: rgba(6, 13, 28, 0.94);
+  --bg-elevated: rgba(18, 6, 32, 0.92);
+  --bg-card: rgba(12, 4, 22, 0.94);
   --border: var(--syn-border);
-  --border-strong: rgba(0, 245, 255, 0.55);
+  --border-strong: rgba(176, 38, 255, 0.55);
   --text: var(--syn-text);
   --text-muted: var(--syn-muted);
   --accent: var(--syn-plasma);
-  --accent-soft: rgba(0, 217, 255, 0.22);
+  --accent-soft: rgba(176, 38, 255, 0.22);
   --accent-cyan: var(--syn-neon);
   --risk-safe: var(--syn-success);
   --risk-warning: var(--syn-warning);
@@ -53,8 +53,8 @@
   --radius-lg: 20px;
   --radius-md: 16px;
   --radius-sm: 10px;
-  --max-width: 460px;
-  --nav-height: 72px;
+  --max-width: 1120px;
+  --nav-height: 68px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
@@ -141,7 +141,7 @@ html.hera-mode #root {
 
 .app-footer__sep {
   font-size: 0.65rem;
-  color: rgba(148, 169, 196, 0.45);
+  color: rgba(196, 196, 206, 0.45);
 }
 
 .app-footer__link {
@@ -149,7 +149,7 @@ html.hera-mode #root {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(148, 169, 196, 0.72);
+  color: rgba(196, 196, 206, 0.72);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -208,7 +208,7 @@ html.hera-mode #root {
 .legal-page__note {
   margin: 12px 0 0;
   font-size: 0.74rem;
-  color: rgba(148, 169, 196, 0.65);
+  color: rgba(196, 196, 206, 0.65);
   line-height: 1.48;
 }
 
@@ -252,7 +252,7 @@ html.hera-mode #root {
   gap: 8px;
   padding: 10px 12px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   background: rgba(4, 20, 5, 0.72);
   position: sticky;
   top: 0;
@@ -267,19 +267,19 @@ html.hera-mode #root {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: rgba(220, 255, 206, 0.88);
-  border: 1px solid rgba(0, 245, 255, 0.3);
+  border: 1px solid rgba(176, 38, 255, 0.3);
 }
 
 .ecosystem-hub__subnav a:hover {
-  border-color: rgba(0, 245, 255, 0.55);
-  background: rgba(0, 245, 255, 0.1);
+  border-color: rgba(176, 38, 255, 0.55);
+  background: rgba(176, 38, 255, 0.1);
 }
 
 .ecosystem-hub__context {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(94, 231, 255, 0.35);
+  border: 1px solid rgba(214, 164, 255, 0.35);
   background: rgba(4, 18, 30, 0.88);
   font-size: 0.82rem;
   color: rgba(207, 244, 255, 0.92);
@@ -330,7 +330,7 @@ html.hera-mode #root {
 .ecosystem-hub__tier-card {
   border-radius: var(--radius-md);
   padding: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.2);
+  border: 1px solid rgba(176, 38, 255, 0.2);
   background: rgba(4, 20, 5, 0.55);
 }
 
@@ -348,7 +348,7 @@ html.hera-mode #root {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: rgba(148, 169, 196, 0.55);
+  color: rgba(196, 196, 206, 0.55);
 }
 
 .ecosystem-hub__tier-value,
@@ -371,7 +371,7 @@ html.hera-mode #root {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: rgba(148, 169, 196, 0.78);
+  color: rgba(196, 196, 206, 0.78);
 }
 
 .ecosystem-hub__input {
@@ -379,7 +379,7 @@ html.hera-mode #root {
   margin-top: 6px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.3);
+  border: 1px solid rgba(176, 38, 255, 0.3);
   background: rgba(0, 8, 2, 0.65);
   color: var(--text);
   font: inherit;
@@ -398,7 +398,7 @@ html.hera-mode #root {
   padding: 10px;
   word-break: break-all;
   border-radius: 10px;
-  border: 1px solid rgba(0, 245, 255, 0.2);
+  border: 1px solid rgba(176, 38, 255, 0.2);
   background: rgba(0, 0, 0, 0.4);
   color: rgba(220, 255, 206, 0.95);
 }
@@ -420,9 +420,9 @@ html.hera-mode #root {
   min-height: 48px;
   padding: 12px 20px;
   border-radius: 10px;
-  border: 1px solid rgba(0, 245, 255, 0.5);
+  border: 1px solid rgba(176, 38, 255, 0.5);
   background: linear-gradient(165deg, rgba(18, 40, 22, 0.95) 0%, rgba(6, 14, 8, 0.98) 100%);
-  color: #ecffd2;
+  color: #FFFFFF;
   font-family: inherit;
   font-size: 0.76rem;
   font-weight: 800;
@@ -459,7 +459,7 @@ html.hera-mode #root {
   font-size: 0.78rem;
   line-height: 1.45;
   color: var(--text-muted);
-  border: 1px solid rgba(0, 245, 255, 0.2);
+  border: 1px solid rgba(176, 38, 255, 0.2);
   background: rgba(0, 12, 4, 0.55);
 }
 
@@ -467,7 +467,7 @@ html.hera-mode #root {
   margin: 12px 0 0;
   font-size: 0.71rem;
   line-height: 1.48;
-  color: rgba(148, 169, 196, 0.6);
+  color: rgba(196, 196, 206, 0.6);
 }
 
 .ecosystem-hub__section--stakes .ecosystem-hub__fineprint:last-of-type {
@@ -561,7 +561,7 @@ html.hera-mode #root {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(0, 245, 255, 0.55), rgba(94, 231, 255, 0.65));
+  background: linear-gradient(90deg, rgba(176, 38, 255, 0.55), rgba(214, 164, 255, 0.65));
 }
 
 .trading-fee-disclosure {
@@ -678,7 +678,7 @@ html.hera-mode #root {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(0, 245, 255, 0.5), rgba(94, 231, 255, 0.55));
+  background: linear-gradient(90deg, rgba(176, 38, 255, 0.5), rgba(214, 164, 255, 0.55));
 }
 
 .trading-fee-disclosure__fineprint {
@@ -774,7 +774,7 @@ html.hera-mode #root {
   border: 1px solid var(--border-strong);
   background:
     radial-gradient(circle at 0% 0%, rgba(255, 195, 77, 0.26), transparent 54%),
-    radial-gradient(circle at 95% 20%, rgba(94, 231, 255, 0.2), transparent 50%),
+    radial-gradient(circle at 95% 20%, rgba(214, 164, 255, 0.2), transparent 50%),
     linear-gradient(150deg, rgba(14, 31, 52, 0.96), rgba(3, 6, 15, 0.92));
   box-shadow: var(--shadow), var(--glow);
 }
@@ -812,13 +812,13 @@ html.hera-mode #root {
 
 .landing-hero__tagline-accent {
   color: var(--accent);
-  text-shadow: 0 0 14px rgba(0, 217, 255, 0.7);
+  text-shadow: 0 0 14px rgba(176, 38, 255, 0.7);
 }
 
 .landing-hero__subtext {
   margin: 10px auto 0;
   font-size: 0.88rem;
-  color: #d0eccd;
+  color: #C4C4CE;
   max-width: 42ch;
 }
 
@@ -844,7 +844,7 @@ html.hera-mode #root {
   margin: 20px auto 0;
   padding: 14px 16px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   background: rgba(0, 0, 0, 0.42);
   scroll-margin-top: 12px;
 }
@@ -875,7 +875,7 @@ html:has(.app-shell--home) #root {
 }
 
 .app-shell--home .bottom-nav {
-  background: rgba(2, 5, 14, 0.97);
+  background: rgba(0, 0, 0, 0.97);
   border-top-color: var(--syn-border);
 }
 
@@ -926,27 +926,27 @@ html:has(.app-shell--home) #root {
       90deg,
       transparent 0,
       transparent 14px,
-      rgba(90, 230, 255, 0.05) 14px,
-      rgba(90, 230, 255, 0.05) 15px
+      rgba(176, 38, 255, 0.05) 14px,
+      rgba(176, 38, 255, 0.05) 15px
     ),
     repeating-linear-gradient(
       0deg,
       transparent 0,
       transparent 17px,
-      rgba(90, 230, 255, 0.04) 17px,
-      rgba(90, 230, 255, 0.04) 18px
+      rgba(176, 38, 255, 0.04) 17px,
+      rgba(176, 38, 255, 0.04) 18px
     ),
-    radial-gradient(circle at 18% 22%, rgba(90, 230, 255, 0.12), transparent 10%),
-    radial-gradient(circle at 72% 38%, rgba(0, 245, 255, 0.1), transparent 12%),
-    radial-gradient(circle at 40% 68%, rgba(90, 230, 255, 0.08), transparent 11%),
-    radial-gradient(circle at 84% 78%, rgba(90, 230, 255, 0.1), transparent 9%);
+    radial-gradient(circle at 18% 22%, rgba(176, 38, 255, 0.12), transparent 10%),
+    radial-gradient(circle at 72% 38%, rgba(176, 38, 255, 0.1), transparent 12%),
+    radial-gradient(circle at 40% 68%, rgba(176, 38, 255, 0.08), transparent 11%),
+    radial-gradient(circle at 84% 78%, rgba(176, 38, 255, 0.1), transparent 9%);
 }
 
 .home-command-tools__loading {
   margin: 18px 0 0;
   text-align: center;
   font-size: 0.82rem;
-  color: rgba(180, 210, 170, 0.75);
+  color: rgba(196, 196, 206, 0.75);
 }
 
 .home-command {
@@ -994,7 +994,7 @@ html:has(.app-shell--home) #root {
   letter-spacing: 0.06em;
   line-height: 1.2;
   text-transform: uppercase;
-  color: #f2ffe0;
+  color: #FFFFFF;
   text-shadow: none;
 }
 
@@ -1005,7 +1005,7 @@ html:has(.app-shell--home) #root {
   font-weight: 450;
   line-height: 1.45;
   letter-spacing: 0.01em;
-  color: rgba(235, 255, 230, 0.88);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .home-feature-grid {
@@ -1035,11 +1035,11 @@ html:has(.app-shell--home) #root {
   min-height: 118px;
   padding: 14px 14px 16px;
   border-radius: 18px;
-  border: 1px solid rgba(0, 255, 70, 0.45);
+  border: 1px solid rgba(139, 0, 255, 0.45);
   background: rgba(0, 0, 0, 0.72);
   box-shadow:
-    0 0 0 1px rgba(0, 255, 70, 0.08),
-    0 0 22px rgba(0, 255, 70, 0.18),
+    0 0 0 1px rgba(139, 0, 255, 0.08),
+    0 0 22px rgba(139, 0, 255, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
   color: inherit;
   text-align: left;
@@ -1051,10 +1051,10 @@ html:has(.app-shell--home) #root {
 
 .home-feature-card:hover,
 .home-feature-card:focus-visible {
-  border-color: rgba(0, 217, 255, 0.85);
+  border-color: rgba(176, 38, 255, 0.85);
   box-shadow:
-    0 0 0 1px rgba(0, 217, 255, 0.18),
-    0 0 28px rgba(0, 245, 255, 0.38),
+    0 0 0 1px rgba(176, 38, 255, 0.18),
+    0 0 28px rgba(176, 38, 255, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
   outline: none;
 }
@@ -1068,7 +1068,7 @@ html:has(.app-shell--home) #root {
   width: 28px;
   height: 28px;
   color: #baff2f;
-  filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.65));
+  filter: drop-shadow(0 0 8px rgba(176, 38, 255, 0.65));
 }
 
 .home-feature-card__icon svg {
@@ -1080,13 +1080,13 @@ html:has(.app-shell--home) #root {
   font-size: 0.95rem;
   font-weight: 750;
   letter-spacing: 0.01em;
-  color: #f5ffe9;
+  color: #FFFFFF;
 }
 
 .home-feature-card__body {
   font-size: 0.72rem;
   line-height: 1.4;
-  color: rgba(180, 210, 170, 0.88);
+  color: rgba(196, 196, 206, 0.88);
 }
 
 .home-command-tools__scan {
@@ -1140,7 +1140,7 @@ html:has(.app-shell--home) #root {
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 0 0 1px rgba(0, 0, 0, 0.5),
     0 6px 24px rgba(0, 0, 0, 0.42),
-    0 0 36px rgba(0, 245, 255, 0.1);
+    0 0 36px rgba(176, 38, 255, 0.1);
   transition: border-color 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
 }
 
@@ -1166,7 +1166,7 @@ html:has(.app-shell--home) #root {
 }
 
 .landing-hero__actions--demo {
-  border: 1px solid rgba(94, 231, 255, 0.45) !important;
+  border: 1px solid rgba(214, 164, 255, 0.45) !important;
   border-radius: var(--radius-md);
   padding: 12px 18px;
   font-weight: 700;
@@ -1174,7 +1174,7 @@ html:has(.app-shell--home) #root {
   color: #dcffbe;
   cursor: pointer;
   background: linear-gradient(165deg, rgba(12, 32, 28, 0.96), rgba(4, 12, 10, 0.98)) !important;
-  box-shadow: 0 0 32px rgba(94, 231, 255, 0.12);
+  box-shadow: 0 0 32px rgba(214, 164, 255, 0.12);
 }
 
 .landing-hero__actions--demo:disabled {
@@ -1183,7 +1183,7 @@ html:has(.app-shell--home) #root {
 }
 
 .landing-hero__actions--secondary {
-  border-color: rgba(0, 245, 255, 0.38) !important;
+  border-color: rgba(176, 38, 255, 0.38) !important;
 }
 
 .landing-hero__auth-panel {
@@ -1233,9 +1233,9 @@ html:has(.app-shell--home) #root {
   justify-content: space-between;
   gap: 10px 16px;
   padding: 10px 16px;
-  border-bottom: 1px solid rgba(0, 245, 255, 0.35);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.35);
   background: linear-gradient(90deg, rgba(8, 24, 12, 0.98), rgba(4, 16, 20, 0.98));
-  box-shadow: 0 4px 24px rgba(0, 245, 255, 0.1);
+  box-shadow: 0 4px 24px rgba(176, 38, 255, 0.1);
 }
 
 .pro-demo-banner__text {
@@ -1282,9 +1282,9 @@ html:has(.app-shell--home) #root {
   justify-content: space-between;
   gap: 12px 18px;
   padding: 14px 18px;
-  border-bottom: 1px solid rgba(0, 245, 255, 0.45);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.45);
   background: linear-gradient(95deg, rgba(6, 22, 10, 0.98), rgba(4, 18, 24, 0.98));
-  box-shadow: 0 6px 28px rgba(0, 245, 255, 0.14);
+  box-shadow: 0 6px 28px rgba(176, 38, 255, 0.14);
   overflow: hidden;
 }
 
@@ -1294,7 +1294,7 @@ html:has(.app-shell--home) #root {
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 245, 255, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(176, 38, 255, 0.22), transparent 70%);
   pointer-events: none;
 }
 
@@ -1319,7 +1319,7 @@ html:has(.app-shell--home) #root {
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
-  color: #e8ffe0;
+  color: #FFFFFF;
 }
 
 .syn-launch-banner__headline strong {
@@ -1350,7 +1350,7 @@ html:has(.app-shell--home) #root {
   color: #0a1208;
   text-decoration: none;
   background: linear-gradient(165deg, var(--syn-plasma), var(--syn-neon));
-  box-shadow: 0 0 18px rgba(0, 245, 255, 0.25);
+  box-shadow: 0 0 18px rgba(176, 38, 255, 0.25);
 }
 
 .syn-launch-banner__secondary {
@@ -1373,8 +1373,8 @@ html:has(.app-shell--home) #root {
 }
 
 .about-page__section--syn-live {
-  border-color: rgba(0, 245, 255, 0.35);
-  box-shadow: 0 0 24px rgba(0, 245, 255, 0.08);
+  border-color: rgba(176, 38, 255, 0.35);
+  box-shadow: 0 0 24px rgba(176, 38, 255, 0.08);
 }
 
 .about-page__mint {
@@ -1419,7 +1419,7 @@ html:has(.app-shell--home) #root {
   margin-bottom: 10px;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(0, 245, 255, 0.3);
+  border: 1px solid rgba(176, 38, 255, 0.3);
   background: rgba(8, 22, 12, 0.55);
   font-size: 0.88rem;
 }
@@ -1475,7 +1475,7 @@ html:has(.app-shell--home) #root {
 
 .pro-trial-banner__demo {
   flex: 0 0 auto;
-  border: 1px solid rgba(94, 231, 255, 0.4);
+  border: 1px solid rgba(214, 164, 255, 0.4);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
   font-size: 0.78rem;
@@ -1544,7 +1544,7 @@ html:has(.app-shell--home) #root {
   border-radius: var(--radius-lg);
   padding: 16px;
   background:
-    radial-gradient(circle at 0% 0%, rgba(0, 245, 255, 0.13), transparent 46%),
+    radial-gradient(circle at 0% 0%, rgba(176, 38, 255, 0.13), transparent 46%),
     rgba(4, 10, 22, 0.84);
   box-shadow: var(--shadow-soft);
 }
@@ -1557,12 +1557,12 @@ html:has(.app-shell--home) #root {
 }
 
 .landing-info-card--spotlight {
-  border-color: rgba(0, 245, 255, 0.52);
+  border-color: rgba(176, 38, 255, 0.52);
   box-shadow:
-    0 0 32px rgba(0, 245, 255, 0.18),
+    0 0 32px rgba(176, 38, 255, 0.18),
     var(--shadow-soft);
   background:
-    radial-gradient(circle at 0% 0%, rgba(0, 245, 255, 0.2), transparent 48%),
+    radial-gradient(circle at 0% 0%, rgba(176, 38, 255, 0.2), transparent 48%),
     rgba(4, 14, 5, 0.88);
 }
 
@@ -1599,7 +1599,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   background:
-    linear-gradient(160deg, rgba(94, 231, 255, 0.2), rgba(255, 195, 77, 0.1) 45%, transparent),
+    linear-gradient(160deg, rgba(214, 164, 255, 0.2), rgba(255, 195, 77, 0.1) 45%, transparent),
     rgba(7, 16, 29, 0.92);
   box-shadow: var(--glow);
 }
@@ -1625,7 +1625,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   background:
-    linear-gradient(180deg, rgba(0, 245, 255, 0.06), transparent 42%),
+    linear-gradient(180deg, rgba(176, 38, 255, 0.06), transparent 42%),
     linear-gradient(160deg, rgba(6, 18, 8, 0.98), rgba(2, 5, 2, 0.96));
   box-shadow: var(--glow);
 }
@@ -1658,7 +1658,7 @@ html:has(.app-shell--home) #root {
   height: 7px;
   border-radius: 50%;
   background: var(--syn-plasma);
-  box-shadow: 0 0 10px rgba(0, 245, 255, 0.85);
+  box-shadow: 0 0 10px rgba(176, 38, 255, 0.85);
   animation: synexus-scanner-pulse 1.4s ease-in-out infinite;
 }
 
@@ -1670,7 +1670,7 @@ html:has(.app-shell--home) #root {
   color: rgba(160, 210, 255, 0.72);
   padding: 4px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   background: rgba(0, 0, 0, 0.35);
 }
 
@@ -1685,7 +1685,7 @@ html:has(.app-shell--home) #root {
   gap: 8px;
   margin-bottom: 10px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(0, 245, 255, 0.14);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.14);
 }
 
 .synexus-scanner__symbol {
@@ -1713,8 +1713,8 @@ html:has(.app-shell--home) #root {
 
 .synexus-scanner__risk--safe {
   color: var(--syn-plasma);
-  border-color: rgba(0, 245, 255, 0.35);
-  background: rgba(0, 245, 255, 0.1);
+  border-color: rgba(176, 38, 255, 0.35);
+  background: rgba(176, 38, 255, 0.1);
 }
 
 .synexus-scanner__risk--warning {
@@ -1746,7 +1746,7 @@ html:has(.app-shell--home) #root {
   padding: 6px 8px;
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(0, 245, 255, 0.1);
+  border: 1px solid rgba(176, 38, 255, 0.1);
   animation: synexus-scanner-lane-in 0.5s ease both;
 }
 
@@ -1768,7 +1768,7 @@ html:has(.app-shell--home) #root {
   grid-column: 2;
   height: 3px;
   border-radius: 999px;
-  background: rgba(0, 245, 255, 0.12);
+  background: rgba(176, 38, 255, 0.12);
   overflow: hidden;
 }
 
@@ -1777,8 +1777,8 @@ html:has(.app-shell--home) #root {
   height: 100%;
   width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(0, 245, 255, 0.5), rgba(0, 245, 255, 0.95));
-  box-shadow: 0 0 8px rgba(0, 245, 255, 0.5);
+  background: linear-gradient(90deg, rgba(176, 38, 255, 0.5), rgba(176, 38, 255, 0.95));
+  box-shadow: 0 0 8px rgba(176, 38, 255, 0.5);
   animation: synexus-scanner-bar 2.4s ease-in-out infinite;
 }
 
@@ -1812,7 +1812,7 @@ html:has(.app-shell--home) #root {
   color: rgba(180, 255, 120, 0.55);
   padding: 2px 6px;
   border-radius: 4px;
-  border: 1px solid rgba(0, 245, 255, 0.25);
+  border: 1px solid rgba(176, 38, 255, 0.25);
 }
 
 .synexus-scanner__empty {
@@ -1824,7 +1824,7 @@ html:has(.app-shell--home) #root {
 .synexus-scanner__foot {
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid rgba(0, 245, 255, 0.12);
+  border-top: 1px solid rgba(176, 38, 255, 0.12);
 }
 
 .synexus-scanner__meta {
@@ -1844,7 +1844,7 @@ html:has(.app-shell--home) #root {
 }
 
 .synexus-scanner__pro-cta:hover {
-  text-shadow: 0 0 12px rgba(0, 245, 255, 0.45);
+  text-shadow: 0 0 12px rgba(176, 38, 255, 0.45);
 }
 
 .synexus-scanner__error {
@@ -1915,11 +1915,11 @@ html:has(.app-shell--home) #root {
 }
 
 .hive-vision {
-  border: 1px solid rgba(94, 231, 255, 0.35);
+  border: 1px solid rgba(214, 164, 255, 0.35);
   border-radius: var(--radius-lg);
   padding: 16px;
   background:
-    radial-gradient(circle at 50% -20%, rgba(94, 231, 255, 0.24), transparent 58%),
+    radial-gradient(circle at 50% -20%, rgba(214, 164, 255, 0.24), transparent 58%),
     repeating-linear-gradient(60deg, rgba(255, 195, 77, 0.08) 0 1px, transparent 1px 22px),
     linear-gradient(160deg, rgba(9, 24, 42, 0.96), rgba(3, 7, 17, 0.86));
   box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45), var(--glow);
@@ -1958,10 +1958,10 @@ html:has(.app-shell--home) #root {
 
 .hive-vision-card {
   border-radius: 12px;
-  border: 1px solid rgba(0, 217, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   padding: 10px;
   background:
-    linear-gradient(160deg, rgba(0, 217, 255, 0.14), rgba(3, 10, 4, 0.85)),
+    linear-gradient(160deg, rgba(176, 38, 255, 0.14), rgba(3, 10, 4, 0.85)),
     rgba(6, 18, 7, 0.9);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
@@ -2043,8 +2043,8 @@ html:has(.app-shell--home) #root {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-strong);
   background:
-    radial-gradient(circle at 10% 0%, rgba(0, 217, 255, 0.2), transparent 52%),
-    linear-gradient(170deg, rgba(0, 217, 255, 0.06), rgba(3, 10, 3, 0.9));
+    radial-gradient(circle at 10% 0%, rgba(176, 38, 255, 0.2), transparent 52%),
+    linear-gradient(170deg, rgba(176, 38, 255, 0.06), rgba(3, 10, 3, 0.9));
   box-shadow: var(--shadow);
   display: grid;
   gap: 12px;
@@ -2142,7 +2142,7 @@ html:has(.app-shell--home) #root {
   overflow: hidden;
   background:
     linear-gradient(165deg, rgba(255, 255, 255, 0.06), transparent 44%),
-    linear-gradient(35deg, rgba(0, 217, 255, 0.1), transparent 60%),
+    linear-gradient(35deg, rgba(176, 38, 255, 0.1), transparent 60%),
     var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -2171,8 +2171,8 @@ html:has(.app-shell--home) #root {
   border-radius: 12px;
   object-fit: cover;
   background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(0, 245, 255, 0.35);
-  box-shadow: 0 0 16px rgba(0, 245, 255, 0.12);
+  border: 1px solid rgba(176, 38, 255, 0.35);
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.12);
 }
 
 .token-logo--sm {
@@ -2340,7 +2340,7 @@ html:has(.app-shell--home) #root {
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 0 0 1px rgba(0, 0, 0, 0.45),
     0 4px 18px rgba(0, 0, 0, 0.38),
-    0 0 24px rgba(0, 245, 255, 0.08);
+    0 0 24px rgba(176, 38, 255, 0.08);
 }
 
 .token-card__trade {
@@ -2400,7 +2400,7 @@ html:has(.app-shell--home) #root {
   padding: 16px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(170deg, rgba(0, 217, 255, 0.08), rgba(0, 0, 0, 0.45));
+  background: linear-gradient(170deg, rgba(176, 38, 255, 0.08), rgba(0, 0, 0, 0.45));
   box-shadow: var(--shadow);
 }
 
@@ -2488,7 +2488,7 @@ html:has(.app-shell--home) #root {
 }
 
 .detail-chart__toolbar button {
-  border: 1px solid rgba(0, 245, 255, 0.4);
+  border: 1px solid rgba(176, 38, 255, 0.4);
   border-radius: 999px;
   padding: 7px 12px;
   background: rgba(4, 20, 5, 0.72);
@@ -2501,9 +2501,9 @@ html:has(.app-shell--home) #root {
 }
 
 .detail-chart__toolbar button.is-active {
-  border-color: rgba(0, 245, 255, 0.9);
+  border-color: rgba(176, 38, 255, 0.9);
   color: #dcffbe;
-  box-shadow: 0 0 18px rgba(0, 245, 255, 0.24);
+  box-shadow: 0 0 18px rgba(176, 38, 255, 0.24);
 }
 
 .detail-chart__line-wrap {
@@ -2512,9 +2512,9 @@ html:has(.app-shell--home) #root {
   border-radius: 14px;
   border: 1px solid var(--border-strong);
   background:
-    linear-gradient(rgba(0, 245, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 245, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(0, 217, 255, 0.15), rgba(2, 5, 2, 0.9));
+    linear-gradient(rgba(176, 38, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 38, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(176, 38, 255, 0.15), rgba(2, 5, 2, 0.9));
   background-size: 80px 46px, 80px 46px, auto;
   overflow: hidden;
 }
@@ -2531,7 +2531,7 @@ html:has(.app-shell--home) #root {
   inset: 18px;
   width: calc(100% - 36px);
   height: calc(100% - 36px);
-  filter: drop-shadow(0 0 11px rgba(0, 245, 255, 0.52));
+  filter: drop-shadow(0 0 11px rgba(176, 38, 255, 0.52));
 }
 
 .detail-chart__area {
@@ -2551,7 +2551,7 @@ html:has(.app-shell--home) #root {
   fill: #dcffbe;
   stroke: rgba(2, 10, 3, 0.92);
   stroke-width: 5;
-  filter: drop-shadow(0 0 12px rgba(0, 245, 255, 0.9));
+  filter: drop-shadow(0 0 12px rgba(176, 38, 255, 0.9));
 }
 
 .detail-chart__value {
@@ -2559,7 +2559,7 @@ html:has(.app-shell--home) #root {
   right: 18px;
   top: 18px;
   z-index: 1;
-  border: 1px solid rgba(0, 245, 255, 0.34);
+  border: 1px solid rgba(176, 38, 255, 0.34);
   border-radius: 12px;
   padding: 10px 12px;
   background: rgba(1, 9, 2, 0.78);
@@ -2671,7 +2671,7 @@ html:has(.app-shell--home) #root {
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 0 0 1px rgba(0, 0, 0, 0.45),
     0 4px 18px rgba(0, 0, 0, 0.36),
-    0 0 26px rgba(0, 245, 255, 0.08);
+    0 0 26px rgba(176, 38, 255, 0.08);
   transition: border-color 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
 }
 
@@ -2741,7 +2741,7 @@ html:has(.app-shell--home) #root {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 4px 16px rgba(0, 0, 0, 0.32),
-    0 0 24px rgba(0, 245, 255, 0.06);
+    0 0 24px rgba(176, 38, 255, 0.06);
   transition: border-color 0.14s ease, filter 0.14s ease;
 }
 
@@ -2912,7 +2912,7 @@ html:has(.app-shell--home) #root {
   flex-shrink: 0;
   padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -2932,7 +2932,7 @@ html:has(.app-shell--home) #root {
   margin-bottom: 8px;
   padding: 3px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 255, 0.18);
+  border: 1px solid rgba(176, 38, 255, 0.18);
   background: rgba(2, 10, 3, 0.55);
 }
 
@@ -2950,9 +2950,9 @@ html:has(.app-shell--home) #root {
 }
 
 .top-movers__tab--active {
-  background: rgba(0, 245, 255, 0.16);
+  background: rgba(176, 38, 255, 0.16);
   color: #eaffdc;
-  box-shadow: inset 0 0 0 1px rgba(0, 245, 255, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(176, 38, 255, 0.28);
 }
 
 .top-movers__list {
@@ -2967,7 +2967,7 @@ html:has(.app-shell--home) #root {
   align-items: center;
   gap: 10px;
   padding: 7px 4px;
-  border-top: 1px solid rgba(0, 245, 255, 0.08);
+  border-top: 1px solid rgba(176, 38, 255, 0.08);
   color: inherit;
   text-decoration: none;
 }
@@ -2985,7 +2985,7 @@ html:has(.app-shell--home) #root {
   height: 28px;
   border-radius: 50%;
   object-fit: cover;
-  background: rgba(0, 245, 255, 0.08);
+  background: rgba(176, 38, 255, 0.08);
 }
 
 .top-movers__logo--fallback {
@@ -3065,7 +3065,7 @@ html:has(.app-shell--home) #root {
   border-radius: var(--radius-lg);
   padding: 18px;
   background:
-    radial-gradient(circle at 0% 0%, rgba(0, 245, 255, 0.12), transparent 42%),
+    radial-gradient(circle at 0% 0%, rgba(176, 38, 255, 0.12), transparent 42%),
     rgba(4, 14, 5, 0.82);
   box-shadow: var(--shadow-soft);
 }
@@ -3077,13 +3077,13 @@ html:has(.app-shell--home) #root {
 
 .coin-search-panel__input {
   width: 100%;
-  border: 1px solid rgba(0, 245, 255, 0.46);
+  border: 1px solid rgba(176, 38, 255, 0.46);
   border-radius: 12px;
   padding: 12px 14px;
   background: rgba(2, 10, 3, 0.88);
   color: var(--text);
   font: inherit;
-  box-shadow: inset 0 0 18px rgba(0, 245, 255, 0.08);
+  box-shadow: inset 0 0 18px rgba(176, 38, 255, 0.08);
 }
 
 .coin-search-panel__results {
@@ -3099,7 +3099,7 @@ html:has(.app-shell--home) #root {
 .synexus-trade-panel {
   margin-bottom: 16px;
   padding: 14px 14px 12px;
-  border: 1px solid rgba(0, 245, 255, 0.32);
+  border: 1px solid rgba(176, 38, 255, 0.32);
   border-radius: var(--radius-md);
   background:
     linear-gradient(160deg, rgba(8, 18, 10, 0.96), rgba(3, 6, 4, 0.94));
@@ -3136,7 +3136,7 @@ html:has(.app-shell--home) #root {
   gap: 8px;
   margin: 10px 0 0;
   padding-top: 10px;
-  border-top: 1px solid rgba(0, 245, 255, 0.1);
+  border-top: 1px solid rgba(176, 38, 255, 0.1);
   font-size: 0.62rem;
   line-height: 1.4;
   color: rgba(160, 180, 165, 0.72);
@@ -3161,11 +3161,11 @@ html:has(.app-shell--home) #root {
 
 /* Shared elevated card shell (Hub, Terms legal blocks) */
 .marketing-panel {
-  border: 1px solid rgba(0, 245, 255, 0.42);
+  border: 1px solid rgba(176, 38, 255, 0.42);
   border-radius: var(--radius-lg);
   padding: 16px;
   background:
-    radial-gradient(circle at 0% 0%, rgba(0, 245, 255, 0.14), transparent 45%),
+    radial-gradient(circle at 0% 0%, rgba(176, 38, 255, 0.14), transparent 45%),
     linear-gradient(160deg, rgba(5, 21, 6, 0.94), rgba(1, 5, 1, 0.92));
   box-shadow: var(--shadow-soft), var(--glow);
 }
@@ -3194,7 +3194,7 @@ html:has(.app-shell--home) #root {
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 0 0 1px rgba(0, 0, 0, 0.45),
     0 6px 22px rgba(0, 0, 0, 0.38),
-    0 0 30px rgba(0, 245, 255, 0.1);
+    0 0 30px rgba(176, 38, 255, 0.1);
 }
 
 .detail-report:disabled {
@@ -3211,7 +3211,7 @@ html:has(.app-shell--home) #root {
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 0 0 1px rgba(0, 0, 0, 0.45),
     0 6px 22px rgba(0, 0, 0, 0.36),
-    0 0 28px rgba(0, 245, 255, 0.08);
+    0 0 28px rgba(176, 38, 255, 0.08);
 }
 
 .bottom-nav {
@@ -3225,7 +3225,7 @@ html:has(.app-shell--home) #root {
   isolation: isolate;
   display: flex;
   gap: 6px;
-  background: linear-gradient(180deg, #0a1428 0%, #020309 100%);
+  background: linear-gradient(180deg, #12081c 0%, #000000 100%);
   border-top: 1px solid var(--syn-border);
   box-shadow:
     0 -1px 0 rgba(0, 0, 0, 0.9),
@@ -3245,8 +3245,8 @@ html:has(.app-shell--home) #root {
   transform: translateX(-50%);
   width: 64%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.85), transparent);
-  box-shadow: 0 0 16px rgba(0, 217, 255, 0.5);
+  background: linear-gradient(90deg, transparent, rgba(176, 38, 255, 0.85), transparent);
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.5);
   pointer-events: none;
 }
 
@@ -3272,17 +3272,17 @@ html:has(.app-shell--home) #root {
 
 .bottom-nav__link.is-active {
   color: var(--syn-plasma);
-  background: rgba(0, 140, 255, 0.16);
-  border-color: rgba(0, 245, 255, 0.85);
+  background: rgba(139, 0, 255, 0.16);
+  border-color: rgba(176, 38, 255, 0.85);
   box-shadow:
-    0 0 0 1px rgba(0, 217, 255, 0.28),
-    0 0 22px rgba(0, 245, 255, 0.35),
+    0 0 0 1px rgba(176, 38, 255, 0.28),
+    0 0 22px rgba(176, 38, 255, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .bottom-nav__link.is-active .bottom-nav__icon {
   opacity: 1;
-  text-shadow: 0 0 12px rgba(0, 245, 255, 0.8);
+  text-shadow: 0 0 12px rgba(176, 38, 255, 0.8);
 }
 
 .bottom-nav__icon {
@@ -3298,7 +3298,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid var(--border);
   background:
     linear-gradient(165deg, rgba(255, 255, 255, 0.06), transparent 44%),
-    radial-gradient(circle at 100% 0%, rgba(94, 231, 255, 0.12), transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(214, 164, 255, 0.12), transparent 42%),
     var(--bg-elevated);
   box-shadow: var(--shadow);
   position: relative;
@@ -3320,7 +3320,7 @@ html:has(.app-shell--home) #root {
   padding: 14px 16px;
   background:
     radial-gradient(circle at 0% 0%, rgba(255, 195, 77, 0.2), transparent 58%),
-    linear-gradient(145deg, rgba(12, 27, 46, 0.94), rgba(5, 8, 18, 0.92));
+    linear-gradient(145deg, rgba(18, 6, 32, 0.94), rgba(8, 2, 16, 0.92));
   box-shadow: var(--shadow), var(--glow);
 }
 
@@ -3377,7 +3377,7 @@ html:has(.app-shell--home) #root {
   letter-spacing: 0.06em;
   color: #8fff5c;
   text-shadow:
-    0 0 8px rgba(0, 245, 255, 0.95),
+    0 0 8px rgba(176, 38, 255, 0.95),
     0 0 22px rgba(70, 255, 120, 0.55);
   animation: pulse-synexus-glow 1.4s ease-in-out infinite alternate;
 }
@@ -3406,9 +3406,9 @@ html:has(.app-shell--home) #root {
   position: relative;
   border-radius: 16px;
   padding: 20px 18px 18px;
-  border: 1px solid rgba(0, 245, 255, 0.35);
+  border: 1px solid rgba(176, 38, 255, 0.35);
   background:
-    radial-gradient(ellipse 100% 80% at 50% 0%, rgba(0, 245, 255, 0.12), transparent 55%),
+    radial-gradient(ellipse 100% 80% at 50% 0%, rgba(176, 38, 255, 0.12), transparent 55%),
     linear-gradient(165deg, rgba(8, 22, 10, 0.98), rgba(2, 6, 4, 0.99));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
@@ -3421,8 +3421,8 @@ html:has(.app-shell--home) #root {
   opacity: 0.18;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(0, 245, 255, 0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 245, 255, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(176, 38, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 38, 255, 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: linear-gradient(to bottom, black 0%, transparent 88%);
 }
@@ -3435,7 +3435,7 @@ html:has(.app-shell--home) #root {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #baff2f;
-  text-shadow: 0 0 16px rgba(0, 245, 255, 0.45);
+  text-shadow: 0 0 16px rgba(176, 38, 255, 0.45);
 }
 
 .pulse-synexus-pro-promo__price {
@@ -3443,7 +3443,7 @@ html:has(.app-shell--home) #root {
   margin: 8px 0 0;
   font-size: 1.45rem;
   font-weight: 800;
-  color: #ecffd2;
+  color: #FFFFFF;
   letter-spacing: 0.02em;
 }
 
@@ -3501,7 +3501,7 @@ html:has(.app-shell--home) #root {
   margin: 14px 0 0;
   font-size: 0.68rem;
   line-height: 1.45;
-  color: rgba(180, 210, 190, 0.65);
+  color: rgba(196, 196, 206, 0.65);
   text-align: center;
 }
 
@@ -3531,9 +3531,9 @@ html:has(.app-shell--home) #root {
   margin: 0 0 12px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.32);
+  border: 1px solid rgba(176, 38, 255, 0.32);
   background:
-    radial-gradient(ellipse 95% 80% at 50% 0%, rgba(0, 245, 255, 0.08), transparent 58%),
+    radial-gradient(ellipse 95% 80% at 50% 0%, rgba(176, 38, 255, 0.08), transparent 58%),
     linear-gradient(168deg, #101310 0%, #0a0c0a 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
@@ -3554,7 +3554,7 @@ html:has(.app-shell--home) #root {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #baff2f;
-  text-shadow: 0 0 12px rgba(0, 245, 255, 0.35);
+  text-shadow: 0 0 12px rgba(176, 38, 255, 0.35);
 }
 
 .pro-trial-banner__detail {
@@ -3569,7 +3569,7 @@ html:has(.app-shell--home) #root {
   border-radius: 8px;
   border: 1px solid rgba(170, 255, 130, 0.45);
   background: linear-gradient(165deg, rgba(22, 40, 26, 0.98) 0%, rgba(8, 14, 10, 1) 100%);
-  color: #ecffd2;
+  color: #FFFFFF;
   font-family: inherit;
   font-size: 0.6rem;
   font-weight: 800;
@@ -3592,7 +3592,7 @@ html:has(.app-shell--home) #root {
   flex-shrink: 0;
   width: 28px;
   height: 28px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   border-radius: 8px;
   background: rgba(5, 10, 7, 0.92);
   color: #c8ffc4;
@@ -3614,7 +3614,7 @@ html:has(.app-shell--home) #root {
 }
 
 .pulse-tier-card--solo {
-  border-color: rgba(0, 245, 255, 0.55);
+  border-color: rgba(176, 38, 255, 0.55);
 }
 
 .pulse-demo-button--first {
@@ -3644,15 +3644,15 @@ html:has(.app-shell--home) #root {
   margin-top: 8px;
   padding: 18px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(94, 231, 255, 0.28);
+  border: 1px solid rgba(214, 164, 255, 0.28);
   background:
-    radial-gradient(circle at 0% 0%, rgba(94, 231, 255, 0.14), transparent 52%),
-    radial-gradient(circle at 100% 100%, rgba(0, 245, 255, 0.1), transparent 48%),
-    linear-gradient(165deg, rgba(8, 18, 22, 0.96), rgba(4, 8, 10, 0.98));
+    radial-gradient(circle at 0% 0%, rgba(214, 164, 255, 0.14), transparent 52%),
+    radial-gradient(circle at 100% 100%, rgba(176, 38, 255, 0.1), transparent 48%),
+    linear-gradient(165deg, rgba(8, 18, 22, 0.96), rgba(0, 0, 0, 0.98));
   box-shadow:
     var(--shadow),
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 0 40px rgba(94, 231, 255, 0.08);
+    0 0 40px rgba(214, 164, 255, 0.08);
   overflow: hidden;
 }
 
@@ -3661,11 +3661,11 @@ html:has(.app-shell--home) #root {
 }
 
 .operator-link--active {
-  border-color: rgba(0, 245, 255, 0.38);
+  border-color: rgba(176, 38, 255, 0.38);
   box-shadow:
     var(--shadow),
-    inset 0 0 36px rgba(0, 245, 255, 0.06),
-    0 0 44px rgba(0, 245, 255, 0.1);
+    inset 0 0 36px rgba(176, 38, 255, 0.06),
+    0 0 44px rgba(176, 38, 255, 0.1);
 }
 
 .operator-link--pending {
@@ -3705,7 +3705,7 @@ html:has(.app-shell--home) #root {
 
 .operator-link__eyebrow {
   margin: 0;
-  color: rgba(94, 231, 255, 0.92);
+  color: rgba(214, 164, 255, 0.92);
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -3736,7 +3736,7 @@ html:has(.app-shell--home) #root {
   margin-top: 14px;
   padding: 4px;
   border-radius: 14px;
-  border: 1px solid rgba(94, 231, 255, 0.2);
+  border: 1px solid rgba(214, 164, 255, 0.2);
   background: rgba(0, 0, 0, 0.28);
 }
 
@@ -3759,11 +3759,11 @@ html:has(.app-shell--home) #root {
 }
 
 .operator-link__tab--active {
-  color: #ecffd2;
+  color: #FFFFFF;
   background: linear-gradient(165deg, rgba(20, 40, 24, 0.95), rgba(8, 16, 10, 0.98));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 0 20px rgba(0, 245, 255, 0.12);
+    0 0 20px rgba(176, 38, 255, 0.12);
 }
 
 .operator-link__fields {
@@ -3788,7 +3788,7 @@ html:has(.app-shell--home) #root {
 }
 
 .operator-link__field input {
-  border: 1px solid rgba(94, 231, 255, 0.24);
+  border: 1px solid rgba(214, 164, 255, 0.24);
   border-radius: 12px;
   padding: 12px 14px;
   background: rgba(0, 0, 0, 0.35);
@@ -3800,11 +3800,11 @@ html:has(.app-shell--home) #root {
 
 .operator-link__field input:focus {
   outline: none;
-  border-color: rgba(0, 245, 255, 0.45);
+  border-color: rgba(176, 38, 255, 0.45);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 0 0 1px rgba(0, 245, 255, 0.18),
-    0 0 24px rgba(0, 245, 255, 0.12);
+    0 0 0 1px rgba(176, 38, 255, 0.18),
+    0 0 24px rgba(176, 38, 255, 0.12);
 }
 
 .operator-link__field input::placeholder {
@@ -3816,7 +3816,7 @@ html:has(.app-shell--home) #root {
   z-index: 1;
   width: 100%;
   margin-top: 14px;
-  border: 1px solid rgba(0, 245, 255, 0.42);
+  border: 1px solid rgba(176, 38, 255, 0.42);
   border-radius: 14px;
   padding: 13px 16px;
   background: linear-gradient(165deg, rgba(18, 32, 22, 0.97), rgba(6, 10, 8, 0.98));
@@ -3829,7 +3829,7 @@ html:has(.app-shell--home) #root {
   cursor: pointer;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 0 28px rgba(0, 245, 255, 0.12);
+    0 0 28px rgba(176, 38, 255, 0.12);
 }
 
 .operator-link__submit:hover:not(:disabled) {
@@ -3857,14 +3857,14 @@ html:has(.app-shell--home) #root {
   margin-top: 14px;
   padding: 14px;
   border-radius: 14px;
-  border: 1px solid rgba(94, 231, 255, 0.28);
+  border: 1px solid rgba(214, 164, 255, 0.28);
   background: rgba(0, 0, 0, 0.28);
-  box-shadow: inset 0 0 24px rgba(94, 231, 255, 0.06);
+  box-shadow: inset 0 0 24px rgba(214, 164, 255, 0.06);
 }
 
 .operator-link__biometric--active {
-  border-color: rgba(0, 245, 255, 0.28);
-  box-shadow: inset 0 0 24px rgba(0, 245, 255, 0.06);
+  border-color: rgba(176, 38, 255, 0.28);
+  box-shadow: inset 0 0 24px rgba(176, 38, 255, 0.06);
 }
 
 .operator-link__biometric-signin {
@@ -3873,16 +3873,16 @@ html:has(.app-shell--home) #root {
   justify-content: center;
   gap: 10px;
   width: 100%;
-  border: 1px solid rgba(0, 245, 255, 0.45);
+  border: 1px solid rgba(176, 38, 255, 0.45);
   border-radius: 14px;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.18), rgba(94, 231, 255, 0.12));
-  color: #ecffd2;
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.18), rgba(214, 164, 255, 0.12));
+  color: #FFFFFF;
   font: inherit;
   font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 0 28px rgba(0, 245, 255, 0.14);
+  box-shadow: 0 0 28px rgba(176, 38, 255, 0.14);
 }
 
 .operator-link__biometric-signin:hover:not(:disabled) {
@@ -3907,8 +3907,8 @@ html:has(.app-shell--home) #root {
 }
 
 .operator-link__biometric-enable {
-  border: 1px solid rgba(0, 245, 255, 0.42);
-  background: rgba(0, 245, 255, 0.1);
+  border: 1px solid rgba(176, 38, 255, 0.42);
+  background: rgba(176, 38, 255, 0.1);
   color: var(--syn-plasma);
 }
 
@@ -3924,10 +3924,10 @@ html:has(.app-shell--home) #root {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 245, 255, 0.45);
+  border: 1px solid rgba(176, 38, 255, 0.45);
   color: var(--syn-plasma);
   font-size: 0.72rem;
-  box-shadow: 0 0 12px rgba(0, 245, 255, 0.25);
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.25);
 }
 
 .operator-link__biometric-hint,
@@ -3962,7 +3962,7 @@ html:has(.app-shell--home) #root {
 .operator-link__biometric-divider span {
   display: inline-block;
   padding: 0 10px;
-  background: rgba(4, 8, 10, 0.92);
+  background: rgba(0, 0, 0, 0.92);
 }
 
 .operator-link__method {
@@ -3971,7 +3971,7 @@ html:has(.app-shell--home) #root {
   margin-bottom: 10px;
   padding: 3px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 255, 0.16);
+  border: 1px solid rgba(176, 38, 255, 0.16);
   background: rgba(2, 10, 3, 0.45);
 }
 
@@ -3988,9 +3988,9 @@ html:has(.app-shell--home) #root {
 }
 
 .operator-link__method-btn--active {
-  background: rgba(0, 245, 255, 0.14);
+  background: rgba(176, 38, 255, 0.14);
   color: #eaffdc;
-  box-shadow: inset 0 0 0 1px rgba(0, 245, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(176, 38, 255, 0.24);
 }
 
 .password-reveal,
@@ -4008,7 +4008,7 @@ html:has(.app-shell--home) #root {
 
 .password-reveal__btn {
   align-self: stretch;
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   border-radius: 8px;
   padding: 0 10px;
   background: rgba(2, 10, 3, 0.55);
@@ -4033,7 +4033,7 @@ html:has(.app-shell--home) #root {
 }
 
 .password-reveal__btn:hover:not(:disabled) {
-  border-color: rgba(0, 245, 255, 0.45);
+  border-color: rgba(176, 38, 255, 0.45);
   color: #baff2f;
 }
 
@@ -4068,7 +4068,7 @@ html:has(.app-shell--home) #root {
 }
 
 .auth-google:hover:not(:disabled) {
-  border-color: rgba(0, 245, 255, 0.4);
+  border-color: rgba(176, 38, 255, 0.4);
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -4093,7 +4093,7 @@ html:has(.app-shell--home) #root {
   content: "";
   flex: 1;
   height: 1px;
-  background: rgba(0, 245, 255, 0.16);
+  background: rgba(176, 38, 255, 0.16);
 }
 
 .auth-method-divider span {
@@ -4101,7 +4101,7 @@ html:has(.app-shell--home) #root {
 }
 
 .operator-link__text-action {
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   border-radius: 8px;
   padding: 8px 10px;
   background: rgba(2, 10, 3, 0.55);
@@ -4179,19 +4179,19 @@ html:has(.app-shell--home) #root {
   max-width: min(440px, 94vw);
   padding: 22px 20px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(0, 245, 255, 0.42);
+  border: 1px solid rgba(176, 38, 255, 0.42);
   background:
-    radial-gradient(circle at 50% 0%, rgba(0, 245, 255, 0.16), transparent 55%),
+    radial-gradient(circle at 50% 0%, rgba(176, 38, 255, 0.16), transparent 55%),
     linear-gradient(165deg, rgba(6, 18, 8, 0.98), rgba(2, 6, 2, 0.99));
   box-shadow:
     var(--shadow),
-    0 0 48px rgba(0, 245, 255, 0.12),
+    0 0 48px rgba(176, 38, 255, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .god-mode-login__eyebrow {
   margin: 0;
-  color: rgba(0, 245, 255, 0.88);
+  color: rgba(176, 38, 255, 0.88);
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -4229,13 +4229,13 @@ html:has(.app-shell--home) #root {
 }
 
 .god-mode-login__message--info {
-  background: rgba(94, 231, 255, 0.1);
-  border: 1px solid rgba(94, 231, 255, 0.24);
+  background: rgba(214, 164, 255, 0.1);
+  border: 1px solid rgba(214, 164, 255, 0.24);
 }
 
 .god-mode-login__message--success {
-  background: rgba(0, 245, 255, 0.12);
-  border: 1px solid rgba(0, 245, 255, 0.32);
+  background: rgba(176, 38, 255, 0.12);
+  border: 1px solid rgba(176, 38, 255, 0.32);
   color: #dfff9a;
 }
 
@@ -4259,7 +4259,7 @@ html:has(.app-shell--home) #root {
 
 .god-mode-login__field input {
   width: 100%;
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   border-radius: 12px;
   padding: 12px 14px;
   background: rgba(0, 0, 0, 0.45);
@@ -4269,25 +4269,25 @@ html:has(.app-shell--home) #root {
 
 .god-mode-login__field input:focus {
   outline: none;
-  border-color: rgba(0, 245, 255, 0.62);
-  box-shadow: 0 0 0 2px rgba(0, 245, 255, 0.18);
+  border-color: rgba(176, 38, 255, 0.62);
+  box-shadow: 0 0 0 2px rgba(176, 38, 255, 0.18);
 }
 
 .god-mode-login__submit {
   width: 100%;
   margin-top: 14px;
-  border: 1px solid rgba(0, 245, 255, 0.55);
+  border: 1px solid rgba(176, 38, 255, 0.55);
   border-radius: 14px;
   padding: 13px 16px;
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.28), rgba(94, 231, 255, 0.14));
-  color: #ecffd2;
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(214, 164, 255, 0.14));
+  color: #FFFFFF;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 .god-mode-login__submit:hover:not(:disabled) {
-  border-color: rgba(0, 217, 255, 0.85);
+  border-color: rgba(176, 38, 255, 0.85);
 }
 
 .god-mode-login__submit:disabled {
@@ -4320,17 +4320,17 @@ html:has(.app-shell--home) #root {
   justify-content: center;
   padding: 10px 16px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.45);
-  background: rgba(0, 245, 255, 0.14);
-  color: #ecffd2;
+  border: 1px solid rgba(176, 38, 255, 0.45);
+  background: rgba(176, 38, 255, 0.14);
+  color: #FFFFFF;
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 650;
 }
 
 .god-mode-login__cta--secondary {
-  border-color: rgba(94, 231, 255, 0.35);
-  background: rgba(94, 231, 255, 0.1);
+  border-color: rgba(214, 164, 255, 0.35);
+  background: rgba(214, 164, 255, 0.1);
 }
 
 .operator-link__profile {
@@ -4348,7 +4348,7 @@ html:has(.app-shell--home) #root {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 20%, rgba(94, 231, 255, 0.35), rgba(8, 16, 20, 0.95));
+  background: radial-gradient(circle at 30% 20%, rgba(214, 164, 255, 0.35), rgba(8, 16, 20, 0.95));
   color: rgba(220, 255, 255, 0.98);
   font-size: 0.82rem;
   font-weight: 900;
@@ -4359,16 +4359,16 @@ html:has(.app-shell--home) #root {
   position: absolute;
   inset: -4px;
   border-radius: inherit;
-  border: 1px solid rgba(94, 231, 255, 0.45);
+  border: 1px solid rgba(214, 164, 255, 0.45);
   animation: operator-link-ring 2.4s ease-in-out infinite alternate;
 }
 
 @keyframes operator-link-ring {
   from {
-    box-shadow: 0 0 8px rgba(94, 231, 255, 0.2);
+    box-shadow: 0 0 8px rgba(214, 164, 255, 0.2);
   }
   to {
-    box-shadow: 0 0 18px rgba(0, 245, 255, 0.35);
+    box-shadow: 0 0 18px rgba(176, 38, 255, 0.35);
   }
 }
 
@@ -4396,15 +4396,15 @@ html:has(.app-shell--home) #root {
 }
 
 .operator-link__plan--free {
-  border: 1px solid rgba(94, 231, 255, 0.35);
-  background: rgba(94, 231, 255, 0.08);
+  border: 1px solid rgba(214, 164, 255, 0.35);
+  background: rgba(214, 164, 255, 0.08);
   color: rgba(186, 230, 255, 0.95);
 }
 
 .operator-link__plan--pro {
   border: 1px solid rgba(218, 255, 50, 0.45);
-  background: rgba(0, 245, 255, 0.12);
-  color: #ecffd2;
+  background: rgba(176, 38, 255, 0.12);
+  color: #FFFFFF;
 }
 
 .operator-link__sync {
@@ -4426,7 +4426,7 @@ html:has(.app-shell--home) #root {
   height: 8px;
   border-radius: 50%;
   background: var(--syn-plasma);
-  box-shadow: 0 0 12px rgba(0, 245, 255, 0.85);
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.85);
   animation: operator-link-pulse 1.6s ease-in-out infinite alternate;
 }
 
@@ -4449,13 +4449,13 @@ html:has(.app-shell--home) #root {
   padding: 10px 12px;
   font-size: 0.82rem;
   line-height: 1.45;
-  border: 1px solid rgba(94, 231, 255, 0.22);
+  border: 1px solid rgba(214, 164, 255, 0.22);
   background: rgba(0, 0, 0, 0.28);
   color: var(--text-muted);
 }
 
 .operator-link__message--success {
-  border-color: rgba(0, 245, 255, 0.45);
+  border-color: rgba(176, 38, 255, 0.45);
   color: #dcffbe;
 }
 
@@ -4473,7 +4473,7 @@ html:has(.app-shell--home) #root {
   font-weight: 700;
   letter-spacing: 0.06em;
   color: #8fff5c;
-  text-shadow: 0 0 12px rgba(0, 245, 255, 0.45);
+  text-shadow: 0 0 12px rgba(176, 38, 255, 0.45);
 }
 
 .operator-link__disconnect {
@@ -4481,7 +4481,7 @@ html:has(.app-shell--home) #root {
   z-index: 1;
   width: 100%;
   margin-top: 14px;
-  border: 1px solid rgba(94, 231, 255, 0.22);
+  border: 1px solid rgba(214, 164, 255, 0.22);
   border-radius: 12px;
   padding: 11px 14px;
   background: transparent;
@@ -4514,7 +4514,7 @@ html:has(.app-shell--home) #root {
 
 .pulse-auth-message {
   margin: 0;
-  border: 1px solid rgba(0, 245, 255, 0.36);
+  border: 1px solid rgba(176, 38, 255, 0.36);
   border-radius: 10px;
   padding: 10px 12px;
   background: rgba(4, 20, 5, 0.7);
@@ -4524,7 +4524,7 @@ html:has(.app-shell--home) #root {
 }
 
 .pulse-auth-message--success {
-  border-color: rgba(0, 245, 255, 0.6);
+  border-color: rgba(176, 38, 255, 0.6);
   color: #dcffbe;
 }
 
@@ -4562,7 +4562,7 @@ html:has(.app-shell--home) #root {
     inset 0 -1px 0 rgba(0, 0, 0, 0.35),
     0 0 0 1px rgba(0, 0, 0, 0.55),
     0 6px 22px rgba(0, 0, 0, 0.45),
-    0 0 32px rgba(0, 245, 255, 0.08);
+    0 0 32px rgba(176, 38, 255, 0.08);
   transition:
     transform 0.14s ease,
     border-color 0.14s ease,
@@ -4652,11 +4652,11 @@ html:has(.app-shell--home) #root {
 }
 
 .pulse-tier-card {
-  border: 1px solid rgba(94, 231, 255, 0.26);
+  border: 1px solid rgba(214, 164, 255, 0.26);
   border-radius: 10px;
   padding: 10px;
   background:
-    radial-gradient(circle at 5% 0%, rgba(94, 231, 255, 0.16), transparent 45%),
+    radial-gradient(circle at 5% 0%, rgba(214, 164, 255, 0.16), transparent 45%),
     linear-gradient(165deg, rgba(9, 24, 42, 0.92), rgba(4, 8, 18, 0.84));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px rgba(0, 0, 0, 0.34);
 }
@@ -4666,9 +4666,9 @@ html:has(.app-shell--home) #root {
 }
 
 .pulse-tier-card--pro {
-  border-color: rgba(94, 231, 255, 0.62);
+  border-color: rgba(214, 164, 255, 0.62);
   background:
-    radial-gradient(circle at 8% -20%, rgba(94, 231, 255, 0.24), transparent 55%),
+    radial-gradient(circle at 8% -20%, rgba(214, 164, 255, 0.24), transparent 55%),
     linear-gradient(165deg, rgba(14, 32, 52, 0.95), rgba(4, 9, 18, 0.86));
 }
 
@@ -4678,7 +4678,7 @@ html:has(.app-shell--home) #root {
   padding: 4px 9px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: rgba(0, 217, 255, 0.14);
+  background: rgba(176, 38, 255, 0.14);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -4728,13 +4728,13 @@ html:has(.app-shell--home) #root {
 .pulse-actions--tiers button.is-active-tier {
   border-color: rgba(186, 255, 130, 0.7);
   background:
-    linear-gradient(145deg, rgba(0, 217, 255, 0.28), rgba(0, 217, 255, 0.08)),
+    linear-gradient(145deg, rgba(176, 38, 255, 0.28), rgba(176, 38, 255, 0.08)),
     rgba(4, 20, 5, 0.9);
-  box-shadow: 0 0 0 1px rgba(186, 255, 130, 0.2), 0 0 24px rgba(0, 217, 255, 0.16);
+  box-shadow: 0 0 0 1px rgba(186, 255, 130, 0.2), 0 0 24px rgba(176, 38, 255, 0.16);
 }
 
 .pulse-actions--tiers button.pulse-button--basic {
-  border-color: rgba(0, 217, 255, 0.55);
+  border-color: rgba(176, 38, 255, 0.55);
 }
 
 .pulse-actions--tiers button.pulse-button--pro {
@@ -4758,9 +4758,9 @@ html:has(.app-shell--home) #root {
   overflow: hidden;
   min-height: 460px;
   background:
-    radial-gradient(circle at 50% 55%, rgba(0, 245, 255, 0.34), transparent 28%),
+    radial-gradient(circle at 50% 55%, rgba(176, 38, 255, 0.34), transparent 28%),
     radial-gradient(circle at 50% 18%, rgba(218, 255, 50, 0.2), transparent 42%),
-    repeating-linear-gradient(60deg, rgba(0, 245, 255, 0.08) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(60deg, rgba(176, 38, 255, 0.08) 0 1px, transparent 1px 26px),
     linear-gradient(160deg, rgba(6, 24, 7, 0.98), rgba(0, 3, 0, 0.96));
 }
 
@@ -4774,7 +4774,7 @@ html:has(.app-shell--home) #root {
 .landing-hero::before {
   inset: 0;
   background:
-    linear-gradient(90deg, transparent 0 13%, rgba(0, 245, 255, 0.16) 14% 14.5%, transparent 16%),
+    linear-gradient(90deg, transparent 0 13%, rgba(176, 38, 255, 0.16) 14% 14.5%, transparent 16%),
     linear-gradient(270deg, transparent 0 13%, rgba(218, 255, 50, 0.14) 14% 14.5%, transparent 16%);
   opacity: 0.9;
 }
@@ -4783,7 +4783,7 @@ html:has(.app-shell--home) #root {
   inset: auto 18px 10px;
   height: 54px;
   border-radius: 999px;
-  background: radial-gradient(ellipse at center, rgba(0, 245, 255, 0.26), transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(176, 38, 255, 0.26), transparent 72%);
   filter: blur(16px);
 }
 
@@ -4826,12 +4826,12 @@ html:has(.app-shell--home) #root {
   max-height: min(420px, 58vh);
   padding: 0;
   background: #0a0a0a;
-  border: 1px solid rgba(0, 245, 255, 0.52);
+  border: 1px solid rgba(176, 38, 255, 0.52);
   border-radius: 26px;
   overflow: hidden;
   box-shadow:
     0 0 0 1px rgba(218, 255, 50, 0.28),
-    0 0 56px rgba(0, 245, 255, 0.5),
+    0 0 56px rgba(176, 38, 255, 0.5),
     inset 0 1px rgba(255, 255, 255, 0.06);
 }
 
@@ -4899,8 +4899,8 @@ html:has(.app-shell--home) #root {
   top: 50%;
   width: 42%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.95), transparent);
-  box-shadow: 0 0 18px rgba(0, 245, 255, 0.8);
+  background: linear-gradient(90deg, transparent, rgba(176, 38, 255, 0.95), transparent);
+  box-shadow: 0 0 18px rgba(176, 38, 255, 0.8);
   animation: circuit-line-flow 2.6s ease-in-out infinite;
 }
 
@@ -4919,7 +4919,7 @@ html:has(.app-shell--home) #root {
   height: 142px;
   border-radius: 32px;
   object-fit: cover;
-  filter: drop-shadow(0 0 28px rgba(0, 245, 255, 0.9));
+  filter: drop-shadow(0 0 28px rgba(176, 38, 255, 0.9));
 }
 
 .neural-brain-logo--art {
@@ -4929,11 +4929,11 @@ html:has(.app-shell--home) #root {
   border-radius: 24px;
   object-fit: contain;
   object-position: center;
-  border: 1px solid rgba(0, 245, 255, 0.42);
+  border: 1px solid rgba(176, 38, 255, 0.42);
   background: #0a0a0a;
   box-shadow:
     0 0 0 1px rgba(218, 255, 50, 0.18),
-    0 0 38px rgba(0, 245, 255, 0.45);
+    0 0 38px rgba(176, 38, 255, 0.45);
 }
 
 @keyframes circuit-line-flow {
@@ -4978,12 +4978,12 @@ html:has(.app-shell--home) #root {
 .sentinel-grid-panel {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(0, 245, 255, 0.42);
+  border: 1px solid rgba(176, 38, 255, 0.42);
   border-radius: var(--radius-lg);
   padding: 16px;
   background:
-    radial-gradient(circle at 50% -20%, rgba(0, 245, 255, 0.24), transparent 54%),
-    repeating-linear-gradient(120deg, rgba(0, 245, 255, 0.07) 0 1px, transparent 1px 22px),
+    radial-gradient(circle at 50% -20%, rgba(176, 38, 255, 0.24), transparent 54%),
+    repeating-linear-gradient(120deg, rgba(176, 38, 255, 0.07) 0 1px, transparent 1px 22px),
     linear-gradient(160deg, rgba(5, 21, 6, 0.94), rgba(1, 5, 1, 0.92));
   box-shadow: var(--shadow), var(--glow);
 }
@@ -5024,9 +5024,9 @@ html:has(.app-shell--home) #root {
 /* ── Living brain: heartbeat + circuit surge ── */
 .brain-pulse {
   --brain-beat: 2.35s;
-  --brain-glow: rgba(255, 200, 100, 0.55);
-  --brain-line: rgba(255, 210, 120, 0.92);
-  --brain-line-dim: rgba(255, 200, 100, 0.38);
+  --brain-glow: rgba(214, 164, 255, 0.55);
+  --brain-line: rgba(176, 38, 255, 0.92);
+  --brain-line-dim: rgba(214, 164, 255, 0.38);
   position: relative;
   display: flex;
   align-items: center;
@@ -5037,9 +5037,9 @@ html:has(.app-shell--home) #root {
 
 .brain-pulse--hero {
   --brain-beat: 2.5s;
-  --brain-glow: rgba(0, 245, 255, 0.65);
-  --brain-line: rgba(198, 255, 90, 0.95);
-  --brain-line-dim: rgba(0, 245, 255, 0.42);
+  --brain-glow: rgba(176, 38, 255, 0.65);
+  --brain-line: rgba(214, 164, 255, 0.95);
+  --brain-line-dim: rgba(176, 38, 255, 0.42);
 }
 
 .brain-pulse__content {
@@ -5347,14 +5347,14 @@ html:has(.app-shell--home) #root {
   padding: 0;
   box-sizing: border-box;
   box-shadow:
-    0 0 22px rgba(255, 200, 100, 0.28),
-    inset 0 0 0 1px rgba(255, 210, 130, 0.2);
+    0 0 22px rgba(214, 164, 255, 0.28),
+    inset 0 0 0 1px rgba(176, 38, 255, 0.2);
 }
 
 .synexus-core-panel--oracle-supreme .synexus-symbol-box--panel {
   box-shadow:
-    0 0 28px rgba(255, 200, 100, 0.35),
-    inset 0 0 0 1px rgba(255, 210, 130, 0.28);
+    0 0 28px rgba(214, 164, 255, 0.35),
+    inset 0 0 0 1px rgba(176, 38, 255, 0.28);
 }
 
 .synexus-symbol-box--chat {
@@ -5379,8 +5379,8 @@ html:has(.app-shell--home) #root {
   padding: 0;
   box-sizing: border-box;
   box-shadow:
-    0 0 12px rgba(255, 200, 100, 0.2),
-    inset 0 0 0 1px rgba(255, 210, 130, 0.16);
+    0 0 12px rgba(214, 164, 255, 0.2),
+    inset 0 0 0 1px rgba(176, 38, 255, 0.16);
 }
 
 .synexus-symbol-box--fab .synexus-symbol-box__img {
@@ -5418,8 +5418,8 @@ html:has(.app-shell--home) #root {
   border-color: rgba(255, 200, 120, 0.35);
   box-shadow:
     var(--shadow),
-    0 0 52px rgba(255, 200, 100, 0.08),
-    inset 0 0 52px rgba(255, 200, 100, 0.04);
+    0 0 52px rgba(214, 164, 255, 0.08),
+    inset 0 0 52px rgba(214, 164, 255, 0.04);
 }
 
 .synexus-core-panel__eyebrow--eyes-only {
@@ -5443,8 +5443,8 @@ html:has(.app-shell--home) #root {
 @keyframes synexus-private-pulse-label {
   from {
     text-shadow:
-      0 0 10px rgba(255, 200, 100, 0.25),
-      0 0 22px rgba(255, 200, 100, 0.12);
+      0 0 10px rgba(214, 164, 255, 0.25),
+      0 0 22px rgba(214, 164, 255, 0.12);
   }
   to {
     text-shadow:
@@ -5478,7 +5478,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(255, 200, 120, 0.35);
   border-radius: 999px;
   padding: 5px 10px;
-  background: rgba(255, 200, 100, 0.08);
+  background: rgba(214, 164, 255, 0.08);
   color: rgba(255, 230, 190, 0.95);
   font-size: 0.68rem;
   font-weight: 800;
@@ -5491,7 +5491,7 @@ html:has(.app-shell--home) #root {
   border: 1px dashed rgba(255, 200, 120, 0.4);
   border-radius: 18px;
   padding: 14px;
-  background: rgba(255, 200, 100, 0.05);
+  background: rgba(214, 164, 255, 0.05);
 }
 
 .oracle-supreme-unlock__title {
@@ -5516,7 +5516,7 @@ html:has(.app-shell--home) #root {
 .oracle-supreme-unlock__cta {
   width: 100%;
   margin-top: 14px;
-  border: 1px solid rgba(255, 210, 130, 0.55);
+  border: 1px solid rgba(176, 38, 255, 0.55);
   border-radius: 14px;
   padding: 12px 14px;
   background: linear-gradient(165deg, rgba(48, 36, 12, 0.95), rgba(24, 18, 6, 0.98));
@@ -5526,14 +5526,14 @@ html:has(.app-shell--home) #root {
   cursor: pointer;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 24px rgba(255, 200, 100, 0.12);
+    0 0 24px rgba(214, 164, 255, 0.12);
 }
 
 .oracle-supreme-unlock__cta:hover:not(:disabled) {
   border-color: rgba(255, 220, 150, 0.7);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 32px rgba(255, 210, 120, 0.2);
+    0 0 32px rgba(176, 38, 255, 0.2);
 }
 
 .oracle-supreme-unlock__cta:disabled {
@@ -5565,7 +5565,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(255, 200, 120, 0.28);
   border-radius: 16px;
   background:
-    radial-gradient(circle at 0% 50%, rgba(255, 200, 100, 0.1), transparent 55%),
+    radial-gradient(circle at 0% 50%, rgba(214, 164, 255, 0.1), transparent 55%),
     rgba(8, 12, 8, 0.85);
 }
 
@@ -5579,15 +5579,15 @@ html:has(.app-shell--home) #root {
 .oracle-supreme-voice--active {
   border-color: rgba(255, 220, 150, 0.55);
   box-shadow:
-    inset 0 0 24px rgba(255, 200, 100, 0.08),
-    0 0 28px rgba(255, 200, 100, 0.14);
+    inset 0 0 24px rgba(214, 164, 255, 0.08),
+    0 0 28px rgba(214, 164, 255, 0.14);
 }
 
 .synexus-core-panel--speaking {
   box-shadow:
     var(--shadow),
-    0 0 56px rgba(255, 200, 100, 0.14),
-    inset 0 0 48px rgba(255, 200, 100, 0.05);
+    0 0 56px rgba(214, 164, 255, 0.14),
+    inset 0 0 48px rgba(214, 164, 255, 0.05);
 }
 
 .oracle-supreme-voice__wave {
@@ -5603,7 +5603,7 @@ html:has(.app-shell--home) #root {
   width: 4px;
   height: 6px;
   border-radius: 999px;
-  background: rgba(255, 210, 130, 0.35);
+  background: rgba(176, 38, 255, 0.35);
 }
 
 .oracle-supreme-voice--active .oracle-supreme-voice__wave span {
@@ -5637,7 +5637,7 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-supreme-voice__button {
-  border: 1px solid rgba(255, 210, 130, 0.5);
+  border: 1px solid rgba(176, 38, 255, 0.5);
   border-radius: 999px;
   padding: 9px 14px;
   background: linear-gradient(165deg, rgba(42, 32, 12, 0.96), rgba(18, 14, 6, 0.98));
@@ -5711,13 +5711,13 @@ html:has(.app-shell--home) #root {
   min-width: 48px;
   height: 42px;
   padding: 0 12px 0 6px;
-  border: 1px solid rgba(255, 210, 130, 0.38);
+  border: 1px solid rgba(176, 38, 255, 0.38);
   border-radius: 999px;
   background: rgba(8, 8, 6, 0.92);
   color: rgba(255, 235, 200, 0.98);
   font: inherit;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42), 0 0 16px rgba(255, 200, 100, 0.12);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42), 0 0 16px rgba(214, 164, 255, 0.12);
   transition:
     border-color 0.25s ease,
     box-shadow 0.25s ease,
@@ -5740,15 +5740,15 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-presence-fab--open {
-  border-color: rgba(0, 245, 255, 0.42);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42), 0 0 18px rgba(0, 245, 255, 0.14);
+  border-color: rgba(176, 38, 255, 0.42);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42), 0 0 18px rgba(176, 38, 255, 0.14);
 }
 
 .oracle-presence-fab--speaking {
   border-color: rgba(255, 220, 150, 0.68);
   box-shadow:
     0 4px 18px rgba(0, 0, 0, 0.42),
-    0 0 22px rgba(255, 200, 100, 0.32);
+    0 0 22px rgba(214, 164, 255, 0.32);
 }
 
 .oracle-presence-fab--speaking .oracle-presence-fab__ring {
@@ -5781,7 +5781,7 @@ html:has(.app-shell--home) #root {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 210, 130, 0.45);
+  border: 1px solid rgba(176, 38, 255, 0.45);
   pointer-events: none;
 }
 
@@ -5825,7 +5825,7 @@ html:has(.app-shell--home) #root {
   height: 8px;
   border-radius: 50%;
   background: rgba(255, 220, 150, 0.95);
-  box-shadow: 0 0 12px rgba(255, 200, 100, 0.8);
+  box-shadow: 0 0 12px rgba(214, 164, 255, 0.8);
 }
 
 .oracle-chat {
@@ -5833,7 +5833,7 @@ html:has(.app-shell--home) #root {
   border-radius: 18px;
   padding: 14px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(255, 200, 100, 0.1), transparent 55%),
+    radial-gradient(circle at 50% 0%, rgba(214, 164, 255, 0.1), transparent 55%),
     rgba(6, 8, 6, 0.96);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
@@ -5857,8 +5857,8 @@ html:has(.app-shell--home) #root {
 .oracle-chat--speaking {
   border-color: rgba(255, 220, 150, 0.55);
   box-shadow:
-    inset 0 0 28px rgba(255, 200, 100, 0.08),
-    0 0 32px rgba(255, 200, 100, 0.12);
+    inset 0 0 28px rgba(214, 164, 255, 0.08),
+    0 0 32px rgba(214, 164, 255, 0.12);
 }
 
 .oracle-chat__head {
@@ -5878,15 +5878,15 @@ html:has(.app-shell--home) #root {
   overflow: hidden;
   background: #0a0a0a;
   box-shadow:
-    0 0 16px rgba(255, 200, 100, 0.2),
-    inset 0 0 0 1px rgba(255, 210, 130, 0.22);
+    0 0 16px rgba(214, 164, 255, 0.2),
+    inset 0 0 0 1px rgba(176, 38, 255, 0.22);
 }
 
 .oracle-chat__avatar-ring {
   position: absolute;
   inset: -3px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 210, 130, 0.45);
+  border: 1px solid rgba(176, 38, 255, 0.45);
   pointer-events: none;
 }
 
@@ -5896,7 +5896,7 @@ html:has(.app-shell--home) #root {
 
 @keyframes oracle-chat-ring {
   from {
-    box-shadow: 0 0 8px rgba(255, 200, 100, 0.2);
+    box-shadow: 0 0 8px rgba(214, 164, 255, 0.2);
   }
   to {
     box-shadow: 0 0 18px rgba(255, 220, 150, 0.55);
@@ -5916,14 +5916,14 @@ html:has(.app-shell--home) #root {
 .hera-version-chip {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(105, 255, 220, 0.45);
+  border: 1px solid rgba(176, 38, 255, 0.45);
   border-radius: 999px;
   padding: 1px 7px;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  color: #020309;
-  background: linear-gradient(135deg, rgba(0, 217, 255, 0.95), rgba(105, 255, 220, 0.85));
+  color: #000000;
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.95), rgba(176, 38, 255, 0.85));
 }
 
 .oracle-chat__status {
@@ -5986,16 +5986,16 @@ html:has(.app-shell--home) #root {
 
 .oracle-chat__bubble--oracle {
   justify-self: start;
-  border: 1px solid rgba(255, 210, 130, 0.28);
-  background: rgba(255, 200, 100, 0.08);
+  border: 1px solid rgba(176, 38, 255, 0.28);
+  background: rgba(214, 164, 255, 0.08);
   color: rgba(255, 240, 215, 0.98);
 }
 
 .oracle-chat__bubble--user {
   justify-self: end;
-  border: 1px solid rgba(0, 245, 255, 0.28);
-  background: rgba(0, 245, 255, 0.1);
-  color: #ecffd2;
+  border: 1px solid rgba(176, 38, 255, 0.28);
+  background: rgba(176, 38, 255, 0.1);
+  color: #FFFFFF;
 }
 
 .oracle-chat__quick {
@@ -6018,10 +6018,10 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-chat__chip {
-  border: 1px solid rgba(255, 210, 130, 0.35);
+  border: 1px solid rgba(176, 38, 255, 0.35);
   border-radius: 999px;
   padding: 7px 12px;
-  background: rgba(255, 200, 100, 0.06);
+  background: rgba(214, 164, 255, 0.06);
   color: rgba(255, 235, 200, 0.96);
   font: inherit;
   font-size: 0.76rem;
@@ -6062,7 +6062,7 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-chat__chip--coin {
-  border-color: rgba(0, 245, 255, 0.35);
+  border-color: rgba(176, 38, 255, 0.35);
   color: #d8ffb8;
 }
 
@@ -6074,7 +6074,7 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-chat__composer input {
-  border: 1px solid rgba(255, 210, 130, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   border-radius: 12px;
   padding: 10px 12px;
   background: rgba(0, 0, 0, 0.35);
@@ -6084,7 +6084,7 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-chat__composer button {
-  border: 1px solid rgba(255, 210, 130, 0.45);
+  border: 1px solid rgba(176, 38, 255, 0.45);
   border-radius: 12px;
   padding: 10px 14px;
   background: rgba(42, 32, 12, 0.95);
@@ -6108,7 +6108,7 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-chat__voice-btn {
-  border: 1px solid rgba(255, 210, 130, 0.32);
+  border: 1px solid rgba(176, 38, 255, 0.32);
   border-radius: 999px;
   padding: 6px 10px;
   background: transparent;
@@ -6147,7 +6147,7 @@ html:has(.app-shell--home) #root {
 .oracle-chat__feedback-btn {
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(94, 231, 255, 0.25);
+  border: 1px solid rgba(214, 164, 255, 0.25);
   background: rgba(6, 14, 18, 0.6);
   color: var(--text-muted);
   font-size: 0.72rem;
@@ -6155,13 +6155,13 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-chat__feedback-btn:hover {
-  border-color: rgba(0, 245, 255, 0.4);
+  border-color: rgba(176, 38, 255, 0.4);
   color: var(--text);
 }
 
 .titan-chat-settings {
   padding: 10px 12px 12px;
-  border-top: 1px solid rgba(94, 231, 255, 0.12);
+  border-top: 1px solid rgba(214, 164, 255, 0.12);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -6180,7 +6180,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: rgba(120, 230, 255, 0.92);
+  color: rgba(214, 164, 255, 0.92);
 }
 
 .titan-chat-settings__toggle {
@@ -6195,14 +6195,14 @@ html:has(.app-shell--home) #root {
 
 .titan-chat-settings__toggle input {
   margin-top: 2px;
-  accent-color: rgba(0, 245, 255, 0.85);
+  accent-color: rgba(176, 38, 255, 0.85);
 }
 
 .hera-listen-settings {
   margin: 0 0 18px;
   padding: 16px 16px 14px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   background: rgba(4, 18, 12, 0.55);
 }
 
@@ -6231,7 +6231,7 @@ html:has(.app-shell--home) #root {
   width: 100%;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(0, 245, 255, 0.25);
+  border: 1px solid rgba(176, 38, 255, 0.25);
   background: rgba(0, 0, 0, 0.35);
   color: var(--text);
   font: inherit;
@@ -6250,7 +6250,7 @@ html:has(.app-shell--home) #root {
   margin: 16px 0 0;
   padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   background: linear-gradient(135deg, rgba(8, 24, 14, 0.88), rgba(4, 12, 8, 0.94));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
@@ -6264,7 +6264,7 @@ html:has(.app-shell--home) #root {
   font-weight: 800;
   letter-spacing: 0.24em;
   color: #c8ffc4;
-  text-shadow: 0 0 18px rgba(0, 245, 255, 0.5);
+  text-shadow: 0 0 18px rgba(176, 38, 255, 0.5);
 }
 
 .synexus-core-panel__status-line {
@@ -6294,7 +6294,7 @@ html:has(.app-shell--home) #root {
 
 .synexus-core-panel__briefing {
   margin: 14px 0 0;
-  color: #ecffd2;
+  color: #FFFFFF;
   font-weight: 700;
 }
 
@@ -6306,13 +6306,13 @@ html:has(.app-shell--home) #root {
 
 .oracle-supreme-report {
   margin-top: 14px;
-  border: 1px solid rgba(0, 245, 255, 0.34);
+  border: 1px solid rgba(176, 38, 255, 0.34);
   border-radius: 18px;
   padding: 14px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(0, 245, 255, 0.18), transparent 52%),
+    radial-gradient(circle at 50% 0%, rgba(176, 38, 255, 0.18), transparent 52%),
     linear-gradient(155deg, rgba(5, 21, 6, 0.92), rgba(0, 4, 0, 0.9));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 26px rgba(0, 245, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 26px rgba(176, 38, 255, 0.12);
   animation: oracle-supreme-report-fade 0.6s ease both;
 }
 
@@ -6335,10 +6335,10 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-supreme-report__metrics span {
-  border: 1px solid rgba(0, 245, 255, 0.26);
+  border: 1px solid rgba(176, 38, 255, 0.26);
   border-radius: 999px;
   padding: 6px 7px;
-  background: rgba(0, 245, 255, 0.08);
+  background: rgba(176, 38, 255, 0.08);
   color: #eaffd7;
   font-size: 0.66rem;
   font-weight: 800;
@@ -6388,11 +6388,11 @@ html:has(.app-shell--home) #root {
 }
 
 .synthetic-sentinel {
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   border-radius: 16px;
   padding: 13px;
   background:
-    radial-gradient(circle at 100% 0%, rgba(0, 245, 255, 0.16), transparent 44%),
+    radial-gradient(circle at 100% 0%, rgba(176, 38, 255, 0.16), transparent 44%),
     linear-gradient(155deg, rgba(9, 32, 10, 0.9), rgba(2, 8, 2, 0.9));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition:
@@ -6418,7 +6418,7 @@ html:has(.app-shell--home) #root {
 }
 
 .synthetic-sentinel--active {
-  border-color: rgba(0, 245, 255, 0.55);
+  border-color: rgba(176, 38, 255, 0.55);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 0 22px rgba(120, 255, 160, 0.14);
@@ -6431,7 +6431,7 @@ html:has(.app-shell--home) #root {
   margin-right: 7px;
   border-radius: 50%;
   background: var(--syn-plasma);
-  box-shadow: 0 0 10px rgba(0, 245, 255, 0.85);
+  box-shadow: 0 0 10px rgba(176, 38, 255, 0.85);
   vertical-align: middle;
   animation: sentinel-live-pulse 1.8s ease-in-out infinite;
 }
@@ -6461,10 +6461,10 @@ html:has(.app-shell--home) #root {
 }
 
 .synthetic-sentinel__stats span {
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   border-radius: 999px;
   padding: 3px 8px;
-  background: rgba(0, 245, 255, 0.08);
+  background: rgba(176, 38, 255, 0.08);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -6476,7 +6476,7 @@ html:has(.app-shell--home) #root {
   margin: 6px 0 0;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #ecffd2;
+  color: #FFFFFF;
   letter-spacing: 0.02em;
 }
 
@@ -6503,7 +6503,7 @@ html:has(.app-shell--home) #root {
 }
 
 .synthetic-sentinel__report span {
-  color: rgba(0, 245, 255, 0.88);
+  color: rgba(176, 38, 255, 0.88);
 }
 
 .synthetic-sentinel__top {
@@ -6533,8 +6533,8 @@ html:has(.app-shell--home) #root {
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: 5px 8px;
-  background: rgba(0, 245, 255, 0.12);
-  color: #ecffd2;
+  background: rgba(176, 38, 255, 0.12);
+  color: #FFFFFF;
   font-size: 0.66rem;
   font-weight: 800;
   white-space: nowrap;
@@ -6544,7 +6544,7 @@ html:has(.app-shell--home) #root {
   height: 7px;
   margin: 12px 0;
   border-radius: 999px;
-  background: rgba(0, 245, 255, 0.13);
+  background: rgba(176, 38, 255, 0.13);
   overflow: hidden;
 }
 
@@ -6553,7 +6553,7 @@ html:has(.app-shell--home) #root {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #4dff2d, #dfff38);
-  box-shadow: 0 0 16px rgba(0, 245, 255, 0.75);
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.75);
 }
 
 .synthetic-sentinel__status,
@@ -6621,7 +6621,7 @@ html:has(.app-shell--home) #root {
 .synexus-core-panel,
 .sentinel-grid-panel,
 .synthetic-sentinel {
-  background-color: rgba(6, 13, 28, 0.92);
+  background-color: rgba(12, 4, 22, 0.92);
 }
 
 .landing-hero__headline,
@@ -6630,7 +6630,7 @@ html:has(.app-shell--home) #root {
 .pulse-card__title,
 .synexus-core-panel__title,
 .synthetic-sentinel__name {
-  text-shadow: 0 0 18px rgba(0, 245, 255, 0.38);
+  text-shadow: 0 0 18px rgba(176, 38, 255, 0.38);
 }
 
 .landing-hero__eyebrow,
@@ -6646,7 +6646,7 @@ html:has(.app-shell--home) #root {
 
 .pulse-form input,
 .detail-report-block__textarea {
-  border-color: rgba(0, 245, 255, 0.46);
+  border-color: rgba(176, 38, 255, 0.46);
   background: rgba(3, 14, 4, 0.9);
 }
 
@@ -6824,7 +6824,7 @@ html:has(.app-shell--home) #root {
   margin: -1.5px 0 0 -1.5px;
   border-radius: 50%;
   background: rgba(180, 255, 120, 0.55);
-  box-shadow: 0 0 10px rgba(0, 245, 255, 0.45);
+  box-shadow: 0 0 10px rgba(176, 38, 255, 0.45);
   opacity: 0;
   animation: synexus-boot-particle var(--synexus-d, 3s) ease-in-out infinite;
   will-change: transform, opacity;
@@ -6844,11 +6844,11 @@ html:has(.app-shell--home) #root {
   left: max(16px, env(safe-area-inset-left));
   border-right: none;
   border-bottom: none;
-  border-top: 1px solid rgba(0, 245, 255, 0.4);
-  border-left: 1px solid rgba(0, 245, 255, 0.4);
+  border-top: 1px solid rgba(176, 38, 255, 0.4);
+  border-left: 1px solid rgba(176, 38, 255, 0.4);
   border-radius: 2px 0 0 0;
   box-shadow:
-    -1px -1px 14px rgba(0, 245, 255, 0.12),
+    -1px -1px 14px rgba(176, 38, 255, 0.12),
     inset 0 0 20px rgba(80, 200, 255, 0.04);
 }
 
@@ -6857,11 +6857,11 @@ html:has(.app-shell--home) #root {
   right: max(16px, env(safe-area-inset-right));
   border-top: none;
   border-left: none;
-  border-bottom: 1px solid rgba(0, 245, 255, 0.35);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.35);
   border-right: 1px solid rgba(90, 200, 255, 0.3);
   border-radius: 0 0 2px 0;
   box-shadow:
-    1px 1px 14px rgba(0, 245, 255, 0.1),
+    1px 1px 14px rgba(176, 38, 255, 0.1),
     inset 0 0 18px rgba(90, 200, 255, 0.04);
 }
 
@@ -6906,7 +6906,7 @@ html:has(.app-shell--home) #root {
   text-transform: uppercase;
   color: #dfffd0;
   text-shadow:
-    0 0 20px rgba(0, 245, 255, 0.35),
+    0 0 20px rgba(176, 38, 255, 0.35),
     0 0 42px rgba(90, 200, 255, 0.12);
 }
 
@@ -6931,14 +6931,14 @@ html:has(.app-shell--home) #root {
   font-weight: 800;
   color: #eaffdc;
   text-shadow:
-    0 0 26px rgba(0, 245, 255, 0.65),
-    0 0 70px rgba(0, 245, 255, 0.3),
+    0 0 26px rgba(176, 38, 255, 0.65),
+    0 0 70px rgba(176, 38, 255, 0.3),
     0 0 110px rgba(90, 200, 255, 0.2);
 }
 
 .synexus-boot[data-phase="4"] .synexus-boot__title-glow {
   animation-duration: 1.1s;
-  background: radial-gradient(ellipse at 50% 50%, rgba(0, 245, 255, 0.26), transparent 70%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(176, 38, 255, 0.26), transparent 70%);
 }
 
 .synexus-boot[data-phase="4"] .synexus-boot__scan--vertical {
@@ -6949,7 +6949,7 @@ html:has(.app-shell--home) #root {
 .synexus-boot__flash {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(190, 255, 140, 0.5), rgba(0, 245, 255, 0.12) 55%, transparent 80%);
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(190, 255, 140, 0.5), rgba(176, 38, 255, 0.12) 55%, transparent 80%);
   opacity: 0;
   pointer-events: none;
 }
@@ -7069,7 +7069,7 @@ html:has(.app-shell--home) #root {
   margin-left: 0.18em;
   vertical-align: text-bottom;
   background: rgba(180, 255, 120, 0.85);
-  box-shadow: 0 0 12px rgba(0, 245, 255, 0.55);
+  box-shadow: 0 0 12px rgba(176, 38, 255, 0.55);
   animation: synexus-boot-caret-blink 0.7s step-end infinite;
 }
 
@@ -7084,7 +7084,7 @@ html:has(.app-shell--home) #root {
   width: 120%;
   height: 140%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse at 50% 50%, rgba(0, 245, 255, 0.12), transparent 68%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(176, 38, 255, 0.12), transparent 68%);
   opacity: 0.7;
   animation: synexus-boot-glow-pulse 2.2s ease-in-out infinite;
   pointer-events: none;
@@ -7124,7 +7124,7 @@ html:has(.app-shell--home) #root {
   padding: 10px 12px;
   border-radius: 10px;
   background: rgba(8, 12, 10, 0.65);
-  border: 1px solid rgba(0, 245, 255, 0.12);
+  border: 1px solid rgba(176, 38, 255, 0.12);
   box-shadow: 0 0 16px rgba(0, 0, 0, 0.35);
   opacity: 0;
 }
@@ -7156,8 +7156,8 @@ html:has(.app-shell--home) #root {
   height: 280px;
   margin: -140px 0 0 -140px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 245, 255, 0.08);
-  box-shadow: 0 0 32px rgba(0, 245, 255, 0.06);
+  border: 1px solid rgba(176, 38, 255, 0.08);
+  box-shadow: 0 0 32px rgba(176, 38, 255, 0.06);
   animation: synexus-boot-ring-pulse 2.6s ease-in-out infinite;
   pointer-events: none;
   z-index: -1;
@@ -7447,10 +7447,10 @@ html:has(.app-shell--home) #root {
   border-radius: var(--radius-lg);
   border: 1px solid rgba(120, 255, 72, 0.28);
   background:
-    radial-gradient(circle at 12% -10%, rgba(0, 245, 255, 0.2), transparent 46%),
+    radial-gradient(circle at 12% -10%, rgba(176, 38, 255, 0.2), transparent 46%),
     linear-gradient(170deg, rgba(4, 8, 4, 0.98), rgba(1, 2, 1, 0.98));
   box-shadow:
-    inset 0 1px 0 rgba(0, 245, 255, 0.05),
+    inset 0 1px 0 rgba(176, 38, 255, 0.05),
     0 0 40px rgba(120, 255, 72, 0.12),
     var(--shadow);
 }
@@ -7469,7 +7469,7 @@ html:has(.app-shell--home) #root {
   font-weight: 800;
   line-height: 1.25;
   text-shadow:
-    0 0 20px rgba(0, 245, 255, 0.25),
+    0 0 20px rgba(176, 38, 255, 0.25),
     0 0 44px rgba(186, 255, 76, 0.12);
 }
 
@@ -7535,7 +7535,7 @@ html:has(.app-shell--home) #root {
   font-weight: 750;
   padding: 4px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 255, 0.3);
+  border: 1px solid rgba(176, 38, 255, 0.3);
   color: rgba(200, 255, 206, 0.88);
 }
 
@@ -7641,7 +7641,7 @@ html:has(.app-shell--home) #root {
 }
 
 .marketing-cmd-mini-copy {
-  border: 1px solid rgba(0, 245, 255, 0.4);
+  border: 1px solid rgba(176, 38, 255, 0.4);
   background: rgba(8, 20, 10, 0.95);
   color: rgba(226, 255, 226, 0.95);
   padding: 6px 12px;
@@ -7728,7 +7728,7 @@ html:has(.app-shell--home) #root {
 .marketing-cmd-btn--primary {
   border-color: rgba(157, 255, 94, 0.55);
   background: linear-gradient(165deg, rgba(26, 48, 24, 0.98), rgba(5, 10, 6, 0.98));
-  color: #ecffd2;
+  color: #FFFFFF;
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.05),
     0 0 22px rgba(120, 255, 100, 0.15);
@@ -7768,7 +7768,7 @@ html:has(.app-shell--home) #root {
 .marketing-cmd-calendar__row {
   position: relative;
   padding-left: 12px;
-  border-left: 2px solid rgba(0, 245, 255, 0.22);
+  border-left: 2px solid rgba(176, 38, 255, 0.22);
 }
 
 .marketing-cmd-calendar__day {
@@ -7820,7 +7820,7 @@ html:has(.app-shell--home) #root {
 
 .landing-hero__actions--secondary {
   opacity: 0.92;
-  border-color: rgba(94, 231, 255, 0.35) !important;
+  border-color: rgba(214, 164, 255, 0.35) !important;
 }
 
 /* ——— Trust, About, Contact, screenshots ——— */
@@ -7873,7 +7873,7 @@ html:has(.app-shell--home) #root {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: rgba(0, 245, 255, 0.18);
+  background: rgba(176, 38, 255, 0.18);
   color: #b8ff9a;
   font-size: 0.72rem;
   font-weight: 800;
@@ -7897,7 +7897,7 @@ html:has(.app-shell--home) #root {
   margin: 14px 0 0;
   padding: 14px 16px;
   border-radius: 12px;
-  border: 1px solid rgba(94, 231, 255, 0.28);
+  border: 1px solid rgba(214, 164, 255, 0.28);
   background: linear-gradient(165deg, rgba(8, 20, 24, 0.85) 0%, rgba(5, 10, 8, 0.92) 100%);
 }
 
@@ -8187,7 +8187,7 @@ html:has(.app-shell--home) #root {
   min-height: 280px;
   padding: 12px;
   border-radius: 14px;
-  background: linear-gradient(180deg, #0a120c 0%, #050805 100%);
+  background: linear-gradient(180deg, #0a120c 0%, #000000 100%);
   border: 1px solid rgba(130, 255, 120, 0.15);
 }
 
@@ -8296,14 +8296,14 @@ html:has(.app-shell--home) #root {
 }
 
 .app-screenshot__chat--bot {
-  background: rgba(94, 231, 255, 0.1);
+  background: rgba(214, 164, 255, 0.1);
   color: #cce7c6;
-  border: 1px solid rgba(94, 231, 255, 0.2);
+  border: 1px solid rgba(214, 164, 255, 0.2);
 }
 
 .app-screenshot__chat--user {
   margin-left: auto;
-  background: rgba(0, 245, 255, 0.12);
+  background: rgba(176, 38, 255, 0.12);
   color: #dcffbe;
   border: 1px solid rgba(130, 255, 120, 0.25);
 }
@@ -8393,7 +8393,7 @@ html:has(.app-shell--home) #root {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: rgba(0, 245, 255, 0.15);
+  background: rgba(176, 38, 255, 0.15);
   color: #b8ff9a;
   font-size: 0.78rem;
   font-weight: 800;
@@ -8543,7 +8543,7 @@ html:has(.app-shell--home) #root {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(148, 169, 196, 0.75);
+  color: rgba(196, 196, 206, 0.75);
 }
 
 .contact-page__input,
@@ -8601,7 +8601,7 @@ html:has(.app-shell--home) #root {
   margin: 20px 0;
   padding: 18px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   background: linear-gradient(145deg, rgba(12, 18, 10, 0.92), rgba(8, 12, 8, 0.88));
 }
 
@@ -8638,7 +8638,7 @@ html:has(.app-shell--home) #root {
 }
 
 .trade-scorecard__grade--a { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
-.trade-scorecard__grade--b { background: rgba(0, 245, 255, 0.18); color: #b8ff9a; }
+.trade-scorecard__grade--b { background: rgba(176, 38, 255, 0.18); color: #b8ff9a; }
 .trade-scorecard__grade--c { background: rgba(251, 191, 36, 0.18); color: #fcd34d; }
 .trade-scorecard__grade--d { background: rgba(251, 146, 60, 0.18); color: #fdba74; }
 .trade-scorecard__grade--f { background: rgba(248, 113, 113, 0.2); color: #fca5a5; }
@@ -8740,9 +8740,9 @@ html:has(.app-shell--home) #root {
   margin-top: 14px;
   padding: 14px;
   border-radius: 14px;
-  border: 1px solid rgba(94, 231, 255, 0.22);
+  border: 1px solid rgba(214, 164, 255, 0.22);
   background:
-    linear-gradient(165deg, rgba(94, 231, 255, 0.06), transparent 55%),
+    linear-gradient(165deg, rgba(214, 164, 255, 0.06), transparent 55%),
     rgba(0, 0, 0, 0.28);
 }
 
@@ -8857,7 +8857,7 @@ html:has(.app-shell--home) #root {
 }
 
 .scan-health__bar-fill--good {
-  background: linear-gradient(90deg, rgba(52, 211, 153, 0.85), rgba(0, 245, 255, 0.95));
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.85), rgba(176, 38, 255, 0.95));
   box-shadow: 0 0 12px rgba(52, 211, 153, 0.35);
 }
 
@@ -8924,7 +8924,7 @@ html:has(.app-shell--home) #root {
 
 .scan-health__perf-fill--up {
   left: 50%;
-  background: linear-gradient(90deg, rgba(0, 245, 255, 0.5), var(--up));
+  background: linear-gradient(90deg, rgba(176, 38, 255, 0.5), var(--up));
 }
 
 .scan-health__perf-fill--down {
@@ -8969,7 +8969,7 @@ html:has(.app-shell--home) #root {
 }
 
 .scan-health__grade--b {
-  background: rgba(0, 245, 255, 0.18);
+  background: rgba(176, 38, 255, 0.18);
   color: #b8ff9a;
 }
 
@@ -9031,7 +9031,7 @@ html:has(.app-shell--home) #root {
   margin: 24px 0;
   padding: 20px 16px;
   border-radius: 16px;
-  border: 1px solid rgba(94, 231, 255, 0.2);
+  border: 1px solid rgba(214, 164, 255, 0.2);
   background: rgba(6, 14, 18, 0.75);
 }
 
@@ -9056,18 +9056,18 @@ html:has(.app-shell--home) #root {
   line-height: 1;
   color: var(--syn-plasma);
   background:
-    radial-gradient(circle at 30% 25%, rgba(0, 245, 255, 0.35), rgba(6, 14, 18, 0.95) 55%);
+    radial-gradient(circle at 30% 25%, rgba(176, 38, 255, 0.35), rgba(6, 14, 18, 0.95) 55%);
   box-shadow:
-    0 0 0 1px rgba(0, 245, 255, 0.55),
-    0 0 14px rgba(94, 231, 255, 0.25);
+    0 0 0 1px rgba(176, 38, 255, 0.55),
+    0 0 14px rgba(214, 164, 255, 0.25);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .research-tutorial__trigger:hover {
   transform: scale(1.08);
   box-shadow:
-    0 0 0 1px rgba(0, 245, 255, 0.85),
-    0 0 18px rgba(94, 231, 255, 0.45);
+    0 0 0 1px rgba(176, 38, 255, 0.85),
+    0 0 18px rgba(214, 164, 255, 0.45);
 }
 
 .research-tutorial__trigger:focus-visible {
@@ -9092,7 +9092,7 @@ html:has(.app-shell--home) #root {
   max-height: min(92vh, 640px);
   overflow: auto;
   border-radius: 16px;
-  border: 1px solid rgba(94, 231, 255, 0.28);
+  border: 1px solid rgba(214, 164, 255, 0.28);
   background: linear-gradient(165deg, rgba(12, 22, 14, 0.98), rgba(4, 10, 6, 0.98));
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
@@ -9110,7 +9110,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(0, 245, 255, 0.85);
+  color: rgba(176, 38, 255, 0.85);
 }
 
 .research-tutorial__header h2 {
@@ -9155,7 +9155,7 @@ html:has(.app-shell--home) #root {
   height: 56px;
   margin: 0 auto 10px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 245, 255, 0.5), rgba(94, 231, 255, 0.15));
+  background: radial-gradient(circle, rgba(176, 38, 255, 0.5), rgba(214, 164, 255, 0.15));
   animation: research-tutorial-pulse 2s ease-in-out infinite;
 }
 
@@ -9177,7 +9177,7 @@ html:has(.app-shell--home) #root {
   gap: 2px;
   padding: 10px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(94, 231, 255, 0.35);
+  border: 1px solid rgba(214, 164, 255, 0.35);
   background: rgba(0, 0, 0, 0.45);
   font-family: ui-monospace, monospace;
   font-size: 0.95rem;
@@ -9202,14 +9202,14 @@ html:has(.app-shell--home) #root {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px solid rgba(94, 231, 255, 0.35);
+  border: 2px solid rgba(214, 164, 255, 0.35);
 }
 
 .research-tutorial__mock-radar-sweep {
   position: absolute;
   inset: 8px;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 245, 255, 0.45) 40deg, transparent 80deg);
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(176, 38, 255, 0.45) 40deg, transparent 80deg);
   animation: research-tutorial-spin 2.4s linear infinite;
 }
 
@@ -9298,11 +9298,11 @@ html:has(.app-shell--home) #root {
 
 .research-tutorial__dot--active {
   background: var(--syn-plasma);
-  box-shadow: 0 0 8px rgba(0, 245, 255, 0.6);
+  box-shadow: 0 0 8px rgba(176, 38, 255, 0.6);
 }
 
 .research-tutorial__dot--done {
-  background: rgba(94, 231, 255, 0.55);
+  background: rgba(214, 164, 255, 0.55);
 }
 
 .research-tutorial__controls {
@@ -9330,8 +9330,8 @@ html:has(.app-shell--home) #root {
 }
 
 .research-tutorial__ctrl--primary {
-  border-color: rgba(0, 245, 255, 0.45);
-  background: rgba(0, 245, 255, 0.12);
+  border-color: rgba(176, 38, 255, 0.45);
+  background: rgba(176, 38, 255, 0.12);
   color: var(--syn-plasma);
 }
 
@@ -9360,7 +9360,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(94, 231, 255, 0.8);
+  color: rgba(214, 164, 255, 0.8);
 }
 
 .should-i-buy__title {
@@ -9385,8 +9385,8 @@ html:has(.app-shell--home) #root {
   margin-top: 14px;
   padding: 16px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.35);
-  background: rgba(0, 245, 255, 0.06);
+  border: 1px solid rgba(176, 38, 255, 0.35);
+  background: rgba(176, 38, 255, 0.06);
 }
 
 .should-i-buy__demo-gate-title {
@@ -9563,11 +9563,11 @@ html:has(.app-shell--home) #root {
 .should-i-buy--easy {
   position: relative;
   overflow: hidden;
-  border-color: rgba(0, 245, 255, 0.35);
+  border-color: rgba(176, 38, 255, 0.35);
   background: linear-gradient(165deg, rgba(6, 18, 14, 0.92), rgba(4, 14, 22, 0.88));
   box-shadow:
-    0 0 40px rgba(0, 245, 255, 0.1),
-    0 0 60px rgba(94, 231, 255, 0.06);
+    0 0 40px rgba(176, 38, 255, 0.1),
+    0 0 60px rgba(214, 164, 255, 0.06);
 }
 
 .should-i-buy__scan-ring {
@@ -9579,7 +9579,7 @@ html:has(.app-shell--home) #root {
   position: absolute;
   inset: -40% -20% auto;
   height: 220px;
-  background: radial-gradient(ellipse at center, rgba(94, 231, 255, 0.12), transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(214, 164, 255, 0.12), transparent 65%);
   pointer-events: none;
   animation: easy-scan-pulse 4s ease-in-out infinite;
 }
@@ -9618,8 +9618,8 @@ html:has(.app-shell--home) #root {
 .should-i-buy__chip {
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(94, 231, 255, 0.35);
-  background: rgba(94, 231, 255, 0.08);
+  border: 1px solid rgba(214, 164, 255, 0.35);
+  background: rgba(214, 164, 255, 0.08);
   color: var(--syn-neon);
   font-size: 0.78rem;
   font-weight: 700;
@@ -9627,8 +9627,8 @@ html:has(.app-shell--home) #root {
 }
 
 .should-i-buy__chip:hover:not(:disabled) {
-  border-color: rgba(0, 245, 255, 0.5);
-  background: rgba(0, 245, 255, 0.12);
+  border-color: rgba(176, 38, 255, 0.5);
+  background: rgba(176, 38, 255, 0.12);
   color: var(--syn-plasma);
 }
 
@@ -9638,7 +9638,7 @@ html:has(.app-shell--home) #root {
 }
 
 .should-i-buy--easy .should-i-buy__input {
-  border-color: rgba(0, 245, 255, 0.25);
+  border-color: rgba(176, 38, 255, 0.25);
   background: rgba(0, 0, 0, 0.45);
   font-size: 0.95rem;
 }
@@ -9648,7 +9648,7 @@ html:has(.app-shell--home) #root {
   background: linear-gradient(135deg, var(--syn-plasma), var(--syn-neon));
   color: #0a1208;
   font-weight: 800;
-  box-shadow: 0 0 20px rgba(0, 245, 255, 0.25);
+  box-shadow: 0 0 20px rgba(176, 38, 255, 0.25);
 }
 
 .should-i-buy__result--easy {
@@ -9678,7 +9678,7 @@ html:has(.app-shell--home) #root {
   width: 56px;
   height: 56px;
   font-size: 1.5rem;
-  box-shadow: 0 0 18px rgba(94, 231, 255, 0.15);
+  box-shadow: 0 0 18px rgba(214, 164, 255, 0.15);
 }
 
 .should-i-buy__verdict--easy {
@@ -9716,10 +9716,10 @@ html:has(.app-shell--home) #root {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(0, 245, 255, 0.35);
+  border: 1px solid rgba(176, 38, 255, 0.35);
   border-radius: 999px;
   padding: 8px 16px;
-  background: rgba(0, 245, 255, 0.1);
+  background: rgba(176, 38, 255, 0.1);
   color: #eaffdc;
   font: inherit;
   font-size: 0.78rem;
@@ -9729,8 +9729,8 @@ html:has(.app-shell--home) #root {
 }
 
 .share-scan-btn:hover {
-  background: rgba(0, 245, 255, 0.18);
-  border-color: rgba(0, 245, 255, 0.55);
+  background: rgba(176, 38, 255, 0.18);
+  border-color: rgba(176, 38, 255, 0.55);
 }
 
 /* Wallet health */
@@ -9738,7 +9738,7 @@ html:has(.app-shell--home) #root {
   margin: 24px 0;
   padding: 20px 16px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 245, 255, 0.18);
+  border: 1px solid rgba(176, 38, 255, 0.18);
   background: rgba(8, 12, 8, 0.7);
 }
 
@@ -9949,7 +9949,7 @@ html:has(.app-shell--home) #root {
   margin: 24px 0;
   padding: 20px 16px;
   border-radius: 16px;
-  border: 1px solid rgba(94, 231, 255, 0.22);
+  border: 1px solid rgba(214, 164, 255, 0.22);
   background: rgba(6, 12, 16, 0.82);
 }
 
@@ -9958,7 +9958,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(94, 231, 255, 0.8);
+  color: rgba(214, 164, 255, 0.8);
 }
 
 .trade-journal__title {
@@ -10023,8 +10023,8 @@ html:has(.app-shell--home) #root {
 }
 
 .trade-journal__filters button.is-active {
-  border-color: rgba(94, 231, 255, 0.45);
-  background: rgba(94, 231, 255, 0.1);
+  border-color: rgba(214, 164, 255, 0.45);
+  background: rgba(214, 164, 255, 0.1);
 }
 
 .trade-journal__refresh {
@@ -10051,7 +10051,7 @@ html:has(.app-shell--home) #root {
 }
 
 .trade-journal__row--closed {
-  border-left: 3px solid rgba(0, 245, 255, 0.6);
+  border-left: 3px solid rgba(176, 38, 255, 0.6);
 }
 
 .trade-journal__row-top {
@@ -10214,7 +10214,7 @@ html:has(.app-shell--home) #root {
   margin: 24px 0;
   padding: 20px 16px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 245, 255, 0.2);
+  border: 1px solid rgba(176, 38, 255, 0.2);
   background: rgba(8, 14, 10, 0.75);
 }
 
@@ -10252,8 +10252,8 @@ html:has(.app-shell--home) #root {
 /* UI mode toggle + Easy mode */
 .app-shell--easy .app-main {
   background:
-    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(94, 231, 255, 0.08), transparent 55%),
-    radial-gradient(ellipse 60% 30% at 100% 0%, rgba(0, 245, 255, 0.06), transparent 50%);
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(214, 164, 255, 0.08), transparent 55%),
+    radial-gradient(ellipse 60% 30% at 100% 0%, rgba(176, 38, 255, 0.06), transparent 50%);
 }
 
 .app-mode-bar {
@@ -10297,9 +10297,9 @@ html:has(.app-shell--home) #root {
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   background: rgba(4, 12, 10, 0.85);
-  box-shadow: 0 0 24px rgba(94, 231, 255, 0.08), inset 0 0 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 24px rgba(214, 164, 255, 0.08), inset 0 0 20px rgba(0, 0, 0, 0.35);
 }
 
 .ui-mode-toggle__glow {
@@ -10309,8 +10309,8 @@ html:has(.app-shell--home) #root {
   left: 3px;
   width: calc(50% - 3px);
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.35), rgba(94, 231, 255, 0.28));
-  box-shadow: 0 0 18px rgba(0, 245, 255, 0.35);
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.35), rgba(214, 164, 255, 0.28));
+  box-shadow: 0 0 18px rgba(176, 38, 255, 0.35);
   transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1);
   pointer-events: none;
 }
@@ -10343,7 +10343,7 @@ html:has(.app-shell--home) #root {
 
 .ui-mode-toggle button.is-active {
   color: #f0ffe8;
-  text-shadow: 0 0 12px rgba(0, 245, 255, 0.45);
+  text-shadow: 0 0 12px rgba(176, 38, 255, 0.45);
 }
 
 .ui-mode-toggle--compact {
@@ -10369,9 +10369,9 @@ html:has(.app-shell--home) #root {
 }
 
 .ui-mode-hint--easy {
-  border-color: rgba(0, 245, 255, 0.28);
+  border-color: rgba(176, 38, 255, 0.28);
   background: linear-gradient(135deg, rgba(8, 22, 14, 0.7), rgba(6, 16, 22, 0.65));
-  box-shadow: 0 0 20px rgba(0, 245, 255, 0.06);
+  box-shadow: 0 0 20px rgba(176, 38, 255, 0.06);
 }
 
 .ui-mode-hint p {
@@ -10389,7 +10389,7 @@ html:has(.app-shell--home) #root {
   margin: 10px auto 0;
   padding: 12px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(94, 231, 255, 0.28);
+  border: 1px solid rgba(214, 164, 255, 0.28);
   background: linear-gradient(120deg, rgba(6, 18, 22, 0.92), rgba(8, 20, 12, 0.88));
   overflow: hidden;
 }
@@ -10400,7 +10400,7 @@ html:has(.app-shell--home) #root {
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(94, 231, 255, 0.18), transparent 70%);
+  background: radial-gradient(circle, rgba(214, 164, 255, 0.18), transparent 70%);
   pointer-events: none;
 }
 
@@ -10430,8 +10430,8 @@ html:has(.app-shell--home) #root {
   flex-shrink: 0;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 255, 0.45);
-  background: rgba(0, 245, 255, 0.12);
+  border: 1px solid rgba(176, 38, 255, 0.45);
+  background: rgba(176, 38, 255, 0.12);
   color: var(--syn-plasma);
   font-size: 0.78rem;
   font-weight: 700;
@@ -10458,7 +10458,7 @@ html:has(.app-shell--home) #root {
 .onboarding-tour__ring {
   position: absolute;
   pointer-events: none;
-  box-shadow: 0 0 0 2px rgba(0, 245, 255, 0.95), 0 0 22px rgba(94, 231, 255, 0.45);
+  box-shadow: 0 0 0 2px rgba(176, 38, 255, 0.95), 0 0 22px rgba(214, 164, 255, 0.45);
   animation: onboarding-tour-pulse 1.8s ease-in-out infinite;
 }
 
@@ -10471,7 +10471,7 @@ html:has(.app-shell--home) #root {
   margin: 0 auto;
   padding: 16px 16px 14px;
   border-radius: 16px;
-  border: 1px solid rgba(94, 231, 255, 0.32);
+  border: 1px solid rgba(214, 164, 255, 0.32);
   background: linear-gradient(160deg, rgba(6, 16, 14, 0.97), rgba(4, 10, 16, 0.96));
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
   pointer-events: auto;
@@ -10502,14 +10502,14 @@ html:has(.app-shell--home) #root {
   margin: 8px 0 0;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: rgba(210, 232, 220, 0.88);
+  color: rgba(196, 196, 206, 0.88);
 }
 
 .onboarding-tour__hint {
   margin: 8px 0 0;
   font-size: 0.78rem;
   line-height: 1.4;
-  color: rgba(0, 245, 255, 0.82);
+  color: rgba(176, 38, 255, 0.82);
 }
 
 .onboarding-tour__actions {
@@ -10528,7 +10528,7 @@ html:has(.app-shell--home) #root {
 .onboarding-tour__skip {
   border: 0;
   background: transparent;
-  color: rgba(180, 210, 190, 0.7);
+  color: rgba(196, 196, 206, 0.7);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
@@ -10538,24 +10538,24 @@ html:has(.app-shell--home) #root {
 }
 
 .onboarding-tour__skip:hover {
-  color: #ecffd2;
+  color: #FFFFFF;
 }
 
 .onboarding-tour__btn {
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(94, 231, 255, 0.28);
+  border: 1px solid rgba(214, 164, 255, 0.28);
   background: transparent;
-  color: rgba(210, 240, 230, 0.9);
+  color: rgba(196, 196, 206, 0.9);
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .onboarding-tour__btn--primary {
-  border-color: rgba(0, 245, 255, 0.5);
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.28), rgba(94, 231, 255, 0.12));
-  color: #ecffd2;
+  border-color: rgba(176, 38, 255, 0.5);
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(214, 164, 255, 0.12));
+  color: #FFFFFF;
 }
 
 .onboarding-tour__paused {
@@ -10572,7 +10572,7 @@ html:has(.app-shell--home) #root {
   gap: 12px;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(94, 231, 255, 0.3);
+  border: 1px solid rgba(214, 164, 255, 0.3);
   background: rgba(6, 14, 12, 0.94);
   pointer-events: auto;
 }
@@ -10580,12 +10580,12 @@ html:has(.app-shell--home) #root {
 .onboarding-tour__paused p {
   margin: 0;
   font-size: 0.8rem;
-  color: rgba(210, 232, 220, 0.88);
+  color: rgba(196, 196, 206, 0.88);
 }
 
 @keyframes onboarding-tour-pulse {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(0, 245, 255, 0.9), 0 0 16px rgba(94, 231, 255, 0.35); }
-  50% { box-shadow: 0 0 0 3px rgba(0, 245, 255, 1), 0 0 28px rgba(94, 231, 255, 0.55); }
+  0%, 100% { box-shadow: 0 0 0 2px rgba(176, 38, 255, 0.9), 0 0 16px rgba(214, 164, 255, 0.35); }
+  50% { box-shadow: 0 0 0 3px rgba(176, 38, 255, 1), 0 0 28px rgba(214, 164, 255, 0.55); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -10598,9 +10598,9 @@ html:has(.app-shell--home) #root {
   margin: 18px 0 8px;
   padding: 18px 16px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 245, 255, 0.22);
-  background: linear-gradient(160deg, rgba(6, 16, 12, 0.85), rgba(4, 14, 20, 0.8));
-  box-shadow: 0 0 32px rgba(0, 245, 255, 0.06);
+  border: 1px solid rgba(176, 38, 255, 0.22);
+  background: linear-gradient(160deg, rgba(12, 4, 20, 0.85), rgba(4, 14, 20, 0.8));
+  box-shadow: 0 0 32px rgba(176, 38, 255, 0.06);
 }
 
 .beginner-quickstart__eyebrow {
@@ -10631,7 +10631,7 @@ html:has(.app-shell--home) #root {
   align-items: flex-start;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(94, 231, 255, 0.16);
+  border: 1px solid rgba(214, 164, 255, 0.16);
   background: rgba(0, 0, 0, 0.22);
 }
 
@@ -10663,7 +10663,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.8rem;
   color: rgba(188, 230, 200, 0.72);
   background: rgba(6, 14, 10, 0.45);
-  border: 1px solid rgba(0, 245, 255, 0.12);
+  border: 1px solid rgba(176, 38, 255, 0.12);
 }
 
 .easy-trust-note a {
@@ -10708,7 +10708,7 @@ html:has(.app-shell--home) #root {
   width: 100%;
   padding: 16px;
   border-radius: 14px;
-  border: 1px solid rgba(94, 231, 255, 0.22);
+  border: 1px solid rgba(214, 164, 255, 0.22);
   background: rgba(6, 14, 18, 0.7);
   text-decoration: none;
   text-align: left;
@@ -10718,7 +10718,7 @@ html:has(.app-shell--home) #root {
 }
 
 .simple-launch-links__card:hover {
-  border-color: rgba(0, 245, 255, 0.35);
+  border-color: rgba(176, 38, 255, 0.35);
 }
 
 .simple-launch-links__eyebrow {
@@ -10726,7 +10726,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(94, 231, 255, 0.8);
+  color: rgba(214, 164, 255, 0.8);
 }
 
 .simple-launch-links__card h2 {
@@ -10888,7 +10888,7 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-admin__lane.is-active {
-  border-color: rgba(0, 245, 255, 0.35);
+  border-color: rgba(176, 38, 255, 0.35);
 }
 
 .oracle-admin__lane-name {
@@ -10998,7 +10998,7 @@ html:has(.app-shell--home) #root {
 .oracle-admin--gate {
   border-color: rgba(167, 139, 250, 0.42);
   box-shadow:
-    0 0 0 1px rgba(94, 231, 255, 0.08),
+    0 0 0 1px rgba(214, 164, 255, 0.08),
     0 12px 40px rgba(88, 28, 135, 0.22);
 }
 
@@ -11007,8 +11007,8 @@ html:has(.app-shell--home) #root {
 }
 
 .oracle-admin__toggle--gate {
-  border-color: rgba(94, 231, 255, 0.55);
-  background: linear-gradient(120deg, rgba(167, 139, 250, 0.28), rgba(94, 231, 255, 0.18));
+  border-color: rgba(214, 164, 255, 0.55);
+  background: linear-gradient(120deg, rgba(167, 139, 250, 0.28), rgba(214, 164, 255, 0.18));
   color: #f5f3ff;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -11037,7 +11037,7 @@ html:has(.app-shell--home) #root {
 
 .oracle-admin__gate-logo {
   flex-shrink: 0;
-  filter: drop-shadow(0 0 14px rgba(94, 231, 255, 0.35));
+  filter: drop-shadow(0 0 14px rgba(214, 164, 255, 0.35));
 }
 
 .operator-link--oracle-gate {
@@ -11062,12 +11062,12 @@ html:has(.app-shell--home) #root {
 
 .bottom-nav__icon--login {
   color: #7ee8ff;
-  text-shadow: 0 0 12px rgba(94, 231, 255, 0.55);
+  text-shadow: 0 0 12px rgba(214, 164, 255, 0.55);
 }
 
 .bottom-nav__icon--listen {
   color: var(--syn-plasma);
-  text-shadow: 0 0 12px rgba(0, 245, 255, 0.55);
+  text-shadow: 0 0 12px rgba(176, 38, 255, 0.55);
 }
 
 .titan-bot-rename {
@@ -11120,8 +11120,8 @@ html:has(.app-shell--home) #root {
 }
 
 .titan-bot-rename__save {
-  border-color: rgba(94, 231, 255, 0.45);
-  background: rgba(94, 231, 255, 0.12);
+  border-color: rgba(214, 164, 255, 0.45);
+  background: rgba(214, 164, 255, 0.12);
 }
 
 .titan-bot-rename__row {
@@ -11317,7 +11317,7 @@ html:has(.app-shell--home) #root {
 
 .analytics-page__range,
 .analytics-page__refresh {
-  border: 1px solid rgba(0, 245, 255, 0.24);
+  border: 1px solid rgba(176, 38, 255, 0.24);
   border-radius: 999px;
   padding: 6px 12px;
   background: rgba(2, 10, 3, 0.55);
@@ -11329,7 +11329,7 @@ html:has(.app-shell--home) #root {
 }
 
 .analytics-page__range--active {
-  background: rgba(0, 245, 255, 0.16);
+  background: rgba(176, 38, 255, 0.16);
   color: #eaffdc;
 }
 
@@ -11357,7 +11357,7 @@ html:has(.app-shell--home) #root {
 
 .analytics-stat {
   padding: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.2);
+  border: 1px solid rgba(176, 38, 255, 0.2);
   border-radius: 12px;
   background: rgba(4, 14, 5, 0.72);
 }
@@ -11402,7 +11402,7 @@ html:has(.app-shell--home) #root {
 .analytics-table th,
 .analytics-table td {
   padding: 8px 10px;
-  border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.1);
   text-align: left;
   font-variant-numeric: tabular-nums;
 }
@@ -11426,7 +11426,7 @@ html:has(.app-shell--home) #root {
   display: grid;
   gap: 2px;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(0, 245, 255, 0.08);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.08);
   font-size: 0.78rem;
 }
 
@@ -11473,13 +11473,13 @@ html:has(.app-shell--home) #root {
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(0, 245, 255, 0.32);
+  border: 1px solid rgba(176, 38, 255, 0.32);
   background:
     linear-gradient(165deg, rgba(255, 255, 255, 0.05), transparent 40%),
     rgba(8, 10, 8, 0.97);
   box-shadow:
     0 -8px 40px rgba(0, 0, 0, 0.55),
-    0 0 32px rgba(0, 217, 255, 0.1);
+    0 0 32px rgba(176, 38, 255, 0.1);
   animation: titan-sheet-in 0.22s ease-out;
   overflow: hidden;
 }
@@ -11501,7 +11501,7 @@ html:has(.app-shell--home) #root {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 14px 10px;
-  border-bottom: 1px solid rgba(0, 245, 255, 0.18);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.18);
 }
 
 .titan-sheet__brand {
@@ -11532,8 +11532,8 @@ html:has(.app-shell--home) #root {
 }
 
 .titan-sheet__library {
-  border: 1px solid rgba(0, 245, 255, 0.28);
-  background: rgba(0, 245, 255, 0.08);
+  border: 1px solid rgba(176, 38, 255, 0.28);
+  background: rgba(176, 38, 255, 0.08);
   color: var(--accent);
   font-size: 0.72rem;
   font-weight: 650;
@@ -11545,7 +11545,7 @@ html:has(.app-shell--home) #root {
 }
 
 .titan-sheet__library:hover {
-  background: rgba(0, 245, 255, 0.16);
+  background: rgba(176, 38, 255, 0.16);
 }
 
 .titan-sheet__close {
@@ -11621,7 +11621,7 @@ html:has(.app-shell--home) #root {
 }
 
 .quick-login__tab {
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   border-radius: var(--radius-md);
   padding: 10px;
   background: rgba(0, 0, 0, 0.25);
@@ -11634,8 +11634,8 @@ html:has(.app-shell--home) #root {
 
 .quick-login__tab--active {
   color: var(--text);
-  border-color: rgba(0, 245, 255, 0.55);
-  background: rgba(0, 217, 255, 0.12);
+  border-color: rgba(176, 38, 255, 0.55);
+  background: rgba(176, 38, 255, 0.12);
 }
 
 .quick-login__fields {
@@ -11654,7 +11654,7 @@ html:has(.app-shell--home) #root {
   width: 100%;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(0, 245, 255, 0.25);
+  border: 1px solid rgba(176, 38, 255, 0.25);
   background: rgba(0, 0, 0, 0.35);
   color: var(--text);
   font: inherit;
@@ -11662,7 +11662,7 @@ html:has(.app-shell--home) #root {
 
 .quick-login__hint {
   font-size: 0.68rem;
-  color: rgba(0, 245, 255, 0.75);
+  color: rgba(176, 38, 255, 0.75);
 }
 
 .quick-login__forgot {
@@ -11703,20 +11703,20 @@ html:has(.app-shell--home) #root {
 }
 
 .quick-login__message--success {
-  background: rgba(0, 217, 255, 0.12);
+  background: rgba(176, 38, 255, 0.12);
   color: #c8ffb0;
 }
 
 .quick-login__message--info {
-  background: rgba(94, 231, 255, 0.1);
+  background: rgba(214, 164, 255, 0.1);
   color: #b8f4ff;
 }
 
 .quick-login__submit {
-  border: 1px solid rgba(0, 245, 255, 0.5);
+  border: 1px solid rgba(176, 38, 255, 0.5);
   border-radius: var(--radius-md);
   padding: 12px;
-  background: linear-gradient(180deg, rgba(0, 217, 255, 0.22), rgba(0, 217, 255, 0.1));
+  background: linear-gradient(180deg, rgba(176, 38, 255, 0.22), rgba(176, 38, 255, 0.1));
   color: var(--text);
   font: inherit;
   font-weight: 800;
@@ -11805,7 +11805,7 @@ html.native-android .android-home__mark {
 }
 
 html.native-android .home-feature-card {
-  border-color: rgba(0, 255, 70, 0.4);
+  border-color: rgba(139, 0, 255, 0.4);
   background: rgba(0, 0, 0, 0.88);
 }
 
@@ -11847,7 +11847,7 @@ html.native-android .titan-sheet-backdrop {
   min-height: calc(100dvh - var(--nav-height) - var(--safe-bottom) - 24px);
   padding: 12px 14px 28px;
   background: #000000;
-  color: #e8ffe0;
+  color: #FFFFFF;
 }
 
 .android-home__brand {
@@ -11880,14 +11880,14 @@ html.native-android .titan-sheet-backdrop {
   letter-spacing: 0.05em;
   line-height: 1.2;
   text-transform: uppercase;
-  color: #f2ffe0;
+  color: #FFFFFF;
 }
 
 .android-home__lede {
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.4;
-  color: rgba(220, 240, 210, 0.82);
+  color: rgba(196, 196, 206, 0.82);
 }
 
 .android-home__grid {
@@ -11906,8 +11906,8 @@ html.native-android .titan-sheet-backdrop {
   min-height: 88px;
   padding: 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 255, 70, 0.35);
-  background: #050805;
+  border: 1px solid rgba(139, 0, 255, 0.35);
+  background: #000000;
   color: inherit;
   text-align: left;
   text-decoration: none;
@@ -11918,13 +11918,13 @@ html.native-android .titan-sheet-backdrop {
 .android-home__card-title {
   font-size: 0.92rem;
   font-weight: 750;
-  color: #f5ffe9;
+  color: #FFFFFF;
 }
 
 .android-home__card-body {
   font-size: 0.72rem;
   line-height: 1.35;
-  color: rgba(180, 210, 170, 0.85);
+  color: rgba(196, 196, 206, 0.85);
 }
 
 .android-home__trust {
@@ -11933,7 +11933,7 @@ html.native-android .titan-sheet-backdrop {
   text-align: center;
   font-size: 0.72rem;
   line-height: 1.45;
-  color: rgba(180, 210, 170, 0.75);
+  color: rgba(196, 196, 206, 0.75);
 }
 
 .android-home__trust a {
@@ -11981,7 +11981,7 @@ html.native-android .titan-sheet-backdrop {
 .markets-page__tab,
 .news-page__filter,
 .tool-page__action {
-  border: 1px solid rgba(0, 245, 255, 0.35);
+  border: 1px solid rgba(176, 38, 255, 0.35);
   border-radius: 999px;
   padding: 8px 12px;
   background: rgba(0, 0, 0, 0.35);
@@ -11999,9 +11999,9 @@ html.native-android .titan-sheet-backdrop {
 .tool-page__action:hover,
 .markets-page__tab:hover,
 .news-page__filter:hover {
-  color: #f5ffe9;
-  border-color: rgba(0, 217, 255, 0.75);
-  box-shadow: 0 0 16px rgba(0, 245, 255, 0.22);
+  color: #FFFFFF;
+  border-color: rgba(176, 38, 255, 0.75);
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.22);
 }
 
 .markets-page__status,
@@ -12038,7 +12038,7 @@ html.native-android .titan-sheet-backdrop {
   align-items: center;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.18);
+  border: 1px solid rgba(176, 38, 255, 0.18);
   background: rgba(0, 0, 0, 0.35);
 }
 
@@ -12078,7 +12078,7 @@ html.native-android .titan-sheet-backdrop {
 .news-page__updated {
   margin: 8px 0 0;
   font-size: 0.74rem;
-  color: rgba(0, 217, 255, 0.8);
+  color: rgba(176, 38, 255, 0.8);
 }
 
 .news-card__meta {
@@ -12093,7 +12093,7 @@ html.native-android .titan-sheet-backdrop {
 .news-card__impact {
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 255, 0.35);
+  border: 1px solid rgba(176, 38, 255, 0.35);
   color: #baff2f;
   font-weight: 700;
   text-transform: uppercase;
@@ -12178,7 +12178,7 @@ html.native-android .titan-sheet-backdrop {
 .watchlist-add,
 .watchlist-remove {
   margin-top: 6px;
-  border: 1px solid rgba(0, 245, 255, 0.4);
+  border: 1px solid rgba(176, 38, 255, 0.4);
   border-radius: 10px;
   padding: 8px 12px;
   background: rgba(0, 0, 0, 0.4);
@@ -12209,7 +12209,7 @@ html.native-android .titan-sheet-backdrop {
   max-width: 440px;
   margin: 0 auto;
   padding: 8px 4px 28px;
-  color: #e8ffe0;
+  color: #FFFFFF;
 }
 
 .syn-wallet--center {
@@ -12233,14 +12233,14 @@ html.native-android .titan-sheet-backdrop {
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1.15;
-  color: #f5ffe9;
+  color: #FFFFFF;
 }
 
 .syn-wallet__lede {
   margin: 10px 0 0;
   font-size: 0.88rem;
   line-height: 1.45;
-  color: rgba(210, 230, 200, 0.82);
+  color: rgba(196, 196, 206, 0.82);
 }
 
 .syn-wallet__hero {
@@ -12259,7 +12259,7 @@ html.native-android .titan-sheet-backdrop {
   margin: 6px 0 0;
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.9rem;
-  color: rgba(220, 240, 210, 0.9);
+  color: rgba(196, 196, 206, 0.9);
 }
 
 .syn-wallet__top-actions {
@@ -12271,8 +12271,8 @@ html.native-android .titan-sheet-backdrop {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 255, 70, 0.28);
-  background: #050805;
+  border: 1px solid rgba(139, 0, 255, 0.28);
+  background: #000000;
   color: #baff2f;
   font-size: 1rem;
   cursor: pointer;
@@ -12284,7 +12284,7 @@ html.native-android .titan-sheet-backdrop {
 .syn-wallet__portfolio {
   padding: 22px 18px;
   border-radius: 18px;
-  border: 1px solid rgba(0, 255, 70, 0.28);
+  border: 1px solid rgba(139, 0, 255, 0.28);
   background: linear-gradient(165deg, rgba(0, 40, 12, 0.55), rgba(0, 0, 0, 0.92));
   margin-bottom: 16px;
 }
@@ -12294,7 +12294,7 @@ html.native-android .titan-sheet-backdrop {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(180, 210, 170, 0.75);
+  color: rgba(196, 196, 206, 0.75);
 }
 
 .syn-wallet__portfolio-value {
@@ -12302,13 +12302,13 @@ html.native-android .titan-sheet-backdrop {
   font-size: clamp(2rem, 8vw, 2.6rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #f5ffe9;
+  color: #FFFFFF;
 }
 
 .syn-wallet__portfolio-value span {
   font-size: 0.9rem;
   font-weight: 600;
-  color: rgba(0, 217, 255, 0.85);
+  color: rgba(176, 38, 255, 0.85);
 }
 
 .syn-wallet__actions {
@@ -12325,9 +12325,9 @@ html.native-android .titan-sheet-backdrop {
   gap: 6px;
   padding: 12px 6px;
   border-radius: 14px;
-  border: 1px solid rgba(0, 255, 70, 0.28);
-  background: #050805;
-  color: #e8ffe0;
+  border: 1px solid rgba(139, 0, 255, 0.28);
+  background: #000000;
+  color: #FFFFFF;
   text-decoration: none;
   font: inherit;
   font-size: 0.72rem;
@@ -12362,15 +12362,15 @@ html.native-android .titan-sheet-backdrop {
   margin: 0 0 18px;
   padding: 14px;
   border-radius: 14px;
-  border: 1px solid rgba(0, 255, 70, 0.28);
-  background: #050805;
+  border: 1px solid rgba(139, 0, 255, 0.28);
+  background: #000000;
 }
 
 .syn-wallet__guardian-summary {
   margin: 0 0 10px;
   font-size: 0.8rem;
   line-height: 1.4;
-  color: rgba(220, 240, 210, 0.88);
+  color: rgba(196, 196, 206, 0.88);
 }
 
 .syn-wallet__guardian-checks {
@@ -12418,7 +12418,7 @@ html.native-android .titan-sheet-backdrop {
   gap: 12px;
   padding: 12px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(0, 255, 70, 0.18);
+  border: 1px solid rgba(139, 0, 255, 0.18);
   background: rgba(0, 0, 0, 0.55);
 }
 
@@ -12445,7 +12445,7 @@ html.native-android .titan-sheet-backdrop {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(0, 245, 255, 0.9);
+  color: rgba(176, 38, 255, 0.9);
 }
 
 .syn-wallet__badge--bad {
@@ -12455,8 +12455,8 @@ html.native-android .titan-sheet-backdrop {
 .syn-wallet__empty {
   padding: 14px;
   font-size: 0.8rem;
-  color: rgba(180, 210, 170, 0.7);
-  border: 1px dashed rgba(0, 255, 70, 0.2);
+  color: rgba(196, 196, 206, 0.7);
+  border: 1px dashed rgba(139, 0, 255, 0.2);
   border-radius: 12px;
 }
 
@@ -12477,16 +12477,16 @@ html.native-android .titan-sheet-backdrop {
 .syn-wallet__field input,
 .syn-wallet__field textarea {
   border-radius: 12px;
-  border: 1px solid rgba(0, 255, 70, 0.3);
-  background: #050805;
-  color: #f5ffe9;
+  border: 1px solid rgba(139, 0, 255, 0.3);
+  background: #000000;
+  color: #FFFFFF;
   padding: 12px 14px;
   font: inherit;
   font-size: 0.95rem;
 }
 
 .syn-wallet__cta {
-  border: 1px solid rgba(0, 245, 255, 0.55);
+  border: 1px solid rgba(176, 38, 255, 0.55);
   border-radius: 14px;
   padding: 14px 16px;
   background: var(--syn-plasma);
@@ -12515,7 +12515,7 @@ html.native-android .titan-sheet-backdrop {
 .syn-wallet__linkish {
   border: none;
   background: none;
-  color: rgba(0, 217, 255, 0.85);
+  color: rgba(176, 38, 255, 0.85);
   font: inherit;
   cursor: pointer;
   padding: 8px;
@@ -12524,7 +12524,7 @@ html.native-android .titan-sheet-backdrop {
 .syn-wallet__back {
   display: inline-block;
   margin-bottom: 12px;
-  color: rgba(0, 217, 255, 0.85);
+  color: rgba(176, 38, 255, 0.85);
   text-decoration: none;
   font-size: 0.85rem;
 }
@@ -12550,7 +12550,7 @@ html.native-android .titan-sheet-backdrop {
   margin: 0;
   font-size: 0.75rem;
   line-height: 1.4;
-  color: rgba(180, 210, 170, 0.72);
+  color: rgba(196, 196, 206, 0.72);
 }
 
 .syn-wallet__warn {
@@ -12579,14 +12579,14 @@ html.native-android .titan-sheet-backdrop {
   align-items: center;
   padding: 10px 8px;
   border-radius: 10px;
-  border: 1px solid rgba(0, 255, 70, 0.22);
-  background: #050805;
+  border: 1px solid rgba(139, 0, 255, 0.22);
+  background: #000000;
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.78rem;
 }
 
 .syn-wallet__seed span {
-  color: rgba(0, 245, 255, 0.65);
+  color: rgba(176, 38, 255, 0.65);
   font-size: 0.65rem;
   min-width: 1.2em;
 }
@@ -12609,8 +12609,8 @@ html.native-android .titan-sheet-backdrop {
   margin: 0;
   padding: 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 255, 70, 0.28);
-  background: #050805;
+  border: 1px solid rgba(139, 0, 255, 0.28);
+  background: #000000;
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.78rem;
   line-height: 1.45;
@@ -12618,7 +12618,7 @@ html.native-android .titan-sheet-backdrop {
 }
 
 html.native-android .syn-wallet__portfolio {
-  background: #050805;
+  background: #000000;
 }
 
 /* Pro Leviathan whale-buy toast */
@@ -12630,7 +12630,7 @@ html.native-android .syn-wallet__portfolio {
   max-width: min(320px, calc(100vw - 32px));
   padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  border: 1px solid rgba(176, 38, 255, 0.45);
   background: linear-gradient(145deg, rgba(8, 24, 40, 0.96), rgba(6, 14, 28, 0.98));
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
   color: #e8f4ff;
@@ -12706,7 +12706,7 @@ html.native-android .syn-wallet__portfolio {
   justify-content: space-between;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  border-color: rgba(0, 245, 255, 0.25);
+  border-color: rgba(176, 38, 255, 0.25);
   background: rgba(0, 0, 0, 0.35);
   color: var(--text);
   font-size: 0.9rem;
@@ -12783,7 +12783,7 @@ html.native-android .syn-wallet__portfolio {
 
 .lang-picker__option:hover,
 .lang-picker__option[aria-selected="true"] {
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(176, 38, 255, 0.12);
 }
 
 .lang-picker__meta {
@@ -12858,9 +12858,9 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
       rgba(255, 0, 110, 0.08),
       transparent 35%
     ),
-    #060914;
+    #000000;
   box-shadow:
-    0 0 25px rgba(0, 112, 255, 0.1),
+    0 0 25px rgba(139, 0, 255, 0.1),
     inset 0 0 35px rgba(0, 0, 0, 0.5);
 }
 
@@ -12971,7 +12971,7 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
   align-items: start;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.16);
+  border: 1px solid rgba(176, 38, 255, 0.16);
   background: rgba(5, 18, 7, 0.72);
 }
 
@@ -13054,8 +13054,8 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
 
 .titan-library__bubble--user {
   align-self: flex-end;
-  background: rgba(0, 245, 255, 0.14);
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  background: rgba(176, 38, 255, 0.14);
+  border: 1px solid rgba(176, 38, 255, 0.28);
 }
 
 .titan-library__bubble--oracle {
@@ -13088,7 +13088,7 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
   margin-bottom: 10px;
   padding: 4px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   background: rgba(0, 0, 0, 0.35);
 }
 
@@ -13107,9 +13107,9 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
 }
 
 .hera-interface-modes__btn--active {
-  color: #020309;
-  background: linear-gradient(135deg, rgba(0, 217, 255, 0.95), rgba(105, 255, 186, 0.85));
-  box-shadow: 0 0 18px rgba(0, 245, 255, 0.28);
+  color: #000000;
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.95), rgba(176, 38, 255, 0.85));
+  box-shadow: 0 0 18px rgba(176, 38, 255, 0.28);
 }
 
 .hera-hologram-stage {
@@ -13241,8 +13241,8 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
   margin: 8px 0;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(0, 245, 255, 0.22);
-  background: rgba(0, 12, 8, 0.55);
+  border: 1px solid rgba(176, 38, 255, 0.22);
+  background: rgba(10, 0, 16, 0.55);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -13250,7 +13250,7 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
 }
 
 .hera-voice-controls--listening {
-  border-color: rgba(105, 255, 220, 0.55);
+  border-color: rgba(176, 38, 255, 0.55);
   box-shadow: 0 0 22px rgba(80, 200, 255, 0.18);
 }
 
@@ -13264,8 +13264,8 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 217, 255, 0.45);
-  background: radial-gradient(circle at 40% 35%, rgba(0, 217, 255, 0.35), rgba(3, 6, 17, 0.9));
+  border: 1px solid rgba(176, 38, 255, 0.45);
+  background: radial-gradient(circle at 40% 35%, rgba(176, 38, 255, 0.35), rgba(3, 6, 17, 0.9));
   color: var(--accent);
   pointer-events: none;
   display: grid;
@@ -13274,8 +13274,8 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
 }
 
 .hera-voice-controls__mic--on {
-  color: #020309;
-  background: radial-gradient(circle at 40% 35%, rgba(105, 255, 220, 0.95), rgba(0, 217, 255, 0.75));
+  color: #000000;
+  background: radial-gradient(circle at 40% 35%, rgba(176, 38, 255, 0.95), rgba(176, 38, 255, 0.75));
   animation: hera-mic-pulse 1.4s ease-in-out infinite;
 }
 
@@ -13292,7 +13292,7 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
 
 .hera-voice-controls__wave span {
   width: 2px;
-  background: #020309;
+  background: #000000;
   border-radius: 2px;
   animation: hera-wave 0.7s ease-in-out infinite alternate;
 }
@@ -13623,7 +13623,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .titan-desk__status--on {
-  color: #3dd68c;
+  color: #B026FF;
 }
 
 .titan-desk__line {
@@ -13792,7 +13792,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   font-weight: 700;
   color: rgba(180, 255, 210, 0.9);
   background: rgba(0, 16, 10, 0.62);
-  border: 1px solid rgba(0, 245, 255, 0.3);
+  border: 1px solid rgba(176, 38, 255, 0.3);
 }
 
 .hera-live-stamp__dot {
@@ -13913,8 +13913,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 @keyframes hera-mic-pulse {
-  from { box-shadow: 0 0 0 0 rgba(105, 255, 220, 0.4); }
-  to { box-shadow: 0 0 0 8px rgba(105, 255, 220, 0); }
+  from { box-shadow: 0 0 0 0 rgba(176, 38, 255, 0.4); }
+  to { box-shadow: 0 0 0 8px rgba(176, 38, 255, 0); }
 }
 
 @keyframes hera-wave {
@@ -13957,7 +13957,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(120, 230, 255, 0.75);
+  color: rgba(214, 164, 255, 0.75);
 }
 
 .hera-expressions__row {
@@ -13970,7 +13970,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   display: grid;
   gap: 4px;
   justify-items: center;
-  border: 1px solid rgba(105, 255, 220, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   border-radius: 12px;
   background: rgba(0, 0, 0, 0.35);
   color: var(--text-muted);
@@ -13980,9 +13980,9 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .hera-expressions__btn.is-active {
-  border-color: rgba(0, 217, 255, 0.65);
+  border-color: rgba(176, 38, 255, 0.65);
   color: var(--text);
-  box-shadow: 0 0 16px rgba(105, 255, 220, 0.2);
+  box-shadow: 0 0 16px rgba(176, 38, 255, 0.2);
 }
 
 .hera-expressions__face {
@@ -13992,14 +13992,14 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   border: 1.5px solid rgba(110, 240, 255, 0.7);
   box-shadow: inset 0 0 10px rgba(110, 240, 255, 0.35);
   background:
-    radial-gradient(circle at 35% 40%, rgba(0, 217, 255, 0.9) 0 2px, transparent 3px),
-    radial-gradient(circle at 65% 40%, rgba(0, 217, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 35% 40%, rgba(176, 38, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 65% 40%, rgba(176, 38, 255, 0.9) 0 2px, transparent 3px),
     rgba(0, 30, 40, 0.5);
 }
 
 .hera-expressions__btn--thinking .hera-expressions__face {
   transform: rotate(-6deg);
-  border-color: rgba(0, 217, 255, 0.7);
+  border-color: rgba(176, 38, 255, 0.7);
 }
 
 .hera-expressions__btn--analyzing .hera-expressions__face {
@@ -14280,9 +14280,9 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 @keyframes hera-wake-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(0, 245, 255, 0); opacity: 0; }
-  35% { box-shadow: 0 0 42px 16px rgba(0, 245, 255, 0.42); opacity: 1; }
-  100% { box-shadow: 0 0 0 28px rgba(0, 245, 255, 0); opacity: 0; }
+  0% { box-shadow: 0 0 0 0 rgba(176, 38, 255, 0); opacity: 0; }
+  35% { box-shadow: 0 0 42px 16px rgba(176, 38, 255, 0.42); opacity: 1; }
+  100% { box-shadow: 0 0 0 28px rgba(176, 38, 255, 0); opacity: 0; }
 }
 
 .hera-wake-consent {
@@ -14299,14 +14299,14 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   width: min(100%, 420px);
   padding: 16px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 245, 255, 0.4);
+  border: 1px solid rgba(176, 38, 255, 0.4);
   background: #070807;
   color: var(--text);
 }
 
 .hera-wake-consent__eyebrow {
   margin: 0;
-  color: rgba(0, 245, 255, 0.88);
+  color: rgba(176, 38, 255, 0.88);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -14342,13 +14342,13 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .hera-wake-consent__go {
-  border: 1px solid rgba(0, 245, 255, 0.5);
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.28), rgba(94, 231, 255, 0.12));
-  color: #ecffd2;
+  border: 1px solid rgba(176, 38, 255, 0.5);
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(214, 164, 255, 0.12));
+  color: #FFFFFF;
 }
 
 .hera-wake-consent__no {
-  border: 1px solid rgba(0, 245, 255, 0.2);
+  border: 1px solid rgba(176, 38, 255, 0.2);
   background: transparent;
   color: var(--text-muted);
 }
@@ -14388,11 +14388,11 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(0, 245, 255, 0.45);
+  border: 1px solid rgba(176, 38, 255, 0.45);
   border-radius: 12px;
   padding: 10px 16px;
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.22), rgba(94, 231, 255, 0.12));
-  color: #ecffd2;
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.22), rgba(214, 164, 255, 0.12));
+  color: #FFFFFF;
   font: inherit;
   font-weight: 700;
   text-decoration: none;
@@ -14407,7 +14407,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
 .invite-page__eyebrow {
   margin: 0;
-  color: rgba(0, 245, 255, 0.88);
+  color: rgba(176, 38, 255, 0.88);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -14432,15 +14432,15 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   margin: 14px 0 0;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
-  background: rgba(0, 245, 255, 0.08);
+  border: 1px solid rgba(176, 38, 255, 0.28);
+  background: rgba(176, 38, 255, 0.08);
 }
 
 .invite-page__card {
   margin-top: 18px;
   padding: 16px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   background: rgba(0, 0, 0, 0.35);
 }
 
@@ -14460,7 +14460,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   margin: 10px 0;
   height: 8px;
   border-radius: 99px;
-  background: rgba(0, 245, 255, 0.12);
+  background: rgba(176, 38, 255, 0.12);
   overflow: hidden;
 }
 
@@ -14491,7 +14491,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .invite-page__field select {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   background: rgba(0, 0, 0, 0.4);
   color: var(--text);
   font: inherit;
@@ -14508,11 +14508,11 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .invite-page__cta {
   width: 100%;
   margin-top: 8px;
-  border: 1px solid rgba(0, 245, 255, 0.5);
+  border: 1px solid rgba(176, 38, 255, 0.5);
   border-radius: 12px;
   padding: 12px 14px;
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.28), rgba(94, 231, 255, 0.12));
-  color: #ecffd2;
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(214, 164, 255, 0.12));
+  color: #FFFFFF;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -14535,7 +14535,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
 .trade-page__eyebrow {
   margin: 0;
-  color: rgba(0, 245, 255, 0.88);
+  color: rgba(176, 38, 255, 0.88);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -14561,7 +14561,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   margin-top: 18px;
   padding: 16px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   background: rgba(0, 0, 0, 0.35);
 }
 
@@ -14575,8 +14575,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .trade-page__card--confirm {
-  border-color: rgba(0, 245, 255, 0.55);
-  box-shadow: 0 0 24px rgba(0, 245, 255, 0.12);
+  border-color: rgba(176, 38, 255, 0.55);
+  box-shadow: 0 0 24px rgba(176, 38, 255, 0.12);
 }
 
 .trade-page__wallet,
@@ -14600,11 +14600,11 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .trade-page__tokens button {
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   border-radius: 999px;
   padding: 6px 10px;
-  background: rgba(0, 245, 255, 0.08);
-  color: #ecffd2;
+  background: rgba(176, 38, 255, 0.08);
+  color: #FFFFFF;
   font: inherit;
   font-size: 0.78rem;
   cursor: pointer;
@@ -14628,7 +14628,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .trade-page__field select {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   background: rgba(0, 0, 0, 0.4);
   color: var(--text);
   font: inherit;
@@ -14714,11 +14714,11 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .trade-page__cta {
   width: 100%;
   margin-top: 8px;
-  border: 1px solid rgba(0, 245, 255, 0.5);
+  border: 1px solid rgba(176, 38, 255, 0.5);
   border-radius: 12px;
   padding: 12px 14px;
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.28), rgba(94, 231, 255, 0.12));
-  color: #ecffd2;
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(214, 164, 255, 0.12));
+  color: #FFFFFF;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -14753,8 +14753,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   margin: 14px 0 0;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
-  background: rgba(0, 245, 255, 0.08);
+  border: 1px solid rgba(176, 38, 255, 0.28);
+  background: rgba(176, 38, 255, 0.08);
 }
 
 .trade-page__sides {
@@ -14765,19 +14765,19 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .trade-page__side {
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   border-radius: 12px;
   padding: 10px 12px;
   background: rgba(0, 0, 0, 0.35);
-  color: #ecffd2;
+  color: #FFFFFF;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 .trade-page__side.is-active {
-  border-color: rgba(0, 245, 255, 0.7);
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.28), rgba(94, 231, 255, 0.1));
+  border-color: rgba(176, 38, 255, 0.7);
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(214, 164, 255, 0.1));
   color: var(--syn-plasma);
 }
 
@@ -14797,7 +14797,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
-  border: 1px solid rgba(0, 245, 255, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -14809,9 +14809,9 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   width: 100%;
   padding: 10px 12px;
   border: 0;
-  border-bottom: 1px solid rgba(0, 245, 255, 0.12);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.12);
   background: rgba(0, 0, 0, 0.28);
-  color: #ecffd2;
+  color: #FFFFFF;
   font: inherit;
   font-size: 0.82rem;
   text-align: left;
@@ -14832,7 +14832,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .trade-page__slip input {
   min-height: 40px;
   border-radius: 10px;
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   background: rgba(0, 0, 0, 0.4);
   color: var(--text);
   font: inherit;
@@ -14844,9 +14844,9 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .trade-page__slip-btn.is-active {
-  border-color: rgba(0, 245, 255, 0.7);
+  border-color: rgba(176, 38, 255, 0.7);
   color: var(--syn-plasma);
-  background: rgba(0, 245, 255, 0.12);
+  background: rgba(176, 38, 255, 0.12);
 }
 
 .trade-page__slip input {
@@ -14862,15 +14862,15 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .trade-page__banner--loading {
-  border: 1px solid rgba(94, 231, 255, 0.4);
-  background: rgba(94, 231, 255, 0.08);
-  color: #d7f7ff;
+  border: 1px solid rgba(214, 164, 255, 0.4);
+  background: rgba(214, 164, 255, 0.08);
+  color: #D6A4FF;
 }
 
 .trade-page__banner--success {
-  border: 1px solid rgba(0, 245, 255, 0.45);
-  background: rgba(0, 245, 255, 0.1);
-  color: #ecffd2;
+  border: 1px solid rgba(176, 38, 255, 0.45);
+  background: rgba(176, 38, 255, 0.1);
+  color: #FFFFFF;
 }
 
 .trade-page__banner--error {
@@ -14913,7 +14913,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   justify-content: space-between;
   gap: 12px;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(0, 245, 255, 0.12);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.12);
   font-size: 0.82rem;
 }
 
@@ -14930,8 +14930,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   margin: 0 auto;
   padding: 22px 18px 20px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 245, 255, 0.32);
-  background: linear-gradient(165deg, rgba(6, 16, 12, 0.96), rgba(4, 8, 10, 0.96));
+  border: 1px solid rgba(176, 38, 255, 0.32);
+  background: linear-gradient(165deg, rgba(12, 4, 20, 0.96), rgba(0, 0, 0, 0.96));
 }
 
 .synexus-sec__card--wide {
@@ -14957,23 +14957,23 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   font-size: 0.92rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(0, 245, 255, 0.88);
+  color: rgba(176, 38, 255, 0.88);
 }
 
 .synexus-sec__lede,
 .synexus-sec p {
-  color: rgba(210, 232, 220, 0.88);
+  color: rgba(196, 196, 206, 0.88);
   line-height: 1.45;
 }
 
 .synexus-sec__steps {
   padding-left: 18px;
   font-size: 0.82rem;
-  color: rgba(180, 210, 190, 0.7);
+  color: rgba(196, 196, 206, 0.7);
 }
 
 .synexus-sec__steps .is-active {
-  color: #ecffd2;
+  color: #FFFFFF;
   font-weight: 700;
 }
 
@@ -15007,7 +15007,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   width: 100%;
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid rgba(94, 231, 255, 0.28);
+  border: 1px solid rgba(214, 164, 255, 0.28);
   background: rgba(0, 0, 0, 0.45);
   color: inherit;
   font: inherit;
@@ -15020,9 +15020,9 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   scroll-margin-bottom: 24px;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.5);
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.28), rgba(94, 231, 255, 0.12));
-  color: #ecffd2;
+  border: 1px solid rgba(176, 38, 255, 0.5);
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(214, 164, 255, 0.12));
+  color: #FFFFFF;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -15035,7 +15035,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
 .synexus-sec__btn--ghost {
   background: transparent;
-  color: rgba(210, 240, 230, 0.92);
+  color: rgba(196, 196, 206, 0.92);
   text-align: center;
   text-decoration: none;
   display: inline-block;
@@ -15058,7 +15058,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .synexus-sec__muted,
 .synexus-sec__foot {
   font-size: 0.82rem;
-  color: rgba(180, 210, 190, 0.7);
+  color: rgba(196, 196, 206, 0.7);
 }
 
 .synexus-sec__list {
@@ -15080,7 +15080,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   position: relative;
   z-index: 3;
   margin-top: max(4vh, 16px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.46), 0 0 32px rgba(0, 245, 255, 0.07);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.46), 0 0 32px rgba(176, 38, 255, 0.07);
 }
 
 .synexus-sec__phone-card .synexus-sec__btn {
@@ -15104,14 +15104,14 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   grid-template-columns: auto 1fr;
   align-items: center;
   min-height: 52px;
-  border: 1px solid rgba(94, 231, 255, 0.28);
+  border: 1px solid rgba(214, 164, 255, 0.28);
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.45);
 }
 
 .synexus-sec__phone-field > span {
   padding: 0 12px;
-  border-right: 1px solid rgba(94, 231, 255, 0.18);
+  border-right: 1px solid rgba(214, 164, 255, 0.18);
   color: var(--syn-plasma);
   font-weight: 700;
 }
@@ -15140,10 +15140,10 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   min-width: 0;
   height: 56px;
   padding: 0;
-  border: 1px solid rgba(0, 245, 255, 0.48);
+  border: 1px solid rgba(176, 38, 255, 0.48);
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.62);
-  color: #ecffd2;
+  color: #FFFFFF;
   font: 700 1.45rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   text-align: center;
   caret-color: var(--syn-plasma);
@@ -15151,8 +15151,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
 .synexus-sec__otp-box:focus {
   border-color: var(--syn-plasma);
-  outline: 2px solid rgba(0, 245, 255, 0.18);
-  box-shadow: 0 0 14px rgba(0, 245, 255, 0.16);
+  outline: 2px solid rgba(176, 38, 255, 0.18);
+  box-shadow: 0 0 14px rgba(176, 38, 255, 0.16);
 }
 
 .synexus-sec__phone-actions {
@@ -15187,9 +15187,9 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   width: 64px;
   height: 64px;
   place-items: center;
-  border: 1px solid rgba(0, 245, 255, 0.64);
+  border: 1px solid rgba(176, 38, 255, 0.64);
   border-radius: 50%;
-  box-shadow: 0 0 24px rgba(0, 245, 255, 0.2);
+  box-shadow: 0 0 24px rgba(176, 38, 255, 0.2);
   font-size: 2rem;
 }
 
@@ -15216,16 +15216,16 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   width: 100%;
   min-height: 44px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.45);
-  background: #050805;
-  color: #f3ffe8;
+  border: 1px solid rgba(176, 38, 255, 0.45);
+  background: #000000;
+  color: #FFFFFF;
   font: inherit;
   padding: 0 12px;
 }
 
 .home-tape__wallet {
   margin: 0;
-  color: rgba(0, 245, 255, 0.85);
+  color: rgba(176, 38, 255, 0.85);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
@@ -15241,10 +15241,10 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .home-tape__actions button,
 .home-tape__actions a,
 .home-tape__panel-card header button {
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   border-radius: 10px;
-  background: #070907;
-  color: #d9ffc4;
+  background: #000000;
+  color: #D6A4FF;
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -15262,7 +15262,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .home-tape__actions a:active {
   border-color: var(--syn-plasma);
   color: var(--syn-plasma);
-  background: rgba(0, 245, 255, 0.12);
+  background: rgba(176, 38, 255, 0.12);
 }
 
 .home-tape__list {
@@ -15281,7 +15281,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   align-items: center;
   padding: 10px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 245, 255, 0.18);
+  border: 1px solid rgba(176, 38, 255, 0.18);
   background: rgba(0, 0, 0, 0.45);
   color: inherit;
   font: inherit;
@@ -15299,7 +15299,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .home-tape__symbol small {
-  color: rgba(210, 230, 200, 0.62);
+  color: rgba(196, 196, 206, 0.62);
   font-weight: 500;
   font-size: 0.68rem;
 }
@@ -15334,7 +15334,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .home-tape__empty {
-  color: rgba(210, 230, 200, 0.7);
+  color: rgba(196, 196, 206, 0.7);
   font-size: 0.85rem;
 }
 
@@ -15349,9 +15349,9 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .home-tape__panel-card {
-  border: 1px solid rgba(0, 245, 255, 0.4);
+  border: 1px solid rgba(176, 38, 255, 0.4);
   border-radius: 16px;
-  background: #050805;
+  background: #000000;
   padding: 14px;
   display: grid;
   gap: 8px;
@@ -15366,7 +15366,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
 .home-tape__panel-card header span,
 .home-tape__hera {
-  color: rgba(210, 230, 200, 0.78);
+  color: rgba(196, 196, 206, 0.78);
   font-size: 0.84rem;
 }
 
@@ -15403,14 +15403,14 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   margin: 0 0 18px;
   border-radius: 20px;
   background:
-    radial-gradient(120% 80% at 10% 0%, rgba(61, 214, 140, 0.16), transparent 55%),
+    radial-gradient(120% 80% at 10% 0%, rgba(176, 38, 255, 0.16), transparent 55%),
     linear-gradient(160deg, #0c1410 0%, #0a1018 55%, #0b1220 100%);
-  border: 1px solid rgba(61, 214, 140, 0.22);
+  border: 1px solid rgba(176, 38, 255, 0.22);
 }
 
 .hera-tour-cta__eyebrow {
   margin: 0 0 6px;
-  color: #3dd68c;
+  color: #B026FF;
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -15437,8 +15437,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   border: 0;
   border-radius: 999px;
   padding: 12px 18px;
-  background: #3dd68c;
-  color: #04110a;
+  background: #B026FF;
+  color: #000000;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -15457,13 +15457,13 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   padding: 16px;
   border-radius: 18px;
   background: rgba(8, 12, 18, 0.94);
-  border: 1px solid rgba(61, 214, 140, 0.28);
+  border: 1px solid rgba(176, 38, 255, 0.28);
   backdrop-filter: blur(12px);
 }
 
 .hera-walk-invite__eyebrow {
   margin: 0 0 4px;
-  color: #3dd68c;
+  color: #B026FF;
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -15494,8 +15494,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   border: 0;
   border-radius: 999px;
   padding: 10px 14px;
-  background: #3dd68c;
-  color: #04110a;
+  background: #B026FF;
+  color: #000000;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -15529,7 +15529,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   justify-content: center;
   padding: 24px 12px;
   background:
-    radial-gradient(80% 60% at 50% 40%, rgba(61, 214, 140, 0.18), transparent 70%),
+    radial-gradient(80% 60% at 50% 40%, rgba(176, 38, 255, 0.18), transparent 70%),
     #070b12;
 }
 
@@ -15542,7 +15542,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
 .hera-walk__eyebrow {
   margin: 0;
-  color: #3dd68c;
+  color: #B026FF;
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -15594,7 +15594,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .hera-walk__progress span {
   display: block;
   height: 100%;
-  background: #3dd68c;
+  background: #B026FF;
   transition: width 0.35s ease;
 }
 
@@ -15629,8 +15629,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
 .hera-walk__btn--primary {
   border: 0;
-  background: #3dd68c;
-  color: #04110a;
+  background: #B026FF;
+  color: #000000;
   font-weight: 700;
 }
 
@@ -15651,5 +15651,356 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
   .hera-walk-invite {
     bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Responsive shell and ultraviolet homepage. Loaded last so it wins over earlier layout rules. */
+html,
+body {
+  overflow-x: clip;
+  background: #000000;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: min(var(--max-width), 100%);
+  overflow-x: clip;
+  padding-left: 12px;
+  padding-right: 12px;
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 20px);
+}
+
+.page--command {
+  overflow: visible;
+  min-height: 0;
+}
+
+.syn-command-nav {
+  display: none;
+}
+
+.syn-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 auto 8px;
+  text-align: center;
+}
+
+.syn-hero__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.syn-hero__logo,
+.android-home__mark,
+.syn-command-nav__logo {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  aspect-ratio: auto;
+}
+
+.syn-brand-title {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.syn-brand-subtitle {
+  margin: 0;
+  color: #d6a4ff;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.syn-hero__headline {
+  margin: 2px 0 0;
+  max-width: 18ch;
+  color: #ffffff;
+  font-size: clamp(1.45rem, 5vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.syn-hero__support {
+  margin: 0;
+  max-width: 40rem;
+  color: #c4c4ce;
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+  line-height: 1.45;
+}
+
+.syn-dashboard-grid,
+.syn-feature-grid,
+.home-feature-grid,
+.home-command-tools {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.syn-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.syn-panel {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(176, 38, 255, 0.32);
+  background: linear-gradient(180deg, rgba(20, 0, 36, 0.94), #000000 72%);
+  box-shadow: 0 0 22px rgba(139, 0, 255, 0.08);
+}
+
+.syn-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid rgba(176, 38, 255, 0.75);
+  border-radius: 12px;
+  background: #8b00ff;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.syn-button:hover {
+  background: #b026ff;
+}
+
+.syn-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.syn-feature-card,
+.home-feature-card {
+  min-width: 0;
+  border: 1px solid rgba(176, 38, 255, 0.28);
+  background: #000000;
+  color: #ffffff;
+}
+
+.syn-feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+}
+
+.syn-positive {
+  color: var(--syn-success);
+}
+
+.syn-negative {
+  color: var(--syn-danger);
+}
+
+.synexus-symbol-box__img,
+.synexus-symbol-box--chat .synexus-symbol-box__img,
+.synexus-symbol-box--fab .synexus-symbol-box__img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.bottom-nav {
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: #000000;
+  border-top: 1px solid rgba(176, 38, 255, 0.35);
+}
+
+.bottom-nav__link {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 2px;
+  font-size: clamp(0.58rem, 2.5vw, 0.72rem);
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.home-tape,
+.token-list,
+.coin-search-panel,
+.should-i-buy,
+.trade-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.home-tape__row {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.6fr) auto;
+}
+
+.home-tape__symbol,
+.home-tape__price {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 390px) {
+  :root {
+    --nav-height: 76px;
+  }
+
+  .home-feature-grid,
+  .android-home__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .syn-feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .syn-hero__logo,
+  .android-home__mark {
+    width: min(100%, 340px);
+  }
+}
+
+@media (min-width: 768px) {
+  .syn-dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .app-shell {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .syn-command-shell {
+    max-width: none;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 18px;
+    padding-left: 0;
+    padding-right: 28px;
+  }
+
+  .syn-command-nav__logo {
+    width: min(100%, 168px);
+    margin: 0 auto;
+  }
+
+  .syn-command-nav {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    width: 232px;
+    height: 100dvh;
+    flex-shrink: 0;
+    gap: 16px;
+    overflow: auto;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 24px;
+    border-right: 1px solid rgba(176, 38, 255, 0.28);
+    background: #000000;
+  }
+
+  .syn-command-nav__list {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .syn-nav-item {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #c4c4ce;
+    font: inherit;
+    font-size: 0.92rem;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .syn-nav-item.is-active,
+  .syn-nav-item--premium {
+    color: #ffffff;
+    background: rgba(139, 0, 255, 0.18);
+  }
+
+  .syn-command-nav__badge {
+    margin-top: auto;
+    min-height: 44px;
+    border: 1px solid rgba(176, 38, 255, 0.45);
+    border-radius: 12px;
+    background: transparent;
+    color: #d6a4ff;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .syn-command-shell .app-shell__dashboard {
+    flex: 1;
+    min-width: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .syn-command-shell .bottom-nav {
+    left: 232px;
+    right: 0;
+    width: auto;
+  }
+
+  .syn-dashboard-grid {
+    grid-template-columns: 1.15fr 0.85fr 1fr;
   }
 }

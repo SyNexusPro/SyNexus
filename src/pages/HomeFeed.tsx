@@ -160,7 +160,7 @@ export function HomeFeed() {
     {
       id: "ai",
       title: "AI Assistant",
-      body: "Say “Hera” to talk to her.",
+      body: "Speak with Hera.",
       onClick: enableHeraWakeWordFromUi,
       icon: (
         <FeatureIcon>
@@ -250,19 +250,14 @@ export function HomeFeed() {
 
   return (
     <div className={`page page--command syn-command-center${isSimple ? " page--easy" : ""}`}>
-      <header className="syn-topbar" data-tour="welcome-brand">
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <img className="syn-topbar__mark" src="/synexus-brand-mark.png" alt="SyNexus" draggable={false} />
-          <div>
-            <p className="syn-brand-title" style={{ margin: 0, fontSize: "1.05rem" }}>
-              SyNexus
-            </p>
-            <p className="syn-brand-subtitle" style={{ margin: 0 }}>
-              Powered by Titan AI
-            </p>
-          </div>
+      <header className="syn-hero" data-tour="welcome-brand">
+        <div className="syn-hero__bar">
+          <p className="syn-brand-subtitle">Powered by Titan AI</p>
+          {listenEnabled && !nativeAndroid ? <EnterSynexusButton /> : null}
         </div>
-        {listenEnabled && !nativeAndroid ? <EnterSynexusButton /> : null}
+        <img className="syn-hero__logo" src="/synexus-brand-mark.png" alt="SyNexus" draggable={false} />
+        <h1 className="syn-hero__headline">Intelligence Beyond Limits.</h1>
+        <p className="syn-hero__support">Discover opportunities. Decode markets. Navigate with Hera.</p>
       </header>
 
       <section className="syn-dashboard-grid" aria-label="Command center">
@@ -270,13 +265,11 @@ export function HomeFeed() {
           <p className="syn-brand-subtitle" style={{ margin: "0 0 8px" }}>
             Hera
           </p>
-          <h2 className="syn-brand-title" style={{ margin: "0 0 10px", fontSize: "1.15rem", letterSpacing: "0.04em" }}>
-            Your AI strategist, analyst, and command center
+          <h2 className="syn-brand-title" style={{ margin: "0 0 10px", fontSize: "1.15rem", letterSpacing: "0.02em", textTransform: "none" }}>
+            Hera — Your Personal AI Intelligence.
           </h2>
           <p style={{ margin: 0, color: "var(--syn-muted)", lineHeight: 1.45, fontSize: "0.92rem" }}>
-            {isSimple
-              ? "Paste a coin. Get a clear yes, wait, or don’t. Talk to Hera anytime."
-              : "Markets. Business. Security. Automation. All connected — ask in plain English."}
+            Analyze tokens, uncover risks and explore market intelligence with Hera.
           </p>
           <p style={{ margin: "14px 0 0", color: "var(--syn-neon)", fontSize: "0.78rem", letterSpacing: "0.08em" }}>
             ● ONLINE
@@ -418,15 +411,15 @@ export function HomeFeed() {
               </Link>
               <button type="button" className="simple-launch-links__card" onClick={enableHeraWakeWordFromUi}>
                 <p className="simple-launch-links__eyebrow">Ask</p>
-                <h2>Say Hera</h2>
-                <p>Turn on Listen, then say “Hera” — ask her about any coin in plain English.</p>
+                <h2>Speak with Hera</h2>
+                <p>Enable Listen, then say “Hera” to explore a token with her.</p>
               </button>
             </section>
 
             <section className="token-section">
               <div className="token-section__head">
                 <h2 className="token-section__title">Popular right now</h2>
-                <p className="token-section__lede">Tap any coin to scan it first</p>
+                <p className="token-section__lede">Select a token to analyze it</p>
               </div>
               <ul className="token-list">
                 {trendingTokens.map((token) => (
@@ -458,8 +451,8 @@ export function HomeFeed() {
                 className="coin-search-panel__input"
                 value={coinSearch}
                 onChange={(event) => setCoinSearch(event.target.value)}
-                placeholder="Name, symbol, or mint"
-                aria-label="Search tokens"
+                placeholder="Enter Token or Mint Address"
+                aria-label="Enter Token or Mint Address"
               />
               {coinSearch.trim() ? (
                 searchingTokens ? (
@@ -474,7 +467,7 @@ export function HomeFeed() {
                   </ul>
                 ) : (
                   <p className="coin-search-panel__empty">
-                    No matching mints from the sources that responded. Paste a mint address if the symbol is shared.
+                    No matching token. Enter a token or mint address if the symbol is shared.
                   </p>
                 )
               ) : null}

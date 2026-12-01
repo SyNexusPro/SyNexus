@@ -8,7 +8,7 @@ export function EnterSynexusButton() {
     <Link
       className="enter-synexus enter-synexus--home"
       to={COMMUNITY_PATH}
-      aria-label="Open the SyNexus community"
+      aria-label="Enter the SyNexus"
     >
       {COMMUNITY_ENTRY_LABEL}
     </Link>

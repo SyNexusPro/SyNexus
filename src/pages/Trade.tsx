@@ -294,7 +294,7 @@ function TradeScreen() {
     const pick = pickFromToken(token);
     if (!pick) {
       setStatusKind("error");
-      setStatus("Token not found. Paste a Solana mint address.");
+      setStatus("Token not found. Enter a token or mint address.");
       return;
     }
     applyFocusToken(pick, tradeSide);
@@ -319,7 +319,7 @@ function TradeScreen() {
     const token = hits[0];
     if (!token?.mintAddress) {
       setStatusKind("error");
-      setStatus("Token not found. Paste a Solana mint address or ticker.");
+      setStatus("Token not found. Enter a token or mint address.");
       return;
     }
     applySearchToken(token);
@@ -571,7 +571,7 @@ function TradeScreen() {
             <input
               value={mintQuery}
               onChange={(e) => setMintQuery(e.target.value)}
-              placeholder="Ticker, name, or Solana mint"
+              placeholder="Enter Token or Mint Address"
               autoComplete="off"
             />
             <button type="button" className="trade-page__cta trade-page__cta--compact" onClick={() => void applyMintQuery()}>
@@ -669,7 +669,7 @@ function TradeScreen() {
             {safety.blockReason ? <p className="trade-page__error">{safety.blockReason}</p> : null}
           </>
         ) : !analyzing ? (
-          <p className="trade-page__hint">Paste a mint so Titan can score risk, liquidity, and rug signals.</p>
+          <p className="trade-page__hint">Enter a token or mint address for a risk, liquidity, and security read.</p>
         ) : null}
         <button type="button" className="trade-page__cta" disabled={swapLocked} onClick={() => void openConfirm()}>
           {swapLocked ? "Swap locked" : "Review swap"}

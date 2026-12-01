@@ -113,7 +113,7 @@ export function Watchlist() {
           className="coin-search-panel__input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search name, symbol, or mint"
+          placeholder="Enter Token or Mint Address"
           aria-label="Search tokens to watch"
         />
         <ul className="token-list">
