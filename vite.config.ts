@@ -59,6 +59,21 @@ export default defineConfig(({ mode }) => {
   const { url: supabaseUrl, anon: supabaseAnon } = resolveSupabaseForClientBuild(mode);
 
   return {
+    logLevel: "warn",
+    server: {
+      watch: {
+        // Dev server only. Production builds do not use this watcher.
+        ignored: [
+          "**/node_modules/**",
+          "**/dist/**",
+          "**/.git/**",
+          "**/android/**/build/**",
+          "**/ios/**/build/**",
+          "**/*.mp4",
+          "**/*.apk",
+        ],
+      },
+    },
     define: {
       "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(supabaseUrl),
       "import.meta.env.VITE_SUPABASE_ANON_KEY": JSON.stringify(supabaseAnon),

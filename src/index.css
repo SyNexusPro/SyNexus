@@ -141,8 +141,6 @@ html.hera-mode #root {
 
 .app-footer__sep {
   font-size: 0.65rem;
-  color: rgba(208, 236, 205, 0.45);
-}
   color: rgba(148, 169, 196, 0.45);
 }
 
@@ -15377,6 +15375,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   font-size: 1.35rem;
   font-weight: 750;
   color: var(--syn-plasma);
+}
+
 .home-tape__panel-card ul {
   margin: 0;
   padding-left: 16px;

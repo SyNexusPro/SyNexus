@@ -1,0 +1,27 @@
+{
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/.gradle/**": true,
+    "**/DerivedData/**": true,
+    "**/*.tsbuildinfo": true,
+    "**/*.apk": true,
+    "**/*.mp4": true,
+    "android/app/build/**": true,
+    "android/build/**": true,
+    "ios/**/build/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.gradle": true,
+    "android/app/build": true,
+    "android/build": true
+  },
+  "typescript.tsserver.maxTsServerMemory": 1024,
+  "search.followSymlinks": false
+}

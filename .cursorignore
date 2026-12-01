@@ -1,0 +1,29 @@
+# Index SyNexus source only. These paths stay on disk.
+
+node_modules/
+dist/
+build/
+.vercel/
+coverage/
+**/.gradle/
+**/DerivedData/
+android/app/build/
+android/build/
+android/.gradle/
+ios/**/build/
+**/*.tsbuildinfo
+**/*.apk
+**/*.aab
+**/*.ipa
+**/*.mp4
+**/*.mov
+**/*.zip
+**/*.jar
+
+# Secrets stay on disk and out of the index
+.env
+.env.*
+**/*.jks
+**/*.keystore
+**/*.pem
+**/*.p12
