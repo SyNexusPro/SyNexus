@@ -14,7 +14,8 @@ type Props = {
 };
 
 function formatUsd(n: number | undefined): string {
-  const v = n ?? 0;
+  if (n == null || !Number.isFinite(n)) return "Unavailable";
+  const v = n;
   if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(2)}M`;
   if (v >= 1_000) return `$${(v / 1_000).toFixed(1)}K`;
   if (v >= 1) {
@@ -169,11 +170,15 @@ export function ScanHealthPanel({ token, compact = false }: Props) {
           value={card.riskScore}
           tone={scorecardTone(100 - card.riskScore)}
         />
-        <HealthBar
-          label="Whale concentration"
-          value={card.whaleActivity}
-          tone={scorecardTone(100 - card.whaleActivity)}
-        />
+        {card.whaleActivity == null ? (
+          <p className="scan-health__bar-hint">Whale concentration: Unavailable</p>
+        ) : (
+          <HealthBar
+            label="Whale concentration"
+            value={card.whaleActivity}
+            tone={scorecardTone(100 - card.whaleActivity)}
+          />
+        )}
       </div>
 
       <div className="scan-health__footer">

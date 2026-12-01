@@ -14,6 +14,7 @@ import { BeginnerModeCoach } from "./BeginnerModeCoach";
 import { WhaleAlertToaster } from "./WhaleAlertToaster";
 import { TitanLiveAlerts } from "./TitanLiveAlerts";
 import { HeraWalkthrough } from "./HeraWalkthrough";
+import { HeraAwakening } from "./hera/awakening/HeraAwakening";
 import { OnboardingTour } from "./OnboardingTour";
 import { SynCommandNav } from "./SynCommandNav";
 import { SYNEXUS_VAULT_PATH, SYNEXUS_VAULT_PRODUCT_NAME } from "../config/walletComingSoon";
@@ -182,6 +183,7 @@ function AppShellFrame() {
           <HeraWakeWordHost />
           <BottomNav />
           <HeraWalkthrough />
+          <HeraAwakening />
           <OnboardingTour />
         </>
       )}

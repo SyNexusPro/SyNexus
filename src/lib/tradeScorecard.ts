@@ -4,7 +4,7 @@ export type RugPullLevel = "clear" | "watch" | "elevated";
 
 export type TradeScorecard = {
   riskScore: number;
-  whaleActivity: number;
+  whaleActivity: number | null;
   momentumScore: number;
   liquidityHealth: number;
   rugPullWarning: RugPullLevel;
@@ -47,9 +47,10 @@ function rugPullAssessment(token: Token): { level: RugPullLevel; label: string }
 }
 
 /** Higher whale score = more concentration (riskier). */
-function whaleActivityScore(token: Token): number {
-  const top = token.topWalletPct ?? 12;
-  const top5 = token.top5WalletsPct ?? top * 2;
+function whaleActivityScore(token: Token): number | null {
+  if (token.topWalletPct == null && token.top5WalletsPct == null) return null;
+  const top = token.topWalletPct ?? 0;
+  const top5 = token.top5WalletsPct ?? top;
   return clamp(top * 2.2 + top5 * 0.35);
 }
 

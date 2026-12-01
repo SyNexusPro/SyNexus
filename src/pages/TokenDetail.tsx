@@ -38,20 +38,26 @@ function formatUsd(n: number): string {
 }
 
 const CHART_RANGE_META: Record<PriceHistoryRange, { button: string; refreshMs: number }> = {
-  "1H": { button: "1 hr", refreshMs: 15_000 },
-  "24H": { button: "24 hr", refreshMs: 60_000 },
-  "1MO": { button: "1 mo", refreshMs: 60_000 },
+  "1m": { button: "1m", refreshMs: 15_000 },
+  "5m": { button: "5m", refreshMs: 20_000 },
+  "15m": { button: "15m", refreshMs: 30_000 },
+  "1h": { button: "1h", refreshMs: 60_000 },
+  "4h": { button: "4h", refreshMs: 60_000 },
+  "1D": { button: "1D", refreshMs: 120_000 },
+  "1W": { button: "1W", refreshMs: 300_000 },
 };
 
-const chartRanges: PriceHistoryRange[] = ["1H", "24H", "1MO"];
+const chartRanges: PriceHistoryRange[] = ["1m", "5m", "15m", "1h", "4h", "1D", "1W"];
 
 /** Real OHLC when the provider sent it. Close-only series still draws a candle from the previous close. */
 function historyToChartSeries(points: PriceHistoryPoint[]): {
   candles: TitanChartCandle[];
   lineData: TitanChartLinePoint[];
+  volume: TitanChartLinePoint[];
 } {
   const candles: TitanChartCandle[] = [];
   const lineData: TitanChartLinePoint[] = [];
+  const volume: TitanChartLinePoint[] = [];
   let prevClose: number | null = null;
 
   for (const point of points) {
@@ -63,10 +69,17 @@ function historyToChartSeries(points: PriceHistoryPoint[]): {
     const low = point.low ?? Math.min(open, close);
     candles.push({ time, open, high, low, close });
     lineData.push({ time, value: close });
+    if (point.volumeUsd != null && Number.isFinite(point.volumeUsd)) {
+      volume.push({ time, value: point.volumeUsd });
+    }
     prevClose = close;
   }
 
-  return { candles, lineData };
+  return { candles, lineData, volume };
+}
+
+function metricOrUnavailable(value: number | undefined, format: (n: number) => string): string {
+  return value != null && Number.isFinite(value) ? format(value) : "Unavailable";
 }
 
 export function TokenDetail() {
@@ -79,7 +92,9 @@ export function TokenDetail() {
   const [reportDetails, setReportDetails] = useState("");
   const [reportBusy, setReportBusy] = useState(false);
   const [reportNote, setReportNote] = useState<string | null>(null);
-  const [chartRange, setChartRange] = useState<PriceHistoryRange>("24H");
+  const [chartRange, setChartRange] = useState<PriceHistoryRange>("1h");
+  const [chartFull, setChartFull] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [priceHistory, setPriceHistory] = useState<PriceHistoryResult | null>(null);
   const [chartState, setChartState] = useState<"loading" | "ready" | "error">("loading");
   const [chartTick, setChartTick] = useState(() => Date.now());
@@ -234,13 +249,25 @@ export function TokenDetail() {
             </h1>
             <p className="detail-header__contract">
               Contract:{" "}
-              {isSynMint ? (
-                <a href={SYN_PUMPFUN_URL} target="_blank" rel="noopener noreferrer">
-                  {token.mintAddress}
-                </a>
+              {token.mintAddress ? (
+                <span>{token.mintAddress}</span>
               ) : (
-                <span>{token.mintAddress ?? "Not available"}</span>
+                <span>Unavailable</span>
               )}
+              {token.mintAddress ? (
+                <button
+                  type="button"
+                  className="detail-copy"
+                  onClick={() => {
+                    void navigator.clipboard.writeText(token.mintAddress ?? "").then(() => {
+                      setCopied(true);
+                      window.setTimeout(() => setCopied(false), 1600);
+                    });
+                  }}
+                >
+                  {copied ? "Copied" : "Copy"}
+                </button>
+              ) : null}
             </p>
           </div>
         </div>
@@ -269,6 +296,9 @@ export function TokenDetail() {
               {CHART_RANGE_META[range].button}
             </button>
           ))}
+          <button type="button" onClick={() => setChartFull((open) => !open)}>
+            {chartFull ? "Close" : "Full screen"}
+          </button>
         </div>
         <div className="detail-chart__line-wrap detail-chart__line-wrap--titan">
           {chartState === "error" ? (
@@ -282,6 +312,9 @@ export function TokenDetail() {
               symbol={`${token.symbol}/USD`}
               candles={chartSeries.candles}
               lineData={chartSeries.lineData}
+              volume={chartSeries.volume}
+              height={chartFull ? Math.max(480, window.innerHeight - 120) : 430}
+              fullscreen={chartFull}
             />
           )}
           <div className="detail-chart__value">
@@ -294,22 +327,57 @@ export function TokenDetail() {
         </div>
       </section>
 
+      {chartSeries.volume.length ? null : (
+        <p className="detail-chart__note">Volume history is unavailable for this timeframe.</p>
+      )}
+
       <section className="detail-metrics">
         <article>
           <p>Price</p>
           <h3>{formatUsd(token.priceUsd)}</h3>
         </article>
         <article>
+          <p>24h change</p>
+          <h3 className={token.change24hPct >= 0 ? "is-up" : "is-down"}>
+            {token.change24hPct >= 0 ? "+" : ""}
+            {token.change24hPct.toFixed(2)}%
+          </h3>
+        </article>
+        <article>
           <p>Volume</p>
-          <h3>{formatUsd(token.volume24hUsd ?? 0)}</h3>
+          <h3>{metricOrUnavailable(token.volume24hUsd, formatUsd)}</h3>
         </article>
         <article>
           <p>Liquidity</p>
-          <h3>{formatUsd(token.liquidityUsd ?? 0)}</h3>
+          <h3>{metricOrUnavailable(token.liquidityUsd, formatUsd)}</h3>
         </article>
         <article>
           <p>Market cap</p>
-          <h3>{formatUsd(token.marketCapUsd ?? 0)}</h3>
+          <h3>{metricOrUnavailable(token.marketCapUsd, formatUsd)}</h3>
+        </article>
+        <article>
+          <p>Fully diluted value</p>
+          <h3>{metricOrUnavailable(token.fdvUsd, formatUsd)}</h3>
+        </article>
+        <article>
+          <p>24h buys</p>
+          <h3>{metricOrUnavailable(token.buys24h, (n) => n.toLocaleString("en-US"))}</h3>
+        </article>
+        <article>
+          <p>24h sells</p>
+          <h3>{metricOrUnavailable(token.sells24h, (n) => n.toLocaleString("en-US"))}</h3>
+        </article>
+        <article>
+          <p>Top holder</p>
+          <h3>{metricOrUnavailable(token.topWalletPct, (n) => `${n.toFixed(2)}%`)}</h3>
+        </article>
+        <article>
+          <p>Top 5 holders</p>
+          <h3>{metricOrUnavailable(token.top5WalletsPct, (n) => `${n.toFixed(2)}%`)}</h3>
+        </article>
+        <article>
+          <p>Top 10 holders</p>
+          <h3>{metricOrUnavailable(token.top10WalletsPct, (n) => `${n.toFixed(2)}%`)}</h3>
         </article>
       </section>
 

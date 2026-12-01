@@ -48,8 +48,8 @@ function ScorecardGrid({ card }: { card: TradeScorecard }) {
       <Metric label="Risk" value={card.riskScore} tone={scorecardTone(100 - card.riskScore)} />
       <Metric
         label="Whales"
-        value={card.whaleActivity}
-        tone={scorecardTone(100 - card.whaleActivity)}
+        value={card.whaleActivity == null ? "Unavailable" : card.whaleActivity}
+        tone={card.whaleActivity == null ? "mid" : scorecardTone(100 - card.whaleActivity)}
       />
       <Metric label="Momentum" value={card.momentumScore} tone={scorecardTone(card.momentumScore)} />
       <Metric label="Liquidity" value={card.liquidityHealth} tone={scorecardTone(card.liquidityHealth)} />

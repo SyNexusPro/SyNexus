@@ -17,6 +17,9 @@ type TokenPatch = {
   volume24hUsd?: number;
   liquidityUsd?: number;
   marketCapUsd?: number;
+  fdvUsd?: number;
+  buys24h?: number;
+  sells24h?: number;
   mintAddress?: string;
   logoUrl?: string;
 };
@@ -30,6 +33,8 @@ type DexPair = {
   volume?: { m5?: number; h24?: number };
   liquidity?: { usd?: number };
   fdv?: number;
+  marketCap?: number;
+  txns?: { h24?: { buys?: number; sells?: number } };
 };
 
 export type TokenMover = {
@@ -105,7 +110,7 @@ function emptyMovers(timeframe: MoverTimeframe): SolanaMoversResult {
   return { timeframe, gainers: [], losers: [], source: "unavailable", updatedAt: Date.now() };
 }
 
-export type PriceHistoryRange = "1H" | "24H" | "1MO";
+export type PriceHistoryRange = "1m" | "5m" | "15m" | "1h" | "4h" | "1D" | "1W";
 
 export type PriceHistoryPoint = {
   timestamp: number;
@@ -114,6 +119,8 @@ export type PriceHistoryPoint = {
   open?: number;
   high?: number;
   low?: number;
+  /** Present only when the candle provider sent volume. */
+  volumeUsd?: number;
 };
 
 export type PriceHistoryResult = {
@@ -139,7 +146,7 @@ const HISTORY_CONFIG: Record<
     geckoLimit: number;
   }
 > = {
-  "1H": {
+  "1m": {
     seconds: 60 * 60,
     type: "1m",
     intervalLabel: "1-minute",
@@ -148,23 +155,59 @@ const HISTORY_CONFIG: Record<
     geckoAggregate: 1,
     geckoLimit: 60,
   },
-  "24H": {
-    seconds: 24 * 60 * 60,
+  "5m": {
+    seconds: 6 * 60 * 60,
     type: "5m",
     intervalLabel: "5-minute",
-    windowLabel: "last 24 hours",
+    windowLabel: "last 6 hours",
     geckoTimeframe: "minute",
     geckoAggregate: 5,
-    geckoLimit: 288,
+    geckoLimit: 72,
   },
-  "1MO": {
-    seconds: 30 * 24 * 60 * 60,
+  "15m": {
+    seconds: 24 * 60 * 60,
+    type: "15m",
+    intervalLabel: "15-minute",
+    windowLabel: "last 24 hours",
+    geckoTimeframe: "minute",
+    geckoAggregate: 15,
+    geckoLimit: 96,
+  },
+  "1h": {
+    seconds: 7 * 24 * 60 * 60,
     type: "1H",
     intervalLabel: "1-hour",
-    windowLabel: "last 30 days",
+    windowLabel: "last 7 days",
     geckoTimeframe: "hour",
     geckoAggregate: 1,
-    geckoLimit: 720,
+    geckoLimit: 168,
+  },
+  "4h": {
+    seconds: 30 * 24 * 60 * 60,
+    type: "4H",
+    intervalLabel: "4-hour",
+    windowLabel: "last 30 days",
+    geckoTimeframe: "hour",
+    geckoAggregate: 4,
+    geckoLimit: 180,
+  },
+  "1D": {
+    seconds: 180 * 24 * 60 * 60,
+    type: "1D",
+    intervalLabel: "1-day",
+    windowLabel: "last 180 days",
+    geckoTimeframe: "day",
+    geckoAggregate: 1,
+    geckoLimit: 180,
+  },
+  "1W": {
+    seconds: 364 * 24 * 60 * 60,
+    type: "1W",
+    intervalLabel: "1-week",
+    windowLabel: "last year",
+    geckoTimeframe: "day",
+    geckoAggregate: 7,
+    geckoLimit: 52,
   },
 };
 
@@ -187,7 +230,10 @@ function patchFromDexPair(pair: DexPair): TokenPatch {
     change24hPct: toFiniteNumber(pair.priceChange?.h24),
     volume24hUsd: toFiniteNumber(pair.volume?.h24),
     liquidityUsd: toFiniteNumber(pair.liquidity?.usd),
-    marketCapUsd: toFiniteNumber(pair.fdv),
+    marketCapUsd: toFiniteNumber(pair.marketCap),
+    fdvUsd: toFiniteNumber(pair.fdv),
+    buys24h: toFiniteNumber(pair.txns?.h24?.buys),
+    sells24h: toFiniteNumber(pair.txns?.h24?.sells),
     mintAddress: pair.baseToken?.address,
     logoUrl: imageUrl?.startsWith("http") ? imageUrl : undefined,
   });
@@ -276,12 +322,7 @@ async function fetchDexScreenerPatches(baseTokens: Token[]): Promise<{
 
 async function fetchBirdeyePatches(): Promise<Record<string, TokenPatch>> {
   const apiKey = import.meta.env.VITE_BIRDEYE_API_KEY;
-  if (!apiKey) {
-    return {
-      SYN: { liquidityUsd: 1285730, marketCapUsd: 43198122 },
-      SOL: { liquidityUsd: 156000000, marketCapUsd: 89200000000 },
-    };
-  }
+  if (!apiKey) return {};
 
   try {
     const response = await fetchProvider(
@@ -404,6 +445,7 @@ async function fetchGeckoCandles(mint: string, range: PriceHistoryRange): Promis
     const high = Number(row[2]);
     const low = Number(row[3]);
     const close = Number(row[4]);
+    const volume = Number(row[5]);
     if (![ts, open, high, low, close].every((value) => Number.isFinite(value)) || close <= 0) continue;
     points.push({
       timestamp: ts > 10_000_000_000 ? ts : ts * 1000,
@@ -411,6 +453,7 @@ async function fetchGeckoCandles(mint: string, range: PriceHistoryRange): Promis
       open,
       high,
       low,
+      ...(Number.isFinite(volume) && volume >= 0 ? { volumeUsd: volume } : {}),
     });
   }
   return uniqueAscending(points);

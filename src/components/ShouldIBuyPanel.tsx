@@ -12,6 +12,9 @@ import {
 } from "../lib/deepScanDemo";
 import { guardTokenScan } from "../lib/securityBot";
 import { analyzeShouldIBuy, verdictBeginnerMeta, verdictTone } from "../lib/shouldIBuy";
+import { rememberHeraFocus } from "../lib/hera/heraSessionFocus";
+import { openTitanChat } from "../lib/openOracleLogin";
+import { buildTradeScorecard } from "../lib/tradeScorecard";
 import { searchTradeTokens } from "../services/marketDataService";
 import { ShareScanButton } from "./ShareScanButton";
 import { ResearchTokenTutorialButton } from "./ResearchTokenTutorial";
@@ -24,7 +27,52 @@ type Props = {
   poolTokens?: Token[];
   /** Deep link: /?scan=BONK auto-runs once on load */
   initialScan?: string;
+  /** Homepage SyNScan presentation. Uses the same scan path. */
+  synscan?: boolean;
 };
+
+function scanFact(label: string, value: string) {
+  return (
+    <li>
+      <span>{label}</span>
+      <strong>{value}</strong>
+    </li>
+  );
+}
+
+function moneyOrUnavailable(value: number | undefined): string {
+  if (value == null || !Number.isFinite(value)) return "Unavailable";
+  return value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: value >= 1 ? 2 : 6 });
+}
+
+function SyNScanFacts({ token }: { token: Token }) {
+  const card = buildTradeScorecard(token);
+  const contract =
+    token.riskyMintOrFreezeAuthorityActive == null
+      ? "Unavailable"
+      : token.riskyMintOrFreezeAuthorityActive
+        ? "Mint or freeze authority is active"
+        : "No active mint or freeze authority reported";
+  const honeypot =
+    token.highVolumeLowLiquidity == null
+      ? "Unavailable"
+      : token.highVolumeLowLiquidity
+        ? "Thin liquidity against volume"
+        : "No thin-liquidity honeypot flag";
+
+  return (
+    <ul className="synscan-facts">
+      {scanFact("Rug-pull", card.rugPullLabel)}
+      {scanFact("Honeypot", honeypot)}
+      {scanFact("Liquidity", moneyOrUnavailable(token.liquidityUsd))}
+      {scanFact("Top holder", token.topWalletPct == null ? "Unavailable" : `${token.topWalletPct.toFixed(2)}%`)}
+      {scanFact("Top 10 holders", token.top10WalletsPct == null ? "Unavailable" : `${token.top10WalletsPct.toFixed(2)}%`)}
+      {scanFact("Developer wallet", "Unavailable")}
+      {scanFact("Contract security", contract)}
+      {scanFact("Risk band", token.riskBand ?? token.guardianRisk)}
+    </ul>
+  );
+}
 
 export function ShouldIBuyVerdict({ token }: { token: Token }) {
   const { isSimple } = useSynexusUIMode();
@@ -57,7 +105,7 @@ export function ShouldIBuyVerdict({ token }: { token: Token }) {
   );
 }
 
-export function ShouldIBuyPanel({ poolTokens = [], initialScan = "" }: Props) {
+export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = false }: Props) {
   const { isSimple } = useSynexusUIMode();
   const { linked, unlimited, remaining } = useDeepScanDemo();
   const openSignup = useOpenTitanGate();
@@ -141,19 +189,30 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "" }: Props) {
 
   return (
     <section
-      className={`should-i-buy${isSimple ? " should-i-buy--easy" : ""}`}
+      className={`should-i-buy${isSimple ? " should-i-buy--easy" : ""}${synscan ? " should-i-buy--synscan" : ""}`}
       aria-labelledby="should-i-buy-title"
       data-tour="scan-panel"
     >
       <div className="should-i-buy__scan-ring" aria-hidden />
       <div className="should-i-buy__head">
         <ResearchTokenTutorialButton />
-        <p className="should-i-buy__eyebrow">Instant read</p>
+        <p className="should-i-buy__eyebrow">{synscan ? "SyNexus" : "Instant read"}</p>
         <h2 className="should-i-buy__title" id="should-i-buy-title">
-          {isSimple ? "Token analysis" : "Scan a token"}
+          {synscan ? (
+            <>
+              <span className="synscan-title__ultra">SyN</span>
+              <span className="synscan-title__white">Scan</span>
+            </>
+          ) : isSimple ? (
+            "Token analysis"
+          ) : (
+            "Scan a token"
+          )}
         </h2>
         <p className="should-i-buy__lede">
-          Analyze tokens, uncover risks and explore market intelligence with Hera.
+          {synscan
+            ? "Advanced Token Intelligence."
+            : "Analyze tokens, uncover risks and explore market intelligence with Hera."}
         </p>
         {!unlimited ? (
           <p className="should-i-buy__demo-count" aria-live="polite">
@@ -192,7 +251,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "" }: Props) {
           }}
         />
         <button type="button" className="should-i-buy__button" data-tour="scan-submit" disabled={busy} onClick={() => void handleAnalyze()}>
-          {busy ? "Scanning…" : isSimple ? "Scan now" : "Analyze"}
+          {busy ? "Scanning…" : synscan ? "Scan Token" : isSimple ? "Scan now" : "Analyze"}
         </button>
       </div>
       {error ? <p className="should-i-buy__error">{error}</p> : null}
@@ -247,6 +306,19 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "" }: Props) {
           <ScanHealthPanel token={result.token} />
 
           <p className="should-i-buy__explanation">{result.explanation}</p>
+          {synscan ? <SyNScanFacts token={result.token} /> : null}
+          {synscan ? (
+            <button
+              type="button"
+              className="syn-button"
+              onClick={() => {
+                rememberHeraFocus(result.token);
+                openTitanChat();
+              }}
+            >
+              Ask Hera about this scan
+            </button>
+          ) : null}
 
           {isSimple && result.token.id ? (
             <Link to={`/token/${result.token.id}`} className="should-i-buy__easy-next">

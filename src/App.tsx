@@ -22,6 +22,10 @@ const EcosystemHub = lazyWithRetry(
   () => import("./pages/EcosystemHub").then((m) => ({ default: m.EcosystemHub })),
   "Hub",
 );
+const HeraAcademy = lazyWithRetry(
+  () => import("./pages/HeraAcademy").then((m) => ({ default: m.HeraAcademy })),
+  "Hera Academy",
+);
 const Pulse = lazyWithRetry(
   () => import("./pages/Pulse").then((m) => ({ default: m.Pulse })),
   "Pulse",
@@ -178,6 +182,7 @@ export default function App() {
             <Route path="invite" element={<InviteEarn />} />
             <Route path="invite/:code" element={<InviteEarn />} />
             <Route path="pricing" element={<Pricing />} />
+            <Route path="academy" element={<HeraAcademy />} />
             <Route path="welcome" element={<Welcome />} />
             <Route path="refund-policy" element={<RefundPolicy />} />
             <Route path="terms" element={<Terms />} />

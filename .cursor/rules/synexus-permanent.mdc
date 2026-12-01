@@ -1,0 +1,38 @@
+---
+description: Permanent SyNexus rules for functionality, data, and branding
+alwaysApply: true
+---
+
+# SyNexus permanent development rules
+
+Follow these on every SyNexus change.
+
+- Never remove existing functionality without explicit approval.
+- Never remove charts, graphs, buttons, or working features during cosmetic changes.
+- Never disconnect a working API during an interface update.
+- Never replace real data with fabricated or placeholder market data or security scores. If a field is missing, show that it is unavailable.
+- Never create a duplicate system when a working one already exists. Extend SyNScan, charts, Hera, and wallets in place.
+- Never restore abandoned payment integrations (Paddle, Stripe, RevenueCat, Square).
+- Preserve authentication, membership permissions, wallet functionality, database structures, and Hera's underlying systems.
+- Preserve existing security protections.
+- Keep layouts usable on mobile, tablet, and desktop. Prevent horizontal overflow, overlapping elements, and clipped content.
+
+Brand colors live in `:root` and must stay consistent:
+
+- Neon ultraviolet `#8B00FF`
+- Pure black `#000000`
+- Pure white `#FFFFFF`
+- Metallic silver `#C0C0C0`
+
+Do not introduce light purple, lavender, pastel purple, faded purple, purple background gradients, or charcoal page backgrounds. Green and red stay for price movement, charts, and security warnings. Do not redraw the metallic silver and ultraviolet logo artwork.
+
+```css
+/* ❌ BAD */
+background: linear-gradient(180deg, #d6a4ff, #12081c);
+color: #d6a4ff;
+
+/* ✅ GOOD */
+background: #000000;
+color: var(--syn-ultraviolet); /* #8B00FF */
+border: 1px solid rgba(139, 0, 255, 0.72);
+```

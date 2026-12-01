@@ -58,7 +58,7 @@ export function Markets() {
   useEffect(() => {
     if (!appActive || (tab !== "crypto" && tab !== "intel")) return;
     let cancelled = false;
-    void fetchTokenPriceHistory({ mintAddress: SOL_MINT }, "24H")
+    void fetchTokenPriceHistory({ mintAddress: SOL_MINT }, "1h")
       .then((history) => {
         if (cancelled) return;
         const candles = historyCandles(history.points);

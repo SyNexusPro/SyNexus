@@ -9,7 +9,7 @@ const METALS: Record<Metal, [string, string, string]> = {
   chrome: ["#d7e7ff", "#6eb6ff", "#1a3a66"],
   gold: ["#fff1c2", "#e0a106", "#6a4a00"],
   obsidian: ["#8b9bb8", "#1a1f33", "#05070f"],
-  plasma: ["#e9d5ff", "#a855f7", "#22d3ee"],
+  plasma: ["#FFFFFF", "#8B00FF", "#000000"],
 };
 
 function drawCoin(
@@ -104,7 +104,7 @@ export function ForgeStudio({
   const [shape, setShape] = useState<CoinShape>("circle");
   const [metal, setMetal] = useState<Metal>("plasma");
   const [primary, setPrimary] = useState("#38bdf8");
-  const [secondary, setSecondary] = useState("#a855f7");
+  const [secondary, setSecondary] = useState("#8B00FF");
   const [symbol, setSymbol] = useState("TN");
   const [texture, setTexture] = useState(0.4);
   const [busy, setBusy] = useState(false);

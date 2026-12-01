@@ -61,7 +61,7 @@
     "aegis:check": "node scripts/aegis-check.mjs",
     "bots:check": "node scripts/bot-smoke.mjs",
     "wire:desk": "tsx scripts/wire-desk-once.ts",
-    "test:wire-preserve": "tsx --test --test-concurrency=1 lib/server/wire/bots.test.ts lib/server/community/preserve.test.ts lib/server/community/heraShield.test.ts src/community/utils/format.test.ts lib/server/membership/policy.test.ts src/community/services/heraMention.test.ts",
+    "test:wire-preserve": "tsx --test --test-concurrency=1 lib/server/wire/bots.test.ts lib/server/community/preserve.test.ts lib/server/community/heraShield.test.ts src/community/utils/format.test.ts lib/server/membership/policy.test.ts src/community/services/heraMention.test.ts src/lib/hera/awakening/showMe.test.ts",
     "ga4:check": "npm run build && node scripts/smoke-ga4.mjs",
     "birdeye:check": "node scripts/smoke-birdeye.mjs",
     "owner:generate": "node scripts/generate-owner-code.mjs",

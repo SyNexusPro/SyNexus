@@ -155,6 +155,15 @@ export async function respondToTitanMessage(
 ): Promise<string> {
   const trimmed = text.trim();
   if (!trimmed) return "What can I help with?";
+  if (typeof window !== "undefined") {
+    const { matchShowMe } = await import("./hera/awakening/showMe");
+    const { HERA_AWAKENING_EVENT } = await import("./hera/awakening/types");
+    const lessonId = matchShowMe(trimmed);
+    if (lessonId) {
+      window.dispatchEvent(new CustomEvent(HERA_AWAKENING_EVENT, { detail: { lessonId } }));
+      return "I'll show you on the live screen. I won't move funds, reveal a recovery phrase, or change your security settings.";
+    }
+  }
   recordHeraGrowth("reply");
 
   let plan: "FREE" | "BASIC" | "PRO" = "FREE";

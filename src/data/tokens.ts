@@ -43,6 +43,9 @@ export type Token = {
   volume24hUsd?: number;
   liquidityUsd?: number;
   marketCapUsd?: number;
+  fdvUsd?: number;
+  buys24h?: number;
+  sells24h?: number;
   riskScore?: number;
   riskReasons?: string[];
   confidence?: number;

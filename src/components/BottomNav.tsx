@@ -42,11 +42,11 @@ export function BottomNav() {
         </span>
         {secondFactorPath ? "Verify" : linked ? t("nav.account") : t("nav.login")}
       </button>
-      <NavLink to="/" end className={linkClass} onClick={closeSheet} data-tour="nav-scan">
+      <NavLink to={{ pathname: "/", hash: "synscan" }} className={linkClass} onClick={closeSheet} data-tour="nav-scan">
         <span className="bottom-nav__icon" aria-hidden>
           ◎
         </span>
-        {t("nav.scan")}
+        SyNScan
       </NavLink>
       <NavLink to="/hub" className={linkClass} onClick={closeSheet} data-tour="nav-hub">
         <span className="bottom-nav__icon" aria-hidden>

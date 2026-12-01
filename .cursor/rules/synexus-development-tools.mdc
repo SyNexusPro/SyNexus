@@ -1,0 +1,26 @@
+---
+description: Which development tools may be added to SyNexus
+alwaysApply: true
+---
+
+# Development tools
+
+Extend the current app. Do not generate a replacement in Lovable, Bolt, v0, or Replit.
+
+Already in use: Vite, React 19, Capacitor, Supabase, Vercel, DexScreener, GeckoTerminal, Birdeye when keyed, Helius, Jupiter quotes, GoPlus, CoinGecko, OpenAI Realtime, optional ElevenLabs, lightweight-charts, and node:test.
+
+- Do not install a paid SDK or start a paid plan without explicit approval.
+- Do not add `GMGN_PRIVATE_KEY`, `gmgn-swap`, or `gmgn-token-buy`. Query-only GMGN skills wait for an approved `GMGN_API_KEY`.
+- Do not put server secrets in `VITE_` variables.
+- Do not restore Paddle, Stripe, RevenueCat, or Square.
+- Playwright and Semgrep are allowed later as dev tools. Do not add them in the middle of a product change on this Intel Mac.
+- shadcn, Aceternity, and Magic UI are not the design system. Brand colors stay `#8B00FF`, `#000000`, `#FFFFFF`, and `#C0C0C0`.
+- Deploy, database migration, and financial actions wait for the owner.
+
+```ts
+// ❌ BAD
+process.env.GMGN_PRIVATE_KEY
+
+// ✅ GOOD
+const key = process.env.HELIUS_API_KEY; // server only, never returned to the client
+```

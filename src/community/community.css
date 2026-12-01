@@ -4,8 +4,8 @@
 html:has(.community) .app-shell {
   max-width: min(1120px, 100%);
   background:
-    radial-gradient(ellipse at 82% 8%, rgba(176, 38, 255, 0.16), transparent 36%),
-    radial-gradient(ellipse at 8% 88%, rgba(168, 85, 247, 0.12), transparent 34%),
+    radial-gradient(ellipse at 82% 8%, rgba(139, 0, 255, 0.16), transparent 36%),
+    radial-gradient(ellipse at 8% 88%, rgba(139, 0, 255, 0.12), transparent 34%),
     var(--synexus-bg, #000000);
 }
 
@@ -38,7 +38,7 @@ html:has(.community) #root {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 85% 0%, rgba(176, 38, 255, 0.14), transparent 42%),
+    radial-gradient(circle at 85% 0%, rgba(139, 0, 255, 0.14), transparent 42%),
     var(--bg-card);
   box-shadow: var(--shadow);
 }
@@ -161,7 +161,7 @@ html:has(.community) #root {
     linear-gradient(
       100deg,
       rgba(8, 14, 32, 0.85) 20%,
-      rgba(176, 38, 255, 0.14) 40%,
+      rgba(139, 0, 255, 0.14) 40%,
       rgba(8, 14, 32, 0.85) 60%
     );
   background-size: 220% 100%;
@@ -197,9 +197,9 @@ html:has(.community) #root {
   padding: 34px 18px 28px;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(176, 38, 255, 0.22), transparent 58%),
-    radial-gradient(circle at 92% 88%, rgba(168, 85, 247, 0.18), transparent 46%),
-    linear-gradient(180deg, #050814, #02040a);
+    radial-gradient(ellipse at 50% 0%, rgba(139, 0, 255, 0.22), transparent 58%),
+    radial-gradient(circle at 92% 88%, rgba(139, 0, 255, 0.18), transparent 46%),
+    #000000;
   box-shadow: var(--shadow);
 }
 
@@ -209,9 +209,9 @@ html:has(.community) #root {
   inset: -20% -10%;
   pointer-events: none;
   background:
-    radial-gradient(circle at 30% 20%, rgba(176, 38, 255, 0.18), transparent 42%),
-    radial-gradient(circle at 70% 60%, rgba(168, 85, 247, 0.16), transparent 40%),
-    conic-gradient(from 180deg at 50% 50%, rgba(176, 38, 255, 0.08), transparent 40%, rgba(168, 85, 247, 0.08), transparent 75%);
+    radial-gradient(circle at 30% 20%, rgba(139, 0, 255, 0.18), transparent 42%),
+    radial-gradient(circle at 70% 60%, rgba(139, 0, 255, 0.16), transparent 40%),
+    conic-gradient(from 180deg at 50% 50%, rgba(139, 0, 255, 0.08), transparent 40%, rgba(139, 0, 255, 0.08), transparent 75%);
   opacity: 0.85;
   animation: wire-holo-drift 18s ease-in-out infinite alternate;
 }
@@ -225,8 +225,8 @@ html:has(.community) #root {
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(176, 38, 255, 0.05) 45%,
-    rgba(168, 85, 247, 0.06) 55%,
+    rgba(139, 0, 255, 0.05) 45%,
+    rgba(139, 0, 255, 0.06) 55%,
     transparent 75%
   );
   background-size: 220% 100%;
@@ -283,16 +283,14 @@ html:has(.community) #root {
 
 .cx-hero__brand {
   font-size: clamp(2.6rem, 13vw, 4.8rem);
-  background: linear-gradient(180deg, #e0f7ff 0%, #38bdf8 42%, #a855f7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 18px rgba(176, 38, 255, 0.5));
+  background: none;
+  color: #ffffff;
+  filter: drop-shadow(0 0 18px rgba(139, 0, 255, 0.5));
 }
 
 .cx-hero__subtitle {
   margin: 4px 0 0;
-  color: #eef4ff;
+  color: #C0C0C0;
   font-size: clamp(1rem, 4.4vw, 1.35rem);
   font-weight: 800;
 }
@@ -323,8 +321,8 @@ html:has(.community) #root {
   border-radius: 12px;
   padding: 10px 4px;
   background: rgba(6, 12, 28, 0.88);
-  box-shadow: inset 0 0 18px rgba(176, 38, 255, 0.1);
-  color: #e8f0ff;
+  box-shadow: inset 0 0 18px rgba(139, 0, 255, 0.1);
+  color: #C0C0C0;
   font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -377,9 +375,9 @@ html:has(.community) #root {
   border: 2px solid var(--accent);
   border-radius: 14px;
   padding: 14px 26px;
-  background: linear-gradient(180deg, rgba(176, 38, 255, 0.22), rgba(12, 20, 48, 0.92));
+  background: linear-gradient(180deg, rgba(139, 0, 255, 0.22), rgba(12, 20, 48, 0.92));
   box-shadow: var(--glow);
-  color: #eef6ff;
+  color: #C0C0C0;
   font-size: 1.15rem;
   font-weight: 950;
   letter-spacing: 0.06em;
@@ -404,11 +402,11 @@ html:has(.community) #root {
   border-radius: 22px;
   padding: 12px;
   background:
-    linear-gradient(180deg, rgba(176, 38, 255, 0.08), transparent 22%),
+    linear-gradient(180deg, rgba(139, 0, 255, 0.08), transparent 22%),
     rgba(4, 8, 20, 0.96);
   box-shadow:
-    0 0 0 1px rgba(176, 38, 255, 0.12),
-    0 0 42px rgba(168, 85, 247, 0.16),
+    0 0 0 1px rgba(139, 0, 255, 0.12),
+    0 0 42px rgba(139, 0, 255, 0.16),
     inset 0 0 48px rgba(0, 0, 0, 0.45);
 }
 
@@ -445,7 +443,7 @@ html:has(.community) #root {
   color: var(--synexus-text);
   font: inherit;
   font-size: 0.92rem;
-  box-shadow: inset 0 0 18px rgba(176, 38, 255, 0.06);
+  box-shadow: inset 0 0 18px rgba(139, 0, 255, 0.06);
 }
 
 .cx-search input:focus {
@@ -458,7 +456,7 @@ html:has(.community) #root {
   border: 1px solid var(--synexus-border);
   border-radius: 999px;
   padding: 0 14px;
-  background: rgba(176, 38, 255, 0.14);
+  background: rgba(139, 0, 255, 0.14);
   color: var(--synexus-green);
   font: inherit;
   font-size: 0.78rem;
@@ -478,22 +476,22 @@ html:has(.community) #root {
   justify-items: center;
   gap: 6px;
   margin-top: 8px;
-  border: 2px solid var(--wire-border-strong, rgba(192, 68, 255, 0.45));
+  border: 2px solid var(--wire-border-strong, rgba(139, 0, 255, 0.45));
   border-radius: 16px;
   padding: 14px 22px;
-  background: linear-gradient(145deg, #160a2c, #060817);
-  box-shadow: var(--syn-purple-glow, 0 0 28px rgba(147, 51, 255, 0.35));
+  background: #000000;
+  box-shadow: var(--syn-purple-glow, 0 0 28px rgba(139, 0, 255, 0.35));
   color: var(--synexus-text);
   text-align: center;
   text-decoration: none;
 }
 
 .cx-promo__badge {
-  color: #ebd0ff;
+  color: #8B00FF;
   font-size: 1.15rem;
   font-weight: 950;
   letter-spacing: 0.08em;
-  text-shadow: 0 0 12px rgba(192, 68, 255, 0.65);
+  text-shadow: 0 0 12px rgba(139, 0, 255, 0.65);
 }
 
 .cx-promo__copy {
@@ -574,11 +572,11 @@ html:has(.community) #root {
 
 .cx-nav button.is-active {
   border-color: var(--synexus-border);
-  background: rgba(176, 38, 255, 0.14);
+  background: rgba(139, 0, 255, 0.14);
   color: var(--synexus-green);
   box-shadow:
     inset 3px 0 0 var(--synexus-green),
-    0 0 16px rgba(176, 38, 255, 0.22);
+    0 0 16px rgba(139, 0, 255, 0.22);
 }
 
 .cx-nav button:hover {
@@ -833,7 +831,7 @@ html:has(.community) #root {
 
 .cx-story.is-unseen .cx-story__ring,
 .cx-story--add .cx-story__ring {
-  background: linear-gradient(135deg, #38bdf8, #a855f7 48%, #22d3ee);
+  background: #8B00FF;
 }
 
 .cx-story__avatar {
@@ -849,13 +847,13 @@ html:has(.community) #root {
 .cx-story__avatar--add {
   display: grid;
   place-items: center;
-  color: #eef4ff;
+  color: #C0C0C0;
   font-weight: 900;
   font-size: 1.1rem;
 }
 
 .cx-story__avatar--add {
-  background: linear-gradient(135deg, rgba(176, 38, 255, 0.3), rgba(0, 0, 0, 0.85));
+  background: linear-gradient(135deg, rgba(139, 0, 255, 0.3), rgba(0, 0, 0, 0.85));
   color: var(--accent);
   font-size: 1.45rem;
   line-height: 1;
@@ -1101,14 +1099,14 @@ html:has(.community) #root {
   border: 2px solid var(--wire-accent, var(--syn-neon));
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 10px rgba(176, 38, 255, 0.45), 0 0 18px rgba(147, 51, 255, 0.2);
+  box-shadow: 0 0 10px rgba(139, 0, 255, 0.45), 0 0 18px rgba(139, 0, 255, 0.2);
 }
 
 .cx-avatar--initial {
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, rgba(176, 38, 255, 0.35), rgba(0, 0, 0, 0.82));
-  color: #eef4ff;
+  background: linear-gradient(135deg, rgba(139, 0, 255, 0.35), rgba(0, 0, 0, 0.82));
+  color: #C0C0C0;
   font-weight: 900;
 }
 
@@ -1165,14 +1163,14 @@ html:has(.community) #root {
 
 .cx-post__wire-tag {
   border-color: var(--border-strong) !important;
-  background: rgba(176, 38, 255, 0.14);
+  background: rgba(139, 0, 255, 0.14);
 }
 
 .cx-post__source {
   margin: 0;
   border-radius: 10px;
   padding: 7px 10px;
-  background: rgba(176, 38, 255, 0.08);
+  background: rgba(139, 0, 255, 0.08);
   color: var(--text-muted);
   font-size: 0.75rem;
 }
@@ -1210,17 +1208,17 @@ html:has(.community) #root {
 
 .cx-post__actions button:hover {
   color: var(--wire-accent-hot, var(--syn-plasma));
-  text-shadow: 0 0 10px rgba(176, 38, 255, 0.45);
+  text-shadow: 0 0 10px rgba(139, 0, 255, 0.45);
 }
 
 .cx-post__actions button.is-on {
   color: var(--wire-uv-soft, var(--syn-violet));
-  text-shadow: 0 0 12px rgba(192, 68, 255, 0.55);
+  text-shadow: 0 0 12px rgba(139, 0, 255, 0.55);
 }
 
 .cx-post__actions button.is-on svg {
   fill: currentColor;
-  filter: drop-shadow(0 0 6px rgba(192, 68, 255, 0.65));
+  filter: drop-shadow(0 0 6px rgba(139, 0, 255, 0.65));
 }
 
 .cx-post__avatar-btn {
@@ -1356,7 +1354,7 @@ html:has(.community) #root {
 .cx-poll__bar {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgba(176, 38, 255, 0.16);
+  background: rgba(139, 0, 255, 0.16);
   pointer-events: none;
 }
 
@@ -1391,7 +1389,7 @@ html:has(.community) #root {
   border: 1px solid var(--border);
   border-radius: 16px;
   background:
-    linear-gradient(120deg, rgba(176, 38, 255, 0.22), rgba(168, 85, 247, 0.2)),
+    linear-gradient(120deg, rgba(139, 0, 255, 0.22), rgba(139, 0, 255, 0.2)),
     #070b18;
   background-size: cover;
   background-position: center;
@@ -1447,7 +1445,7 @@ html:has(.community) #root {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px;
-  background: rgba(168, 85, 247, 0.08);
+  background: rgba(139, 0, 255, 0.08);
 }
 
 .cx-composer__quote p {
@@ -1504,7 +1502,7 @@ html:has(.community) #root {
 
 .cx-forge {
   position: relative;
-  border: 1px solid var(--wire-border, rgba(176, 38, 255, 0.35));
+  border: 1px solid var(--wire-border, rgba(139, 0, 255, 0.35));
   border-radius: 18px;
   padding: 16px;
   background:
@@ -1512,14 +1510,14 @@ html:has(.community) #root {
     repeating-linear-gradient(
       90deg,
       transparent 0 18px,
-      rgba(176, 38, 255, 0.035) 18px 19px
+      rgba(139, 0, 255, 0.035) 18px 19px
     ),
     repeating-linear-gradient(
       0deg,
       transparent 0 18px,
-      rgba(176, 38, 255, 0.03) 18px 19px
+      rgba(139, 0, 255, 0.03) 18px 19px
     );
-  box-shadow: inset 0 0 28px rgba(139, 0, 255, 0.08), 0 0 22px rgba(176, 38, 255, 0.12);
+  box-shadow: inset 0 0 28px rgba(139, 0, 255, 0.08), 0 0 22px rgba(139, 0, 255, 0.12);
 }
 
 .cx-forge::before {
@@ -1529,8 +1527,8 @@ html:has(.community) #root {
   left: 10%;
   width: 42%;
   height: 2px;
-  background: var(--syn-energy-gradient, linear-gradient(115deg, #B026FF, #8B00FF));
-  box-shadow: var(--syn-blue-glow, 0 0 12px rgba(176, 38, 255, 0.45));
+  background: var(--syn-energy-gradient, linear-gradient(115deg, #8B00FF, #8B00FF));
+  box-shadow: var(--syn-blue-glow, 0 0 12px rgba(139, 0, 255, 0.45));
   pointer-events: none;
 }
 
@@ -1549,14 +1547,14 @@ html:has(.community) #root {
 .cx-forge__preview {
   display: grid;
   place-items: center;
-  border: 1px solid var(--wire-border, rgba(176, 38, 255, 0.35));
+  border: 1px solid var(--wire-border, rgba(139, 0, 255, 0.35));
   border-radius: 18px;
   padding: 18px;
   background:
-    radial-gradient(circle at 50% 40%, rgba(176, 38, 255, 0.16), transparent 55%),
-    radial-gradient(circle at 80% 80%, rgba(147, 51, 255, 0.12), transparent 45%),
+    radial-gradient(circle at 50% 40%, rgba(139, 0, 255, 0.16), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(139, 0, 255, 0.12), transparent 45%),
     rgba(4, 8, 20, 0.95);
-  box-shadow: inset 0 0 24px rgba(139, 0, 255, 0.08), 0 0 18px rgba(176, 38, 255, 0.12);
+  box-shadow: inset 0 0 24px rgba(139, 0, 255, 0.08), 0 0 18px rgba(139, 0, 255, 0.12);
   perspective: 800px;
 }
 
@@ -1649,7 +1647,7 @@ html:has(.community) #root {
 .cx-lens__filters button.is-on {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(176, 38, 255, 0.14);
+  background: rgba(139, 0, 255, 0.14);
 }
 
 .cx-mod-menu {
@@ -1681,7 +1679,7 @@ html:has(.community) #root {
   border: 1px solid var(--wire-border-strong);
   border-radius: 999px;
   padding: 6px 12px 6px 6px;
-  background: rgba(168, 85, 247, 0.12);
+  background: rgba(139, 0, 255, 0.12);
   color: var(--synexus-text);
   font: inherit;
   font-size: 0.78rem;
@@ -1694,7 +1692,7 @@ html:has(.community) #root {
   height: 28px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(176, 38, 255, 0.45);
+  border: 1px solid rgba(139, 0, 255, 0.45);
 }
 
 .cx-hera__panel {

@@ -1,5 +1,7 @@
 import { markOnboardingTourComplete } from "./onboardingTour";
 import { hasHeraWalkthroughBeenShown, queueHeraWalkthroughInvite } from "./heraWalkthrough";
+import { HERA_AWAKENING_EVENT } from "./hera/awakening/types";
+import { FIRST_RUN_PLAYLIST } from "./hera/awakening/registry";
 
 export const HERA_SIGNUP_DEMO_PENDING_KEY = "synexus_hera_signup_demo_pending";
 export const HERA_SIGNUP_DEMO_DONE_KEY = "synexus_hera_signup_demo_done";
@@ -28,6 +30,11 @@ export function queueHeraSignupDemo(): boolean {
   if (hasHeraSignupDemoBeenShown()) return false;
   queueHeraWalkthroughInvite();
   markOnboardingTourComplete();
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent(HERA_AWAKENING_EVENT, { detail: { playlist: [...FIRST_RUN_PLAYLIST] } }),
+    );
+  }
   return true;
 }
 

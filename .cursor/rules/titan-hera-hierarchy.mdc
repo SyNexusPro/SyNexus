@@ -1,0 +1,25 @@
+---
+description: Hera remains the single Titan intelligence and cannot trade
+alwaysApply: true
+---
+
+# Titan hierarchy
+
+Hera is the only member-facing intelligence. Titan is her reasoning path. Do not add a second chatbot, a second voice, or a second face.
+
+Specialists stay under Hera:
+
+- The server coordinator in `lib/server/hera/researchAgents.ts` may read notes. It may not trade, sign, or unpause.
+- New tools go through `lib/server/hera/approvedTools.ts`. If a tool can move funds or change security, it is not approved.
+- Do not start CrewAI, LangGraph, AutoGen, Flowise, or Dify as a parallel Hera.
+- Do not run a pool of agents on every request. Start a specialist only for the question in front of her.
+
+```ts
+// ❌ BAD — a new assistant with its own wallet
+await swapAgent.execute(order);
+
+// ✅ GOOD — a read that Hera can refuse
+const tools = listApprovedTools();
+```
+
+Voice and the microphone stop when the lesson closes or the page is hidden. Do not leave a mic capture running. Do not replace `/hera/hera-face.jpg`.

@@ -2,21 +2,21 @@
 .community {
   --wire-bg: var(--syn-void, #000000);
   --wire-panel: rgba(8, 18, 40, 0.94);
-  --wire-border: var(--syn-border, rgba(176, 38, 255, 0.35));
-  --wire-border-strong: var(--syn-purple-border, rgba(192, 68, 255, 0.45));
-  --wire-accent: var(--syn-neon, #B026FF);
-  --wire-accent-hot: var(--syn-plasma, #B026FF);
+  --wire-border: var(--syn-border, rgba(139, 0, 255, 0.35));
+  --wire-border-strong: var(--syn-purple-border, rgba(139, 0, 255, 0.45));
+  --wire-accent: var(--syn-neon, #8B00FF);
+  --wire-accent-hot: var(--syn-plasma, #8B00FF);
   --wire-uv: var(--syn-ultraviolet, #8B00FF);
-  --wire-uv-soft: var(--syn-violet, #B026FF);
+  --wire-uv-soft: var(--syn-violet, #8B00FF);
   --wire-text: var(--syn-text, #FFFFFF);
-  --wire-muted: var(--syn-muted, #C4C4CE);
+  --wire-muted: var(--syn-muted, #C0C0C0);
   --wire-danger: var(--syn-danger, #ff405c);
   --wire-warning: var(--syn-warning, #ffb020);
-  --wire-ink: #02040a;
-  --wire-glow: var(--syn-blue-glow, 0 0 28px rgba(176, 38, 255, 0.28));
+  --wire-ink: #000000;
+  --wire-glow: var(--syn-blue-glow, 0 0 28px rgba(139, 0, 255, 0.28));
   --wire-holo: var(
     --syn-energy-gradient,
-    linear-gradient(125deg, rgba(176, 38, 255, 0.55), rgba(147, 51, 255, 0.45) 42%, rgba(139, 0, 255, 0.5) 78%)
+    linear-gradient(125deg, rgba(139, 0, 255, 0.55), rgba(139, 0, 255, 0.45) 42%, rgba(139, 0, 255, 0.5) 78%)
   );
 
   /* Compat aliases used across community.css */

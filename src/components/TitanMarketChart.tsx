@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import {
   createChart,
   CandlestickSeries,
+  HistogramSeries,
   LineSeries,
   AreaSeries,
   createSeriesMarkers,
@@ -23,9 +24,12 @@ export type TitanChartSignal = {
 type TitanMarketChartProps = {
   candles?: TitanChartCandle[];
   lineData?: TitanChartLinePoint[];
+  volume?: TitanChartLinePoint[];
   buySignals?: TitanChartSignal[];
   sellSignals?: TitanChartSignal[];
   symbol?: string;
+  height?: number;
+  fullscreen?: boolean;
 };
 
 function markerTimeKey(time: Time): number {
@@ -37,9 +41,12 @@ function markerTimeKey(time: Time): number {
 export function TitanMarketChart({
   candles = [],
   lineData = [],
+  volume = [],
   buySignals = [],
   sellSignals = [],
   symbol = "SOL/USD",
+  height = 430,
+  fullscreen = false,
 }: TitanMarketChartProps) {
   const chartContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -49,38 +56,37 @@ export function TitanMarketChart({
 
     const chart: IChartApi = createChart(container, {
       width: container.clientWidth,
-      height: 430,
+      height,
       layout: {
         background: {
           type: ColorType.Solid,
-          color: "#060914",
+          color: "#000000",
         },
-        textColor: "#9da8c7",
+        textColor: "#C0C0C0",
         fontFamily:
           "Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
       },
       grid: {
-        vertLines: {
-          color: "rgba(55, 86, 160, 0.32)",
-        },
-        horzLines: {
-          color: "rgba(215, 44, 121, 0.26)",
-        },
+        vertLines: { color: "rgba(139, 0, 255, 0.16)" },
+        horzLines: { color: "rgba(139, 0, 255, 0.16)" },
       },
       crosshair: {
+        mode: 0,
         vertLine: {
-          color: "rgba(0, 191, 255, 0.65)",
+          color: "#8B00FF",
           width: 1,
           style: 2,
-          labelBackgroundColor: "#10172b",
+          labelBackgroundColor: "#000000",
         },
         horzLine: {
-          color: "rgba(0, 191, 255, 0.65)",
+          color: "#8B00FF",
           width: 1,
           style: 2,
-          labelBackgroundColor: "#10172b",
+          labelBackgroundColor: "#000000",
         },
       },
+      handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: true },
+      handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
       rightPriceScale: {
         borderColor: "rgba(74, 98, 160, 0.45)",
         scaleMargins: {
@@ -96,12 +102,12 @@ export function TitanMarketChart({
     });
 
     const candleSeries = chart.addSeries(CandlestickSeries, {
-      upColor: "#00ff38",
-      downColor: "#ff006e",
-      borderUpColor: "#00ff38",
-      borderDownColor: "#ff006e",
-      wickUpColor: "#00ff38",
-      wickDownColor: "#ff006e",
+      upColor: "#22c55e",
+      downColor: "#ff405c",
+      borderUpColor: "#22c55e",
+      borderDownColor: "#ff405c",
+      wickUpColor: "#22c55e",
+      wickDownColor: "#ff405c",
       priceLineVisible: true,
       lastValueVisible: true,
     });
@@ -111,9 +117,9 @@ export function TitanMarketChart({
     }
 
     const areaSeries = chart.addSeries(AreaSeries, {
-      lineColor: "#00bfff",
-      topColor: "rgba(0, 191, 255, 0.28)",
-      bottomColor: "rgba(0, 191, 255, 0.02)",
+      lineColor: "#8B00FF",
+      topColor: "rgba(139, 0, 255, 0.28)",
+      bottomColor: "rgba(139, 0, 255, 0.02)",
       lineWidth: 2,
       priceLineVisible: false,
       lastValueVisible: false,
@@ -131,8 +137,20 @@ export function TitanMarketChart({
       areaSeries.setData(areaData);
     }
 
+    if (volume.length) {
+      const volumeSeries = chart.addSeries(HistogramSeries, {
+        priceFormat: { type: "volume" },
+        priceScaleId: "volume",
+        color: "#8B00FF",
+      });
+      chart.priceScale("volume").applyOptions({
+        scaleMargins: { top: 0.78, bottom: 0 },
+      });
+      volumeSeries.setData(volume);
+    }
+
     const trendSeries = chart.addSeries(LineSeries, {
-      color: "#16d9ff",
+      color: "#8B00FF",
       lineWidth: 2,
       priceLineVisible: false,
       lastValueVisible: false,
@@ -146,14 +164,14 @@ export function TitanMarketChart({
       ...buySignals.map((signal) => ({
         time: signal.time,
         position: "aboveBar" as const,
-        color: "#00ff38",
+        color: "#22c55e",
         shape: "arrowUp" as const,
         text: signal.text || "BUY",
       })),
       ...sellSignals.map((signal) => ({
         time: signal.time,
         position: "belowBar" as const,
-        color: "#ff006e",
+        color: "#ff405c",
         shape: "arrowDown" as const,
         text: signal.text || "SELL",
       })),
@@ -168,7 +186,7 @@ export function TitanMarketChart({
     const resizeObserver = new ResizeObserver((entries) => {
       if (!entries.length) return;
       const { width } = entries[0].contentRect;
-      chart.applyOptions({ width });
+      chart.applyOptions({ width, height });
     });
 
     resizeObserver.observe(container);
@@ -177,10 +195,10 @@ export function TitanMarketChart({
       resizeObserver.disconnect();
       chart.remove();
     };
-  }, [candles, lineData, buySignals, sellSignals]);
+  }, [candles, lineData, volume, buySignals, sellSignals, height, fullscreen]);
 
   return (
-    <div className="titan-chart-shell">
+    <div className={`titan-chart-shell${fullscreen ? " titan-chart-shell--full" : ""}`}>
       <div className="titan-chart-header">
         <div>
           <div className="titan-chart-symbol">{symbol}</div>

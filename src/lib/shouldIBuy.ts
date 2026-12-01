@@ -29,7 +29,7 @@ export function analyzeShouldIBuy(token: Token): ShouldIBuyResult {
     tokenLooksLikeSigningTrap(token)
   ) {
     verdict = "AVOID";
-  } else if (token.guardianRisk === "WARNING" || card.riskScore >= 45 || card.whaleActivity >= 55) {
+  } else if (token.guardianRisk === "WARNING" || card.riskScore >= 45 || (card.whaleActivity ?? 0) >= 55) {
     verdict = "HIGH_RISK";
   } else if (card.riskScore >= 28 || card.rugPullWarning === "watch" || card.liquidityHealth < 50) {
     verdict = "WATCH";
@@ -78,7 +78,7 @@ function buildPlainEnglish(
     );
   }
 
-  if (card.whaleActivity >= 50) {
+  if ((card.whaleActivity ?? 0) >= 50) {
     parts.push(`Whale activity is high (top wallets control a large share).`);
   } else if (card.momentumScore >= 60) {
     parts.push(`Momentum is running hot (${token.change24hPct >= 0 ? "+" : ""}${token.change24hPct.toFixed(1)}% 24h).`);
