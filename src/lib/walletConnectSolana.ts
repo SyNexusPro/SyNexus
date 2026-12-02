@@ -1,5 +1,11 @@
+/**
+ * Legacy WalletConnect Solana adapter helpers.
+ * Public SyN Wallet now connects through Reown AppKit (`lib/reown/appkitConfig.ts`).
+ * Kept for name/icon constants and optional adapter diagnostics.
+ */
 import type { VersionedTransaction } from "@solana/web3.js";
 import type { WalletConnectWalletAdapter } from "@walletconnect/solana-adapter";
+import { isAppKitConfigured, walletConnectProjectId as appKitProjectId } from "./reown/appkitConfig";
 import type { SolanaWalletProvider } from "./solanaWallet";
 
 export const WALLETCONNECT_WALLET_NAME = "WalletConnect";
@@ -11,11 +17,11 @@ export const WALLETCONNECT_ICON =
   );
 
 export function walletConnectProjectId(): string {
-  return (import.meta.env.VITE_WALLETCONNECT_PROJECT_ID ?? "").trim();
+  return appKitProjectId();
 }
 
 export function isWalletConnectConfigured(): boolean {
-  return walletConnectProjectId().length > 0;
+  return isAppKitConfigured();
 }
 
 let adapterPromise: Promise<WalletConnectWalletAdapter> | null = null;
@@ -48,7 +54,7 @@ async function loadAdapter(): Promise<WalletConnectWalletAdapter> {
   return adapterPromise;
 }
 
-/** QR / deep-link bridge to any WalletConnect-compatible Solana wallet on another device or app. */
+/** @deprecated Prefer Reown AppKit via ConnectedWalletProvider. */
 export function createWalletConnectProvider(): SolanaWalletProvider {
   let adapter: WalletConnectWalletAdapter | null = null;
 

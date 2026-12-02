@@ -3,7 +3,7 @@ import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { NonCustodialDisclaimer } from "../components/NonCustodialDisclaimer";
 import { isTradingEnabled } from "../config/trading";
 import { SYN_MINT, SYN_SYMBOL } from "../config/synToken";
-import { useSolanaWallet } from "../hooks/useSolanaWallet";
+import { useConnectedWallet } from "../context/ConnectedWalletContext";
 import { useSynexusPlan } from "../hooks/useSynexusPlan";
 import {
   buildJupiterSwapTransaction,
@@ -66,7 +66,7 @@ export function Trade() {
 function TradeScreen() {
   const [params] = useSearchParams();
   const plan = useSynexusPlan();
-  const wallet = useSolanaWallet();
+  const wallet = useConnectedWallet();
   const feeBps = getTradingFeeBps(plan);
   const feeAccount = jupiterFeeAccount();
 

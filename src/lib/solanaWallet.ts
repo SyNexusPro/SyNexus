@@ -44,6 +44,10 @@ export type WalletTokenBalance = {
   uiAmount: number;
   decimals: number;
   raw: string;
+  /** Token account pubkey (needed to burn / close). */
+  tokenAccount?: string;
+  /** Tokenkeg or Token-2022 program id. */
+  programId?: string;
 };
 
 export type WalletSnapshot = {
@@ -267,7 +271,19 @@ function detectLegacyProviders(): DetectedSolanaWallet[] {
   return found;
 }
 
+/**
+ * SyN Wallet connects only through WalletConnect.
+ * Injected Phantom/Solflare/Backpack extensions are not offered as connect options.
+ */
 export function detectSolanaProviders(): DetectedSolanaWallet[] {
+  if (typeof window === "undefined") return [];
+  if (!isWalletConnectConfigured()) return [];
+  walletConnectProvider ??= createWalletConnectProvider();
+  return [{ kind: WALLETCONNECT_WALLET_NAME, icon: WALLETCONNECT_ICON, provider: walletConnectProvider }];
+}
+
+/** Legacy injector scan — kept for diagnostics only; not used to connect. */
+export function detectInjectedSolanaProviders(): DetectedSolanaWallet[] {
   if (typeof window === "undefined") return [];
   startStandardDiscovery();
   const found: DetectedSolanaWallet[] = [...standardWallets].map((wallet) => ({
@@ -281,10 +297,6 @@ export function detectSolanaProviders(): DetectedSolanaWallet[] {
     if (seen.has(key)) continue;
     seen.add(key);
     found.push(legacy);
-  }
-  if (isWalletConnectConfigured() && !seen.has(normalizeWalletName(WALLETCONNECT_WALLET_NAME))) {
-    walletConnectProvider ??= createWalletConnectProvider();
-    found.push({ kind: WALLETCONNECT_WALLET_NAME, icon: WALLETCONNECT_ICON, provider: walletConnectProvider });
   }
   return found;
 }
@@ -326,14 +338,6 @@ function rememberWallet(kind: SolanaWalletKind | null): void {
   }
 }
 
-function lastWallet(): SolanaWalletKind | null {
-  try {
-    return localStorage.getItem(LAST_WALLET_KEY);
-  } catch {
-    return null;
-  }
-}
-
 export function forgetSolanaWallet(): void {
   rememberWallet(null);
 }
@@ -351,17 +355,18 @@ export function getSolanaConnection(): Connection {
   return new Connection(getSolanaRpcUrl(), "confirmed");
 }
 
-export async function connectSolanaWallet(kind?: SolanaWalletKind): Promise<{
+export async function connectSolanaWallet(_kind?: SolanaWalletKind): Promise<{
   address: string;
   kind: SolanaWalletKind;
   provider: SolanaWalletProvider;
 }> {
   const providers = detectSolanaProviders();
   if (!providers.length) {
-    throw new Error("No Solana wallet found. Install a Solana wallet extension or open this page in your wallet's browser.");
+    throw new Error(
+      "WalletConnect is not configured. Set VITE_WALLETCONNECT_PROJECT_ID so SyN Wallet can connect.",
+    );
   }
-  const match = kind ? providers.find((p) => p.kind === kind) : providers[0];
-  const picked = match ?? providers[0];
+  const picked = providers[0]!;
   const result = await picked.provider.connect();
   const address = result.publicKey?.toString() ?? picked.provider.publicKey?.toString();
   if (!address) throw new Error("Wallet did not return a public key.");
@@ -369,18 +374,14 @@ export async function connectSolanaWallet(kind?: SolanaWalletKind): Promise<{
   return { address, kind: picked.kind, provider: picked.provider };
 }
 
-/** Silently reconnect only the wallet the user last approved, so other wallets never pop up on load. */
+/** Silently reconnect WalletConnect only when the session is still trusted. */
 export async function tryReconnectSolanaWallet(): Promise<{
   address: string;
   kind: SolanaWalletKind;
   provider: SolanaWalletProvider;
 } | null> {
-  const remembered = lastWallet();
   const providers = detectSolanaProviders();
-  const candidates = remembered
-    ? providers.filter((p) => p.kind === remembered)
-    : providers.filter((p) => p.kind === "Phantom" || p.kind === "Solflare");
-  for (const picked of candidates) {
+  for (const picked of providers) {
     try {
       const result = await picked.provider.connect({ onlyIfTrusted: true });
       const address = result.publicKey?.toString() ?? picked.provider.publicKey?.toString();
@@ -402,17 +403,19 @@ async function readProgramBalances(
   connection: Connection,
   owner: PublicKey,
   programId: PublicKey,
+  options?: { includeEmpty?: boolean },
 ): Promise<WalletTokenBalance[]> {
   const resp = await connection.getParsedTokenAccountsByOwner(owner, { programId });
   const out: WalletTokenBalance[] = [];
-  for (const { account } of resp.value) {
+  for (const { pubkey, account } of resp.value) {
     const info = account.data.parsed?.info as
       | { mint?: string; tokenAmount?: ParsedTokenAmount }
       | undefined;
     const mint = info?.mint;
     const amt = info?.tokenAmount;
     const ui = amt?.uiAmount ?? 0;
-    if (!mint || !Number.isFinite(ui) || ui <= 0) continue;
+    if (!mint || !Number.isFinite(ui)) continue;
+    if (!options?.includeEmpty && ui <= 0) continue;
     out.push({
       mint,
       symbol: mint.slice(0, 4).toUpperCase(),
@@ -420,6 +423,8 @@ async function readProgramBalances(
       uiAmount: ui,
       decimals: amt?.decimals ?? 0,
       raw: amt?.amount ?? "0",
+      tokenAccount: pubkey.toBase58(),
+      programId: programId.toBase58(),
     });
   }
   return out;
@@ -443,6 +448,19 @@ export async function fetchWalletSnapshot(address: string, kind: SolanaWalletKin
     sol: lamports / 1_000_000_000,
     tokens,
   };
+}
+
+/** All token accounts including empty ones (for Get Burnt / rent reclaim). */
+export async function fetchBurnCandidates(address: string): Promise<WalletTokenBalance[]> {
+  const connection = getSolanaConnection();
+  const owner = new PublicKey(address);
+  const [spl, token2022] = await Promise.all([
+    readProgramBalances(connection, owner, TOKEN_PROGRAM_ID, { includeEmpty: true }),
+    readProgramBalances(connection, owner, TOKEN_2022_PROGRAM_ID, { includeEmpty: true }),
+  ]);
+  return [...spl, ...token2022]
+    .filter((t) => t.mint !== JUPITER_SOL_MINT)
+    .sort((a, b) => a.uiAmount - b.uiAmount);
 }
 
 export function maxSpendable(mint: string, snapshot: WalletSnapshot | null): number {

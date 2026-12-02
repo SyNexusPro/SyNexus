@@ -5,8 +5,8 @@ import { SynWalletPage } from "./SynWallet";
 import { CONNECT_WALLET_PATH } from "../config/connectWallet";
 
 /**
- * Preserved SyN Wallet UI — owner/dev only for this release.
- * Public users are redirected to Connect Wallet. Vault data is not wiped.
+ * Archived seed-vault SyN Wallet — owner/dev only.
+ * Public SyN Wallet is WalletConnect-only at /wallet.
  */
 export function SynWalletDevGate() {
   if (!hasStoredOwnerGrant()) {

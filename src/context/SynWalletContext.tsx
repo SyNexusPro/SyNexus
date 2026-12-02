@@ -9,17 +9,13 @@ import {
 } from "react";
 import type { Keypair } from "@solana/web3.js";
 import {
-  createMnemonic,
-  isValidMnemonic,
   keypairFromMnemonic,
   keypairFromSecretBase58,
-  secretKeyBase58,
 } from "../lib/synWallet/crypto";
 import {
   destroyWalletVault,
   hasWalletVault,
   readWalletMeta,
-  saveWalletVault,
   unlockWalletVault,
   type SynWalletMeta,
 } from "../lib/synWallet/vault";
@@ -60,44 +56,16 @@ export function SynWalletProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const createWallet = useCallback(async (pin: string) => {
-    const mnemonic = createMnemonic(128);
-    const kp = keypairFromMnemonic(mnemonic);
-    const publicKey = kp.publicKey.toBase58();
-    const nextMeta: SynWalletMeta = {
-      publicKey,
-      createdAt: Date.now(),
-      label: "Primary",
-    };
-    await saveWalletVault(
-      pin,
-      { mnemonic, secretKeyBase58: secretKeyBase58(kp) },
-      nextMeta,
+  const createWallet = useCallback(async (_pin: string) => {
+    throw new Error(
+      "Local wallet creation is disabled. Use SyN Wallet at /wallet with WalletConnect (Reown AppKit).",
     );
-    setHasVault(true);
-    setMeta(nextMeta);
-    setKeypair(kp);
-    return { mnemonic, publicKey };
   }, []);
 
-  const importWallet = useCallback(async (mnemonic: string, pin: string) => {
-    if (!isValidMnemonic(mnemonic)) throw new Error("Invalid recovery phrase.");
-    const kp = keypairFromMnemonic(mnemonic);
-    const publicKey = kp.publicKey.toBase58();
-    const nextMeta: SynWalletMeta = {
-      publicKey,
-      createdAt: Date.now(),
-      label: "Imported",
-    };
-    await saveWalletVault(
-      pin,
-      { mnemonic: mnemonic.trim().toLowerCase().replace(/\s+/g, " "), secretKeyBase58: secretKeyBase58(kp) },
-      nextMeta,
+  const importWallet = useCallback(async (_mnemonic: string, _pin: string) => {
+    throw new Error(
+      "Local wallet import is disabled. Use SyN Wallet at /wallet with WalletConnect (Reown AppKit).",
     );
-    setHasVault(true);
-    setMeta(nextMeta);
-    setKeypair(kp);
-    return publicKey;
   }, []);
 
   const unlock = useCallback(async (pin: string) => {

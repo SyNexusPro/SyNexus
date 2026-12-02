@@ -460,12 +460,13 @@ async function fetchGeckoCandles(mint: string, range: PriceHistoryRange): Promis
 }
 
 export async function fetchTokenPriceHistory(
-  token: { mintAddress?: string },
+  token: { mintAddress?: string; coingeckoId?: string },
   range: PriceHistoryRange,
 ): Promise<PriceHistoryResult> {
   const config = HISTORY_CONFIG[range];
   const now = Date.now();
   const mint = token.mintAddress?.trim();
+  const geckoId = token.coingeckoId?.trim();
   const empty = {
     range,
     points: [] as PriceHistoryPoint[],
@@ -474,6 +475,39 @@ export async function fetchTokenPriceHistory(
     windowLabel: config.windowLabel,
     updatedAt: now,
   };
+
+  if (geckoId && !mint) {
+    try {
+      const response = await fetch(
+        `/api/markets/coin?id=${encodeURIComponent(geckoId)}&chart=${encodeURIComponent(range)}`,
+        { signal: AbortSignal.timeout(12_000) },
+      );
+      if (response.ok) {
+        const json = (await response.json()) as {
+          chart?: { points?: Array<{ timestamp: number; priceUsd: number }> };
+        };
+        const points = (json.chart?.points ?? []).map((point) => ({
+          timestamp: point.timestamp,
+          priceUsd: point.priceUsd,
+        }));
+        if (points.length >= 2) {
+          return {
+            range,
+            points,
+            source: "live",
+            provider: "CoinGecko",
+            intervalLabel: config.intervalLabel,
+            windowLabel: config.windowLabel,
+            updatedAt: now,
+          };
+        }
+      }
+    } catch {
+      /* fall through to empty */
+    }
+    return empty;
+  }
+
   if (!mint) return empty;
 
   try {
@@ -632,13 +666,65 @@ export async function searchTradeTokens(query: string, pool?: Token[]): Promise<
   }
 }
 
+function looksLikeCoinGeckoId(value: string): boolean {
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && !isSolanaMint(value);
+}
+
 export async function fetchTokenDetailById(tokenId: string) {
+  const decoded = decodeURIComponent(tokenId).trim();
+  const { fetchCoinProfile, profileToToken } = await import("../lib/coinProfileClient");
+
+  // Pulse top-100 uses CoinGecko ids (bitcoin, ethereum, …). Prefer that profile so a
+  // Solana meme ticker named "BITCOIN" never hijacks the market coin page.
+  if (looksLikeCoinGeckoId(decoded)) {
+    const profile = await fetchCoinProfile({ id: decoded });
+    if (profile) return profileToToken(profile);
+  }
+
   const feed = await fetchMvpTokenFeed();
   const hit =
-    feed.all.find((token) => token.id === tokenId) ??
-    feed.all.find((token) => token.mintAddress === tokenId);
-  if (hit) return hit;
-  return lookupTokenByQuery(tokenId, feed.all);
+    feed.all.find((token) => token.id === decoded) ??
+    feed.all.find((token) => token.mintAddress === decoded);
+  if (hit) {
+    const profile = await fetchCoinProfile(
+      hit.coingeckoId
+        ? { id: hit.coingeckoId }
+        : hit.mintAddress
+          ? { q: hit.symbol }
+          : { id: hit.id, q: hit.symbol },
+    );
+    if (!profile) return hit;
+    const enriched = profileToToken(profile);
+    return {
+      ...hit,
+      description: enriched.description,
+      homepageUrl: enriched.homepageUrl,
+      twitterUrl: enriched.twitterUrl,
+      telegramUrl: enriched.telegramUrl,
+      categories: enriched.categories,
+      assetKind: (hit.mintAddress ? "solana" : enriched.assetKind) as Token["assetKind"],
+      high24hUsd: enriched.high24hUsd,
+      low24hUsd: enriched.low24hUsd,
+      athUsd: enriched.athUsd,
+      atlUsd: enriched.atlUsd,
+      circulatingSupply: enriched.circulatingSupply,
+      totalSupply: enriched.totalSupply,
+      genesisDate: enriched.genesisDate,
+      marketCapRank: enriched.marketCapRank,
+      coingeckoId: enriched.coingeckoId,
+      logoUrl: hit.logoUrl || enriched.logoUrl,
+      marketCapUsd: hit.marketCapUsd ?? enriched.marketCapUsd,
+      volume24hUsd: hit.volume24hUsd ?? enriched.volume24hUsd,
+    };
+  }
+
+  if (isSolanaMint(decoded)) {
+    return lookupTokenByQuery(decoded, feed.all);
+  }
+
+  const profile = await fetchCoinProfile({ q: decoded });
+  if (profile) return profileToToken(profile);
+  return lookupTokenByQuery(decoded, feed.all);
 }
 
 export async function previewTokensWithGuardianConfig(

@@ -221,12 +221,30 @@ export function TokenDetail() {
   }
 
   const isSynMint = token.mintAddress === SYN_MINT;
-  const chartUrl = isSynMint ? SYN_PUMPFUN_URL : dexScreenerTokenUrl(token.mintAddress, token.symbol);
-  const buySwapUrl = isSynMint ? SYN_PUMPFUN_URL : jupiterBuyWithSolUrl(token.mintAddress, swapOpts) ?? chartUrl;
-  const sellSwapUrl = isSynMint ? SYN_PUMPFUN_URL : jupiterSellForSolUrl(token.mintAddress, swapOpts) ?? chartUrl;
+  const isMarketAsset = token.assetKind === "market" || !token.mintAddress;
+  const chartUrl = isSynMint
+    ? SYN_PUMPFUN_URL
+    : token.mintAddress
+      ? dexScreenerTokenUrl(token.mintAddress, token.symbol)
+      : token.coingeckoId
+        ? `https://www.coingecko.com/en/coins/${encodeURIComponent(token.coingeckoId)}`
+        : `https://www.coingecko.com/en/search?query=${encodeURIComponent(token.symbol)}`;
+  const buySwapUrl = isSynMint
+    ? SYN_PUMPFUN_URL
+    : token.mintAddress
+      ? jupiterBuyWithSolUrl(token.mintAddress, swapOpts) ?? chartUrl
+      : chartUrl;
+  const sellSwapUrl = isSynMint
+    ? SYN_PUMPFUN_URL
+    : token.mintAddress
+      ? jupiterSellForSolUrl(token.mintAddress, swapOpts) ?? chartUrl
+      : chartUrl;
   const explorerUrl = token.mintAddress
     ? `https://solscan.io/token/${token.mintAddress}`
-    : "https://solscan.io";
+    : token.coingeckoId
+      ? `https://www.coingecko.com/en/coins/${encodeURIComponent(token.coingeckoId)}`
+      : "https://www.coingecko.com";
+  const aboutText = token.description?.trim() || null;
   const chartSeries = historyToChartSeries(priceHistory?.points ?? []);
   const latestPoint = priceHistory?.points.at(-1);
   const firstPoint = priceHistory?.points[0];
@@ -243,35 +261,50 @@ export function TokenDetail() {
         <div className="detail-header__brand">
           <TokenLogo token={token} size="md" />
           <div className="detail-header__titles">
-            <p className="detail-header__eyebrow">Token detail</p>
+            <p className="detail-header__eyebrow">
+              {isMarketAsset ? "Market coin" : "Token detail"}
+              {token.marketCapRank != null ? ` · Rank #${token.marketCapRank}` : ""}
+            </p>
             <h1 className="detail-header__title">
               {token.name} ({token.symbol})
             </h1>
             <p className="detail-header__contract">
-              Contract:{" "}
               {token.mintAddress ? (
-                <span>{token.mintAddress}</span>
+                <>
+                  Contract: <span>{token.mintAddress}</span>
+                  <button
+                    type="button"
+                    className="detail-copy"
+                    onClick={() => {
+                      void navigator.clipboard.writeText(token.mintAddress ?? "").then(() => {
+                        setCopied(true);
+                        window.setTimeout(() => setCopied(false), 1600);
+                      });
+                    }}
+                  >
+                    {copied ? "Copied" : "Copy"}
+                  </button>
+                </>
               ) : (
-                <span>Unavailable</span>
+                <>Market id: <span>{token.coingeckoId || token.id}</span></>
               )}
-              {token.mintAddress ? (
-                <button
-                  type="button"
-                  className="detail-copy"
-                  onClick={() => {
-                    void navigator.clipboard.writeText(token.mintAddress ?? "").then(() => {
-                      setCopied(true);
-                      window.setTimeout(() => setCopied(false), 1600);
-                    });
-                  }}
-                >
-                  {copied ? "Copied" : "Copy"}
-                </button>
-              ) : null}
             </p>
           </div>
         </div>
       </section>
+
+      {aboutText ? (
+        <section className="detail-about" aria-label="About this coin">
+          <h2>About {token.name}</h2>
+          {token.categories?.length ? (
+            <p className="detail-about__tags">{token.categories.join(" · ")}</p>
+          ) : null}
+          <p className="detail-about__body">{aboutText}</p>
+          {token.genesisDate ? (
+            <p className="detail-about__meta">Genesis {token.genesisDate}</p>
+          ) : null}
+        </section>
+      ) : null}
 
       <section className="detail-chart">
         <div className="detail-chart__head">
@@ -379,23 +412,49 @@ export function TokenDetail() {
           <p>Top 10 holders</p>
           <h3>{metricOrUnavailable(token.top10WalletsPct, (n) => `${n.toFixed(2)}%`)}</h3>
         </article>
+        <article>
+          <p>24h high</p>
+          <h3>{metricOrUnavailable(token.high24hUsd, formatUsd)}</h3>
+        </article>
+        <article>
+          <p>24h low</p>
+          <h3>{metricOrUnavailable(token.low24hUsd, formatUsd)}</h3>
+        </article>
+        <article>
+          <p>All-time high</p>
+          <h3>{metricOrUnavailable(token.athUsd, formatUsd)}</h3>
+        </article>
+        <article>
+          <p>Circulating supply</p>
+          <h3>
+            {metricOrUnavailable(token.circulatingSupply, (n) =>
+              n.toLocaleString("en-US", { maximumFractionDigits: 0 }),
+            )}
+          </h3>
+        </article>
       </section>
 
-      <ScanHealthPanel token={token} />
-      <TradeIntelligenceScorecard token={token} />
-      <ShouldIBuyVerdict token={token} />
+      {!isMarketAsset ? (
+        <>
+          <ScanHealthPanel token={token} />
+          <TradeIntelligenceScorecard token={token} />
+          <ShouldIBuyVerdict token={token} />
+        </>
+      ) : null}
 
       <section className="detail-trade-panel">
         <div>
-          <h2>Trade actions</h2>
+          <h2>{isMarketAsset ? "Market links" : "Trade actions"}</h2>
           <p>
-            {isTradingEnabled()
-              ? isSynMint
-                ? "Swap in SyNexus uses Jupiter routes plus Titan safety. $SYN still trades on pump.fun until it graduates."
-                : "Swap in SyNexus uses Jupiter routes plus Titan safety. External Jupiter and DexScreener stay available."
-              : isSynMint
-                ? "Buy and sell $SYN on pump.fun — connect your wallet there."
-                : "Jupiter opens with SOL swaps prefilled — connect your wallet and confirm. Charts stay on DexScreener."}
+            {isMarketAsset
+              ? "This board row is a global market coin. Open the public profile for deeper research. Solana mint swaps appear when a Solana contract is known."
+              : isTradingEnabled()
+                ? isSynMint
+                  ? "Swap in SyNexus uses Jupiter routes plus Titan safety. $SYN still trades on pump.fun until it graduates."
+                  : "Swap in SyNexus uses Jupiter routes plus Titan safety. External Jupiter and DexScreener stay available."
+                : isSynMint
+                  ? "Buy and sell $SYN on pump.fun — connect your wallet there."
+                  : "Jupiter opens with SOL swaps prefilled — connect your wallet and confirm. Charts stay on DexScreener."}
           </p>
         </div>
         <div className="detail-trade-panel__actions">
@@ -404,19 +463,23 @@ export function TokenDetail() {
               Swap in SyNexus
             </Link>
           ) : null}
-          <TradeIntelBuyLink
-            token={token}
-            href={buySwapUrl}
-            className="detail-trade-panel__buy"
-            side="buy"
-          >
-            {isSynMint ? `Buy ${token.symbol} on pump.fun` : `Buy ${token.symbol}`}
-          </TradeIntelBuyLink>
-          <TradeIntelBuyLink token={token} href={sellSwapUrl} side="sell">
-            {isSynMint ? `Sell ${token.symbol} on pump.fun` : `Sell ${token.symbol}`}
-          </TradeIntelBuyLink>
+          {token.mintAddress ? (
+            <>
+              <TradeIntelBuyLink
+                token={token}
+                href={buySwapUrl}
+                className="detail-trade-panel__buy"
+                side="buy"
+              >
+                {isSynMint ? `Buy ${token.symbol} on pump.fun` : `Buy ${token.symbol}`}
+              </TradeIntelBuyLink>
+              <TradeIntelBuyLink token={token} href={sellSwapUrl} side="sell">
+                {isSynMint ? `Sell ${token.symbol} on pump.fun` : `Sell ${token.symbol}`}
+              </TradeIntelBuyLink>
+            </>
+          ) : null}
           <a href={chartUrl} target="_blank" rel="noopener noreferrer" className="detail-trade-panel__charts">
-            {isSynMint ? "pump.fun" : "Charts"}
+            {isSynMint ? "pump.fun" : isMarketAsset ? "Open market profile" : "Charts"}
           </a>
         </div>
       </section>
@@ -467,11 +530,26 @@ export function TokenDetail() {
       <section className="detail-links">
         <h2>External links</h2>
         <a href={chartUrl} target="_blank" rel="noopener noreferrer">
-          {isSynMint ? "Open pump.fun" : "Open DexScreener"}
+          {isSynMint ? "Open pump.fun" : token.mintAddress ? "Open DexScreener" : "Open market profile"}
         </a>
         <a href={explorerUrl} target="_blank" rel="noopener noreferrer">
-          Open Solana explorer
+          {token.mintAddress ? "Open Solana explorer" : "Open CoinGecko"}
         </a>
+        {token.homepageUrl ? (
+          <a href={token.homepageUrl} target="_blank" rel="noopener noreferrer">
+            Official site
+          </a>
+        ) : null}
+        {token.twitterUrl ? (
+          <a href={token.twitterUrl} target="_blank" rel="noopener noreferrer">
+            X / Twitter
+          </a>
+        ) : null}
+        {token.telegramUrl ? (
+          <a href={token.telegramUrl} target="_blank" rel="noopener noreferrer">
+            Telegram
+          </a>
+        ) : null}
       </section>
 
       <Link to="/" className="detail-back">

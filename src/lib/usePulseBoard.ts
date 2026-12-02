@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { fetchGlobalCryptoMarkets } from "./globalMarkets";
 import { useOracleMarketFeed } from "./useOracleMarketFeed";
 
 export type PulseRow = {
@@ -14,67 +13,24 @@ export type PulseRow = {
   rank: number;
 };
 
-type DexPair = {
-  chainId?: string;
-  baseToken?: { address?: string; symbol?: string; name?: string };
-  priceUsd?: string;
-  priceChange?: { h24?: number };
-  volume?: { h24?: number };
-  liquidity?: { usd?: number };
-  marketCap?: number;
-  fdv?: number;
+type ApiPulseRow = {
+  id: string;
+  symbol: string;
+  name: string;
+  priceUsd: number;
+  change24hPct: number;
+  href: string;
+  rank: number;
 };
 
 const PULSE_SIZE = 100;
-const GECKO_MS = 30_000;
-const DEX_MS = 12_000;
-
-function num(value: unknown): number | null {
-  const n = typeof value === "number" ? value : Number(value);
-  return Number.isFinite(n) ? n : null;
-}
-
-async function fetchDexPulse(limit: number): Promise<PulseRow[]> {
-  const response = await fetch("https://api.dexscreener.com/latest/dex/search?q=SOL", {
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!response.ok) return [];
-  const json = (await response.json()) as { pairs?: DexPair[] };
-  const pairs = Array.isArray(json.pairs) ? json.pairs : [];
-  const best = new Map<string, DexPair>();
-  for (const pair of pairs) {
-    const mint = pair.baseToken?.address?.trim();
-    if (!mint) continue;
-    const existing = best.get(mint);
-    const vol = num(pair.volume?.h24) ?? 0;
-    const prevVol = num(existing?.volume?.h24) ?? 0;
-    if (!existing || vol > prevVol) best.set(mint, pair);
-  }
-  return [...best.values()]
-    .sort((a, b) => (num(b.volume?.h24) ?? 0) - (num(a.volume?.h24) ?? 0))
-    .slice(0, limit)
-    .map((pair, index) => {
-      const mint = pair.baseToken?.address?.trim() || `dex-${index}`;
-      const symbol = (pair.baseToken?.symbol || "???").toUpperCase();
-      const priceUsd = num(pair.priceUsd) ?? 0;
-      const change24hPct = num(pair.priceChange?.h24) ?? 0;
-      return {
-        id: mint,
-        symbol,
-        name: pair.baseToken?.name?.trim() || symbol,
-        priceUsd,
-        change24hPct,
-        href: `/token/${encodeURIComponent(mint)}`,
-        source: "live" as const,
-        rank: index + 1,
-      };
-    });
-}
+/** Server board refreshes ~20s; poll a touch slower to avoid stampedes. */
+const BOARD_MS = 25_000;
 
 /**
- * Ordered Pulse board: up to 100 coins.
- * Live Solana tape / Dex rows win on price when the symbol matches.
- * Does not alter the SyNScan token pool.
+ * Ordered Pulse board: top 100 by market cap.
+ * Rank + minute prices come from `/api/markets/pulse` (CoinGecko + Binance + Jupiter).
+ * Live Solana tape overlays matching symbols without changing the SyNScan pool.
  */
 export function usePulseBoard(enabled: boolean): {
   rows: PulseRow[];
@@ -82,8 +38,7 @@ export function usePulseBoard(enabled: boolean): {
   updatedAt: number | null;
 } {
   const { tokens: liveTokens } = useOracleMarketFeed({ enabled, intervalMs: 1_000 });
-  const [dexRows, setDexRows] = useState<PulseRow[]>([]);
-  const [geckoRows, setGeckoRows] = useState<PulseRow[]>([]);
+  const [boardRows, setBoardRows] = useState<PulseRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatedAt, setUpdatedAt] = useState<number | null>(null);
 
@@ -91,13 +46,31 @@ export function usePulseBoard(enabled: boolean): {
     if (!enabled) return;
     let cancelled = false;
 
-    async function loadDex() {
+    async function loadBoard() {
       try {
-        const rows = await fetchDexPulse(PULSE_SIZE);
-        if (!cancelled && rows.length) {
-          setDexRows(rows);
-          setUpdatedAt(Date.now());
-        }
+        const response = await fetch("/api/markets/pulse", {
+          signal: AbortSignal.timeout(15_000),
+        });
+        if (!response.ok) throw new Error(`pulse ${response.status}`);
+        const json = (await response.json()) as {
+          updatedAt?: number;
+          rows?: ApiPulseRow[];
+        };
+        const rows = Array.isArray(json.rows) ? json.rows : [];
+        if (cancelled || !rows.length) return;
+        setBoardRows(
+          rows.slice(0, PULSE_SIZE).map((row, index) => ({
+            id: row.id,
+            symbol: row.symbol,
+            name: row.name,
+            priceUsd: row.priceUsd,
+            change24hPct: row.change24hPct,
+            href: row.href || `/token/${encodeURIComponent(row.symbol)}`,
+            source: "market" as const,
+            rank: row.rank || index + 1,
+          })),
+        );
+        setUpdatedAt(typeof json.updatedAt === "number" ? json.updatedAt : Date.now());
       } catch {
         /* keep last good board */
       } finally {
@@ -105,91 +78,35 @@ export function usePulseBoard(enabled: boolean): {
       }
     }
 
-    async function loadGecko() {
-      try {
-        const markets = await fetchGlobalCryptoMarkets(PULSE_SIZE);
-        if (cancelled) return;
-        setGeckoRows(
-          markets.map((row, index) => ({
-            id: row.id,
-            symbol: row.symbol,
-            name: row.name,
-            priceUsd: row.price,
-            change24hPct: row.changePct ?? 0,
-            href: `/token/${encodeURIComponent(row.symbol)}`,
-            source: "market" as const,
-            rank: index + 1,
-          })),
-        );
-        setUpdatedAt(Date.now());
-      } catch {
-        /* keep last good board */
-      }
-    }
-
-    void loadDex();
-    void loadGecko();
-    const dexTimer = window.setInterval(() => void loadDex(), DEX_MS);
-    const geckoTimer = window.setInterval(() => void loadGecko(), GECKO_MS);
+    void loadBoard();
+    const timer = window.setInterval(() => void loadBoard(), BOARD_MS);
     return () => {
       cancelled = true;
-      window.clearInterval(dexTimer);
-      window.clearInterval(geckoTimer);
+      window.clearInterval(timer);
     };
   }, [enabled]);
 
   const rows = useMemo(() => {
+    if (!boardRows.length) return [];
     const liveBySymbol = new Map(
       liveTokens.map((token) => [token.symbol.toUpperCase(), token] as const),
     );
-    const byKey = new Map<string, PulseRow>();
 
-    for (const row of dexRows) {
-      byKey.set(row.id, row);
-    }
-
-    for (const row of geckoRows) {
+    return boardRows.map((row, index) => {
       const live = liveBySymbol.get(row.symbol.toUpperCase());
-      if (live) {
-        byKey.set(live.mintAddress || live.id, {
-          id: live.id,
-          symbol: live.symbol,
-          name: live.name,
-          priceUsd: live.priceUsd,
-          change24hPct: live.change24hPct,
-          href: `/token/${encodeURIComponent(live.id)}`,
-          source: "live",
-          rank: row.rank,
-        });
-        continue;
+      if (!live || !(live.priceUsd > 0)) {
+        return { ...row, rank: index + 1 };
       }
-      if (![...byKey.values()].some((existing) => existing.symbol === row.symbol)) {
-        byKey.set(`cg:${row.id}`, row);
-      }
-    }
-
-    for (const token of liveTokens) {
-      const key = token.mintAddress || token.id;
-      const existing = byKey.get(key);
-      if (existing) {
-        byKey.set(key, {
-          ...existing,
-          priceUsd: token.priceUsd,
-          change24hPct: token.change24hPct,
-          source: "live",
-          href: `/token/${encodeURIComponent(token.id)}`,
-        });
-      }
-    }
-
-    const liveRows = [...byKey.values()].filter((row) => row.source === "live");
-    const marketRows = [...byKey.values()].filter((row) => row.source === "market");
-    const liveSymbols = new Set(liveRows.map((row) => row.symbol.toUpperCase()));
-    const fill = marketRows.filter((row) => !liveSymbols.has(row.symbol.toUpperCase()));
-    const ranked = [...liveRows, ...fill].slice(0, PULSE_SIZE);
-
-    return ranked.map((row, index) => ({ ...row, rank: index + 1 }));
-  }, [dexRows, geckoRows, liveTokens]);
+      return {
+        ...row,
+        priceUsd: live.priceUsd,
+        change24hPct: live.change24hPct,
+        source: "live" as const,
+        href: `/token/${encodeURIComponent(live.id)}`,
+        rank: index + 1,
+      };
+    });
+  }, [boardRows, liveTokens]);
 
   return { rows, loading: loading && !rows.length, updatedAt };
 }

@@ -15,164 +15,35 @@ import {
   type SynTokenBalance,
 } from "../lib/synWallet/chain";
 
-type SetupMode = "choose" | "create-pin" | "backup" | "import";
-
+/** Seed create/import is disabled — public SyN Wallet is Reown AppKit only. */
 function SetupFlow() {
-  const { createWallet, importWallet } = useSynWallet();
-  const navigate = useNavigate();
-  const [mode, setMode] = useState<SetupMode>("choose");
-  const [pin, setPin] = useState("");
-  const [pin2, setPin2] = useState("");
-  const [mnemonic, setMnemonic] = useState("");
-  const [importPhrase, setImportPhrase] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [acked, setAcked] = useState(false);
-
-  async function onCreate() {
-    setError(null);
-    if (pin.length < 6) {
-      setError("Use a PIN with at least 6 digits.");
-      return;
-    }
-    if (pin !== pin2) {
-      setError("PINs do not match.");
-      return;
-    }
-    setBusy(true);
-    try {
-      const { mnemonic: words } = await createWallet(pin);
-      setMnemonic(words);
-      setMode("backup");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not create wallet.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function onImport() {
-    setError(null);
-    if (pin.length < 6) {
-      setError("Use a PIN with at least 6 digits.");
-      return;
-    }
-    if (pin !== pin2) {
-      setError("PINs do not match.");
-      return;
-    }
-    setBusy(true);
-    try {
-      await importWallet(importPhrase, pin);
-      navigate(SYN_WALLET_DEV_PATH, { replace: true });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not import wallet.");
-    } finally {
-      setBusy(false);
-    }
-  }
+  const { hasVault } = useSynWallet();
 
   return (
     <div className="syn-wallet syn-wallet--setup">
       <header className="syn-wallet__hero">
         <p className="syn-wallet__eyebrow">{SYN_WALLET_PRODUCT_NAME}</p>
-        <h1 className="syn-wallet__title">Your keys. Your chain.</h1>
+        <h1 className="syn-wallet__title">External wallets only</h1>
         <p className="syn-wallet__lede">
-          Phantom clarity · Coinbase security habits · Robinhood-simple portfolio — self-custodial Solana.
+          Creating or importing a recovery phrase inside SyNexus is disabled. Connect Phantom, Solflare, Jupiter Mobile,
+          or another WalletConnect wallet on the public SyN Wallet desk.
         </p>
       </header>
-
-      {mode === "choose" ? (
-        <div className="syn-wallet__stack">
-          <button type="button" className="syn-wallet__cta" onClick={() => setMode("create-pin")}>
-            Create new wallet
-          </button>
-          <button type="button" className="syn-wallet__cta syn-wallet__cta--ghost" onClick={() => setMode("import")}>
-            Import recovery phrase
-          </button>
-          <p className="syn-wallet__fine">
-            SyNexus never holds your seed. Prefer the mobile app — keys encrypt into device secure storage.
+      <div className="syn-wallet__stack">
+        {hasVault ? (
+          <p className="syn-wallet__warn" role="status">
+            A local encrypted vault still exists on this device. SyNexus did not wipe it. If it holds funds, unlock only
+            to copy your recovery phrase into a proper wallet app, then wipe from Settings. Do not create new vaults.
           </p>
-        </div>
-      ) : null}
-
-      {mode === "create-pin" || mode === "import" ? (
-        <div className="syn-wallet__stack">
-          {mode === "import" ? (
-            <label className="syn-wallet__field">
-              <span>12 or 24-word recovery phrase</span>
-              <textarea
-                value={importPhrase}
-                onChange={(e) => setImportPhrase(e.target.value)}
-                rows={4}
-                autoComplete="off"
-                spellCheck={false}
-                placeholder="word1 word2 word3 …"
-              />
-            </label>
-          ) : null}
-          <label className="syn-wallet__field">
-            <span>Create PIN (unlock)</span>
-            <input
-              type="password"
-              inputMode="numeric"
-              value={pin}
-              onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 12))}
-              autoComplete="new-password"
-            />
-          </label>
-          <label className="syn-wallet__field">
-            <span>Confirm PIN</span>
-            <input
-              type="password"
-              inputMode="numeric"
-              value={pin2}
-              onChange={(e) => setPin2(e.target.value.replace(/\D/g, "").slice(0, 12))}
-              autoComplete="new-password"
-            />
-          </label>
-          {error ? <p className="syn-wallet__error">{error}</p> : null}
-          <button
-            type="button"
-            className="syn-wallet__cta"
-            disabled={busy}
-            onClick={() => void (mode === "import" ? onImport() : onCreate())}
-          >
-            {busy ? "Working…" : mode === "import" ? "Import wallet" : "Continue"}
-          </button>
-          <button type="button" className="syn-wallet__linkish" onClick={() => setMode("choose")}>
-            Back
-          </button>
-        </div>
-      ) : null}
-
-      {mode === "backup" ? (
-        <div className="syn-wallet__stack">
-          <p className="syn-wallet__warn">
-            Write these words down offline. Anyone with this phrase owns your funds. SyNexus cannot recover it.
-          </p>
-          <ol className="syn-wallet__seed">
-            {mnemonic.split(" ").map((word, i) => (
-              <li key={`${word}-${i}`}>
-                <span>{i + 1}</span>
-                {word}
-              </li>
-            ))}
-          </ol>
-          <label className="syn-wallet__check">
-            <input type="checkbox" checked={acked} onChange={(e) => setAcked(e.target.checked)} />
-            I saved my recovery phrase somewhere safe.
-          </label>
-          <button
-            type="button"
-            className="syn-wallet__cta"
-            disabled={!acked}
-            onClick={() => navigate(SYN_WALLET_DEV_PATH, { replace: true })}
-          >
-            Enter {SYN_WALLET_PRODUCT_NAME}
-          </button>
-        </div>
-      ) : null}
+        ) : null}
+        <Link className="syn-wallet__cta syn-wallet__cta--uv" to="/wallet">
+          Open SyN Wallet (WalletConnect)
+        </Link>
+        <p className="syn-wallet__fine">
+          Migration: export any local vault mnemonic offline → import into Phantom/Solflare → verify balances → wipe the
+          local vault. SyNexus never holds those keys on servers.
+        </p>
+      </div>
     </div>
   );
 }

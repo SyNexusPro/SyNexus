@@ -32,6 +32,8 @@ import { configureHeraLaunchWatchApi } from "./api/_routes/hera/launch-watch";
 import { configureHeraMindApi } from "./api/_routes/hera/mind";
 import { configureHeraAssistApi } from "./api/_routes/hera/assist";
 import { configureDashboardApi } from "./api/_routes/dashboard";
+import { configureMarketsPulseApi } from "./api/_routes/markets/pulse";
+import { configureMarketsCoinApi } from "./api/_routes/markets/coin";
 import { configureRealtimeBridge } from "./api/_routes/realtime/bridge";
 import { configureCursorApi } from "./api/_routes/cursor/index";
 import { configureCommunityAccessApi } from "./api/_routes/community/access";
@@ -149,6 +151,8 @@ export default defineConfig(({ mode }) => {
           configureHeraAssistApi(server, env);
           configureCursorApi(server, env);
           configureDashboardApi(server);
+          configureMarketsPulseApi(server);
+          configureMarketsCoinApi(server);
           configureRealtimeBridge(server, env);
         },
       },

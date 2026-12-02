@@ -1,10 +1,12 @@
 import { SYN_WALLET_DEV_PATH } from "./connectWallet";
 import { resolveSolanaCluster } from "./solanaCluster";
 
-/** SyN Wallet — preserved self-custodial wallet (owner/dev only for this release). */
-export const SYN_WALLET_PATH = SYN_WALLET_DEV_PATH;
+/** SyN Wallet — public desk at /wallet; WalletConnect holdings only (no seed vault). */
+export const SYN_WALLET_PATH = "/wallet";
 export const SYN_WALLET_PRODUCT_NAME = "SyN Wallet";
-export const SYN_WALLET_TAGLINE = "Scan. Sign. Own.";
+export const SYN_WALLET_TAGLINE = "Connect. Hold. Scan.";
+/** Archived local-key vault UI (owner/dev only). */
+export const SYN_WALLET_VAULT_DEV_PATH = SYN_WALLET_DEV_PATH;
 
 const clusterChoice = resolveSolanaCluster(
   typeof import.meta !== "undefined" ? import.meta.env?.VITE_SOLANA_CLUSTER : undefined,

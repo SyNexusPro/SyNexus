@@ -66,6 +66,22 @@ export type Token = {
   brokenWebsiteOrDeadSocials?: boolean;
   riskyMintOrFreezeAuthorityActive?: boolean;
   riskBand?: RiskBand;
+  /** Plain-language about text from the market profile feed. */
+  description?: string;
+  homepageUrl?: string;
+  twitterUrl?: string;
+  telegramUrl?: string;
+  categories?: string[];
+  assetKind?: "solana" | "market";
+  high24hUsd?: number;
+  low24hUsd?: number;
+  athUsd?: number;
+  atlUsd?: number;
+  circulatingSupply?: number;
+  totalSupply?: number;
+  genesisDate?: string;
+  marketCapRank?: number;
+  coingeckoId?: string;
 };
 
 type TokenSeed = Omit<Token, "guardianRisk" | "guardianMessage" | "riskScore" | "riskReasons" | "riskBand">;

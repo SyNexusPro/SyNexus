@@ -2417,6 +2417,121 @@ html:has(.app-shell--home) #root {
   text-underline-offset: 2px;
 }
 
+.detail-about {
+  margin: 0 0 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--uv, #8b00ff) 28%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--uv, #8b00ff) 28%, transparent);
+}
+
+.detail-about h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.detail-about__tags,
+.detail-about__meta {
+  margin: 0 0 0.65rem;
+  color: var(--text-muted, #c0c0c0);
+  font-size: 0.82rem;
+}
+
+.detail-about__body {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  color: var(--text, #fff);
+  font-size: 0.92rem;
+}
+
+.get-burnt__panel {
+  margin: 0 0 1.25rem;
+  padding: 1rem 0;
+}
+
+.get-burnt__toolbar,
+.get-burnt__footer,
+.get-burnt__actions,
+.get-burnt__modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.get-burnt__toolbar,
+.get-burnt__footer {
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.get-burnt__list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.get-burnt__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.55rem 0.35rem;
+  border-bottom: 1px solid color-mix(in srgb, #c0c0c0 18%, transparent);
+  cursor: pointer;
+}
+
+.get-burnt__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.get-burnt__meta small,
+.get-burnt__amount {
+  color: var(--text-muted, #c0c0c0);
+  font-size: 0.78rem;
+}
+
+.get-burnt__warn {
+  color: #ffb020;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.get-burnt__burn {
+  border-color: color-mix(in srgb, #ff4d6d 55%, #8b00ff) !important;
+}
+
+.get-burnt__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, #000 72%, transparent);
+}
+
+.get-burnt__modal-card {
+  width: min(28rem, 100%);
+  padding: 1.1rem 1rem;
+  background: #0a0a0a;
+  border: 1px solid color-mix(in srgb, #8b00ff 45%, #c0c0c0);
+}
+
+.get-burnt__modal-card h2 {
+  margin: 0 0 0.65rem;
+}
+
+.get-burnt__disclaimer {
+  color: var(--text-muted, #c0c0c0);
+  font-size: 0.8rem;
+}
+
 .detail-chart__head {
   display: flex;
   align-items: center;
@@ -12279,6 +12394,16 @@ html.native-android .titan-sheet-backdrop {
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #FFFFFF;
+}
+
+.syn-wallet__cta--uv {
+  background: #8b00ff !important;
+  border-color: #8b00ff !important;
+  color: #ffffff !important;
+}
+
+.syn-wallet__cta--uv:disabled {
+  opacity: 0.55;
 }
 
 .syn-wallet__portfolio-value span {

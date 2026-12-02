@@ -48,6 +48,9 @@ const LiquidityTreasury = lazy(() =>
 const TokenDetail = lazy(() =>
   import("./pages/TokenDetail").then((m) => ({ default: m.TokenDetail })),
 );
+const GetBurnt = lazy(() =>
+  import("./pages/GetBurnt").then((m) => ({ default: m.GetBurnt })),
+);
 const MarketingCommand = lazy(() =>
   import("./pages/MarketingCommand").then((m) => ({ default: m.MarketingCommand })),
 );
@@ -213,6 +216,7 @@ export default function App() {
               }
             />
             <Route path="token/:tokenId" element={<TokenDetail />} />
+            <Route path="get-burnt" element={<GetBurnt />} />
             <Route path="trade" element={<Trade />} />
           </Route>
           {HeraFacePreview ? <Route path="dev/hera-face" element={<HeraFacePreview />} /> : null}

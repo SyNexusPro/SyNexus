@@ -18,6 +18,8 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/trade/quote": () => import("./_routes/trade/quote.js"),
   "/api/trade/swap": () => import("./_routes/trade/quote.js"),
   "/api/dashboard": () => import("./_routes/dashboard.js"),
+  "/api/markets/pulse": () => import("./_routes/markets/pulse.js"),
+  "/api/markets/coin": () => import("./_routes/markets/coin.js"),
   "/api/cron/titan-daily": () => import("./_routes/cron/titan-daily.js"),
   "/api/cron/titan-discovery": () => import("./_routes/cron/titan-discovery.js"),
   "/api/cron/titan-launch-watch": () => import("./_routes/cron/titan-launch-watch.js"),

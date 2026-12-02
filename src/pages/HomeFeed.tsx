@@ -125,7 +125,10 @@ export function HomeFeed() {
           Markets
         </Link>
         <Link className="syn-button" to="/wallet">
-          Wallet
+          SyN Wallet
+        </Link>
+        <Link className="syn-button" to="/get-burnt">
+          Get Burnt
         </Link>
         <Link className="syn-button" to={SYNEXUS_PRICING_PATH}>
           Pantheon
@@ -153,7 +156,7 @@ export function HomeFeed() {
           <div>
             <p className="syn-brand-subtitle">Pulse</p>
             <p className="home-pulse__meta">
-              Top {pulseRows.length || 100} · live board · tap a coin for candlesticks
+              Top {pulseRows.length || 100} · minute prices · tap for coin profile + charts
             </p>
           </div>
           <div className="home-pulse__head-actions">

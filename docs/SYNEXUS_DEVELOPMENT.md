@@ -25,8 +25,10 @@ Membership is the Supabase ledger. Tiers are free, Next Level, and Pantheon, wit
 | Pairs and candles | DexScreener, GeckoTerminal | Public |
 | Extra prices | Birdeye | `VITE_BIRDEYE_API_KEY` only if set |
 | Quotes | Jupiter | Public lite quote. Paid key is optional. |
+| SyN Wallet | Reown AppKit + WalletConnect | `VITE_WALLETCONNECT_PROJECT_ID`. External wallets only — no embedded/email custody. |
 | Token security | GoPlus | Public. App key is optional. |
-| Broad prices | CoinGecko | Public. Key is optional. |
+| Broad prices | CoinGecko | Public. `COINGECKO_API_KEY` optional on server (demo/pro). |
+| Pulse minute prices | Binance public tickers + Jupiter SOL | No key. Served at `/api/markets/pulse`. |
 | Voice | OpenAI Realtime, ElevenLabs if keyed | Server keys |
 | Hosting | Vercel | Project env, not the phone app |
 
