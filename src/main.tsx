@@ -13,6 +13,7 @@ import { markNativePerformanceMode } from "./lib/nativePerformance";
 import { realtime } from "./lib/realtime/RealtimeManager";
 import { migrateLegacyStorageKeys } from "./lib/legacyStorageMigrate";
 import { initReownAppKit } from "./lib/reown/appkitConfig";
+import { installReownDeepLinks } from "./lib/reown/capacitorDeepLinks";
 import "./i18n";
 import "./index.css";
 
@@ -28,6 +29,7 @@ realtime.start();
 
 /** Reown AppKit — external wallets only (no embedded custodial login). */
 initReownAppKit();
+installReownDeepLinks();
 
 const root = document.getElementById("root");
 if (root) {

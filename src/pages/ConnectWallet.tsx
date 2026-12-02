@@ -45,14 +45,37 @@ export function ConnectWallet() {
       setPanel("home");
       return;
     }
+    /** Prefer AppKit snapshot (Token program + Token-2022) when the context already loaded it. */
+    if (wallet.snapshot?.address === wallet.address) {
+      setSol(wallet.snapshot.sol);
+      setTokens(
+        wallet.snapshot.tokens.slice(0, 40).map((t) => ({
+          mint: t.mint,
+          amount: t.raw,
+          decimals: t.decimals,
+          uiAmount: t.uiAmount,
+        })),
+      );
+    }
     let cancelled = false;
     void (async () => {
       setLoading(true);
       setLoadError(null);
       try {
         const [bal, toks, sigs, priceRes] = await Promise.all([
-          fetchSolBalance(wallet.address!),
-          fetchTokenBalances(wallet.address!).catch(() => [] as SynTokenBalance[]),
+          wallet.snapshot?.address === wallet.address
+            ? Promise.resolve({ sol: wallet.snapshot.sol, lamports: 0 })
+            : fetchSolBalance(wallet.address!),
+          wallet.snapshot?.address === wallet.address
+            ? Promise.resolve(
+                wallet.snapshot.tokens.map((t) => ({
+                  mint: t.mint,
+                  amount: t.raw,
+                  decimals: t.decimals,
+                  uiAmount: t.uiAmount,
+                })) as SynTokenBalance[],
+              )
+            : fetchTokenBalances(wallet.address!).catch(() => [] as SynTokenBalance[]),
           fetchRecentSignatures(wallet.address!, 10).catch(() => []),
           fetch("/api/markets/coin?id=solana", { signal: AbortSignal.timeout(10_000) })
             .then((r) => (r.ok ? r.json() : null))
@@ -73,7 +96,7 @@ export function ConnectWallet() {
     return () => {
       cancelled = true;
     };
-  }, [wallet.address]);
+  }, [wallet.address, wallet.snapshot]);
 
   const portfolioUsd = useMemo(() => {
     if (sol == null || solUsd == null) return null;
@@ -121,9 +144,9 @@ export function ConnectWallet() {
           <p className="syn-wallet__eyebrow">{SYN_WALLET_PRODUCT_NAME}</p>
           <h1 className="syn-wallet__title">Your wallet. Your keys.</h1>
           <p className="syn-wallet__lede">
-            {SYN_WALLET_TAGLINE} Connect Phantom, Solflare, Jupiter Mobile, and other WalletConnect-compatible Solana
-            wallets through Reown AppKit. SyNexus never generates recovery phrases, never stores private keys, and never
-            routes funds through SyNexus-owned wallets.
+            {SYN_WALLET_TAGLINE} Connect Phantom, Solflare, Backpack, Jupiter Mobile, and other WalletConnect-compatible
+            Solana wallets through Reown AppKit. SyNexus never generates recovery phrases, never stores private keys, and
+            never routes funds through SyNexus-owned wallets.
           </p>
         </header>
 

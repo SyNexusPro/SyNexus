@@ -22,7 +22,7 @@ import {
   toAtomicAmount,
   walletSignAndSend,
 } from "../lib/solanaWallet";
-import { WALLETCONNECT_WALLET_NAME } from "../lib/walletConnectSolana";
+import { isAppKitConfigured } from "../lib/reown/appkitConfig";
 import { loadSwapHistory, recordSwapHistory, type SwapHistoryRecord } from "../lib/swapHistory";
 import { assessSwapToken, priceImpactGate, type SwapSafetyReport } from "../lib/swapSafety";
 import { calculateTradeFeeUsd, formatFeeUsd, getTradingFeeBps } from "../lib/tradingFees";
@@ -468,22 +468,23 @@ function TradeScreen() {
         ) : (
           <>
             <p className="trade-page__hint">
-              Connect with WalletConnect — any compatible Solana wallet. The private key stays in your wallet app.
+              Connect Phantom, Solflare, Backpack, or any WalletConnect Solana wallet via Reown AppKit. Keys stay in your
+              wallet — every swap needs your signature there.
             </p>
-            {wallet.wallets.some((w) => w.kind === WALLETCONNECT_WALLET_NAME) ? (
+            {isAppKitConfigured() && wallet.available ? (
               <div className="trade-page__actions">
                 <button
                   type="button"
                   className="trade-page__cta trade-page__cta--wallet"
                   disabled={wallet.busy}
-                  onClick={() => void wallet.connect(WALLETCONNECT_WALLET_NAME)}
+                  onClick={() => void wallet.connect()}
                 >
-                  Connect with WalletConnect
+                  {wallet.busy ? "Opening…" : "Connect wallet"}
                 </button>
               </div>
             ) : (
               <p className="trade-page__hint" role="status">
-                WalletConnect is not configured yet.
+                WalletConnect is not configured yet. Set <code>VITE_WALLETCONNECT_PROJECT_ID</code>.
               </p>
             )}
           </>

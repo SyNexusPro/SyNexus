@@ -11,7 +11,6 @@ import {
   fetchSolBalance,
   fetchTokenBalances,
   jupiterSwapUrl,
-  sendSolTransfer,
   type SynTokenBalance,
 } from "../lib/synWallet/chain";
 
@@ -284,69 +283,22 @@ function ReceiveView() {
 }
 
 function SendView() {
-  const { keypair } = useSynWallet();
-  const navigate = useNavigate();
-  const [to, setTo] = useState("");
-  const [amount, setAmount] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [sig, setSig] = useState<string | null>(null);
-
-  async function onSend() {
-    if (!keypair) return;
-    setBusy(true);
-    setError(null);
-    setSig(null);
-    try {
-      const signature = await sendSolTransfer(keypair, to, Number(amount));
-      setSig(signature);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Send failed.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
   return (
     <div className="syn-wallet">
       <Link to={SYN_WALLET_DEV_PATH} className="syn-wallet__back">
         ← Back
       </Link>
       <header className="syn-wallet__hero">
-        <h1 className="syn-wallet__title">Send SOL</h1>
-        <p className="syn-wallet__lede">Coinbase-style review: double-check the address before you sign.</p>
+        <h1 className="syn-wallet__title">Send disabled here</h1>
+        <p className="syn-wallet__lede">
+          Local vault signing is retired. Connect an external wallet on SyN Wallet and approve sends there — SyNexus never
+          moves funds with a device-held key.
+        </p>
       </header>
       <div className="syn-wallet__stack">
-        <label className="syn-wallet__field">
-          <span>To address</span>
-          <input value={to} onChange={(e) => setTo(e.target.value)} spellCheck={false} autoComplete="off" />
-        </label>
-        <label className="syn-wallet__field">
-          <span>Amount (SOL)</span>
-          <input
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            inputMode="decimal"
-            placeholder="0.00"
-          />
-        </label>
-        {error ? <p className="syn-wallet__error">{error}</p> : null}
-        {sig ? (
-          <p className="syn-wallet__ok">
-            Sent.{" "}
-            <a href={`https://solscan.io/tx/${sig}`} target="_blank" rel="noreferrer">
-              View on Solscan
-            </a>
-          </p>
-        ) : null}
-        <button type="button" className="syn-wallet__cta" disabled={busy} onClick={() => void onSend()}>
-          {busy ? "Sending…" : "Send"}
-        </button>
-        {sig ? (
-          <button type="button" className="syn-wallet__linkish" onClick={() => navigate(SYN_WALLET_DEV_PATH)}>
-            Done
-          </button>
-        ) : null}
+        <Link className="syn-wallet__cta syn-wallet__cta--uv" to="/wallet">
+          Open SyN Wallet (WalletConnect)
+        </Link>
       </div>
     </div>
   );

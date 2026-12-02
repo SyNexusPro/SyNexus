@@ -66,6 +66,26 @@
                 <data android:scheme="https" android:host="www.synexus.pro" android:path="/owner/hera" />
             </intent-filter>
 
+            <!-- WalletConnect / Reown return surfaces -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="synexus.pro" android:pathPrefix="/wallet" />
+                <data android:scheme="https" android:host="www.synexus.pro" android:pathPrefix="/wallet" />
+                <data android:scheme="https" android:host="synexus.pro" android:pathPrefix="/trade" />
+                <data android:scheme="https" android:host="www.synexus.pro" android:pathPrefix="/trade" />
+                <data android:scheme="https" android:host="synexus.pro" android:pathPrefix="/get-burnt" />
+                <data android:scheme="https" android:host="www.synexus.pro" android:pathPrefix="/get-burnt" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="synexus" android:host="wc" />
+            </intent-filter>
+
         </activity>
 
         <provider

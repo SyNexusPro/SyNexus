@@ -38,27 +38,42 @@ export async function fetchSolBalance(publicKey: string): Promise<SynWalletBalan
   return { lamports, sol: lamports / LAMPORTS_PER_SOL };
 }
 
-export async function fetchTokenBalances(publicKey: string): Promise<SynTokenBalance[]> {
+const TOKEN_PROGRAM_ID = new PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+const TOKEN_2022_PROGRAM_ID = new PublicKey("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+
+async function readTokenProgramBalances(
+  owner: PublicKey,
+  programId: PublicKey,
+): Promise<SynTokenBalance[]> {
   const conn = getSynWalletConnection();
-  const owner = new PublicKey(publicKey);
-  const res = await conn.getParsedTokenAccountsByOwner(owner, {
-    programId: new PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"),
+  const res = await conn.getParsedTokenAccountsByOwner(owner, { programId });
+  return res.value.map(({ account }) => {
+    const info = account.data.parsed.info;
+    const amount: string = info.tokenAmount.amount;
+    const decimals: number = info.tokenAmount.decimals;
+    const uiAmount: number | null = info.tokenAmount.uiAmount;
+    return {
+      mint: info.mint as string,
+      amount,
+      decimals,
+      uiAmount,
+    };
   });
-  return res.value
-    .map(({ account }) => {
-      const info = account.data.parsed.info;
-      const amount: string = info.tokenAmount.amount;
-      const decimals: number = info.tokenAmount.decimals;
-      const uiAmount: number | null = info.tokenAmount.uiAmount;
-      return {
-        mint: info.mint as string,
-        amount,
-        decimals,
-        uiAmount,
-      };
-    })
-    .filter((t) => t.uiAmount != null && t.uiAmount > 0)
-    .sort((a, b) => (b.uiAmount ?? 0) - (a.uiAmount ?? 0));
+}
+
+export async function fetchTokenBalances(publicKey: string): Promise<SynTokenBalance[]> {
+  const owner = new PublicKey(publicKey);
+  const [spl, token2022] = await Promise.all([
+    readTokenProgramBalances(owner, TOKEN_PROGRAM_ID),
+    readTokenProgramBalances(owner, TOKEN_2022_PROGRAM_ID).catch(() => [] as SynTokenBalance[]),
+  ]);
+  const byMint = new Map<string, SynTokenBalance>();
+  for (const row of [...spl, ...token2022]) {
+    if (row.uiAmount == null || row.uiAmount <= 0) continue;
+    const prev = byMint.get(row.mint);
+    if (!prev || (prev.uiAmount ?? 0) < row.uiAmount) byMint.set(row.mint, row);
+  }
+  return [...byMint.values()].sort((a, b) => (b.uiAmount ?? 0) - (a.uiAmount ?? 0));
 }
 
 export async function fetchRecentSignatures(publicKey: string, limit = 12) {

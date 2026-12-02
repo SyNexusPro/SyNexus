@@ -4,13 +4,18 @@
  * without replacing the /wallet dashboard.
  *
  * Email / social / embedded wallets stay OFF. Keys never touch SyNexus.
+ * SolanaAdapter.watchStandard already discovers Phantom / Solflare / Backpack via Wallet Standard —
+ * no duplicate @solana/wallet-adapter-wallets install.
  */
 import { createAppKit } from "@reown/appkit/react";
 import { SolanaAdapter } from "@reown/appkit-adapter-solana/react";
 import { solana, solanaDevnet } from "@reown/appkit/networks";
 import type { AppKitNetwork } from "@reown/appkit/networks";
+import { FEATURED_SOLANA_WALLET_IDS } from "./featuredWallets";
 
 const ULTRAVIOLET = "#8B00FF";
+
+export { FEATURED_SOLANA_WALLET_IDS };
 
 export function walletConnectProjectId(): string {
   return (import.meta.env.VITE_WALLETCONNECT_PROJECT_ID ?? "").trim();
@@ -23,7 +28,10 @@ export function isAppKitConfigured(): boolean {
 /** Reserved for a later EVM pass — not passed into createAppKit until wagmi adapter ships. */
 export const futureEvmNetworks: AppKitNetwork[] = [];
 
-const solanaAdapter = new SolanaAdapter();
+const solanaAdapter = new SolanaAdapter({
+  /** Registers WalletConnect itself under Wallet Standard for other Solana dApps on the page. */
+  registerWalletStandard: true,
+});
 
 let initialized = false;
 
@@ -50,6 +58,7 @@ export function initReownAppKit(): boolean {
       url: origin,
       icons: [`${origin}/synexus-symbol.png`],
     },
+    featuredWalletIds: [...FEATURED_SOLANA_WALLET_IDS],
     themeMode: "dark",
     themeVariables: {
       "--w3m-accent": ULTRAVIOLET,
