@@ -31,10 +31,11 @@ function writeNdjson(res: ServerResponse, row: unknown): void {
   res.write(`${JSON.stringify(row)}\n`);
 }
 
+/** Slightly lower stability / higher style = smoother, more intimate mid-range delivery. */
 const HERA_VOICE_SETTINGS = {
-  stability: 0.72,
-  similarity_boost: 0.78,
-  style: 0.08,
+  stability: 0.58,
+  similarity_boost: 0.8,
+  style: 0.28,
   use_speaker_boost: true,
 };
 

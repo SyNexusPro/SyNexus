@@ -24,7 +24,21 @@ Brand colors live in `:root` and must stay consistent:
 - Pure white `#FFFFFF`
 - Metallic silver `#C0C0C0`
 
-Do not introduce light purple, lavender, pastel purple, faded purple, purple background gradients, or charcoal page backgrounds. Green and red stay for price movement, charts, and security warnings. Do not redraw the metallic silver and ultraviolet logo artwork.
+Do not introduce light purple, lavender, pastel purple, faded purple, purple background gradients, or charcoal page backgrounds. Green and red stay for price movement, charts, and security warnings only — never as a page wash, hero glow, button border, or logo tint.
+
+**LOGO LOCK — DO NOT TOUCH:** The home hero mark is exactly:
+
+```tsx
+<img className="syn-hero__logo" src="/synexus-brand-mark.png" alt="SyNexus" draggable={false} />
+```
+
+Do not wrap it, filter it, retint it, resize-policy it, swap the `src`, add a second wordmark under it, or “improve” it unless the owner explicitly says to change the logo. Compact marks elsewhere may use `/synexus-symbol.png` or `/synexus-wordmark.png` only when a smaller mark is already required.
+
+Do not redraw the metallic silver and ultraviolet logo artwork.
+
+**SYNSCAN LOCK:** Do not edit the home `#synscan` section / `ShouldIBuyPanel` wiring, its pool prop shape, or scanner UI unless the owner explicitly asks to change SyNScan.
+
+**BOTTOM NAV LOCK:** Do not restyle, reorder, or remove the primary bottom navigation unless the owner explicitly asks.
 
 ```css
 /* ❌ BAD */

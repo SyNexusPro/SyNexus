@@ -152,7 +152,68 @@
 
 .hera-academy {
   display: grid;
-  gap: 14px;
+  gap: 22px;
+}
+
+.hera-academy__hero {
+  display: grid;
+  gap: 10px;
+}
+
+.hera-academy__sync {
+  margin: 0;
+  color: #c0c0c0;
+  font-size: 0.92rem;
+}
+
+.hera-academy__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hera-academy__actions button {
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  background: #000000;
+  color: #ffffff;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.hera-academy__specialists,
+.hera-academy__track {
+  display: grid;
+  gap: 10px;
+}
+
+.hera-academy__specialists h2,
+.hera-academy__track h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #c0c0c0;
+}
+
+.hera-academy__specialists ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hera-academy__specialists li {
+  display: grid;
+  gap: 4px;
+  border-left: 2px solid #8b00ff;
+  padding: 8px 0 8px 12px;
+}
+
+.hera-academy__specialists span,
+.hera-academy__track p {
+  margin: 0;
+  color: #c0c0c0;
 }
 
 .hera-academy__list {

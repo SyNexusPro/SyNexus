@@ -6685,10 +6685,10 @@ html:has(.app-shell--home) #root {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(72, 168, 255, 0.05) 0%, transparent 55%),
-    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(120, 255, 95, 0.055) 0%, transparent 52%),
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(139, 0, 255, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(139, 0, 255, 0.05) 0%, transparent 52%),
     radial-gradient(ellipse 85% 70% at 50% 48%, #101010 0%, #060606 62%, #030303 100%),
-    #050505;
+    #000000;
 }
 
 .synexus-boot__grid {
@@ -6696,8 +6696,8 @@ html:has(.app-shell--home) #root {
   inset: 0;
   opacity: 0.28;
   background-image:
-    linear-gradient(rgba(120, 255, 95, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 255, 95, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(139, 0, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 0, 255, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   animation: synexus-boot-grid-shift 22s linear infinite;
   will-change: transform;
@@ -6712,15 +6712,15 @@ html:has(.app-shell--home) #root {
       -30deg,
       transparent,
       transparent 14px,
-      rgba(72, 168, 255, 0.035) 14px,
-      rgba(72, 168, 255, 0.035) 15px
+      rgba(139, 0, 255, 0.04) 14px,
+      rgba(139, 0, 255, 0.04) 15px
     ),
     repeating-linear-gradient(
       30deg,
       transparent,
       transparent 14px,
-      rgba(120, 255, 95, 0.045) 14px,
-      rgba(120, 255, 95, 0.045) 15px
+      rgba(139, 0, 255, 0.045) 14px,
+      rgba(139, 0, 255, 0.045) 15px
     );
   animation: synexus-boot-honeycomb-drift 28s linear infinite;
   will-change: transform;
@@ -6740,14 +6740,14 @@ html:has(.app-shell--home) #root {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(120, 255, 95, 0.06),
-    rgba(88, 195, 255, 0.32),
-    rgba(120, 255, 95, 0.18),
+    rgba(139, 0, 255, 0.08),
+    rgba(139, 0, 255, 0.42),
+    rgba(192, 192, 192, 0.18),
     transparent
   );
   box-shadow:
-    0 0 14px rgba(88, 195, 255, 0.18),
-    0 0 26px rgba(120, 255, 95, 0.08);
+    0 0 14px rgba(139, 0, 255, 0.28),
+    0 0 26px rgba(139, 0, 255, 0.12);
   opacity: 0.4;
   animation: synexus-boot-scan-sweep 2.85s ease-in-out infinite;
 }
@@ -6761,14 +6761,14 @@ html:has(.app-shell--home) #root {
   background: linear-gradient(
     180deg,
     transparent,
-    rgba(120, 255, 95, 0.05),
-    rgba(88, 195, 255, 0.28),
-    rgba(120, 255, 95, 0.12),
+    rgba(139, 0, 255, 0.06),
+    rgba(139, 0, 255, 0.36),
+    rgba(192, 192, 192, 0.12),
     transparent
   );
   box-shadow:
-    0 0 12px rgba(88, 195, 255, 0.16),
-    0 0 22px rgba(120, 255, 95, 0.07);
+    0 0 12px rgba(139, 0, 255, 0.22),
+    0 0 22px rgba(139, 0, 255, 0.1);
   opacity: 0.32;
   animation: synexus-boot-scan-sweep-h 3.6s ease-in-out infinite;
   animation-delay: 0.45s;
@@ -15760,24 +15760,17 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 18px;
-  margin: 4px 0 8px;
+  gap: 10px;
+  margin: 8px 0 12px;
   padding: 0 4px;
 }
 
-.home-rail a {
-  color: #c0c0c0;
-  text-decoration: none;
+.home-rail .syn-button {
+  min-height: 40px;
+  padding: 8px 14px;
   font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.home-rail a:hover,
-.home-rail a:focus-visible {
-  color: #ffffff;
-  outline: none;
 }
 
 .home-pulse {
@@ -15788,10 +15781,28 @@ body {
 
 .home-pulse__head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.home-pulse__meta {
+  margin: 4px 0 0;
+  color: #c0c0c0;
+  font-size: 0.82rem;
+}
+
+.home-pulse__head-actions {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.home-pulse__clock {
+  color: #c0c0c0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
 }
 
 .home-pulse__head a {
@@ -15807,14 +15818,18 @@ body {
   list-style: none;
   margin: 0;
   padding: 0;
+  max-height: min(70vh, 720px);
+  overflow: auto;
+  border: 1px solid rgba(139, 0, 255, 0.28);
+  background: #000000;
 }
 
 .home-pulse__row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 14px;
-  align-items: baseline;
-  padding: 14px 0;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
   color: #ffffff;
   text-decoration: none;
   border-top: 1px solid rgba(139, 0, 255, 0.18);
@@ -15822,6 +15837,42 @@ body {
 
 .home-pulse__list li:first-child .home-pulse__row {
   border-top: 0;
+}
+
+.home-pulse__row:hover,
+.home-pulse__row:focus-visible {
+  background: rgba(139, 0, 255, 0.08);
+  outline: none;
+}
+
+.home-pulse__rank {
+  color: #c0c0c0;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-pulse__name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.home-pulse__name strong {
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.home-pulse__name small {
+  overflow: hidden;
+  color: #c0c0c0;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-pulse__price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .home-pulse__empty {
@@ -15955,6 +16006,7 @@ body {
 
 .syn-button,
 .syn-button.syn-button--ghost,
+.home-rail .syn-button,
 .should-i-buy__button,
 .syn-command-nav__badge,
 .hera-tour-cta__btn,
@@ -15981,6 +16033,8 @@ body {
 .syn-button:focus-visible,
 .syn-button.syn-button--ghost:hover,
 .syn-button.syn-button--ghost:focus-visible,
+.home-rail .syn-button:hover,
+.home-rail .syn-button:focus-visible,
 .should-i-buy__button:hover,
 .should-i-buy__button:focus-visible,
 .syn-command-nav__badge:hover,

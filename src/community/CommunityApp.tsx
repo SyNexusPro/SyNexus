@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { CommunityHero } from "./CommunityHero";
 import { CommunityNav } from "./components/CommunityNav";
 import { CommunityRail } from "./components/CommunityRail";
@@ -46,8 +46,32 @@ import { THE_WIRE_NAME } from "../config/community";
 import { supabase } from "../lib/supabaseClient";
 import type { CommunitySection } from "./types";
 
+const COMMUNITY_SECTIONS = new Set<CommunitySection>([
+  "home",
+  "explore",
+  "following",
+  "communities",
+  "notifications",
+  "messages",
+  "bookmarks",
+  "markets",
+  "forge",
+  "lens",
+  "learn",
+  "profile",
+]);
+
+function sectionFromSearch(raw: string | null): CommunitySection {
+  const value = raw?.trim().toLowerCase();
+  if (value && COMMUNITY_SECTIONS.has(value as CommunitySection)) {
+    return value as CommunitySection;
+  }
+  return "home";
+}
+
 export function CommunityApp({ owner }: { owner: boolean }) {
-  const [section, setSection] = useState<CommunitySection>("home");
+  const [searchParams] = useSearchParams();
+  const [section, setSection] = useState<CommunitySection>(() => sectionFromSearch(searchParams.get("section")));
   const [roomFilter, setRoomFilter] = useState<CommunityRoom | null>(null);
   const [hashtag, setHashtag] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string | null>(null);
@@ -71,6 +95,10 @@ export function CommunityApp({ owner }: { owner: boolean }) {
   const [posting, setPosting] = useState(false);
   const [composerError, setComposerError] = useState<string | null>(null);
   const [stories, setStories] = useState<CommunityStory[]>([]);
+
+  useEffect(() => {
+    setSection(sectionFromSearch(searchParams.get("section")));
+  }, [searchParams]);
 
   const filter: FeedFilter | null = useMemo(() => {
     if (hashtag) return { kind: "hashtag", tag: hashtag };

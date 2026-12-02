@@ -4,10 +4,19 @@ import {
   HERA_AWAKENING_STORAGE_KEY,
   type AwakeningProgress,
 } from "./types";
-import { markLessonComplete } from "./progressLogic";
+import { markLessonComplete, mergeAwakeningProgress } from "./progressLogic";
 
-export { markLessonComplete };
+export { markLessonComplete, mergeAwakeningProgress };
 export type { AwakeningProgress };
+
+export type AwakeningProgressSource = "local" | "remote" | "merged" | "signed-out";
+
+export type AwakeningProgressLoad = {
+  progress: AwakeningProgress;
+  source: AwakeningProgressSource;
+  /** True when the hosted Academy table answered without error. */
+  remoteAvailable: boolean;
+};
 
 const EMPTY: AwakeningProgress = {
   level: "beginner",
@@ -22,7 +31,9 @@ function readLocal(): AwakeningProgress {
     const parsed = JSON.parse(raw) as Partial<AwakeningProgress>;
     return {
       level: parsed.level === "intermediate" || parsed.level === "advanced" ? parsed.level : "beginner",
-      completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons.filter((id) => typeof id === "string") : [],
+      completedLessons: Array.isArray(parsed.completedLessons)
+        ? parsed.completedLessons.filter((id) => typeof id === "string")
+        : [],
       awakeningCompleted: parsed.awakeningCompleted === true,
     };
   } catch {
@@ -43,26 +54,56 @@ export function readAwakeningProgress(): AwakeningProgress {
 }
 
 export async function loadAwakeningProgress(): Promise<AwakeningProgress> {
+  const loaded = await loadAwakeningProgressDetailed();
+  return loaded.progress;
+}
+
+export async function loadAwakeningProgressDetailed(): Promise<AwakeningProgressLoad> {
   const local = readLocal();
-  if (!supabase) return local;
+  if (!supabase) {
+    return { progress: local, source: "local", remoteAvailable: false };
+  }
   try {
     const user = await getCurrentUser();
-    if (!user) return local;
+    if (!user) {
+      return { progress: local, source: "signed-out", remoteAvailable: false };
+    }
     const { data, error } = await supabase
       .from("hera_academy_progress")
       .select("experience_level, completed_lessons, awakening_completed")
       .eq("user_id", user.id)
       .maybeSingle();
-    if (error || !data) return local;
+    if (error) {
+      return { progress: local, source: "local", remoteAvailable: false };
+    }
+    if (!data) {
+      if (local.completedLessons.length || local.awakeningCompleted) {
+        await saveAwakeningProgress(local);
+      }
+      return { progress: local, source: "remote", remoteAvailable: true };
+    }
     const remote: AwakeningProgress = {
-      level: data.experience_level === "intermediate" || data.experience_level === "advanced" ? data.experience_level : "beginner",
+      level:
+        data.experience_level === "intermediate" || data.experience_level === "advanced"
+          ? data.experience_level
+          : "beginner",
       completedLessons: Array.isArray(data.completed_lessons) ? data.completed_lessons : [],
       awakeningCompleted: data.awakening_completed === true,
     };
-    writeLocal(remote);
-    return remote;
+    const merged = mergeAwakeningProgress(local, remote);
+    writeLocal(merged);
+    const changed =
+      merged.completedLessons.length !== remote.completedLessons.length ||
+      merged.awakeningCompleted !== remote.awakeningCompleted ||
+      merged.level !== remote.level;
+    if (changed) await saveAwakeningProgress(merged);
+    return {
+      progress: merged,
+      source: changed ? "merged" : "remote",
+      remoteAvailable: true,
+    };
   } catch {
-    return local;
+    return { progress: local, source: "local", remoteAvailable: false };
   }
 }
 
@@ -83,4 +124,3 @@ export async function saveAwakeningProgress(progress: AwakeningProgress): Promis
     /* local copy remains */
   }
 }
-

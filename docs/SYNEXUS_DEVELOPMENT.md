@@ -40,8 +40,12 @@ CrewAI, LangGraph, AutoGen, Flowise, and Dify would create a second orchestrator
 
 Playwright, Semgrep, Sentry, OpenRouter, Tavily, n8n, Langfuse, Upstash, and Qdrant are useful later. Each paid account waits for approval. The full review is in the Titan capability expansion canvas.
 
+## Cursor live data
+
+Read-only Cursor surface (events, users, sessions, content, errors + MCP) lives at `/api/cursor/*` behind `CURSOR_READ_TOKEN`. Setup: `docs/CURSOR_LIVE_DATA.md`. Does not trade or expose secrets.
+
 ## Deploy and data
 
-Do not deploy, push, or apply a migration unless the owner asks. `supabase/migrations/202612010001_hera_academy.sql` is written and not confirmed on the hosted database. Until it is applied, Academy progress stays in the browser.
+Do not deploy, push, or apply a migration unless the owner asks. `supabase/migrations/202612010001_hera_academy.sql` is written and not confirmed on the hosted database. Until it is applied, CrYpt Academy progress stays in the browser. After it is applied, signed-in members merge local and remote `hera_academy_progress` rows. Hera remains the sole CrYpt Academy instructor; Markets, Security, Product, and Risk specialists prepare notes under her and have no separate face or voice.
 
 Changes that affect money, membership, or production go through an isolated branch and a reviewed pull request.

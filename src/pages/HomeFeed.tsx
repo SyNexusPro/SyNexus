@@ -1,15 +1,16 @@
-import { useMemo, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ShouldIBuyPanel } from "../components/ShouldIBuyPanel";
 import { useSynexusUIMode } from "../hooks/useSynexusUIMode";
 import { useAppIsActive } from "../hooks/useAppIsActive";
 import { useOracleMarketFeed } from "../lib/useOracleMarketFeed";
+import { usePulseBoard } from "../lib/usePulseBoard";
 import { isNativeAndroid } from "../lib/bootExperience";
 import { sampleTokens } from "../data/tokens";
 import { EnterSynexusButton } from "../community/EnterSynexusButton";
 import { useHeraWakeWordSetting } from "../hooks/useHeraWakeWordSetting";
 import { openTitanChat } from "../lib/openOracleLogin";
-import { COMMUNITY_PATH, isCommunityEnabled } from "../config/community";
+import { COMMUNITY_PATH } from "../config/community";
 import { SYNEXUS_PRICING_PATH } from "../config/proPricing";
 import { SYN_IS_LIVE, SYN_TOKEN_ID } from "../config/synToken";
 import { formatPrice } from "../community/utils/format";
@@ -17,6 +18,11 @@ import { formatPrice } from "../community/utils/format";
 function formatPct(value: number): string {
   const sign = value > 0 ? "+" : "";
   return `${sign}${value.toFixed(2)}%`;
+}
+
+function formatPulseClock(updatedAt: number | null): string {
+  if (!updatedAt) return "Waiting for feed…";
+  return `Updated ${new Date(updatedAt).toLocaleTimeString()}`;
 }
 
 export function HomeFeed() {
@@ -63,22 +69,17 @@ export function HomeFeed() {
     };
   }, [nativeAndroid]);
 
-  const { tokens: feedTokens, loading: feedLoading } = useOracleMarketFeed({
+  const { tokens: feedTokens } = useOracleMarketFeed({
     enabled: appActive && toolsReady,
     intervalMs: nativeAndroid ? 120_000 : 90_000,
   });
+  // SyNScan pool — do not expand or reshape this for Pulse.
   const allTokens = feedTokens.length ? feedTokens : sampleTokens;
-  const pulse = useMemo(
-    () =>
-      allTokens
-        .slice()
-        .sort((a, b) => Math.abs(b.change24hPct) - Math.abs(a.change24hPct))
-        .slice(0, 3),
-    [allTokens],
+  const { rows: pulseRows, loading: pulseLoading, updatedAt: pulseUpdatedAt } = usePulseBoard(
+    appActive && toolsReady,
   );
-  const communityOn = isCommunityEnabled();
-  const wirePath = communityOn ? COMMUNITY_PATH : "/hub";
-  const forgePath = communityOn ? `${COMMUNITY_PATH}?section=forge` : "/hub";
+  const wirePath = COMMUNITY_PATH;
+  const forgePath = `${COMMUNITY_PATH}?section=forge`;
 
   function openScan() {
     const node = document.getElementById("synscan");
@@ -111,15 +112,32 @@ export function HomeFeed() {
       </section>
 
       <nav className="home-rail" aria-label="SyNexus destinations">
-        <Link to={wirePath}>The Wire</Link>
-        <Link to={forgePath}>The Forge</Link>
-        <Link to="/academy">Academy</Link>
-        <Link to="/markets">Markets</Link>
-        <Link to="/wallet">Wallet</Link>
-        <Link to={SYNEXUS_PRICING_PATH}>Pantheon</Link>
-        {SYN_IS_LIVE ? <Link to={`/token/${SYN_TOKEN_ID}`}>SYN</Link> : null}
+        <Link className="syn-button" to={wirePath}>
+          The Wire
+        </Link>
+        <Link className="syn-button" to={forgePath}>
+          The Forge
+        </Link>
+        <Link className="syn-button" to="/academy">
+          CrYpt Academy
+        </Link>
+        <Link className="syn-button" to="/markets">
+          Markets
+        </Link>
+        <Link className="syn-button" to="/wallet">
+          Wallet
+        </Link>
+        <Link className="syn-button" to={SYNEXUS_PRICING_PATH}>
+          Pantheon
+        </Link>
+        {SYN_IS_LIVE ? (
+          <Link className="syn-button" to={`/token/${SYN_TOKEN_ID}`}>
+            SYN
+          </Link>
+        ) : null}
       </nav>
 
+      {/* LOCKED: SyNScan — do not edit this section. */}
       <section id="synscan" className="home-synscan" aria-label="SyNScan">
         {toolsReady ? (
           <ShouldIBuyPanel poolTokens={allTokens} initialScan={scanQuery} synscan />
@@ -132,16 +150,30 @@ export function HomeFeed() {
 
       <section className="home-pulse" aria-label="Market pulse">
         <div className="home-pulse__head">
-          <p className="syn-brand-subtitle">Pulse</p>
-          <Link to="/markets">Charts</Link>
+          <div>
+            <p className="syn-brand-subtitle">Pulse</p>
+            <p className="home-pulse__meta">
+              Top {pulseRows.length || 100} · live board · tap a coin for candlesticks
+            </p>
+          </div>
+          <div className="home-pulse__head-actions">
+            <span className="home-pulse__clock" role="status">
+              {formatPulseClock(pulseUpdatedAt)}
+            </span>
+            <Link to="/markets">Full charts</Link>
+          </div>
         </div>
-        {pulse.length ? (
+        {pulseRows.length ? (
           <ul className="home-pulse__list">
-            {pulse.map((token) => (
-              <li key={token.id}>
-                <Link className="home-pulse__row" to={`/token/${encodeURIComponent(token.id)}`}>
-                  <strong>{token.symbol}</strong>
-                  <span>{formatPrice(token.priceUsd)}</span>
+            {pulseRows.map((token) => (
+              <li key={`${token.source}-${token.id}`}>
+                <Link className="home-pulse__row" to={token.href}>
+                  <span className="home-pulse__rank">{token.rank}</span>
+                  <span className="home-pulse__name">
+                    <strong>{token.symbol}</strong>
+                    <small>{token.name}</small>
+                  </span>
+                  <span className="home-pulse__price">{formatPrice(token.priceUsd)}</span>
                   <span className={token.change24hPct >= 0 ? "syn-positive" : "syn-negative"}>
                     {formatPct(token.change24hPct)}
                   </span>
@@ -150,7 +182,7 @@ export function HomeFeed() {
             ))}
           </ul>
         ) : (
-          <p className="home-pulse__empty">{feedLoading ? "Syncing…" : "Pulse unavailable."}</p>
+          <p className="home-pulse__empty">{pulseLoading ? "Syncing Pulse…" : "Pulse unavailable."}</p>
         )}
       </section>
 

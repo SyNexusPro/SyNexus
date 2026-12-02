@@ -16,22 +16,22 @@ export type HeraVoiceOption = {
 
 /** Ten feminine voices — pick by number with the owner. */
 export const HERA_VOICE_OPTIONS: readonly HeraVoiceOption[] = [
-  { id: "marin", label: "1 · Marin", note: "Warm American alto — clearest quality" },
-  { id: "gleam", label: "2 · Gleam", note: "North American, clear and bright" },
-  { id: "coral", label: "3 · Coral", note: "Clear feminine — good for cool composure" },
-  { id: "shimmer", label: "4 · Shimmer", note: "Softer contralto, soothing — blend base" },
-  { id: "sage", label: "5 · Sage", note: "Lighter feminine, expressive" },
-  { id: "alloy", label: "6 · Alloy", note: "Smokier husky alto — closest Cortana grit" },
-  { id: "willow", label: "7 · Willow", note: "Irish, soft feminine" },
-  { id: "quartz", label: "8 · Quartz", note: "Australian, crisp feminine — blend edge" },
+  { id: "marin", label: "1 · Marin", note: "Hera default — warm mid-range, clear, steerable" },
+  { id: "coral", label: "2 · Coral", note: "Warm composure — good TTS twin" },
+  { id: "ballad", label: "3 · Ballad", note: "Smooth, melodic feminine" },
+  { id: "shimmer", label: "4 · Shimmer", note: "Softer, brighter feminine" },
+  { id: "sage", label: "5 · Sage", note: "Lighter, contemplative" },
+  { id: "alloy", label: "6 · Alloy", note: "Smokier husky alto" },
+  { id: "gleam", label: "7 · Gleam", note: "North American, clear and bright" },
+  { id: "willow", label: "8 · Willow", note: "Irish, soft feminine" },
   { id: "delta", label: "9 · Delta", note: "Southern US, relaxed feminine" },
   { id: "halo", label: "10 · Halo", note: "British feminine" },
 ];
 
 export const HERA_VOICE_IDS: readonly string[] = HERA_VOICE_OPTIONS.map((v) => v.id);
 
-/** Soft Shimmer base with Quartz crispness in delivery (owner pick: 4 × 8). */
-export const HERA_DEFAULT_VOICE = "shimmer";
+/** Smooth confident mid-range Hera — Marin + sultry-smart delivery instructions. */
+export const HERA_DEFAULT_VOICE = "marin";
 
 /** Returns the voice if it is on the allowlist, otherwise null. */
 export function normalizeHeraVoice(value: string | null | undefined): string | null {

@@ -1,3 +1,6 @@
+/** Member-facing Academy brand. Hera remains the lead instructor. */
+export const CRYPT_ACADEMY_NAME = "CrYpt Academy";
+
 export type ExperienceLevel = "beginner" | "intermediate" | "advanced";
 
 export type AwakeningProgress = {
@@ -24,11 +27,17 @@ export type AwakeningStep = {
   simulation?: boolean;
 };
 
+export type AcademyTrack = "foundation" | "tools" | "safety" | "trading";
+
 export type AwakeningLesson = {
   id: string;
   title: string;
   summary: string;
   academy: boolean;
+  /** Curriculum group on the Academy page. */
+  track: AcademyTrack;
+  /** Educational specialist under Hera that prepares this lesson. */
+  specialist: "markets" | "security" | "product" | "risk";
   steps: readonly AwakeningStep[];
 };
 

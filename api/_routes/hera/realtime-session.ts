@@ -63,9 +63,9 @@ const ALLOWED_VOICES = new Set([
 function voiceName(requested?: string): string {
   const asked = requested?.trim().toLowerCase();
   if (asked && ALLOWED_VOICES.has(asked)) return asked;
-  const raw = (process.env.OPENAI_REALTIME_VOICE?.trim() || "shimmer").toLowerCase();
-  if (raw === "cedar") return "shimmer";
-  return ALLOWED_VOICES.has(raw) ? raw : "shimmer";
+  const raw = (process.env.OPENAI_REALTIME_VOICE?.trim() || "marin").toLowerCase();
+  if (raw === "cedar") return "marin";
+  return ALLOWED_VOICES.has(raw) ? raw : "marin";
 }
 
 function liveInstructions(mind?: string): string {

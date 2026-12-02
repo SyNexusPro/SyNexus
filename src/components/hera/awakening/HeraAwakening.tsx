@@ -11,6 +11,7 @@ import {
   spokenLine,
 } from "../../../lib/hera/awakening/registry";
 import { matchShowMe } from "../../../lib/hera/awakening/showMe";
+import { educationBrief, specialistForLesson } from "../../../lib/hera/awakening/specialists";
 import {
   loadAwakeningProgress,
   markLessonComplete,
@@ -190,10 +191,22 @@ export function HeraAwakening() {
     if (show) {
       heraVoice.stop();
       const nextLesson = lessonById(show);
+      const specialist = specialistForLesson(show);
       setCursor({ playlist: [show], lessonIndex: 0, stepIndex: 0 });
       setPhase("playing");
-      setAnswer("I'll show you on the live screen. This lesson cannot move funds or change security settings.");
+      setAnswer(
+        `I'll show you on the live screen. My ${specialist.label} specialist prepared this under me. This lesson cannot move funds or change security settings.`,
+      );
       say(nextLesson?.steps[0]);
+      return;
+    }
+    const taught = educationBrief(text, level);
+    if (taught) {
+      heraVoice.stop();
+      setSpeaking(false);
+      setAnswer(taught.answer);
+      setCaption(taught.answer);
+      if (!textOnly) void heraVoice.speak(taught.answer);
       return;
     }
     heraVoice.stop();
@@ -230,7 +243,7 @@ export function HeraAwakening() {
       className={`hera-awakening${guiding ? " hera-awakening--guide" : ""}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Hera Awakening"
+      aria-label="CrYpt Academy"
     >
       {reduced ? null : <div className="hera-awakening__particles" aria-hidden />}
       {spot ? <div className="hera-awakening__spot" style={spot} aria-hidden /> : null}
@@ -238,7 +251,11 @@ export function HeraAwakening() {
         <HeraHologram isActive state={speaking ? "speaking" : "idle"} emotion="neutral" reducedMotion={reduced} />
       </div>
       <div className="hera-awakening__panel">
-        <p className="hera-awakening__kicker">{lesson?.title ?? "Hera"}</p>
+        <p className="hera-awakening__kicker">
+          {lesson
+            ? `${lesson.title} · ${specialistForLesson(lesson.id).label} under Hera`
+            : "Hera"}
+        </p>
         <p className="hera-awakening__caption" aria-live="polite">
           {caption || lesson?.summary || "Choose how Hera should teach, then start."}
         </p>
@@ -319,7 +336,7 @@ export function HeraAwakening() {
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
             aria-label="Ask Hera"
-            placeholder="Ask Hera, or say show me how…"
+            placeholder="Ask Hera to break anything down…"
           />
           <button type="submit">Ask</button>
         </form>

@@ -10,6 +10,7 @@ Hera is the only member-facing intelligence. Titan is her reasoning path. Do not
 Specialists stay under Hera:
 
 - The server coordinator in `lib/server/hera/researchAgents.ts` may read notes. It may not trade, sign, or unpause.
+- CrYpt Academy educators in `src/lib/hera/awakening/specialists.ts` prepare Markets, Security, Product, and Risk notes for lessons. They have no face, voice, or chat surface. Hera remains the lead instructor.
 - New tools go through `lib/server/hera/approvedTools.ts`. If a tool can move funds or change security, it is not approved.
 - Do not start CrewAI, LangGraph, AutoGen, Flowise, or Dify as a parallel Hera.
 - Do not run a pool of agents on every request. Start a specialist only for the question in front of her.

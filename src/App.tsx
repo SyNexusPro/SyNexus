@@ -24,7 +24,7 @@ const EcosystemHub = lazyWithRetry(
 );
 const HeraAcademy = lazyWithRetry(
   () => import("./pages/HeraAcademy").then((m) => ({ default: m.HeraAcademy })),
-  "Hera Academy",
+  "CrYpt Academy",
 );
 const Pulse = lazyWithRetry(
   () => import("./pages/Pulse").then((m) => ({ default: m.Pulse })),

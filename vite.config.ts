@@ -33,6 +33,7 @@ import { configureHeraMindApi } from "./api/_routes/hera/mind";
 import { configureHeraAssistApi } from "./api/_routes/hera/assist";
 import { configureDashboardApi } from "./api/_routes/dashboard";
 import { configureRealtimeBridge } from "./api/_routes/realtime/bridge";
+import { configureCursorApi } from "./api/_routes/cursor/index";
 import { configureCommunityAccessApi } from "./api/_routes/community/access";
 import { configureCommunityShieldApi } from "./api/_routes/community/shield";
 import { configureMembershipApi } from "./api/_routes/membership/index";
@@ -146,6 +147,7 @@ export default defineConfig(({ mode }) => {
           configureHeraLaunchWatchApi(server);
           configureHeraMindApi(server, env);
           configureHeraAssistApi(server, env);
+          configureCursorApi(server, env);
           configureDashboardApi(server);
           configureRealtimeBridge(server, env);
         },
