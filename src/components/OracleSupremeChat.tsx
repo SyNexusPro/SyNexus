@@ -76,7 +76,7 @@ export function OracleSupremeChat({
   seedUtterance = null,
   wakePulse = false,
   guidedDemo = false,
-  voiceActivation = false,
+  voiceActivation: _voiceActivation = false,
 }: OracleSupremeChatProps) {
   const { t } = useTranslation();
   const { tag: heraTag } = useHeraVersion(context.titanBotName);
@@ -92,7 +92,8 @@ export function OracleSupremeChat({
     typeof window !== "undefined" && window.location.pathname.startsWith("/owner/hera");
   const ownerDesk = screenMode && (isOwnerScreen() || onOwnerHeraRoute);
   const ownerPhone = ownerDesk;
-  const [deskOpen, setDeskOpen] = useState(true);
+  /** Face-first: command desk stays closed until the owner asks for it. */
+  const [deskOpen, setDeskOpen] = useState(false);
   const [interfaceMode, setInterfaceMode] = useState<HeraInterfaceMode>(screenMode ? "vision" : "chat");
   const [forceAvatarState, setForceAvatarState] = useState<HeraAvatarState | null>(null);
   const [forceEmotion, setForceEmotion] = useState<HeraEmotion | null>(null);
@@ -473,6 +474,16 @@ export function OracleSupremeChat({
     return () => window.clearTimeout(t);
   }, [autoListen, screenMode, seedUtterance, wakePulse]);
 
+  /** Titan / Hera open → face + live mic. No caption sheet, no desk chrome. */
+  useEffect(() => {
+    if (!screenMode) return;
+    unlockTitanSpeech();
+    setDeskOpen(false);
+    if (realtime.unavailable) return;
+    realtime.setMuted(false);
+    realtime.startListening();
+  }, [screenMode, realtime.unavailable, realtime.setMuted, realtime.startListening]);
+
   useEffect(() => {
     if (!textTalk || fallbackSeedRef.current) return;
     if (!realtime.unavailable && realtime.state === "connecting") return;
@@ -579,15 +590,16 @@ export function OracleSupremeChat({
   const showHologram = hologramMode;
   const condensedThread = hologramMode;
   const isActivelySpeaking = liveVoice ? realtime.speaking : speaking || voiceOut.speaking;
-  const lastSpoken = [...visibleTurns].reverse().find((turn) => turn.role === "oracle" && turn.text.trim());
-  const heard = (realtime.userSpeaking && realtime.transcript) || voiceIn.partial || realtime.transcript || "";
-  const liveCaption = isActivelySpeaking
-    ? lastSpoken?.text || null
-    : heard || lastSpoken?.text || (realtime.listening || voiceIn.listening ? "Listening…" : null);
 
   if (screenMode) {
+    const showDesk = ownerPhone && deskOpen;
     return (
-      <div className={`hera-screen${ownerPhone ? " hera-screen--owner" : ""}${ownerPhone && !deskOpen ? " hera-screen--talking" : ""}`} role="dialog" aria-modal="true" aria-label={`Talk to ${context.titanBotName}`}>
+      <div
+        className={`hera-screen hera-screen--talking${ownerPhone ? " hera-screen--owner" : ""}${showDesk ? " hera-screen--desk" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Talk to ${context.titanBotName}`}
+      >
         <button type="button" className="hera-screen__close" onClick={onDismiss} aria-label="Close Hera">
           ×
         </button>
@@ -603,10 +615,10 @@ export function OracleSupremeChat({
           />
         </div>
 
-        <div className={`hera-screen__dock${ownerPhone ? " hera-screen__dock--owner" : ""}`}>
-          {ownerPhone ? (
+        {showDesk ? (
+          <div className="hera-screen__dock hera-screen__dock--owner">
             <OwnerCommandDesk
-              open={deskOpen}
+              open
               onCloseDesk={() => setDeskOpen(false)}
               onAsk={(text) => void submitQuery(text)}
               onMessage={(text) => appendOracle(text)}
@@ -620,41 +632,8 @@ export function OracleSupremeChat({
                 }
               }}
             />
-          ) : null}
-          {voiceActivation && realtime.unavailable && !ownerPhone ? (
-            <button type="button" className="hera-screen__activate" onClick={() => realtime.retry()}>
-              Talk to Hera
-            </button>
-          ) : null}
-          {isOwnerScreen() ? null : (
-            <>
-              {liveCaption ? (
-                <p className={`hera-screen__caption${(textTalk || realtime.listening) && !isActivelySpeaking ? " hera-screen__caption--listen" : ""}`}>
-                  {realtime.userSpeaking && realtime.transcript ? realtime.transcript : liveCaption}
-                </p>
-              ) : null}
-              <form
-                className="hera-screen__type"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  handleSend();
-                }}
-              >
-                <input
-                  value={draft}
-                  onChange={(event) => setDraft(event.target.value)}
-                  placeholder="Type to Hera…"
-                  aria-label={`Message to ${context.titanBotName}`}
-                  autoComplete="off"
-                  enterKeyHint="send"
-                />
-                <button type="submit" disabled={!draft.trim()} aria-label="Send">
-                  Send
-                </button>
-              </form>
-            </>
-          )}
-        </div>
+          </div>
+        ) : null}
       </div>
     );
   }

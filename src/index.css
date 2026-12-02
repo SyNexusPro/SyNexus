@@ -13764,6 +13764,17 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   flex: 1 1 auto;
 }
 
+/* Face-only Titan open — hide dock chrome until the owner asks for the desk. */
+.hera-screen--talking:not(.hera-screen--desk) .hera-screen__dock {
+  display: none;
+}
+
+.hera-screen--talking .hera-screen__caption,
+.hera-screen--talking .hera-screen__type,
+.hera-screen--talking .hera-screen__activate {
+  display: none;
+}
+
 .titan-desk {
   width: min(100%, 420px);
   padding: 0 16px calc(12px + env(safe-area-inset-bottom, 0px));
