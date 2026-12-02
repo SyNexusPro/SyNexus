@@ -58,7 +58,7 @@ function explorerTx(sig: string): string {
 
 export function Trade() {
   if (!isTradingEnabled()) {
-    return <Navigate to="/hub" replace />;
+    return <Navigate to="/wallet" replace />;
   }
   return <TradeScreen />;
 }

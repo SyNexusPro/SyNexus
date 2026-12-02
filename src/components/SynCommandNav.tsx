@@ -59,19 +59,22 @@ export function SynCommandNav() {
           </li>
         ) : null}
         <li>
-          <NavLink to="/pulse" className={itemClass} onClick={closeSheet}>
+          <NavLink to="/markets" className={itemClass} onClick={closeSheet}>
             Markets
           </NavLink>
         </li>
         <li>
-          <NavLink
-            to={trading ? "/trade" : CONNECT_WALLET_PATH}
-            className={itemClass}
-            onClick={closeSheet}
-          >
+          <NavLink to={CONNECT_WALLET_PATH} className={itemClass} onClick={closeSheet}>
             Wallet
           </NavLink>
         </li>
+        {trading ? (
+          <li>
+            <NavLink to="/trade" className={itemClass} onClick={closeSheet}>
+              Trade
+            </NavLink>
+          </li>
+        ) : null}
         <li>
           <NavLink to="/hub" className={itemClass} onClick={closeSheet}>
             Hub

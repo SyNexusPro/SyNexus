@@ -4,6 +4,7 @@ import { CommunityApp } from "./CommunityApp";
 import { CommunityHero } from "./CommunityHero";
 import { AppealForm } from "./components/AppealForm";
 import { MembershipPromo } from "./components/MembershipPromo";
+import { openOracleLogin } from "../lib/openOracleLogin";
 import {
   fetchCommunityAccess,
   type CommunityAccess,
@@ -72,9 +73,9 @@ export function CommunityPage() {
           {reason === "membership_required" ? (
             <MembershipPromo />
           ) : reason === "authentication_required" ? (
-            <Link className="cx-cta" to="/pulse">
+            <button type="button" className="cx-cta" onClick={() => openOracleLogin()}>
               Sign in to enter <span aria-hidden>›</span>
-            </Link>
+            </button>
           ) : reason === "account_restricted" ? (
             <AppealForm />
           ) : (

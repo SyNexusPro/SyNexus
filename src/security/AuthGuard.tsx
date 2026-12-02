@@ -3,6 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import { Navigate, useLocation } from "react-router-dom";
 import { isBackgroundAuthRefresh } from "../lib/authEvents";
 import { isEmailVerified } from "../lib/emailVerification";
+import { openOracleLogin } from "../lib/openOracleLogin";
 import { hasSupabaseEnv, supabase } from "../lib/supabaseClient";
 import { hasStoredOwnerGrant } from "../lib/ownerAccess";
 import { withTimeout } from "../lib/withTimeout";
@@ -13,6 +14,14 @@ import {
   MFA_VERIFY_PATH,
   resolveMfaContinue,
 } from "./mfa";
+
+/** Send unsigned users home and open the login sheet — not Pulse/operator desk. */
+function SignInRedirect({ from }: { from: string }) {
+  useEffect(() => {
+    openOracleLogin();
+  }, []);
+  return <Navigate to="/" replace state={{ from }} />;
+}
 
 const GUARD_TIMEOUT_MS = 8_000;
 
@@ -126,7 +135,7 @@ export function AuthGuard({ children, requireAal2 = false }: Props) {
     );
   }
   if (state === "signin") {
-    return <Navigate to="/pulse" replace state={{ from: location.pathname }} />;
+    return <SignInRedirect from={location.pathname} />;
   }
   if (state === "setup") {
     return <Navigate to={MFA_SETUP_PATH} replace state={{ from: location.pathname }} />;

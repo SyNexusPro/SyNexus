@@ -10,7 +10,7 @@ import { sampleTokens } from "../data/tokens";
 import { EnterSynexusButton } from "../community/EnterSynexusButton";
 import { useHeraWakeWordSetting } from "../hooks/useHeraWakeWordSetting";
 import { openTitanChat } from "../lib/openOracleLogin";
-import { COMMUNITY_PATH } from "../config/community";
+import { COMMUNITY_PATH, isCommunityEnabled } from "../config/community";
 import { SYNEXUS_PRICING_PATH } from "../config/proPricing";
 import { SYN_IS_LIVE, SYN_TOKEN_ID } from "../config/synToken";
 import { formatPrice } from "../community/utils/format";
@@ -78,6 +78,7 @@ export function HomeFeed() {
   const { rows: pulseRows, loading: pulseLoading, updatedAt: pulseUpdatedAt } = usePulseBoard(
     appActive && toolsReady,
   );
+  const communityOn = isCommunityEnabled();
   const wirePath = COMMUNITY_PATH;
   const forgePath = `${COMMUNITY_PATH}?section=forge`;
 
@@ -107,17 +108,21 @@ export function HomeFeed() {
               SyNScan
             </button>
           </div>
-          {listenEnabled && !nativeAndroid ? <EnterSynexusButton /> : null}
+          {communityOn && listenEnabled && !nativeAndroid ? <EnterSynexusButton /> : null}
         </header>
       </section>
 
       <nav className="home-rail" aria-label="SyNexus destinations">
-        <Link className="syn-button" to={wirePath}>
-          The Wire
-        </Link>
-        <Link className="syn-button" to={forgePath}>
-          The Forge
-        </Link>
+        {communityOn ? (
+          <>
+            <Link className="syn-button" to={wirePath}>
+              The Wire
+            </Link>
+            <Link className="syn-button" to={forgePath}>
+              The Forge
+            </Link>
+          </>
+        ) : null}
         <Link className="syn-button" to="/academy">
           CrYpt Academy
         </Link>

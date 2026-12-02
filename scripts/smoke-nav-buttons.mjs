@@ -1,5 +1,5 @@
 /**
- * Smoke test: bottom nav Login/Titan sheets open and toggle correctly.
+ * Smoke test: bottom nav Login + home Talk to Hera behave correctly on phone viewport.
  * Run: node scripts/smoke-nav-buttons.mjs
  */
 import { chromium } from "../marketing-ai/node_modules/playwright/index.mjs";
@@ -28,20 +28,17 @@ async function main() {
   await page.getByRole("navigation", { name: "Primary" }).waitFor({ timeout: 15000 });
 
   const nav = page.getByRole("navigation", { name: "Primary" });
-  const loginBtn = nav.getByRole("button", { name: /Login|Account/ });
-  const titanBtn = nav.getByRole("button", { name: /Titan|Sentinels/ });
+  const loginBtn = nav.getByRole("button", { name: /Login|Account|Verify/ });
 
-  // Titan opens chat sheet
-  await titanBtn.click();
-  await page.getByRole("dialog", { name: /Talk to|Titan|Sentinels/i }).waitFor({ timeout: 5000 });
-  const chatComposer = page.getByRole("textbox", { name: /Message to/i });
-  if (!(await chatComposer.isVisible())) {
-    throw new Error("Titan chat composer not visible");
+  // Talk to Hera opens face-only screen
+  await page.getByRole("button", { name: /Talk to Hera/i }).click();
+  await page.getByRole("dialog", { name: /Talk to|Hera/i }).waitFor({ timeout: 8000 });
+  await page.locator("#hera-avatar-slot").waitFor({ timeout: 5000 });
+  if (await page.getByPlaceholder(/Type to Hera/i).count()) {
+    throw new Error("Hera face mode still shows the type box");
   }
-
-  // Titan toggles closed
-  await titanBtn.click();
-  await page.getByRole("dialog").waitFor({ state: "hidden", timeout: 5000 });
+  await page.getByRole("button", { name: /Close Hera/i }).click();
+  await page.getByRole("dialog", { name: /Talk to|Hera/i }).waitFor({ state: "hidden", timeout: 5000 });
 
   // Login opens login sheet
   await loginBtn.click();
@@ -50,34 +47,35 @@ async function main() {
   await page.getByRole("tab", { name: "Create account" }).click();
   await page.getByLabel("Username").waitFor();
 
-  // Switch to Titan while login open (nav stays clickable)
-  await titanBtn.click();
-  await page.getByRole("dialog", { name: /Talk to|Titan|Sentinels/i }).waitFor({ timeout: 5000 });
-  await chatComposer.waitFor();
-
-  // Login switches back from Titan
-  await loginBtn.click();
-  await page.getByRole("dialog", { name: /Sign in/i }).waitFor({ timeout: 10000 });
-
   // Login toggles closed
   await loginBtn.click();
-  await page.getByRole("dialog").waitFor({ state: "hidden", timeout: 5000 });
+  await page.getByRole("dialog", { name: /Sign in/i }).waitFor({ state: "hidden", timeout: 5000 });
 
-  // Feed nav closes any sheet and navigates
-  await titanBtn.click();
-  await page.getByRole("dialog").waitFor({ timeout: 5000 });
-  await nav.getByRole("link", { name: /Scan|Feed/ }).click();
-  await page.getByRole("dialog").waitFor({ state: "hidden", timeout: 5000 });
+  // Primary destinations from home rail
+  for (const { name, url } of [
+    { name: /CrYpt Academy/i, url: /\/academy/ },
+    { name: /SyN Wallet|Wallet/i, url: /\/wallet/ },
+    { name: /Get Burnt/i, url: /\/get-burnt/ },
+  ]) {
+    await page.goto(BASE, { waitUntil: "domcontentloaded" });
+    await page.getByRole("navigation", { name: /SyNexus destinations/i }).getByRole("link", { name }).click();
+    await page.waitForURL(url, { timeout: 8000 });
+  }
+
+  // Bottom SyNScan hash
+  await page.goto(BASE, { waitUntil: "domcontentloaded" });
+  await nav.getByRole("link", { name: /SyNScan/i }).click();
+  await page.waitForURL(/\/(?:\?|#).*synscan|\/#synscan|#synscan/, { timeout: 8000 });
 
   if (errors.length) {
     throw new Error(`Page errors: ${errors.join("; ")}`);
   }
 
-  console.log("OK — Login and Titan nav buttons behave correctly.");
+  console.log("OK — Login, Hera face mode, and primary destinations behave correctly.");
   await browser.close();
 }
 
 main().catch((err) => {
-  console.error("FAIL —", err.message ?? err);
+  console.error(err);
   process.exit(1);
 });

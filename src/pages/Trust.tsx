@@ -81,10 +81,9 @@ export function Trust() {
       <section id="trust-wallets" className="trust-page__section marketing-panel">
         <h2>Supported wallets</h2>
         <p>
-          SyNexus opens Jupiter swap flows in your browser. Connect with any Solana wallet that supports those
-          transactions.{" "}
-          <Link to={SYNEXUS_VAULT_PATH}>{SYNEXUS_VAULT_PRODUCT_NAME}</Link> is coming soon —
-          Sentinel Helix will guard those keys on-device.
+          SyNexus is non-custodial. Connect Phantom, Solflare, Backpack, or another WalletConnect Solana wallet in{" "}
+          <Link to={SYNEXUS_VAULT_PATH}>{SYNEXUS_VAULT_PRODUCT_NAME}</Link> — keys stay in your wallet app. You
+          approve every send, swap, or burn there.
         </p>
         <SupportedWallets />
       </section>

@@ -460,7 +460,7 @@ export function CommunityApp({ owner }: { owner: boolean }) {
     main = (
       <>
         <LiveMarkets quotes={quotes} error={quotesError} />
-        <Link className="cx-btn cx-btn--block" to="/pulse">
+        <Link className="cx-btn cx-btn--block" to="/markets">
           Open full market intelligence
         </Link>
       </>
