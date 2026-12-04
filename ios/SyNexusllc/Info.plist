@@ -19,9 +19,17 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.0.4</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>SyNexus uses the microphone so you can talk with Hera while the app is open.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>SyNexus uses speech recognition to hear when you say Hera.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>SyNexus uses Face ID to unlock your saved sign-in on this iPhone.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>SyNexus uses the camera only when you choose to scan or attach an image in member features.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchScreen</key>
@@ -36,6 +44,25 @@
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.synexus.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>synexus</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>phantom</string>
+		<string>solflare</string>
+		<string>backpack</string>
+		<string>wc</string>
+		<string>https</string>
 	</array>
 </dict>
 </plist>

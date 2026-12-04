@@ -5,7 +5,7 @@
  */
 import type { VersionedTransaction } from "@solana/web3.js";
 import type { WalletConnectWalletAdapter } from "@walletconnect/solana-adapter";
-import { isAppKitConfigured, walletConnectProjectId as appKitProjectId } from "./reown/appkitConfig";
+import { isAppKitConfigured, walletConnectProjectId as appKitProjectId } from "./reown/appkitMeta";
 import type { SolanaWalletProvider } from "./solanaWallet";
 
 export const WALLETCONNECT_WALLET_NAME = "WalletConnect";

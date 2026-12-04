@@ -13,6 +13,7 @@ import {
   startComplimentaryTrial,
   type MembershipSnapshot,
 } from "../lib/membershipClient";
+import { openOracleLogin } from "../lib/openOracleLogin";
 import { getOperatorAuthSnapshot, subscribeOperatorAuth } from "../lib/operatorAuthStore";
 
 export function Pricing() {
@@ -77,7 +78,10 @@ export function Pricing() {
         </p>
         {!userId ? (
           <p className="page__lede">
-            <Link to="/pulse">Sign in</Link> to use the complimentary grant when you are eligible.
+            <button type="button" className="pricing-page__signin" onClick={() => openOracleLogin()}>
+              Sign in
+            </button>{" "}
+            to use the complimentary grant when you are eligible.
           </p>
         ) : null}
       </section>
@@ -149,7 +153,7 @@ export function Pricing() {
           {" · "}
           <Link to="/terms">Terms</Link>
           {" · "}
-          <Link to="/pulse">Pulse</Link>
+          <Link to="/markets">Markets</Link>
         </p>
       </section>
     </div>

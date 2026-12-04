@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useConnectedWallet } from "../context/ConnectedWalletContext";
-import { isAppKitConfigured } from "../lib/reown/appkitConfig";
+import { isAppKitConfigured } from "../lib/reown/appkitMeta";
 import {
   burnAndCloseSelected,
   isDustCandidate,

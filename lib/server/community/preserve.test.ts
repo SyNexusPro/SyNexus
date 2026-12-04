@@ -42,6 +42,7 @@ test("production Vercel project is synexus, not HiveMind", () => {
   assert.equal(project.projectName, "synexus");
   const vercel = readFileSync(join(root, "vercel.json"), "utf8");
   assert.match(vercel, /\/api\/cron\/wire-desk/);
+  assert.match(vercel, /\/api\/cron\/hera-accuracy/);
   assert.doesNotMatch(vercel, /hivemind/i);
 });
 
@@ -50,6 +51,7 @@ test("gateway still registers community access, shield, and wire-desk", () => {
   assert.match(gateway, /\/api\/community\/access/);
   assert.match(gateway, /\/api\/community\/shield/);
   assert.match(gateway, /\/api\/cron\/wire-desk/);
+  assert.match(gateway, /\/api\/cron\/hera-accuracy/);
 });
 
 test("Olympus Wire division bots remain five desk publishers", () => {

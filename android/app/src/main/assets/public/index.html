@@ -13,6 +13,7 @@
     </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#071007" />
     <meta
@@ -20,6 +21,12 @@
       content="SyNexus — AI-powered Solana token research, scam detection, wallet-safe trading intel, and Sentinel risk scores. Scan any mint free before you connect your wallet."
     />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="preconnect" href="https://jup.ag" />
     <link rel="dns-prefetch" href="https://jup.ag" />
     <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -30,65 +37,93 @@
       crossorigin="anonymous"
     ></script>
     <title>SyNexus</title>
-    <script type="module" crossorigin src="/assets/index-hg3yH_O3.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-DLMaRju-.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-DwY_cQmU.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-dom-CmzBogmT.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-router-Yu1rMXVm.js">
-    <link rel="modulepreload" crossorigin href="/assets/useTranslation-D-Es2Y-Q.js">
-    <link rel="modulepreload" crossorigin href="/assets/openOracleLogin-CCZ2h6yj.js">
-    <link rel="modulepreload" crossorigin href="/assets/growth-DEPigseE.js">
-    <link rel="modulepreload" crossorigin href="/assets/googlePlayReview-CYNt0YQJ.js">
-    <link rel="modulepreload" crossorigin href="/assets/supabase-BX1c1ktj.js">
-    <link rel="modulepreload" crossorigin href="/assets/site-DiWe3Qf4.js">
-    <link rel="modulepreload" crossorigin href="/assets/ecosystem-B9_6FStz.js">
-    <link rel="modulepreload" crossorigin href="/assets/tradingFees-D8vF9zVH.js">
-    <link rel="modulepreload" crossorigin href="/assets/securityBot-B8gVypCA.js">
-    <link rel="modulepreload" crossorigin href="/assets/proTrial-uiIbe7ZU.js">
-    <link rel="modulepreload" crossorigin href="/assets/ownerAccess-BjYgz3Kx.js">
-    <link rel="modulepreload" crossorigin href="/assets/mfa-DR88zb3P.js">
-    <link rel="modulepreload" crossorigin href="/assets/dist-Bv5nH26U.js">
-    <link rel="modulepreload" crossorigin href="/assets/eventBus-DgpanFOk.js">
-    <link rel="modulepreload" crossorigin href="/assets/preload-helper-7y9sWmk5.js">
-    <link rel="modulepreload" crossorigin href="/assets/supabaseData-DioV0rbb.js">
-    <link rel="modulepreload" crossorigin href="/assets/withTimeout-BSNxNqxx.js">
-    <link rel="modulepreload" crossorigin href="/assets/useOperatorAuth-B7V6fslf.js">
-    <link rel="modulepreload" crossorigin href="/assets/titanVoice-CdvCncdG.js">
-    <link rel="modulepreload" crossorigin href="/assets/tutorialSpeech-BAsjnNdk.js">
-    <link rel="modulepreload" crossorigin href="/assets/trading-BdqlLiqZ.js">
-    <link rel="modulepreload" crossorigin href="/assets/wakeWord-0RovjvfI.js">
-    <link rel="modulepreload" crossorigin href="/assets/synToken-DLrNxbyc.js">
-    <link rel="modulepreload" crossorigin href="/assets/tradeScorecard-DyRbIljQ.js">
-    <link rel="modulepreload" crossorigin href="/assets/sentinels-DdoQpNi_.js">
-    <link rel="modulepreload" crossorigin href="/assets/formatLiveStamp-CnbVlWX9.js">
-    <link rel="modulepreload" crossorigin href="/assets/titanDiscovery-BaLuCGbE.js">
-    <link rel="modulepreload" crossorigin href="/assets/helixWatch-wnmLndNt.js">
-    <link rel="modulepreload" crossorigin href="/assets/authSession-BqDXlMqp.js">
-    <link rel="modulepreload" crossorigin href="/assets/HeraFaceController-CGtY8rIq.js">
-    <link rel="modulepreload" crossorigin href="/assets/PasswordRevealToggle-BTwViC9x.js">
-    <link rel="modulepreload" crossorigin href="/assets/PasswordRecoveryPanel-N7hOgyiw.js">
-    <link rel="modulepreload" crossorigin href="/assets/GoogleSignInButton-Z_XIEhxt.js">
-    <link rel="modulepreload" crossorigin href="/assets/proPricing-BWtF8ftv.js">
-    <link rel="modulepreload" crossorigin href="/assets/esm-CWb990uD.js">
-    <link rel="modulepreload" crossorigin href="/assets/useProDemo-Bkqfar9w.js">
-    <link rel="modulepreload" crossorigin href="/assets/useOracleMarketFeed-C7dOWEZP.js">
-    <link rel="modulepreload" crossorigin href="/assets/nativePerformance-BqIF-y8I.js">
-    <link rel="modulepreload" crossorigin href="/assets/useAppIsActive-BhMhSphr.js">
-    <link rel="modulepreload" crossorigin href="/assets/marketDataService-DQDVuQVC.js">
-    <link rel="modulepreload" crossorigin href="/assets/communityFeed-DeEMel5x.js">
-    <link rel="modulepreload" crossorigin href="/assets/tradeJournal-Czgi98yE.js">
-    <link rel="modulepreload" crossorigin href="/assets/HeraHologramPortrait-ZDdRsiv6.js">
-    <link rel="modulepreload" crossorigin href="/assets/inviteEarn-CvgCAb8c.js">
-    <link rel="modulepreload" crossorigin href="/assets/solana-B_IT09Kg.js">
+    <script type="module" crossorigin src="/assets/index-ChvewiKG.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BFuRBzZv.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-B2wlpbpP.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-dom-DcYpONYY.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-router-D4L1vHXz.js">
+    <link rel="modulepreload" crossorigin href="/assets/i18nInstance-GKjqojXJ.js">
+    <link rel="modulepreload" crossorigin href="/assets/useTranslation-3oTwCp9g.js">
+    <link rel="modulepreload" crossorigin href="/assets/appkitMeta-Dq_D_gtN.js">
+    <link rel="modulepreload" crossorigin href="/assets/reown-N37hs4nc.js">
+    <link rel="modulepreload" crossorigin href="/assets/synWallet-Diw5kqbP.js">
     <link rel="modulepreload" crossorigin href="/assets/solanaTradeLinks-DreSZowh.js">
-    <link rel="modulepreload" crossorigin href="/assets/useSolanaWallet-lSWcjrCW.js">
-    <link rel="modulepreload" crossorigin href="/assets/walletComingSoon-boHcWWsG.js">
-    <link rel="modulepreload" crossorigin href="/assets/siteAnalytics-Bzm9eQzQ.js">
-    <link rel="modulepreload" crossorigin href="/assets/community-CrYxzMH-.js">
-    <link rel="modulepreload" crossorigin href="/assets/client-yDeOQxEM.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DhXEcWSL.css">
+    <link rel="modulepreload" crossorigin href="/assets/solanaWallet-BoRNjLku.js">
+    <link rel="modulepreload" crossorigin href="/assets/openOracleLogin-DRSxG3Cn.js">
+    <link rel="modulepreload" crossorigin href="/assets/oracleSupremeConversation-D_vQ2tGl.js">
+    <link rel="modulepreload" crossorigin href="/assets/growth-Cxm3aLkP.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-7096yNqp.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabase-DDybP7Us.js">
+    <link rel="modulepreload" crossorigin href="/assets/site-CAyEK7hT.js">
+    <link rel="modulepreload" crossorigin href="/assets/ecosystem-Ce8urQY9.js">
+    <link rel="modulepreload" crossorigin href="/assets/tradingFees-Bdo9Obtw.js">
+    <link rel="modulepreload" crossorigin href="/assets/securityBot-CtddV60b.js">
+    <link rel="modulepreload" crossorigin href="/assets/eventBus-DgpanFOk.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabaseData-BazKegDI.js">
+    <link rel="modulepreload" crossorigin href="/assets/proTrial-BLZGGJFC.js">
+    <link rel="modulepreload" crossorigin href="/assets/ownerAccess-CE0LIWJU.js">
+    <link rel="modulepreload" crossorigin href="/assets/mfa-CMNF2Ndu.js">
+    <link rel="modulepreload" crossorigin href="/assets/withTimeout-BSNxNqxx.js">
+    <link rel="modulepreload" crossorigin href="/assets/operatorAuthStore-BetRcaf1.js">
+    <link rel="modulepreload" crossorigin href="/assets/useOperatorAuth-DoIqt-IY.js">
+    <link rel="modulepreload" crossorigin href="/assets/useSynexusUIMode-CZiCQORK.js">
+    <link rel="modulepreload" crossorigin href="/assets/connectWallet-yfx_LL6d.js">
+    <link rel="modulepreload" crossorigin href="/assets/trading-CjN3ZQAw.js">
+    <link rel="modulepreload" crossorigin href="/assets/wakeWord-C9lUSVWu.js">
+    <link rel="modulepreload" crossorigin href="/assets/useHeraWakeWordSetting-CaW8Lnm0.js">
+    <link rel="modulepreload" crossorigin href="/assets/titanVoice-Cu1dRkS4.js">
+    <link rel="modulepreload" crossorigin href="/assets/registry-C-YYM17a.js">
+    <link rel="modulepreload" crossorigin href="/assets/PasswordRevealToggle-CLbWjkwB.js">
+    <link rel="modulepreload" crossorigin href="/assets/PasswordRecoveryPanel-DeDRL9Rh.js">
+    <link rel="modulepreload" crossorigin href="/assets/proPricing-CBkDv8pI.js">
+    <link rel="modulepreload" crossorigin href="/assets/esm-ZMv83vNV.js">
+    <link rel="modulepreload" crossorigin href="/assets/useProDemo-ymwuhY12.js">
+    <link rel="modulepreload" crossorigin href="/assets/synToken-Cn-A5LhF.js">
+    <link rel="modulepreload" crossorigin href="/assets/formatLiveStamp-CnbVlWX9.js">
+    <link rel="modulepreload" crossorigin href="/assets/authSession-B7ZvhCBT.js">
+    <link rel="modulepreload" crossorigin href="/assets/turnTiming-Mw1msKYA.js">
+    <link rel="modulepreload" crossorigin href="/assets/onboardingTour-D89Kp025.js">
+    <link rel="modulepreload" crossorigin href="/assets/heraWalkthrough-B3dpi4xB.js">
+    <link rel="modulepreload" crossorigin href="/assets/types-BdWVM6Re.js">
+    <link rel="modulepreload" crossorigin href="/assets/heraSignupDemo-DHrw6VoE.js">
+    <link rel="modulepreload" crossorigin href="/assets/tokens-DM8r6kgZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/nativePerformance-D1HN8ZWK.js">
+    <link rel="modulepreload" crossorigin href="/assets/useAppIsActive-DCoOBFX7.js">
+    <link rel="modulepreload" crossorigin href="/assets/marketDataService-CxImOJc2.js">
+    <link rel="modulepreload" crossorigin href="/assets/tradeScorecard-BtBIgcEO.js">
+    <link rel="modulepreload" crossorigin href="/assets/helixWatch-JZONLgzo.js">
+    <link rel="modulepreload" crossorigin href="/assets/heraSessionFocus-CEekSmRZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/communityFeed-BJf8KOrr.js">
+    <link rel="modulepreload" crossorigin href="/assets/tradeJournal-Czgi98yE.js">
+    <link rel="modulepreload" crossorigin href="/assets/titanConversation-CuQZeGKN.js">
+    <link rel="modulepreload" crossorigin href="/assets/HeraHologramPortrait-DU4u8Z5U.js">
+    <link rel="modulepreload" crossorigin href="/assets/inviteEarn-GG1lQkzM.js">
+    <link rel="modulepreload" crossorigin href="/assets/membershipClient-CVVuO0OD.js">
+    <link rel="modulepreload" crossorigin href="/assets/HeraHologram-CR6QwUmN.js">
+    <link rel="modulepreload" crossorigin href="/assets/showMe-Cty4E1CS.js">
+    <link rel="modulepreload" crossorigin href="/assets/siteAnalytics-DSw5fMbS.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-PqLIXQmS.css">
   </head>
   <body>
     <div id="root"></div>
+    <!-- Solana / WalletConnect deps expect a Node-like process in the browser. -->
+    <script>
+      (function () {
+        var g = typeof globalThis !== "undefined" ? globalThis : window;
+        if (!g.process) {
+          g.process = {
+            browser: true,
+            version: "v18.20.0",
+            env: { NODE_ENV: "production" },
+            nextTick: function (cb) {
+              queueMicrotask(cb);
+            },
+            stdout: null,
+            stderr: null,
+          };
+        }
+      })();
+    </script>
   </body>
 </html>
+

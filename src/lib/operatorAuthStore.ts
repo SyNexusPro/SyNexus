@@ -49,8 +49,13 @@ function setState(patch: Partial<OperatorAuthState>): void {
 async function applyUser(user: User | null, token: number): Promise<void> {
   const stale = () => token !== applyToken;
 
-  if (!user || (!isEmailVerified(user) && !isAlwaysOnLoginEmail(user.email))) {
+  if (!user) {
     setState({ userId: null, secondFactorPath: null, ready: true });
+    return;
+  }
+  // Signed-in but unverified: keep session identity so nav shows Account (not Login).
+  if (!isEmailVerified(user) && !isAlwaysOnLoginEmail(user.email)) {
+    setState({ userId: user.id, secondFactorPath: null, ready: true });
     return;
   }
   if (isAlwaysOnLoginEmail(user.email)) {

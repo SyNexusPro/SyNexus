@@ -140,16 +140,20 @@ export function HeraHologramPortrait({
         applyLid(lidLRef.current, weights.eyeBlinkLeft);
         applyLid(lidRRef.current, weights.eyeBlinkRight);
 
+        // Mouth only — lids/blink above are untouched.
         applyFeat(
           lipLRef.current,
-          `translateY(${(jaw * 6.2).toFixed(2)}px)`,
+          `translateY(${(jaw * 4.4).toFixed(2)}px)`,
           "50% 60.8%",
         );
 
         const opening = openingRef.current;
         if (opening) {
-          opening.style.opacity = String(Math.min(0.9, jaw * 1.7));
-          opening.style.transform = `translate(-50%, -50%) scale(1, ${(0.14 + jaw * 1.15).toFixed(3)})`;
+          const mouthOpen = jaw > 0.02;
+          opening.style.opacity = mouthOpen ? String(Math.min(0.72, jaw * 1.15)) : "0";
+          opening.style.transform = mouthOpen
+            ? `translate(-50%, -50%) scale(${(0.92 + jaw * 0.18).toFixed(3)}, ${(0.12 + jaw * 0.95).toFixed(3)})`
+            : "translate(-50%, -50%) scale(0.85, 0.1)";
         }
       }
 

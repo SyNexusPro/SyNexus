@@ -58,6 +58,7 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/owner/developer/report": () => import("./_routes/owner/developer.js"),
   "/api/owner/developer/investigate": () => import("./_routes/owner/developer.js"),
   "/api/cron/hera-developer": () => import("./_routes/cron/hera-developer.js"),
+  "/api/cron/hera-accuracy": () => import("./_routes/cron/hera-accuracy.js"),
   "/api/push/subscribe": () => import("./_routes/push/subscribe.js"),
   "/api/titan/chat": () => import("./_routes/titan/chat.js"),
   "/api/titan/event": () => import("./_routes/titan/event.js"),

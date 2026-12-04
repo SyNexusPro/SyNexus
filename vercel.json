@@ -14,8 +14,20 @@
       "schedule": "0 14 * * *"
     },
     {
+      "path": "/api/cron/hera-accuracy",
+      "schedule": "10 14 * * *"
+    },
+    {
       "path": "/api/cron/wire-desk",
       "schedule": "20 14 * * *"
+    },
+    {
+      "path": "/api/cron/titan-discovery",
+      "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/cron/titan-launch-watch",
+      "schedule": "30 15 * * *"
     }
   ],
   "redirects": [

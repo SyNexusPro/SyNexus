@@ -1,34 +1,16 @@
-import { createContext, useContext, useMemo, type ReactNode } from "react";
-import { isAppKitConfigured, initReownAppKit } from "../lib/reown/appkitConfig";
-import { buildConnectedWalletBrief } from "../lib/connectedWalletBrief";
-import { useAppKitSolanaWallet } from "../hooks/useAppKitSolanaWallet";
+import { useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { isAppKitConfigured } from "../lib/reown/appkitMeta";
 import {
   useUnconfiguredSolanaWallet,
   type SolanaWalletApi,
 } from "../hooks/useSolanaWallet";
+import {
+  ConnectedWalletContext,
+  type ConnectedWalletContextValue,
+} from "./connectedWalletTypes";
+import { AppKitWalletTree } from "./AppKitWalletTree";
 
-type ConnectedWalletContextValue = SolanaWalletApi & {
-  /** Convenience: true when a public address is connected. */
-  connected: boolean;
-  /** Non-sensitive Hera context — public address + holdings only. */
-  walletBrief: string | null;
-};
-
-const ConnectedWalletContext = createContext<ConnectedWalletContextValue | null>(null);
-
-function AppKitConnectedWalletProvider({ children }: { children: ReactNode }) {
-  initReownAppKit();
-  const wallet = useAppKitSolanaWallet();
-  const value = useMemo<ConnectedWalletContextValue>(
-    () => ({
-      ...wallet,
-      connected: Boolean(wallet.address),
-      walletBrief: buildConnectedWalletBrief(wallet.snapshot, wallet.kind),
-    }),
-    [wallet],
-  );
-  return <ConnectedWalletContext.Provider value={value}>{children}</ConnectedWalletContext.Provider>;
-}
+export type { ConnectedWalletContextValue };
 
 function UnconfiguredConnectedWalletProvider({ children }: { children: ReactNode }) {
   const wallet = useUnconfiguredSolanaWallet();
@@ -41,6 +23,30 @@ function UnconfiguredConnectedWalletProvider({ children }: { children: ReactNode
     [wallet],
   );
   return <ConnectedWalletContext.Provider value={value}>{children}</ConnectedWalletContext.Provider>;
+}
+
+function AppKitConnectedWalletProvider({ children }: { children: ReactNode }) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void import("../lib/reown/appkitConfig")
+      .then((m) => m.ensureReownAppKit())
+      .then((ok) => {
+        if (!cancelled) setReady(ok);
+      })
+      .catch(() => {
+        if (!cancelled) setReady(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!ready) {
+    return <UnconfiguredConnectedWalletProvider>{children}</UnconfiguredConnectedWalletProvider>;
+  }
+  return <AppKitWalletTree>{children}</AppKitWalletTree>;
 }
 
 export function ConnectedWalletProvider({ children }: { children: ReactNode }) {
@@ -62,3 +68,6 @@ export function useConnectedWallet(): ConnectedWalletContextValue {
 export function useConnectedWalletOptional(): ConnectedWalletContextValue | null {
   return useContext(ConnectedWalletContext);
 }
+
+/** @deprecated Prefer ConnectedWalletContextValue from this module. */
+export type { SolanaWalletApi };

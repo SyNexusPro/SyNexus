@@ -16,6 +16,8 @@
 	<string>SyNexus uses speech recognition to hear when you say Hera.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>SyNexus uses Face ID to unlock your saved sign-in on this iPhone.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>SyNexus uses the camera only when you choose to scan or attach an image in member features.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

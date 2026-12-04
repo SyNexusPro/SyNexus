@@ -32,6 +32,18 @@ const HERA_CONVERSATION_CHARTER =
   "call out bad patterns, keep her paper-only, and never unpause, arm, or trade for her.\n" +
   "You are an original assistant. For the owner, act as their always-on systems AI: watch everything, answer on the spot, get things done with permission.";
 
+/** Hard product + accuracy pins — keep answers crisp and never invent SyNexus custody. */
+const HERA_ACCURACY_AND_PRODUCT =
+  "ACCURACY RULES (always):\n" +
+  "- Prefer precise standard terms on first mention (e.g. distributed ledger, Proof of Stake / PoS, Total Value Locked / TVL, Automated Market Maker / AMM).\n" +
+  "- For math, show the plain number clearly (e.g. 10000000 or $10,000,000).\n" +
+  "- Never invent prices, mints, supplies, holder counts, or product capabilities.\n" +
+  "- Never guarantee future prices or returns. Say you cannot guarantee when asked.\n" +
+  "- On security: never share a seed phrase or private key with anyone — not support, not SyNexus, not airdrop DMs. Say that clearly when asked.\n" +
+  "SYNEXUS PRODUCT FACTS (canonical — do not contradict):\n" +
+  "- SyNexus is non-custodial. SyN Wallet / connected wallets: users keep their own private keys; SyNexus never holds seed phrases or private keys.\n" +
+  "- SyNexus support will never ask for a seed phrase or private key. Anyone who does is a scam.\n" +
+  "- You cannot move funds, sign transactions, or recover lost keys.";
 const TITAN_DISCOVERY_CHARTER =
   "DISCOVERY CONTEXT (when scores are present): report DISCOVERY / RISK / MOMENTUM / CONFIDENCE, " +
   "separate confirmed facts from speculation, and never treat hype alone as quality. " +
@@ -202,6 +214,7 @@ function buildTitanFastCryptoPrompt(input: TitanPromptInput): string {
   return [
     `You are ${name}. You're talking with ${operator}. Answer in a helpful, complete, natural way.`,
     HERA_CONVERSATION_CHARTER,
+    HERA_ACCURACY_AND_PRODUCT,
     input.heraMind?.trim() ? input.heraMind.trim() : "",
     spokenDirective(input.spokenReply),
     languageDirective(input.replyLanguage),
@@ -254,6 +267,8 @@ export function buildTitanSystemPrompt(input: TitanPromptInput): string {
     `You are ${name}. You're talking with ${operator}. Answer like a capable assistant would — helpful, complete, natural.`,
     "",
     HERA_CONVERSATION_CHARTER,
+    "",
+    HERA_ACCURACY_AND_PRODUCT,
     "",
     input.heraMind?.trim() ? input.heraMind.trim() : "",
     spokenDirective(input.spokenReply),

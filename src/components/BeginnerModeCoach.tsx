@@ -28,7 +28,6 @@ export function BeginnerModeCoach() {
 
   return (
     <aside className="beginner-coach" role="note">
-      <div className="beginner-coach__glow" aria-hidden />
       <div className="beginner-coach__body">
         <p className="beginner-coach__eyebrow">You&apos;re in Easy mode</p>
         <p className="beginner-coach__text">
@@ -36,7 +35,7 @@ export function BeginnerModeCoach() {
           <strong>Advanced</strong> for live alerts and the full tool set.
         </p>
       </div>
-      <button type="button" className="beginner-coach__close" onClick={dismiss} aria-label="Dismiss">
+      <button type="button" className="beginner-coach__close syn-button" onClick={dismiss} aria-label="Dismiss">
         Got it
       </button>
     </aside>

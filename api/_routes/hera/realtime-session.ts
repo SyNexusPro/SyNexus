@@ -15,6 +15,11 @@ import { collectOwnerBrief } from "../../../lib/server/owner/briefCollect.js";
 import { listDeveloperProposals, spokenDeveloperReport } from "../../../lib/server/heraDeveloper/store.js";
 import { requireHeraUser } from "../../../lib/server/heraGuard.js";
 import type { TitanAuthPlan } from "../../../lib/server/titan/authPlan.js";
+import {
+  HERA_REALTIME_MODEL,
+  liveModelLadder,
+  realtimeModelLadder,
+} from "../../../lib/server/hera/modelDefaults.js";
 
 type Incoming = IncomingMessage & { body?: unknown };
 
@@ -30,26 +35,15 @@ function sendJson(res: ServerResponse, status: number, body: unknown): void {
 }
 
 function realtimeModelName(): string {
-  return process.env.OPENAI_REALTIME_MODEL?.trim() || "gpt-realtime-2.1";
-}
-
-function dedupe(values: (string | undefined)[]): string[] {
-  const out: string[] = [];
-  for (const value of values) {
-    const trimmed = value?.trim();
-    if (trimmed && !out.includes(trimmed)) out.push(trimmed);
-  }
-  return out;
+  return process.env.OPENAI_REALTIME_MODEL?.trim() || HERA_REALTIME_MODEL;
 }
 
 function realtimeModelCandidates(): string[] {
-  return dedupe(["gpt-realtime-2.1", process.env.OPENAI_REALTIME_MODEL, "gpt-realtime"]);
+  return realtimeModelLadder(process.env.OPENAI_REALTIME_MODEL);
 }
 
 function liveModelCandidates(): string[] {
-  const env = process.env.OPENAI_LIVE_MODEL?.trim() || process.env.OPENAI_REALTIME_MODEL?.trim();
-  const preferred = env && env.toLowerCase().includes("live") ? env : "gpt-live-1";
-  return dedupe([preferred, "gpt-live-1"]);
+  return liveModelLadder(process.env.OPENAI_LIVE_MODEL?.trim() || process.env.OPENAI_REALTIME_MODEL?.trim());
 }
 
 /** Server-side allowlist so a client cannot inject an arbitrary voice string. */
@@ -301,7 +295,7 @@ async function mintGaSecret(key: string, mind?: string): Promise<{ secret: strin
 }
 
 async function mintLegacySecret(key: string, mind?: string): Promise<{ secret: string; raw: Record<string, unknown> } | null> {
-  const model = process.env.OPENAI_REALTIME_MODEL?.trim() || "gpt-4o-realtime-preview";
+  const model = process.env.OPENAI_REALTIME_MODEL?.trim() || HERA_REALTIME_MODEL;
   const voice = voiceName();
   const upstream = await fetch("https://api.openai.com/v1/realtime/sessions", {
     method: "POST",

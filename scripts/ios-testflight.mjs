@@ -2,7 +2,7 @@
  * Checks the Capacitor iOS app, then archives it for TestFlight when Xcode can sign.
  * The shell loads https://www.synexus.pro. It does not upload by itself.
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,11 +18,34 @@ function fail(message) {
   process.exit(1);
 }
 
+function resolveXcodeDeveloperDir() {
+  const candidates = [
+    process.env.DEVELOPER_DIR,
+    "/Applications/Xcode.app/Contents/Developer",
+    "/Users/thesynexus/Downloads/Xcode.app/Contents/Developer",
+  ].filter(Boolean);
+
+  for (const dir of candidates) {
+    if (existsSync(resolve(dir, "usr/bin/xcodebuild"))) return dir;
+  }
+
+  try {
+    const selected = execFileSync("xcode-select", ["-p"], { encoding: "utf8" }).trim();
+    if (selected && !selected.includes("CommandLineTools") && existsSync(resolve(selected, "usr/bin/xcodebuild"))) {
+      return selected;
+    }
+  } catch {
+    /* ignore */
+  }
+  return "";
+}
+
 const plistText = existsSync(plist) ? readFileSync(plist, "utf8") : "";
 const required = [
   "NSMicrophoneUsageDescription",
   "NSSpeechRecognitionUsageDescription",
   "NSFaceIDUsageDescription",
+  "NSCameraUsageDescription",
   "ITSAppUsesNonExemptEncryption",
   "<string>SyNexus</string>",
 ];
@@ -36,35 +59,43 @@ if (!pbx.includes("PRODUCT_BUNDLE_IDENTIFIER = com.synexus.app;")) {
   fail("Bundle id is not com.synexus.app.");
 }
 
-let developerDir = "";
-try {
-  developerDir = execFileSync("xcode-select", ["-p"], { encoding: "utf8" }).trim();
-} catch {
-  developerDir = "";
-}
-if (!developerDir || developerDir.includes("CommandLineTools")) {
+const developerDir = resolveXcodeDeveloperDir();
+if (!developerDir) {
   fail(
-    "The iOS project is ready, but Xcode.app is not installed.\n" +
-      "Install Xcode from the App Store, then run: sudo xcode-select -s /Applications/Xcode.app\n" +
-      "Sign in with the Apple Developer account in Xcode, set the team on the App target, and run npm run ios:testflight again.",
+    "The iOS project is ready, but Xcode.app was not found.\n" +
+      "Install Xcode (or move it into /Applications), then either:\n" +
+      "  sudo xcode-select -s /Applications/Xcode.app/Contents/Developer\n" +
+      "or set DEVELOPER_DIR to your Xcode Contents/Developer path and re-run npm run ios:testflight.",
   );
 }
 
+const env = { ...process.env, DEVELOPER_DIR: developerDir };
+const xcodebuild = resolve(developerDir, "usr/bin/xcodebuild");
+
 let identities = "";
 try {
-  identities = execFileSync("security", ["find-identity", "-v", "-p", "codesigning"], { encoding: "utf8" });
+  identities = execFileSync("security", ["find-identity", "-v", "-p", "codesigning"], {
+    encoding: "utf8",
+  });
 } catch {
   identities = "";
 }
 if (!/Apple (Development|Distribution)/.test(identities)) {
   fail(
-    "Xcode is installed, but this Mac has no Apple Development certificate.\n" +
-      "Open ios/App/App.xcodeproj, select the App target, and choose your team under Signing.",
+    "Xcode is available, but this Mac has no Apple Development / Distribution certificate yet.\n" +
+      "1. Open ios/App/App.xcodeproj in Xcode\n" +
+      "2. Sign in with your Apple Developer account (Xcode → Settings → Accounts)\n" +
+      "3. Select the App target → Signing & Capabilities → Team\n" +
+      "4. Enable Automatically manage signing\n" +
+      "5. Re-run: npm run ios:testflight",
   );
 }
 
-execFileSync(
-  "xcodebuild",
+console.log(`Using Xcode at: ${developerDir}`);
+console.log("Archiving App scheme (Release) for TestFlight…");
+
+const archiveResult = spawnSync(
+  xcodebuild,
   [
     "-project",
     project,
@@ -78,8 +109,12 @@ execFileSync(
     archive,
     "archive",
   ],
-  { stdio: "inherit" },
+  { stdio: "inherit", env },
 );
 
+if (archiveResult.status !== 0) {
+  fail("xcodebuild archive failed. Fix signing/team errors in Xcode, then retry.");
+}
+
 console.log(`Archive ready: ${archive}`);
-console.log("Open it in Xcode Organizer and choose Distribute App → TestFlight.");
+console.log("Open Xcode → Organizer → Distribute App → App Store Connect / TestFlight.");

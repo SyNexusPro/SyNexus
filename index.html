@@ -40,6 +40,25 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Solana / WalletConnect deps expect a Node-like process in the browser. -->
+    <script>
+      (function () {
+        var g = typeof globalThis !== "undefined" ? globalThis : window;
+        if (!g.process) {
+          g.process = {
+            browser: true,
+            version: "v18.20.0",
+            env: { NODE_ENV: "production" },
+            nextTick: function (cb) {
+              queueMicrotask(cb);
+            },
+            stdout: null,
+            stderr: null,
+          };
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+

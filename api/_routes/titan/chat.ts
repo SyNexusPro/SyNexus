@@ -24,6 +24,11 @@ import { traceHera, type TokenUsage } from "../../../lib/server/hera/aiTrace.js"
 import { formatMemoryHits, recallMemory, rememberText } from "../../../lib/server/hera/memory.js";
 import { coordinateResearch } from "../../../lib/server/hera/researchAgents.js";
 import { fetchVenueDeskBrief, needsVenueDesk } from "../../../lib/server/hera/venueDesk.js";
+import {
+  HERA_CHAT_MODEL,
+  HERA_CHAT_MODEL_FREE,
+  HERA_REASONING_MODEL,
+} from "../../../lib/server/hera/modelDefaults.js";
 
 export type TitanChatRequestBody = TitanPromptInput & {
   message: string;
@@ -108,7 +113,8 @@ function pickOpenAiModel(env: TitanEnv, plan: "FREE" | "PRO"): string {
     const model = raw?.trim();
     if (model && isOpenAiModelName(model)) return model;
   }
-  return plan === "PRO" ? "gpt-4o" : "gpt-4o-mini";
+  // Keep Hera on the current OpenAI generation even when env pins are absent.
+  return plan === "PRO" ? HERA_CHAT_MODEL : HERA_CHAT_MODEL_FREE;
 }
 
 /** OpenAI only. No Groq / Titan proxy path. */
@@ -156,7 +162,7 @@ function resolveHeraOpenAi(env: TitanEnv, plan: "FREE" | "PRO"): LlmEndpoint | n
 function resolveReasoningEndpoint(env: TitanEnv, plan: "FREE" | "PRO"): LlmEndpoint | null {
   const apiKey = env.OPENAI_API_KEY?.trim();
   if (!apiKey) return null;
-  const model = env.HERA_REASONING_MODEL?.trim() || "gpt-4.1";
+  const model = env.HERA_REASONING_MODEL?.trim() || HERA_REASONING_MODEL;
   if (!isOpenAiModelName(model)) return null;
   const current = resolveHeraOpenAi(env, plan);
   if (current?.model === model) return null;
@@ -365,6 +371,25 @@ function validateBody(raw: unknown): TitanChatRequestBody | null {
   };
 }
 
+/** Newer OpenAI models reject `max_tokens` — use `max_completion_tokens`. */
+function completionBudget(max: number): { max_completion_tokens: number } {
+  return { max_completion_tokens: max };
+}
+
+/** Tip-of-line chat models only accept default sampling (temperature=1). */
+function supportsCustomSampling(model: string): boolean {
+  return !/gpt-5|gpt-6|o[1-9]|astra|sol|terra|luna|realtime|live/i.test(model);
+}
+
+function samplingFields(model: string, temperature: number): Record<string, number> {
+  if (!supportsCustomSampling(model)) return {};
+  return {
+    temperature,
+    presence_penalty: 0.1,
+    frequency_penalty: 0.15,
+  };
+}
+
 /** Ping OpenAI once so the first real chat token arrives faster. */
 async function pingLlmEndpoint(endpoint: LlmEndpoint): Promise<{ ok: boolean; status?: number }> {
   try {
@@ -378,8 +403,8 @@ async function pingLlmEndpoint(endpoint: LlmEndpoint): Promise<{ ok: boolean; st
       body: JSON.stringify({
         model: endpoint.model,
         stream: false,
-        max_tokens: 8,
-        temperature: 0,
+        ...completionBudget(8),
+        ...samplingFields(endpoint.model, 0),
         messages: [
           { role: "system", content: "ok" },
           { role: "user", content: "ping" },
@@ -451,10 +476,8 @@ async function* streamChatCompletions(
       messages,
       stream: true,
       stream_options: { include_usage: true },
-      max_tokens: endpoint.maxTokens,
-      temperature: resolveTemperature(plan, fastMode, intentHint),
-      presence_penalty: 0.1,
-      frequency_penalty: 0.15,
+      ...completionBudget(endpoint.maxTokens),
+      ...samplingFields(endpoint.model, resolveTemperature(plan, fastMode, intentHint)),
     }),
   });
 

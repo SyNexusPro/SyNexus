@@ -25,31 +25,20 @@ export function UIModeToggle({ compact = false, className = "" }: Props) {
         </div>
       ) : null}
       <div className="ui-mode-toggle__track">
-        <span
-          className="ui-mode-toggle__glow"
-          aria-hidden
-          data-active={mode}
-        />
         <button
           type="button"
-          className={mode === "simple" ? "is-active" : ""}
+          className={`syn-button${mode === "simple" ? " is-active" : ""}`}
           aria-pressed={mode === "simple"}
           onClick={() => select("simple")}
         >
-          <span className="ui-mode-toggle__icon" aria-hidden>
-            ◎
-          </span>
           Easy
         </button>
         <button
           type="button"
-          className={mode === "advanced" ? "is-active" : ""}
+          className={`syn-button${mode === "advanced" ? " is-active" : ""}`}
           aria-pressed={mode === "advanced"}
           onClick={() => select("advanced")}
         >
-          <span className="ui-mode-toggle__icon" aria-hidden>
-            ⧉
-          </span>
           Advanced
         </button>
       </div>

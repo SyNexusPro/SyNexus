@@ -123,7 +123,7 @@ section("Commander LLM (OpenAI only)");
 try {
   const openaiKey = env.OPENAI_API_KEY?.trim();
   const openaiBase = (env.OPENAI_API_BASE?.trim() || "https://api.openai.com/v1").replace(/\/$/, "");
-  const model = env.HERA_OPENAI_MODEL?.trim() || env.OPENAI_MODEL?.trim() || "gpt-4o-mini";
+  const model = env.HERA_OPENAI_MODEL?.trim() || env.OPENAI_MODEL?.trim() || "gpt-6.1-terra";
   if (!openaiKey) {
     check(false, "OpenAI Titan ping", "OPENAI_API_KEY missing");
   } else {

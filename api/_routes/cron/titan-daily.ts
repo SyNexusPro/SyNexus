@@ -4,6 +4,7 @@ import { authorizeCronRequest } from "../../../lib/server/cronGuard.js";
 import { ingestCryptoLearning } from "../../../lib/server/hera/cryptoLearning.js";
 import { supabaseAdminFromEnv } from "../../../lib/server/titan/authPlan.js";
 import { scanEmergingSolanaAssets, persistDiscoveryEvaluations } from "../../../lib/server/titan/discoveryScan.js";
+import { HERA_CHAT_MODEL } from "../../../lib/server/hera/modelDefaults.js";
 
 type Env = Record<string, string | undefined>;
 
@@ -15,13 +16,14 @@ function resolveLlm(env: Env) {
   const apiKey = env.OPENAI_API_KEY?.trim() || "";
   const baseUrl = (env.OPENAI_API_BASE?.trim() || "https://api.openai.com/v1").replace(/\/$/, "");
   const candidates = [
+    env.HERA_OPENAI_MODEL,
+    env.OPENAI_MODEL_HERA,
     env.OPENAI_MODEL_PRO,
     env.OPENAI_MODEL,
-    env.HERA_OPENAI_MODEL,
     env.TITAN_MODEL_PRO,
     env.TITAN_MODEL,
   ];
-  let model = "gpt-4o";
+  let model = HERA_CHAT_MODEL;
   for (const raw of candidates) {
     const value = raw?.trim();
     if (value && !/groq|gpt-oss|llama|mixtral|gemma/i.test(value)) {
@@ -112,8 +114,7 @@ Keep it under 900 words. Direct, analyst voice.
       },
       body: JSON.stringify({
         model,
-        temperature: 0.35,
-        max_tokens: 1600,
+        max_completion_tokens: 1600,
         messages: [
           {
             role: "system",

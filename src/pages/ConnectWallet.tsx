@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useConnectedWallet } from "../context/ConnectedWalletContext";
 import { SYN_WALLET_PRODUCT_NAME, SYN_WALLET_TAGLINE } from "../config/synWallet";
 import { isTradingEnabled, tradePath } from "../config/trading";
-import { isAppKitConfigured } from "../lib/reown/appkitConfig";
+import { isAppKitConfigured } from "../lib/reown/appkitMeta";
 import { sendSolViaExternalWallet } from "../lib/reown/sendSol";
 import { shortenAddress } from "../lib/synWallet/crypto";
 import {
@@ -153,7 +153,7 @@ export function ConnectWallet() {
         <div className="syn-wallet__stack">
           <button
             type="button"
-            className="syn-wallet__cta syn-wallet__cta--uv"
+            className="syn-button syn-wallet__connect"
             disabled={wallet.busy || !configured}
             onClick={() => void wallet.connect()}
           >

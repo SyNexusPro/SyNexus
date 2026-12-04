@@ -12,7 +12,6 @@ import { clearExpiredProDemo, restoreActiveProTrialGrant } from "./lib/proDemo";
 import { markNativePerformanceMode } from "./lib/nativePerformance";
 import { realtime } from "./lib/realtime/RealtimeManager";
 import { migrateLegacyStorageKeys } from "./lib/legacyStorageMigrate";
-import { initReownAppKit } from "./lib/reown/appkitConfig";
 import { installReownDeepLinks } from "./lib/reown/capacitorDeepLinks";
 import "./i18n";
 import "./index.css";
@@ -27,8 +26,7 @@ installGoogleAuthReturn();
 markNativePerformanceMode();
 realtime.start();
 
-/** Reown AppKit — external wallets only (no embedded custodial login). */
-initReownAppKit();
+/** Deep-link returns only — AppKit SDK loads when /wallet (or other wallet routes) mount. */
 installReownDeepLinks();
 
 const root = document.getElementById("root");

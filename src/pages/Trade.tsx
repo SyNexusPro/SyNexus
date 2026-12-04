@@ -22,7 +22,7 @@ import {
   toAtomicAmount,
   walletSignAndSend,
 } from "../lib/solanaWallet";
-import { isAppKitConfigured } from "../lib/reown/appkitConfig";
+import { isAppKitConfigured } from "../lib/reown/appkitMeta";
 import { loadSwapHistory, recordSwapHistory, type SwapHistoryRecord } from "../lib/swapHistory";
 import { assessSwapToken, priceImpactGate, type SwapSafetyReport } from "../lib/swapSafety";
 import { calculateTradeFeeUsd, formatFeeUsd, getTradingFeeBps } from "../lib/tradingFees";

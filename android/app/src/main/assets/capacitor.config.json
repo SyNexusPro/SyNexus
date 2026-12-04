@@ -1,10 +1,14 @@
 {
 	"appId": "com.synexus.app",
-	"appName": "Synexus",
+	"appName": "SyNexus",
 	"webDir": "dist",
 	"android": {
 		"backgroundColor": "#071007",
 		"allowMixedContent": false
+	},
+	"ios": {
+		"backgroundColor": "#000000",
+		"allowsLinkPreview": false
 	},
 	"includePlugins": [
 		"@aparajita/capacitor-biometric-auth",

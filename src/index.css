@@ -94,7 +94,8 @@ a {
 .app-shell {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   margin: 0 auto;
   max-width: var(--max-width);
   min-height: 100dvh;
@@ -231,13 +232,19 @@ html.hera-mode #root {
   letter-spacing: -0.02em;
 }
 
+.ecosystem-hub .marketing-panel {
+  border: 0;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
+}
+
 .ecosystem-hub__eyebrow {
   margin: 0;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-cyan);
+  color: #8b00ff;
 }
 
 .ecosystem-hub__lede {
@@ -253,8 +260,9 @@ html.hera-mode #root {
   gap: 8px;
   padding: 10px 12px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(139, 0, 255, 0.22);
-  background: rgba(4, 20, 5, 0.72);
+  border: 0;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
   position: sticky;
   top: 0;
   z-index: 2;
@@ -267,23 +275,27 @@ html.hera-mode #root {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(220, 255, 206, 0.88);
-  border: 1px solid rgba(139, 0, 255, 0.3);
+  color: #ffffff;
+  border: 0;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__subnav a:hover {
-  border-color: rgba(139, 0, 255, 0.55);
-  background: rgba(139, 0, 255, 0.1);
+  color: #ffffff;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__context {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(139, 0, 255, 0.35);
-  background: rgba(4, 18, 30, 0.88);
+  border: 0;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
   font-size: 0.82rem;
-  color: rgba(207, 244, 255, 0.92);
+  color: #ffffff;
 }
 
 .ecosystem-hub__section h2 {
@@ -304,7 +316,7 @@ html.hera-mode #root {
   display: grid;
   gap: 8px;
   font-size: 0.82rem;
-  color: var(--accent-cyan);
+  color: #ffffff;
 }
 
 .ecosystem-hub__links a {
@@ -331,8 +343,9 @@ html.hera-mode #root {
 .ecosystem-hub__tier-card {
   border-radius: var(--radius-md);
   padding: 12px;
-  border: 1px solid rgba(139, 0, 255, 0.2);
-  background: rgba(4, 20, 5, 0.55);
+  border: 0;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__tier-name {
@@ -341,7 +354,7 @@ html.hera-mode #root {
   font-size: 0.88rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #dcffbe;
+  color: #ffffff;
 }
 
 .ecosystem-hub__tier-vol {
@@ -349,7 +362,7 @@ html.hera-mode #root {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: rgba(196, 196, 206, 0.55);
+  color: rgba(192, 192, 192, 0.7);
 }
 
 .ecosystem-hub__tier-value,
@@ -362,7 +375,7 @@ html.hera-mode #root {
 .ecosystem-hub__tier-pct {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--accent-cyan);
+  color: #ffffff;
 }
 
 .ecosystem-hub__label {
@@ -380,10 +393,11 @@ html.hera-mode #root {
   margin-top: 6px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(139, 0, 255, 0.3);
-  background: rgba(0, 8, 2, 0.65);
-  color: var(--text);
+  border: 0;
+  background: #000000;
+  color: #ffffff;
   font: inherit;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__ref-url {
@@ -399,9 +413,10 @@ html.hera-mode #root {
   padding: 10px;
   word-break: break-all;
   border-radius: 10px;
-  border: 1px solid rgba(139, 0, 255, 0.2);
-  background: rgba(0, 0, 0, 0.4);
-  color: rgba(220, 255, 206, 0.95);
+  border: 0;
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__payout-row {
@@ -420,10 +435,10 @@ html.hera-mode #root {
   box-sizing: border-box;
   min-height: 48px;
   padding: 12px 20px;
-  border-radius: 10px;
-  border: 1px solid rgba(139, 0, 255, 0.5);
-  background: linear-gradient(165deg, rgba(18, 40, 22, 0.95) 0%, rgba(6, 14, 8, 0.98) 100%);
-  color: #FFFFFF;
+  border-radius: 999px;
+  border: 0;
+  background: #000000;
+  color: #ffffff;
   font-family: inherit;
   font-size: 0.76rem;
   font-weight: 800;
@@ -431,22 +446,15 @@ html.hera-mode #root {
   text-transform: uppercase;
   text-decoration: none;
   text-align: center;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 0 28px rgba(120, 255, 100, 0.12);
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
+  box-shadow: inset 0 0 0 1px #8b00ff;
+  transition: box-shadow 0.15s ease;
   cursor: pointer;
 }
 
 .ecosystem-hub__payout:hover {
-  filter: brightness(1.08);
-  border-color: rgba(186, 255, 140, 0.65);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 36px rgba(120, 255, 100, 0.2);
+  color: #ffffff;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__payout--pending {
@@ -460,8 +468,9 @@ html.hera-mode #root {
   font-size: 0.78rem;
   line-height: 1.45;
   color: var(--text-muted);
-  border: 1px solid rgba(139, 0, 255, 0.2);
-  background: rgba(0, 12, 4, 0.55);
+  border: 0;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__fineprint {
@@ -478,7 +487,7 @@ html.hera-mode #root {
 .ecosystem-hub__status {
   margin: 12px 0 0;
   font-size: 0.84rem;
-  color: #ffc9b8;
+  color: #ffffff;
 }
 
 .ecosystem-hub__fee-grid {
@@ -491,8 +500,9 @@ html.hera-mode #root {
 .ecosystem-hub__fee-grid article {
   padding: 12px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 120, 80, 0.28);
-  background: rgba(24, 8, 4, 0.45);
+  border: 0;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__fee-label {
@@ -500,7 +510,7 @@ html.hera-mode #root {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: rgba(255, 201, 184, 0.75);
+  color: rgba(192, 192, 192, 0.85);
 }
 
 .ecosystem-hub__fee-grid--two {
@@ -538,7 +548,7 @@ html.hera-mode #root {
   grid-column: 1;
   grid-row: 1;
   font-size: 0.84rem;
-  color: #d4f5cc;
+  color: #ffffff;
 }
 
 .ecosystem-hub__allocation-pct {
@@ -546,7 +556,7 @@ html.hera-mode #root {
   grid-row: 1;
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--accent-cyan);
+  color: #ffffff;
 }
 
 .ecosystem-hub__allocation-bar {
@@ -700,7 +710,7 @@ html.hera-mode #root {
   margin: 8px 0 0;
   font-size: 1.2rem;
   font-weight: 800;
-  color: #fff4ef;
+  color: #ffffff;
 }
 
 .ecosystem-hub__wallet-actions {
@@ -719,27 +729,24 @@ html.hera-mode #root {
   box-sizing: border-box;
   min-height: 48px;
   padding: 12px 20px;
-  border-radius: 10px;
-  border: 1px solid rgba(171, 159, 242, 0.55);
-  background: rgba(43, 27, 87, 0.35);
-  color: #f0e9ff;
+  border-radius: 999px;
+  border: 0;
+  background: #000000;
+  color: #ffffff;
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   text-align: center;
-  box-shadow: 0 0 22px rgba(171, 159, 242, 0.2);
-  transition:
-    filter 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  box-shadow: inset 0 0 0 1px #8b00ff;
+  transition: box-shadow 0.15s ease;
 }
 
 .ecosystem-hub__phantom:hover {
-  filter: brightness(1.08);
-  border-color: rgba(201, 190, 255, 0.75);
-  box-shadow: 0 0 30px rgba(171, 159, 242, 0.35);
+  color: #ffffff;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__wallet-terms {
@@ -749,7 +756,7 @@ html.hera-mode #root {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
-  color: var(--accent-cyan);
+  color: #ffffff;
   padding: 6px 0;
 }
 
@@ -886,7 +893,7 @@ html:has(.app-shell--home) #root {
   isolation: isolate;
   min-height: calc(100dvh - var(--nav-height) - var(--safe-bottom) - 24px);
   background: transparent;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .circuit-board,
@@ -1390,17 +1397,19 @@ html:has(.app-shell--home) #root {
   margin-bottom: 10px;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(139, 0, 255, 0.3);
-  background: rgba(8, 22, 12, 0.55);
+  border: 0;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
   font-size: 0.88rem;
+  color: #ffffff;
 }
 
 .ecosystem-hub__syn-live strong {
-  color: var(--syn-plasma);
+  color: #ffffff;
 }
 
 .ecosystem-hub__syn-live a {
-  color: var(--syn-plasma);
+  color: #ffffff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1408,6 +1417,7 @@ html:has(.app-shell--home) #root {
 .ecosystem-hub__syn-live code {
   font-size: 0.78rem;
   word-break: break-all;
+  color: #ffffff;
 }
 
 .ecosystem-hub__syn-actions {
@@ -1419,21 +1429,30 @@ html:has(.app-shell--home) #root {
 }
 
 .ecosystem-hub__syn-cta {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(186, 255, 140, 0.55);
+  border-radius: 999px;
+  border: 0;
   font-size: 0.84rem;
   font-weight: 700;
-  color: #0a1208;
+  color: #ffffff;
   text-decoration: none;
-  background: linear-gradient(165deg, var(--syn-plasma), var(--syn-neon));
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
+}
+
+.ecosystem-hub__syn-cta:hover {
+  color: #ffffff;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ecosystem-hub__link {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--accent-cyan);
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -3311,11 +3330,9 @@ html:has(.app-shell--home) #root {
   isolation: isolate;
   display: flex;
   gap: 6px;
-  background: linear-gradient(180deg, #12081c 0%, #000000 100%);
-  border-top: 1px solid var(--syn-border);
-  box-shadow:
-    0 -1px 0 rgba(0, 0, 0, 0.9),
-    0 -14px 34px rgba(0, 0, 0, 0.55);
+  background: #000000;
+  border-top: 1px solid rgba(139, 0, 255, 0.45);
+  box-shadow: none;
 }
 
 .bottom-nav--trade .bottom-nav__link {
@@ -3324,16 +3341,7 @@ html:has(.app-shell--home) #root {
 }
 
 .bottom-nav::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 64%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(139, 0, 255, 0.85), transparent);
-  box-shadow: 0 0 16px rgba(139, 0, 255, 0.5);
-  pointer-events: none;
+  display: none;
 }
 
 .bottom-nav__link {
@@ -3344,37 +3352,37 @@ html:has(.app-shell--home) #root {
   align-items: center;
   gap: 4px;
   padding: 10px 4px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--text-muted);
+  color: #ffffff;
   border: 1px solid transparent;
-  background: transparent;
+  background: #000000;
   font: inherit;
   cursor: pointer;
-  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .bottom-nav__link.is-active {
-  color: var(--syn-plasma);
-  background: rgba(139, 0, 255, 0.16);
-  border-color: rgba(139, 0, 255, 0.85);
-  box-shadow:
-    0 0 0 1px rgba(139, 0, 255, 0.28),
-    0 0 22px rgba(139, 0, 255, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  background: #000000;
+  border-color: #8b00ff;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .bottom-nav__link.is-active .bottom-nav__icon {
   opacity: 1;
-  text-shadow: 0 0 12px rgba(139, 0, 255, 0.8);
+  color: #8b00ff;
+  text-shadow: none;
 }
 
 .bottom-nav__icon {
   font-size: 1.1rem;
-  opacity: 0.85;
-  transition: opacity 0.15s ease, text-shadow 0.15s ease;
+  line-height: 1;
+  color: #8b00ff;
+  opacity: 1;
+  text-shadow: none;
 }
 
 .pulse-card {
@@ -9134,31 +9142,25 @@ html:has(.app-shell--home) #root {
   width: 26px;
   height: 26px;
   padding: 0;
-  border: none;
+  border: 0;
   border-radius: 50%;
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--syn-plasma);
-  background:
-    radial-gradient(circle at 30% 25%, rgba(139, 0, 255, 0.35), rgba(6, 14, 18, 0.95) 55%);
-  box-shadow:
-    0 0 0 1px rgba(139, 0, 255, 0.55),
-    0 0 14px rgba(139, 0, 255, 0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  color: #ffffff;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
+  transition: box-shadow 0.15s ease;
 }
 
-.research-tutorial__trigger:hover {
-  transform: scale(1.08);
-  box-shadow:
-    0 0 0 1px rgba(139, 0, 255, 0.85),
-    0 0 18px rgba(139, 0, 255, 0.45);
-}
-
+.research-tutorial__trigger:hover,
 .research-tutorial__trigger:focus-visible {
-  outline: 2px solid var(--syn-neon);
-  outline-offset: 2px;
+  color: #ffffff;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #8b00ff;
+  outline: none;
+  transform: none;
 }
 
 .research-tutorial__backdrop {
@@ -9646,15 +9648,13 @@ html:has(.app-shell--home) #root {
   line-height: 1.45;
 }
 
-/* Easy mode scanner */
+/* Easy mode scanner — black, no green wash */
 .should-i-buy--easy {
   position: relative;
   overflow: hidden;
-  border-color: rgba(139, 0, 255, 0.35);
-  background: linear-gradient(165deg, rgba(6, 18, 14, 0.92), rgba(4, 14, 22, 0.88));
-  box-shadow:
-    0 0 40px rgba(139, 0, 255, 0.1),
-    0 0 60px rgba(139, 0, 255, 0.06);
+  border-color: rgba(139, 0, 255, 0.45);
+  background: #000000;
+  box-shadow: none;
 }
 
 .should-i-buy__scan-ring {
@@ -9662,25 +9662,7 @@ html:has(.app-shell--home) #root {
 }
 
 .should-i-buy--easy .should-i-buy__scan-ring {
-  display: block;
-  position: absolute;
-  inset: -40% -20% auto;
-  height: 220px;
-  background: radial-gradient(ellipse at center, rgba(139, 0, 255, 0.12), transparent 65%);
-  pointer-events: none;
-  animation: easy-scan-pulse 4s ease-in-out infinite;
-}
-
-@keyframes easy-scan-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.04);
-  }
+  display: none;
 }
 
 .should-i-buy--easy .should-i-buy__title {
@@ -9699,24 +9681,27 @@ html:has(.app-shell--home) #root {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(188, 230, 200, 0.6);
+  color: rgba(255, 255, 255, 0.55);
 }
 
-.should-i-buy__chip {
+.should-i-buy__chip,
+.should-i-buy--synscan .should-i-buy__chip {
   padding: 6px 12px;
+  border: 0;
   border-radius: 999px;
-  border: 1px solid rgba(139, 0, 255, 0.35);
-  background: rgba(139, 0, 255, 0.08);
-  color: var(--syn-neon);
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #8b00ff;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.should-i-buy__chip:hover:not(:disabled) {
-  border-color: rgba(139, 0, 255, 0.5);
-  background: rgba(139, 0, 255, 0.12);
-  color: var(--syn-plasma);
+.should-i-buy__chip:hover:not(:disabled),
+.should-i-buy--synscan .should-i-buy__chip:hover:not(:disabled) {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .should-i-buy__chip:disabled {
@@ -9725,8 +9710,9 @@ html:has(.app-shell--home) #root {
 }
 
 .should-i-buy--easy .should-i-buy__input {
-  border-color: rgba(139, 0, 255, 0.25);
-  background: rgba(0, 0, 0, 0.45);
+  border-color: rgba(139, 0, 255, 0.45);
+  background: #000000;
+  color: #ffffff;
   font-size: 0.95rem;
 }
 
@@ -10338,11 +10324,10 @@ html:has(.app-shell--home) #root {
   background: transparent;
 }
 
-/* UI mode toggle + Easy mode */
-.app-shell--easy .app-main {
-  background:
-    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(139, 0, 255, 0.08), transparent 55%),
-    radial-gradient(ellipse 60% 30% at 100% 0%, rgba(139, 0, 255, 0.06), transparent 50%);
+/* UI mode toggle + Easy mode — match front-page black / ultraviolet buttons */
+.app-shell--easy .app-main,
+.app-shell--advanced .app-main {
+  background: #000000;
 }
 
 .app-mode-bar {
@@ -10357,7 +10342,7 @@ html:has(.app-shell--home) #root {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ui-mode-toggle__intro {
@@ -10371,100 +10356,73 @@ html:has(.app-shell--home) #root {
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--syn-neon);
+  color: #8b00ff;
   font-weight: 700;
 }
 
 .ui-mode-toggle__hint {
   font-size: 0.68rem;
-  color: rgba(188, 230, 200, 0.55);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .ui-mode-toggle__track {
-  position: relative;
   display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid rgba(139, 0, 255, 0.28);
-  background: rgba(4, 12, 10, 0.85);
-  box-shadow: 0 0 24px rgba(139, 0, 255, 0.08), inset 0 0 20px rgba(0, 0, 0, 0.35);
-}
-
-.ui-mode-toggle__glow {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc(50% - 3px);
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(139, 0, 255, 0.35), rgba(139, 0, 255, 0.28));
-  box-shadow: 0 0 18px rgba(139, 0, 255, 0.35);
-  transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1);
-  pointer-events: none;
-}
-
-.ui-mode-toggle__glow[data-active="advanced"] {
-  transform: translateX(100%);
-}
-
-.ui-mode-toggle button {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 7px 14px;
-  border: none;
-  border-radius: 999px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0;
+  border: 0;
   background: transparent;
-  color: rgba(220, 255, 190, 0.65);
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 0.2s ease;
+  box-shadow: none;
 }
 
-.ui-mode-toggle__icon {
-  font-size: 0.72rem;
-  opacity: 0.85;
+.ui-mode-toggle .syn-button {
+  min-height: 40px;
+  padding: 8px 16px;
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(139, 0, 255, 0.72);
 }
 
-.ui-mode-toggle button.is-active {
-  color: #f0ffe8;
-  text-shadow: 0 0 12px rgba(139, 0, 255, 0.45);
+.ui-mode-toggle .syn-button.is-active,
+.ui-mode-toggle .syn-button:hover,
+.ui-mode-toggle .syn-button:focus-visible {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .ui-mode-toggle--compact {
   align-items: flex-start;
 }
 
-.ui-mode-toggle--compact .ui-mode-toggle__track {
-  padding: 2px;
-}
-
-.ui-mode-toggle--compact button {
-  padding: 6px 12px;
-  font-size: 0.76rem;
+.ui-mode-toggle--compact .syn-button {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
 }
 
 .ui-mode-hint {
   margin: 20px 0;
   padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 0;
+  border: 1px solid rgba(139, 0, 255, 0.45);
+  background: #000000;
   font-size: 0.88rem;
   line-height: 1.45;
+  color: #ffffff;
+  box-shadow: none;
 }
 
 .ui-mode-hint--easy {
-  border-color: rgba(139, 0, 255, 0.28);
-  background: linear-gradient(135deg, rgba(8, 22, 14, 0.7), rgba(6, 16, 22, 0.65));
-  box-shadow: 0 0 20px rgba(139, 0, 255, 0.06);
+  border-color: rgba(139, 0, 255, 0.55);
+  background: #000000;
+  box-shadow: none;
 }
 
 .ui-mode-hint p {
   margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .beginner-coach {
@@ -10477,20 +10435,15 @@ html:has(.app-shell--home) #root {
   max-width: 720px;
   margin: 10px auto 0;
   padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(139, 0, 255, 0.28);
-  background: linear-gradient(120deg, rgba(6, 18, 22, 0.92), rgba(8, 20, 12, 0.88));
+  border-radius: 0;
+  border: 1px solid rgba(139, 0, 255, 0.55);
+  background: #000000;
   overflow: hidden;
+  box-shadow: none;
 }
 
 .beginner-coach__glow {
-  position: absolute;
-  inset: -30% auto auto -10%;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 0, 255, 0.18), transparent 70%);
-  pointer-events: none;
+  display: none;
 }
 
 .beginner-coach__body {
@@ -10503,7 +10456,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--syn-neon);
+  color: #8b00ff;
   font-weight: 700;
 }
 
@@ -10511,20 +10464,28 @@ html:has(.app-shell--home) #root {
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.45;
-  color: rgba(220, 240, 225, 0.88);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .beginner-coach__close {
   position: relative;
   flex-shrink: 0;
+  min-height: 36px;
   padding: 8px 14px;
+  border: 0;
   border-radius: 999px;
-  border: 1px solid rgba(139, 0, 255, 0.45);
-  background: rgba(139, 0, 255, 0.12);
-  color: var(--syn-plasma);
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(139, 0, 255, 0.72);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+.beginner-coach__close:hover,
+.beginner-coach__close:focus-visible {
+  box-shadow: inset 0 0 0 1px #8b00ff;
+  outline: none;
 }
 
 .onboarding-tour {
@@ -11146,19 +11107,11 @@ html:has(.app-shell--home) #root {
   color: transparent;
 }
 
-.bottom-nav__icon--oracle {
-  color: #c4b5fd;
-  text-shadow: 0 0 12px rgba(167, 139, 250, 0.65);
-}
-
-.bottom-nav__icon--login {
-  color: #7ee8ff;
-  text-shadow: 0 0 12px rgba(139, 0, 255, 0.55);
-}
-
+.bottom-nav__icon--oracle,
+.bottom-nav__icon--login,
 .bottom-nav__icon--listen {
-  color: var(--syn-plasma);
-  text-shadow: 0 0 12px rgba(139, 0, 255, 0.55);
+  color: #8b00ff;
+  text-shadow: none;
 }
 
 .titan-bot-rename {
@@ -12396,14 +12349,29 @@ html.native-android .titan-sheet-backdrop {
   color: #FFFFFF;
 }
 
-.syn-wallet__cta--uv {
-  background: #8b00ff !important;
-  border-color: #8b00ff !important;
+.syn-wallet__connect {
+  width: 100%;
+  min-height: 48px;
+}
+
+.syn-wallet__cta--uv,
+.syn-wallet__cta.syn-wallet__cta--uv {
+  background: #000000 !important;
+  border: 0 !important;
   color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px #8b00ff !important;
 }
 
 .syn-wallet__cta--uv:disabled {
   opacity: 0.55;
+}
+
+.syn-button.syn-wallet__connect,
+.syn-button.syn-wallet__connect:hover,
+.syn-button.syn-wallet__connect:focus-visible {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .syn-wallet__portfolio-value span {
@@ -12587,14 +12555,23 @@ html.native-android .titan-sheet-backdrop {
 }
 
 .syn-wallet__cta {
-  border: 1px solid rgba(139, 0, 255, 0.55);
-  border-radius: 14px;
+  border: 0;
+  border-radius: 999px;
   padding: 14px 16px;
-  background: var(--syn-plasma);
-  color: #041204;
+  background: #000000;
+  color: #ffffff;
   font: inherit;
   font-weight: 800;
   cursor: pointer;
+  box-shadow: inset 0 0 0 1px #8b00ff;
+}
+
+.syn-wallet__cta:hover,
+.syn-wallet__cta:focus-visible {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #8b00ff;
+  outline: none;
 }
 
 .syn-wallet__cta:disabled {
@@ -12603,8 +12580,9 @@ html.native-android .titan-sheet-backdrop {
 }
 
 .syn-wallet__cta--ghost {
-  background: transparent;
-  color: #baff2f;
+  background: #000000;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #8b00ff;
 }
 
 .syn-wallet__cta--danger {
@@ -14242,8 +14220,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .hera-hologram--portrait .hera-hologram__circuit,
-.hera-hologram--portrait .hera-hologram__particles,
-.hera-hologram--portrait .hera-hologram__opening {
+.hera-hologram--portrait .hera-hologram__particles {
   display: none;
 }
 
@@ -14309,18 +14286,23 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   z-index: 7;
 }
 
+/* Subtle mouth cavity — visible only while jawOpen drives opacity/scale in JS */
 .hera-hologram__opening {
   position: absolute;
   left: 50%;
-  top: 60.4%;
+  top: 60.5%;
   z-index: 8;
-  width: 8.6%;
-  height: 3.6%;
+  width: 7.4%;
+  height: 2.8%;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 35%, rgba(18, 70, 22, 0.55), rgba(2, 18, 8, 0.82) 72%);
-  box-shadow: inset 0 0 5px rgba(0, 245, 255, 0.22);
-  transform: translate(-50%, -50%) scale(0.7, 0.12);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(24, 10, 28, 0.72),
+    rgba(0, 0, 0, 0.88) 75%
+  );
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%) scale(0.85, 0.1);
   opacity: 0;
   will-change: transform, opacity;
 }
@@ -15857,9 +15839,15 @@ body {
   width: 100%;
   max-width: min(var(--max-width), 100%);
   overflow-x: clip;
+  overflow-y: visible;
   padding-left: 12px;
   padding-right: 12px;
   padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 20px);
+}
+
+.app-shell__dashboard {
+  min-width: 0;
+  width: 100%;
 }
 
 .page--command {
@@ -15867,8 +15855,13 @@ body {
   min-height: 0;
 }
 
+/* Mobile + tablet: bottom nav only. Desktop rail stays hidden until 1024px. */
 .syn-command-nav {
-  display: none;
+  display: none !important;
+}
+
+.bottom-nav {
+  display: flex;
 }
 
 .home-desk {
@@ -16253,7 +16246,7 @@ html.native-android .home-feature-card {
   gap: 4px;
   padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
   background: #000000;
-  border-top: 0;
+  border-top: 1px solid rgba(139, 0, 255, 0.45);
   box-shadow: none;
 }
 
@@ -16264,19 +16257,24 @@ html.native-android .home-feature-card {
 .bottom-nav__link,
 .bottom-nav__link.is-active,
 .app-shell--home .bottom-nav .bottom-nav__link.is-active {
-  border: 0;
-  background: transparent;
+  background: #000000;
+  color: #ffffff;
   box-shadow: none;
+}
+
+.bottom-nav__link.is-active,
+.app-shell--home .bottom-nav .bottom-nav__link.is-active {
+  border-color: #8b00ff;
+  box-shadow: inset 0 0 0 1px #8b00ff;
   color: #ffffff;
 }
 
-.bottom-nav__link.is-active {
-  color: #8B00FF;
-}
-
-.bottom-nav__link.is-active .bottom-nav__icon {
+.bottom-nav__link .bottom-nav__icon,
+.bottom-nav__link.is-active .bottom-nav__icon,
+.app-shell--home .bottom-nav .bottom-nav__link.is-active .bottom-nav__icon {
+  color: #8b00ff;
   text-shadow: none;
-  color: #ffffff;
+  opacity: 1;
 }
 
 .bottom-nav__link {
@@ -16288,6 +16286,7 @@ html.native-android .home-feature-card {
   letter-spacing: 0.01em;
   line-height: 1.15;
   text-align: center;
+  border-radius: 0;
 }
 
 .home-tape,
@@ -16353,11 +16352,16 @@ canvas {
 @media (min-width: 1024px) {
   .syn-command-shell {
     max-width: none;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 18px;
     padding-left: 0;
     padding-right: 28px;
+    padding-bottom: 0;
+    overflow: hidden;
   }
 
   .syn-command-nav__logo {
@@ -16365,13 +16369,21 @@ canvas {
     margin: 0 auto;
   }
 
+  /* Desktop: left sidebar only — hide mobile bottom nav */
+  .syn-command-shell .bottom-nav,
+  .bottom-nav {
+    display: none !important;
+  }
+
   .syn-command-nav {
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     position: sticky;
     top: 0;
+    align-self: flex-start;
     width: 232px;
     height: 100dvh;
+    max-height: 100dvh;
     flex-shrink: 0;
     gap: 16px;
     overflow: auto;
@@ -16424,14 +16436,20 @@ canvas {
   .syn-command-shell .app-shell__dashboard {
     flex: 1;
     min-width: 0;
+    min-height: 0;
+    height: 100%;
+    max-height: 100dvh;
     max-width: 1100px;
     margin: 0 auto;
+    overflow-x: clip;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 28px;
   }
 
-  .syn-command-shell .bottom-nav {
-    left: 232px;
-    right: 0;
-    width: auto;
+  /* Avoid double brand mark: sidebar keeps the logo; home hero keeps the main mark only */
+  .app-shell--home .syn-command-nav .syn-brand-subtitle {
+    display: none;
   }
 
   .syn-dashboard-grid {

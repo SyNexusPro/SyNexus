@@ -8,6 +8,7 @@ import { configureOwnerHeraApi } from "./api/_routes/owner/hera";
 import { configureOwnerOlympusApi } from "./api/_routes/owner/olympus";
 import { configureOwnerDeveloperApi } from "./api/_routes/owner/developer";
 import { configureHeraDeveloperCron } from "./api/_routes/cron/hera-developer";
+import { configureHeraAccuracyCron } from "./api/_routes/cron/hera-accuracy";
 import { configureAnalyticsApi } from "./api/_routes/analytics";
 import { configureTitanChatApi } from "./api/_routes/titan/chat";
 import { configureWhaleWebhookApi } from "./api/_routes/whale/webhook";
@@ -79,6 +80,12 @@ export default defineConfig(({ mode }) => {
       "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(supabaseUrl),
       "import.meta.env.VITE_SUPABASE_ANON_KEY": JSON.stringify(supabaseAnon),
       global: "globalThis",
+      /** WalletConnect / Solana deps still touch Node globals in the browser. */
+      "process.env": JSON.stringify({
+        NODE_ENV: mode === "production" ? "production" : "development",
+      }),
+      "process.browser": "true",
+      "process.version": JSON.stringify("v18.20.0"),
     },
     optimizeDeps: {
       include: ["buffer", "bs58", "@solana/web3.js", "@scure/bip39", "ed25519-hd-key"],
@@ -89,6 +96,10 @@ export default defineConfig(({ mode }) => {
           manualChunks(id) {
             if (!id.includes("node_modules")) {
               return;
+            }
+            // Do not use a bare "/react/" match — it swallowed @reown/.../react into the react chunk (~1.6MB).
+            if (id.includes("@reown") || id.includes("@walletconnect") || id.includes("walletconnect")) {
+              return "reown";
             }
             if (id.includes("@solana") || id.includes("@scure") || id.includes("ed25519-hd-key") || id.includes("bs58")) {
               return "solana";
@@ -102,7 +113,10 @@ export default defineConfig(({ mode }) => {
             if (id.includes("react-router")) {
               return "react-router";
             }
-            if (id.includes("/react/")) {
+            if (
+              /node_modules[/\\]react[/\\]/.test(id) ||
+              /node_modules[/\\]scheduler[/\\]/.test(id)
+            ) {
               return "react";
             }
           },
@@ -126,6 +140,7 @@ export default defineConfig(({ mode }) => {
           configureOwnerOlympusApi(server, env);
           configureOwnerDeveloperApi(server, env);
           configureHeraDeveloperCron(server, env);
+          configureHeraAccuracyCron(server, env);
           configureAnalyticsApi(server);
           configureTitanChatApi(server, env);
           configureWhaleWebhookApi(server, env);
