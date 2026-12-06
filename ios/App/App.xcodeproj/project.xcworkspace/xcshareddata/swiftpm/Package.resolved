@@ -1,0 +1,15 @@
+{
+  "originHash" : "dea8680bae27a2b75b585f088cd5d0a4c2dc8077a2c7f0af8675c029244ca572",
+  "pins" : [
+    {
+      "identity" : "swiftkeychainwrapper",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jrendel/SwiftKeychainWrapper.git",
+      "state" : {
+        "revision" : "185a3165346a03767101c4f62e9a545a0fe0530f",
+        "version" : "4.0.1"
+      }
+    }
+  ],
+  "version" : 3
+}
