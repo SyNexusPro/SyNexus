@@ -189,8 +189,11 @@ export function AlexisTradingCenter() {
 
   return (
     <div className="page alexis-page">
+      <div className="alexis-sim-banner" role="status">
+        SIMULATION MODE — No real funds. Live trading hard-off. Pantheon $20/mo includes Alexis.
+      </div>
       <section className="alexis-hero">
-        <p className="alexis-eyebrow">Titan AI trading agent</p>
+        <p className="alexis-eyebrow">Titan AI · Commander of the Myrmidon Legion</p>
         <h1>Alexis Trading Center</h1>
         <p className="alexis-lede">
           Alexis works under Hera inside Synexus Titan AI. Pantheon members get Alexis and the Titan AI Trading
@@ -203,18 +206,21 @@ export function AlexisTradingCenter() {
         </p>
         <p className="alexis-muted">
           Alexis commands <strong>The Myrmidon Legion</strong> under Hera. Profits and win rates are never
-          guaranteed.
+          guaranteed. Performance below is paper/simulated only.
         </p>
         <p className="alexis-status">
           Status <strong>{session?.status ?? "…"}</strong>
           {" · "}
-          Mode <strong>{session?.mode ?? "…"}</strong>
+          Mode <strong>{session?.mode ?? "paper"}</strong>
           {" · "}
           Scope <strong>{session?.scope ?? "…"}</strong>
+          {" · "}
+          <span className="alexis-sim-pill">Simulation</span>
         </p>
-        {session?.engine.liveBlockedReason ? (
-          <p className="alexis-live-gate">{session.engine.liveBlockedReason}</p>
-        ) : null}
+        <p className="alexis-live-gate">
+          {session?.engine.liveBlockedReason ||
+            "Olympus lockdown: live trading stays off even if env flags are set."}
+        </p>
       </section>
 
       <section className="alexis-controls" aria-label="Alexis controls">
@@ -257,9 +263,9 @@ export function AlexisTradingCenter() {
             <label>
               Mode
               <select value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>
-                <option value="paper">Paper trading</option>
-                <option value="approval">Approval-based</option>
-                <option value="automated">Automated (gated off)</option>
+                <option value="paper">Paper trading (simulation)</option>
+                <option value="approval">Approval-based (no broadcast)</option>
+                <option value="automated">Automated — coerced to paper (live locked)</option>
               </select>
             </label>
             <label>

@@ -1,23 +1,41 @@
-# PROJECT OLYMPUS — Status After Consolidation
+# PROJECT OLYMPUS — Status
 
 **Master:** `/Users/chrisdebates/SyNexus`  
 **Branch:** `feature/alexis-titan-myrmidon-integration`  
-**Last checkpoint commit:** see `git log -5 --oneline`
+**Updated:** 2026-12-07
 
 ## Completed
 - Phase 1 Apple prep (Privacy Manifest, deletion API, IAP architecture) — Team ID still external
-- Research specialists LIVE tooling + freshness labels
-- Sentinel monitor + Pulse overlay
-- Alexis persistence/job queue + Myrmidon health
-- Nested dependency patches (0 critical)
+- Phase 2 Research specialists + Sentinel monitor
 - Repository consolidation — single master
+- **Phase 3 Alexis + Myrmidon** — hard lockdown, 100 specialist KPIs, A2A, paper engine, sandbox catalog, Pantheon sim UX  
+  Evidence: `npm run test:alexis-phase3` → **28/28 pass** · Report: `PHASE3_ALEXIS_MYRMIDON_REPORT.md`  
+  Legion runtime: **89 working / 1 Oracle idle / 10 Aegis blocked**
+- **Phase 4 Futuristic AI** — model router, agent memory, controlled learning, observability  
+  Report: `PHASE4_FUTURISTIC_AI_REPORT.md`
 
-## Next (resume here)
-1. Owner: Apple Developer Team ID → `ios/App/Team.xcconfig`
-2. Owner: Xcode signing identities + App Store Connect IAP products
-3. Residual Reown/Solana highs — monitor upstream (do not force-break wallets)
-4. Apply Supabase migrations in non-prod first (owner approval for production)
-5. Prefer `CAPACITOR_USE_LOCAL=1` for App Store archive builds
-6. Optional: Redis queue when multi-instance Alexis workers go live (live trading still off)
+## Checkpoint
+- Pre-Phase-3: `backups/pre-olympus-phase3-20261207-071156`
 
-Live trading remains disabled. No production deploy from this track without owner approval.
+## Post-reaudit code fixes (2026-12-07)
+- Production `api/gateway.ts` registers Phase 3/4 Alexis routes
+- History research specialist calls `recallMemory`
+- Voice tools include `gateway_status` + `sentinel_status`
+- Gateway status reports effective live permission (hard-off), not raw env alone
+- Alexis Pantheon paper surface defaults **on** (live still hard-off)
+- Android Capacitor background → `#000000`; matrix live-dot → ultraviolet
+- Awakening `showMe` test aligned with Alexis lesson
+- See `SYSTEM_REAUDIT_REPORT.md` + `IOS_PROJECT_CANONICAL.md`
+
+## Owner actions still required (do not block further sim work)
+1. Apple Developer Team ID → `ios/App/Team.xcconfig`
+2. Xcode signing + App Store Connect IAP products
+3. Approve non-prod then production Supabase migrations (never auto-applied here)
+4. Residual Reown/Solana highs — monitor upstream (do not force-break wallets)
+5. Android `keystore.properties` + FCM only when Play push is authorized
+
+## Absolute constraints (unchanged)
+- **No live trading** — Olympus `ALEXIS_LIVE_EXECUTION_HARD_OFF`
+- No deploy / production DB changes / purchases without explicit owner authorization
+- Pantheon $20/mo includes Alexis
+- 50% hard capital ceiling; noncustodial wallets

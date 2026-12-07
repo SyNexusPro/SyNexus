@@ -73,3 +73,11 @@ Apple Team ID / signing / App Store Connect: **BLOCKED (external)** — work con
 - [x] Trading Gateway modular improvements (live still off) — status/docs preserved; live gated
 - [x] Advanced AI / MCP / observability / wake — sentinel_status tool, researchEval, KG, wake restart
 - [x] Regression + final re-audit — see CONTINUOUS_REMEDIATION_REPORT.md
+- [x] **Phase 3 depth (2026-12-07):** Olympus hard live lockdown; Alexis intelligence briefing; 100 specialist KPIs; A2A; paper engine; sandbox catalog honesty; Pantheon sim UX — see `PHASE3_ALEXIS_MYRMIDON_REPORT.md` (28/28 tests)
+- [x] **Phase 4 (2026-12-07):** Model router, agent memory, controlled learning, observability — see `PHASE4_FUTURISTIC_AI_REPORT.md`
+- [x] **Re-audit code remediations (2026-12-07):** gateway Phase 3/4 routes; History→recallMemory; voice gateway/sentinel tools; liveEnabled honesty; Alexis paper flag default on; Android UV bg; showMe test — see `SYSTEM_REAUDIT_REPORT.md`
+
+## Phase 3/4 live trading (mandatory)
+- [x] Hard-off so env flags cannot arm live fills / workers on restart or deploy
+- [x] Paper/simulation only for all Alexis + Myrmidon paths
+- [ ] Owner-authorized future live phase (NOT started — requires explicit approval)

@@ -10,7 +10,7 @@ const STEPS = [
   "Configure trading rules",
   "Review permissions & fees",
   "Test in simulation",
-  "Authorize eligible live trading",
+  "Live trading status (locked)",
 ] as const;
 
 async function api(path: string, init?: RequestInit) {
@@ -97,8 +97,11 @@ export function AlexisSetup() {
 
   return (
     <div className="page alexis-page">
+      <div className="alexis-sim-banner" role="status">
+        SIMULATION MODE — Paper trading only. Live trading is locked and cannot activate on restart or deploy.
+      </div>
       <section className="alexis-hero">
-        <p className="alexis-eyebrow">Hera introduces · Titan AI</p>
+        <p className="alexis-eyebrow">Hera introduces · Titan AI · Pantheon included</p>
         <h1>Meet Alexis</h1>
         <p className="alexis-lede">
           I am Hera. Alexis is our independent Titan AI trading commander. She leads The Myrmidon Legion —
@@ -283,21 +286,21 @@ export function AlexisSetup() {
 
           {step === 7 ? (
             <>
-              <h2>7. Explicit live authorization</h2>
+              <h2>7. Live trading status — locked</h2>
               <p className="alexis-live-gate">
-                Customer live trading stays disabled until the owner approves completed testing and applicable legal
-                and platform requirements are reviewed. This step records your intent only — it does not arm live
-                fills.
+                Live trading is not available. Olympus hard lockdown keeps all real purchases, sales, swaps, and
+                copy trades disabled. Restarting or deploying SyNexus cannot arm live workers. Continue in
+                simulation with paper balances only.
               </p>
               <div className="alexis-actions">
                 <Link className="syn-button" to="/alexis">
-                  Open Alexis Trading Center
+                  Open Alexis Trading Center (simulation)
                 </Link>
                 <Link className="syn-button syn-button--ghost" to="/trading-gateway">
                   Trading Gateway
                 </Link>
                 <Link className="syn-button syn-button--ghost" to={SYNEXUS_PRICING_PATH}>
-                  Pantheon
+                  Pantheon ($20/mo includes Alexis)
                 </Link>
               </div>
             </>

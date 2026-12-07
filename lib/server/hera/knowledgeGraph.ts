@@ -37,6 +37,14 @@ export function knowledgeGraphSnapshot() {
     edgeCount: edges.length,
     nodes: [...nodes.values()].slice(0, 100),
     edges: edges.slice(-100),
-    note: "In-memory knowledge graph for research/sentinel linkage. Not a trading signal.",
+    durability: "process-local" as const,
+    note: "In-memory knowledge graph for research/sentinel linkage. Not a trading signal. Durable export via Alexis audit when DB present (Phase 4).",
   };
+}
+
+/** Export a compact lesson edge for Alexis controlled learning (no invented fills). */
+export function recordPaperLessonNode(userId: string, lesson: string): void {
+  const id = `lesson:${userId}:${Date.now()}`;
+  upsertKgNode({ id, type: "lesson", label: lesson.slice(0, 80), meta: { userId, simulationOnly: true } });
+  addKgEdge({ from: id, to: `sentinel:alexis`, type: "taught_in" });
 }

@@ -26,13 +26,27 @@ export function listGatewaySecretPresence(
   }));
 }
 
+/**
+ * Raw env request bit. Olympus hard lockdown still forbids live fills —
+ * prefer gatewayLiveExecutionPermitted() for execution paths.
+ */
 export function gatewayLiveEnabled(env: Record<string, string | undefined> = process.env): boolean {
   return String(env.TITAN_GATEWAY_LIVE_ENABLED || "").trim().toLowerCase() === "true";
+}
+
+/** Always false while Olympus ALEXIS_LIVE_EXECUTION_HARD_OFF is true. */
+export function gatewayLiveExecutionPermitted(
+  _env: Record<string, string | undefined> = process.env,
+): boolean {
+  // Keep in sync with lib/server/alexis/liveLockdown.ts — do not import circularly.
+  const HARD_OFF = true;
+  if (HARD_OFF) return false;
+  return gatewayLiveEnabled(_env);
 }
 
 export function gatewayLiveBlockedReason(
   env: Record<string, string | undefined> = process.env,
 ): string | null {
-  if (gatewayLiveEnabled(env)) return null;
-  return "Live Titan AI Trading Gateway execution stays off until wallet permissions, SyNScan, venue health, and owner arming are verified. Simulated trading remains available.";
+  if (gatewayLiveExecutionPermitted(env)) return null;
+  return "Olympus lockdown: live Titan AI Trading Gateway execution is forbidden. Simulated/paper trading remains available. Env TITAN_GATEWAY_LIVE_ENABLED cannot arm real fills on this track.";
 }

@@ -61,8 +61,11 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
       const docs = listOfficialApiDocs();
       const lines = [
         `Gateway: ${status.name}`,
-        `Pantheon includes gateway + Alexis (no separate bot fee). Live: ${status.liveEnabled ? "on" : "off"}.`,
-        status.liveBlockedReason || "Live path available only when env gates and owner arming allow it.",
+        `Pantheon includes gateway + Alexis (no separate bot fee). Live execution: ${status.liveEnabled ? "on" : "OFF (hard lockdown)"}.`,
+        status.liveEnvRequested
+          ? "Env TITAN_GATEWAY_LIVE_ENABLED is set but Olympus hard-off still forbids real fills."
+          : "Live env flag is not set.",
+        status.liveBlockedReason || "Simulated/paper trading only.",
         status.feeDisclosure,
         "Venues:",
         ...catalog.map(

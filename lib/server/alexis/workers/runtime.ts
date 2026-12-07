@@ -1,11 +1,10 @@
 /**
  * Persistent Alexis worker contracts — separate from the SyNexus frontend.
  * Background trading must not depend on an open browser or mobile app.
- * Workers stay disabled until feature flags + owner approval enable them.
+ * Workers stay in simulation/idle; live Vanguard never auto-arms.
  */
 import { alexisPantheonFeatureEnabled } from "../featureFlag.js";
-import { alexisLiveTradingEnabled } from "../liveGate.js";
-import { gatewayLiveEnabled } from "../../tradingGateway/credentials.js";
+import { liveLockdownSnapshot } from "../liveLockdown.js";
 import { persistenceMode } from "../persistence.js";
 import { enqueueAlexisJob } from "../jobQueue.js";
 
@@ -21,8 +20,10 @@ export type WorkerRuntimeSnapshot = {
   frontendIndependent: true;
   durableQueue: "postgres" | "process-local-pending";
   persistence: "durable-supabase" | "process-local-fallback";
-  liveWorkersArmed: boolean;
+  liveWorkersArmed: false;
+  simulationMode: true;
   featureEnabled: boolean;
+  lockdown: ReturnType<typeof liveLockdownSnapshot>;
   workers: WorkerHealth[];
   capabilities: string[];
   note: string;
@@ -34,7 +35,7 @@ const workers: WorkerHealth[] = [
     role: "Central Myrmidon orchestration + duplicate-order prevention",
     status: "stopped",
     lastHeartbeatAt: null,
-    detail: "Starts only when ALEXIS_PANTHEON_ENABLED=true",
+    detail: "Simulation heartbeats when Pantheon surface enabled (default on; set ALEXIS_PANTHEON_ENABLED=false to stop)",
   },
   {
     id: "alexis-recon",
@@ -44,25 +45,32 @@ const workers: WorkerHealth[] = [
     detail: "Read-only market discovery worker",
   },
   {
+    id: "alexis-oracle",
+    role: "Oracle qualify gate (paper handoff)",
+    status: "stopped",
+    lastHeartbeatAt: null,
+    detail: "Paper qualify; idle when published wallet stats are empty",
+  },
+  {
     id: "alexis-aegis",
     role: "Aegis risk + capital desk",
     status: "stopped",
     lastHeartbeatAt: null,
-    detail: "Enforces customer rules and 50% hard ceiling",
+    detail: "Enforces customer rules and 50% hard ceiling on simulated balances",
   },
   {
     id: "alexis-vanguard",
-    role: "Vanguard authorized execution",
+    role: "Vanguard paper execution desk",
     status: "stopped",
     lastHeartbeatAt: null,
-    detail: "Live submits require live gates + customer auth — currently never auto-started",
+    detail: "Paper fills only — live submits never auto-started under Olympus lockdown",
   },
   {
     id: "alexis-reconcile",
     role: "Order reconciliation + audit log",
     status: "stopped",
     lastHeartbeatAt: null,
-    detail: "Verifies fills; stops new trades on stale data or failed validation",
+    detail: "Verifies paper fills; stops new trades on stale data or failed validation",
   },
 ];
 
@@ -70,24 +78,28 @@ export function workerRuntimeSnapshot(
   env: Record<string, string | undefined> = process.env,
 ): WorkerRuntimeSnapshot {
   const feature = alexisPantheonFeatureEnabled(env);
-  const live = alexisLiveTradingEnabled(env) && gatewayLiveEnabled(env);
+  const lockdown = liveLockdownSnapshot(env);
   const persistence = persistenceMode(env);
+  const heartbeatAt = feature ? new Date().toISOString() : null;
   if (feature) {
-    void enqueueAlexisJob(env, { kind: "heartbeat", payload: { at: new Date().toISOString() } });
+    void enqueueAlexisJob(env, { kind: "heartbeat", payload: { at: heartbeatAt, simulation: true } });
   }
   return {
     frontendIndependent: true,
     durableQueue: persistence === "durable-supabase" ? "postgres" : "process-local-pending",
     persistence,
     liveWorkersArmed: false,
+    simulationMode: true,
     featureEnabled: feature,
+    lockdown,
     workers: workers.map((w) => ({
       ...w,
-      status: feature ? (w.id === "alexis-vanguard" && !live ? "idle" : "idle") : "stopped",
+      status: feature ? "idle" : "stopped",
+      lastHeartbeatAt: feature ? heartbeatAt : null,
       detail: feature
-        ? live && w.id === "alexis-vanguard"
-          ? "Feature on but live Vanguard still requires owner testing approval before customer live trading."
-          : "Feature flag on — worker idle; no live customer execution claimed."
+        ? w.id === "alexis-vanguard"
+          ? "Feature on — Vanguard idle in paper mode. Live execution hard-off; restart cannot arm live workers."
+          : "Feature flag on — simulation worker idle; no live customer execution."
         : w.detail,
     })),
     capabilities: [
@@ -100,7 +112,9 @@ export function workerRuntimeSnapshot(
       "emergency-shutdown",
       "audit-logs",
       "feature-flags-and-rollback",
+      "paper-qualify-handoff",
+      "olympus-live-lockdown",
     ],
-    note: "Persistent workers are scaffolded and frontend-independent. Live trading is NOT claimed complete. Do not enable customer live trading until owner approves testing and legal/platform review.",
+    note: "Persistent workers are frontend-independent and simulation-safe. Live trading is NOT armed. Restart/deploy cannot activate live workers while Olympus hard-off is true.",
   };
 }

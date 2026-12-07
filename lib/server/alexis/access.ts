@@ -11,7 +11,8 @@ export type AlexisAccess =
 /**
  * Alexis Trading Center is included for Pantheon ($20) and authorized owner accounts.
  * Backend enforcement — not frontend-only. Owner scope stays isolated from members.
- * Member surface also requires ALEXIS_PANTHEON_ENABLED (disabled by default).
+ * Member surface requires Pantheon + ALEXIS_PANTHEON_ENABLED (defaults on for paper;
+ * set false to disable). Live trading remains Olympus hard-off regardless.
  */
 export async function requireAlexisAccess(req: IncomingMessage, env: Env): Promise<AlexisAccess> {
   const membership = await resolveMembership(req, env);

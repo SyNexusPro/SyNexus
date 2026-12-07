@@ -1,16 +1,18 @@
 /**
- * Alexis Pantheon surface is disabled by default until owner testing approval.
- * Does not delete or replace engine code — only gates member-facing enablement.
+ * Alexis Pantheon member surface.
+ * Paper/simulation is enabled by default (live trading remains Olympus hard-off).
+ * Set ALEXIS_PANTHEON_ENABLED=false to hide member access without removing code.
  */
 export function alexisPantheonFeatureEnabled(
   env: Record<string, string | undefined> = process.env,
 ): boolean {
-  return String(env.ALEXIS_PANTHEON_ENABLED || "").trim().toLowerCase() === "true";
+  const raw = String(env.ALEXIS_PANTHEON_ENABLED ?? "true").trim().toLowerCase();
+  return raw !== "false" && raw !== "0" && raw !== "off" && raw !== "no";
 }
 
 export function alexisFeatureBlockedReason(
   env: Record<string, string | undefined> = process.env,
 ): string | null {
   if (alexisPantheonFeatureEnabled(env)) return null;
-  return "Alexis Pantheon integration is behind a feature flag (ALEXIS_PANTHEON_ENABLED). Live customer trading stays off until owner testing approval.";
+  return "Alexis Pantheon surface is disabled (ALEXIS_PANTHEON_ENABLED=false). Live customer trading stays hard-off regardless.";
 }

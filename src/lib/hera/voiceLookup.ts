@@ -7,7 +7,9 @@ export type VoiceLookup =
   | { tool: "venue_desk"; arguments: Record<string, never> }
   | { tool: "memory_search"; arguments: { query: string } }
   | { tool: "alexus_learning"; arguments: Record<string, never> }
-  | { tool: "route_compare"; arguments: { mint: string } };
+  | { tool: "route_compare"; arguments: { mint: string } }
+  | { tool: "gateway_status"; arguments: Record<string, never> }
+  | { tool: "sentinel_status"; arguments: Record<string, never> };
 
 export function voiceLookupForTranscript(text: string): VoiceLookup | null {
   const said = text.replace(/\s+/g, " ").trim();
@@ -19,6 +21,12 @@ export function voiceLookupForTranscript(text: string): VoiceLookup | null {
   }
   if (/\b(alexus|paper lessons?|paper trading|trade lessons?|trading lessons?)\b/.test(lower)) {
     return { tool: "alexus_learning", arguments: {} };
+  }
+  if (/\b(gateway status|trading gateway|venue(?:s)? (?:armed|ready)|is live trading|live trading (?:on|off|locked)|olympus lockdown)\b/.test(lower)) {
+    return { tool: "gateway_status", arguments: {} };
+  }
+  if (/\b(sentinel(?:s)?(?: status)?|aegis|leviathan|cipher|helix lane|pulse (?:health|status))\b/.test(lower)) {
+    return { tool: "sentinel_status", arguments: {} };
   }
   if (
     /\b(remember|you told me|research note|last time we|youtube|video|headline|news about|what (?:have you|did you) learn|trading (?:tip|advice|setup)|learn(?:ed|ing)? about)\b/.test(

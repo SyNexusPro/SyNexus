@@ -9,6 +9,7 @@ import { parseSolanaMint } from "./solanaMint.js";
 import { traceHera } from "./aiTrace.js";
 import { recordResearchEval } from "./researchEval.js";
 import { recordMintScreen } from "./knowledgeGraph.js";
+import { formatMemoryHits, recallMemory } from "./memory.js";
 
 export type ResearchFreshness = "LIVE" | "CACHED" | "SUPPLIED" | "UNAVAILABLE" | "SIMULATED";
 
@@ -143,16 +144,46 @@ async function fetchSecurityNote(
   };
 }
 
-function fetchHistoryNote(packet: ResearchPacket): { note: string; freshness: ResearchFreshness } {
+async function fetchHistoryNote(
+  packet: ResearchPacket,
+  env: Record<string, string | undefined>,
+  fetchImpl: typeof fetch,
+): Promise<{ note: string; freshness: ResearchFreshness }> {
   const supplied = clip(packet.history);
   if (supplied) return { note: `[SUPPLIED] ${supplied}`, freshness: "SUPPLIED" };
-  return {
-    note: "History specialist: UNAVAILABLE — no stored research or trade pattern was retrieved. Do not invent one.",
-    freshness: "UNAVAILABLE",
-  };
+
+  const query = clip(packet.question, 400) || packet.mint || "";
+  if (!query || query.length < 8) {
+    return {
+      note: "History specialist: UNAVAILABLE — no question or mint to search. Do not invent past results.",
+      freshness: "UNAVAILABLE",
+    };
+  }
+
+  try {
+    const hits = await recallMemory(env, query, fetchImpl);
+    if (hits === "unavailable") {
+      return {
+        note: "History specialist: UNAVAILABLE — memory store was not readable. Do not invent past results.",
+        freshness: "UNAVAILABLE",
+      };
+    }
+    if (!hits.length) {
+      return {
+        note: "History specialist: empty — no stored research or trade pattern matched. Do not invent one.",
+        freshness: "UNAVAILABLE",
+      };
+    }
+    return { note: formatMemoryHits(hits), freshness: "CACHED" };
+  } catch {
+    return {
+      note: "History specialist: UNAVAILABLE — memory lookup failed. Do not invent past results.",
+      freshness: "UNAVAILABLE",
+    };
+  }
 }
 
-function buildSpecialistRunners(fetchImpl: typeof fetch) {
+function buildSpecialistRunners(fetchImpl: typeof fetch, env: Record<string, string | undefined>) {
   const marketAgent = RunnableLambda.from(async (packet: ResearchPacket): Promise<ResearchPacket> => {
     const { note, freshness } = await fetchMarketNote(packet, fetchImpl);
     return { ...packet, market: note, marketFreshness: freshness };
@@ -164,7 +195,7 @@ function buildSpecialistRunners(fetchImpl: typeof fetch) {
   });
 
   const historyAgent = RunnableLambda.from(async (packet: ResearchPacket): Promise<ResearchPacket> => {
-    const { note, freshness } = fetchHistoryNote(packet);
+    const { note, freshness } = await fetchHistoryNote(packet, env, fetchImpl);
     return { ...packet, history: note, historyFreshness: freshness };
   });
 
@@ -190,8 +221,9 @@ export async function coordinateResearchDetailed(
 ): Promise<ResearchResult> {
   const started = Date.now();
   const fetchImpl = options.fetchImpl || fetch;
+  const env = options.env || process.env;
   const mint = input.mint ?? extractMint(input.question, `${input.market}\n${input.security}`);
-  const chain = buildSpecialistRunners(fetchImpl);
+  const chain = buildSpecialistRunners(fetchImpl, env);
   const result = await chain.invoke({
     ...input,
     mint,
@@ -218,9 +250,10 @@ export async function coordinateResearchDetailed(
     grounded:
       out.marketFreshness !== "UNAVAILABLE" ||
       out.securityFreshness !== "UNAVAILABLE" ||
-      out.historyFreshness === "SUPPLIED",
+      out.historyFreshness === "SUPPLIED" ||
+      out.historyFreshness === "CACHED",
   });
-  void traceHera(options.env || process.env, {
+  void traceHera(env, {
     name: "hera.research_specialists",
     decision: "coordinate",
     why: "tool-connected market/security/history specialists",

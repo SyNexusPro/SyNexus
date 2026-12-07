@@ -16,5 +16,9 @@ describe("voiceLookupForTranscript", () => {
     assert.equal(voiceLookupForTranscript("what's going on with solana")?.tool, "venue_desk");
     const mint = "So11111111111111111111111111111111111111112";
     assert.equal(voiceLookupForTranscript(`compare the jupiter route for ${mint}`)?.tool, "route_compare");
+    assert.equal(voiceLookupForTranscript("what is the gateway status")?.tool, "gateway_status");
+    assert.equal(voiceLookupForTranscript("is live trading locked")?.tool, "gateway_status");
+    assert.equal(voiceLookupForTranscript("check sentinel status")?.tool, "sentinel_status");
+    assert.equal(voiceLookupForTranscript("how is aegis doing")?.tool, "sentinel_status");
   });
 });

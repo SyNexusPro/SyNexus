@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { assessSwap } from "../market/buyGate.js";
 import { alexisLiveBlockedReason, alexisLiveTradingEnabled } from "./liveGate.js";
+import { coerceModeToPaperSafe, liveLockdownSnapshot } from "./liveLockdown.js";
 import { loadAlexisSettings } from "./persistence.js";
 import { proposeTrade } from "./myrmidon/orchestrator.js";
 import {
@@ -65,6 +66,8 @@ export type AlexisSession = {
     source: "vendor/alexus-engine";
     liveEnabled: boolean;
     liveBlockedReason: string | null;
+    simulationOnly: true;
+    lockdown: ReturnType<typeof liveLockdownSnapshot>;
   };
 };
 
@@ -100,6 +103,7 @@ function clampRisk(input: Partial<AlexisRiskConfig> | undefined): AlexisRiskConf
 }
 
 function engineMeta(env: Record<string, string | undefined>) {
+  const lockdown = liveLockdownSnapshot(env);
   return {
     name: "Alexis" as const,
     parent: "Synexus Titan AI" as const,
@@ -108,6 +112,8 @@ function engineMeta(env: Record<string, string | undefined>) {
     source: "vendor/alexus-engine" as const,
     liveEnabled: alexisLiveTradingEnabled(env),
     liveBlockedReason: alexisLiveBlockedReason(env),
+    simulationOnly: true as const,
+    lockdown,
   };
 }
 
@@ -202,11 +208,8 @@ export function updateAlexisSession(
   if (session.feesPaidSol == null) session.feesPaidSol = 0;
 
   if (patch.mode) {
-    if (patch.mode === "automated" && !alexisLiveTradingEnabled(env)) {
-      session.mode = "paper";
-    } else {
-      session.mode = patch.mode;
-    }
+    // Olympus: automated always coerces to paper; approval stays for wallet-sign intent only.
+    session.mode = coerceModeToPaperSafe(patch.mode);
   }
   if (patch.risk) {
     session.risk = clampRisk({ ...session.risk, ...patch.risk });
@@ -241,9 +244,7 @@ export function controlAlexisSession(
 ): AlexisSession {
   const session = getOrCreateAlexisSession(userId, scope, env);
   if (action === "start") {
-    if (session.mode === "automated" && !alexisLiveTradingEnabled(env)) {
-      session.mode = "paper";
-    }
+    session.mode = coerceModeToPaperSafe(session.mode === "automated" ? "automated" : session.mode);
     session.status = "running";
   } else if (action === "pause") {
     session.status = "paused";
@@ -381,23 +382,9 @@ export async function screenAlexisTrade(
     return { session, allowed: false, detail };
   }
 
+  // Olympus: never execute automated live fills — coerce to paper and continue simulation.
   if (session.mode === "automated") {
-    if (!alexisLiveTradingEnabled(env)) {
-      const trade: AlexisTradeRecord = {
-        id: randomUUID(),
-        at: nowIso(),
-        side: "buy",
-        mint,
-        symbol: input.symbol?.trim() || mint.slice(0, 6),
-        amountSol: amount,
-        pnlSol: 0,
-        mode: "automated",
-        status: "blocked_live",
-        note: alexisLiveBlockedReason(env) || "Live trading disabled.",
-      };
-      session.trades = [trade, ...session.trades].slice(0, 100);
-      return { session, allowed: false, detail: trade.note };
-    }
+    session.mode = "paper";
   }
 
   if (session.customerRules.requireManualApproval && session.mode === "paper") {

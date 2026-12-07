@@ -1,5 +1,6 @@
 /**
  * Tools the live voice session may call. Trading, signing, and pause changes are absent on purpose.
+ * Keep in sync with lib/server/hera/approvedTools.ts (read-only set).
  */
 
 export type VoiceToolSpec = {
@@ -50,9 +51,23 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
       additionalProperties: false,
     },
   },
+  {
+    type: "function",
+    name: "gateway_status",
+    description:
+      "Read-only Titan AI Trading Gateway status: venues, simulate-first posture, live lockdown. Never trades.",
+    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+  },
+  {
+    type: "function",
+    name: "sentinel_status",
+    description:
+      "Read-only Sentinel lane health (Aegis/Pulse/Leviathan/Cipher/Helix). LIVE vs UNAVAILABLE. Never trades.",
+    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+  },
 ];
 
 export const HERA_TOOL_LINE =
-  "You can look up stored research, public venue prices, a quote comparison, and Alexus — your paper-trading charge you guide and watch over. " +
+  "You can look up stored research, public venue prices, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
   "Call a tool only when the answer depends on it. A greeting or a question you can answer directly needs no tool. " +
-  "If a tool says unavailable or empty, say that. Do not claim a lookup you did not receive. Do not place a trade or unpause Alexus.";
+  "If a tool says unavailable or empty, say that. Do not claim a lookup you did not receive. Do not place a trade or unpause Alexus. Live trading stays locked.";

@@ -81,7 +81,12 @@
     "test:research-agents": "tsx --test --test-concurrency=1 lib/server/hera/researchAgents.test.ts",
     "test:sentinel-monitor": "tsx --test --test-concurrency=1 lib/server/hera/sentinelMonitor.test.ts",
     "test:alexis-persist": "tsx --test --test-concurrency=1 lib/server/alexis/persistence.test.ts",
-    "test:olympus-phase2": "npm run test:research-agents && npm run test:sentinel-monitor && npm run test:account-delete && npm run test:apple-iap"
+    "test:alexis-lockdown": "tsx --test --test-concurrency=1 lib/server/alexis/liveLockdown.test.ts",
+    "test:alexis-phase3": "tsx --test --test-concurrency=1 lib/server/alexis/liveLockdown.test.ts lib/server/alexis/riskEngine.test.ts lib/server/alexis/capitalSim.test.ts lib/server/alexis/myrmidon/health.test.ts lib/server/alexis/persistence.test.ts lib/server/alexis/phase3.regression.test.ts",
+    "test:olympus-phase2": "npm run test:research-agents && npm run test:sentinel-monitor && npm run test:account-delete && npm run test:apple-iap",
+    "test:olympus-phase3": "npm run test:alexis-phase3",
+    "test:alexis-phase4": "tsx --test --test-concurrency=1 lib/server/alexis/phase4.regression.test.ts",
+    "test:olympus-phase4": "npm run test:alexis-phase3 && npm run test:alexis-phase4"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^10.0.0",

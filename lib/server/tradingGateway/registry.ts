@@ -8,7 +8,12 @@ import { phantomAdapter } from "./adapters/phantom.js";
 import { raydiumAdapter } from "./adapters/raydium.js";
 import { simulateVenueAdapter } from "./adapters/simulateVenue.js";
 import { uniswapAdapter } from "./adapters/uniswap.js";
-import { gatewayLiveBlockedReason, gatewayLiveEnabled, listGatewaySecretPresence } from "./credentials.js";
+import {
+  gatewayLiveBlockedReason,
+  gatewayLiveEnabled,
+  gatewayLiveExecutionPermitted,
+  listGatewaySecretPresence,
+} from "./credentials.js";
 import { isVenueArmed, listArmedVenues, listProposals } from "./ownerArm.js";
 import { listPlatformResearch } from "./platformResearch.js";
 import type { RouteOption, VenueAdapter, VenueAdapterMeta, VenueHealth } from "./types.js";
@@ -76,13 +81,19 @@ export async function compareVenues(
 }
 
 export function gatewayStatusSnapshot(env: Record<string, string | undefined>) {
+  const envRequested = gatewayLiveEnabled(env);
+  const livePermitted = gatewayLiveExecutionPermitted(env);
   return {
     name: "Titan AI Trading Gateway",
     alsoKnownAs: "Alexis Universal Trading Gateway",
     includedWithPantheon: true,
     pantheonPriceUsd: 20,
     separateBotSubscription: false,
-    liveEnabled: gatewayLiveEnabled(env),
+    /** Effective execution permission — always false under Olympus hard-off. */
+    liveEnabled: livePermitted,
+    /** Raw env request bit (informational only; does not authorize fills). */
+    liveEnvRequested: envRequested,
+    simulationOnly: true as const,
     liveBlockedReason: gatewayLiveBlockedReason(env),
     armedVenues: listArmedVenues(),
     proposals: listProposals().slice(0, 20),
@@ -94,7 +105,7 @@ export function gatewayStatusSnapshot(env: Record<string, string | undefined>) {
       walletConnectIsNotTradeAuth: true,
     },
     feeDisclosure:
-      "Pantheon ($20/mo) includes Alexis and this gateway. Blockchain network fees and third-party venue/exchange fees still apply and are disclosed per adapter.",
+      "Pantheon ($20/mo) includes Alexis and this gateway. Blockchain network fees and third-party venue/exchange fees still apply and are disclosed per adapter. Live execution is hard-off; paper/simulate only.",
   };
 }
 

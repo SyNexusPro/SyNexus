@@ -1,0 +1,130 @@
+/**
+ * Paper/simulation fill engine — never signs, broadcasts, or touches real wallets.
+ */
+import { randomUUID } from "node:crypto";
+import { liveExecutionPermitted, liveLockdownSnapshot } from "./liveLockdown.js";
+import { evaluateTradeRisk, type CustomerTradingRules } from "./riskEngine.js";
+import { proposeTrade } from "./myrmidon/orchestrator.js";
+import { appendAlexisAudit } from "./persistence.js";
+import { assessSwap } from "../market/buyGate.js";
+
+export type PaperFill = {
+  id: string;
+  at: string;
+  mint: string;
+  side: "buy" | "sell";
+  amountSol: number;
+  simulatedPriceUsd: number | null;
+  status: "paper_fill" | "skipped" | "blocked_live_attempt";
+  note: string;
+};
+
+export async function executePaperTrade(input: {
+  env: Record<string, string | undefined>;
+  userId: string;
+  mint: string;
+  amountSol: number;
+  rules: CustomerTradingRules;
+  simulatedWalletSol: number;
+  openNotionalSol?: number;
+  openPositions?: number;
+  realizedPnlDaySol?: number;
+  platformId?: string;
+}): Promise<PaperFill> {
+  if (liveExecutionPermitted(input.env)) {
+    // Should be unreachable under Olympus hard-off.
+    return {
+      id: randomUUID(),
+      at: new Date().toISOString(),
+      mint: input.mint,
+      side: "buy",
+      amountSol: input.amountSol,
+      simulatedPriceUsd: null,
+      status: "blocked_live_attempt",
+      note: "Live execution path refused. Olympus lockdown active.",
+    };
+  }
+
+  const lockdown = liveLockdownSnapshot(input.env);
+  const proposal = proposeTrade({
+    userId: input.userId,
+    mint: input.mint,
+    side: "buy",
+    amountSol: input.amountSol,
+    proposedByDivision: "Vanguard",
+  });
+  if (proposal.status !== "queued" && proposal.status !== "accepted") {
+    const fill: PaperFill = {
+      id: proposal.id,
+      at: new Date().toISOString(),
+      mint: input.mint,
+      side: "buy",
+      amountSol: input.amountSol,
+      simulatedPriceUsd: null,
+      status: "skipped",
+      note: proposal.reason,
+    };
+    await appendAlexisAudit(input.env, { userId: input.userId, kind: "skipped", payload: fill as unknown as Record<string, unknown> });
+    return fill;
+  }
+
+  const risk = evaluateTradeRisk({
+    rules: input.rules,
+    walletSol: input.simulatedWalletSol,
+    openNotionalSol: input.openNotionalSol ?? 0,
+    openPositions: input.openPositions ?? 0,
+    realizedPnlDaySol: input.realizedPnlDaySol ?? 0,
+    realizedPnlWeekSol: input.realizedPnlDaySol ?? 0,
+    proposedSide: "buy",
+    proposedMint: input.mint,
+    proposedAmountSol: input.amountSol,
+    estimatedSlippageBps: 35,
+    estimatedNetworkFeeSol: 0.001,
+    estimatedTradingFeeSol: 0.005,
+    estimatedLiquidityUsd: 75_000,
+    platformId: input.platformId || "simulate",
+  });
+  if (!risk.allowed) {
+    const fill: PaperFill = {
+      id: randomUUID(),
+      at: new Date().toISOString(),
+      mint: input.mint,
+      side: "buy",
+      amountSol: input.amountSol,
+      simulatedPriceUsd: null,
+      status: "skipped",
+      note: risk.skippedTradeExplanation || risk.reasons.join(" "),
+    };
+    await appendAlexisAudit(input.env, { userId: input.userId, kind: "skipped", payload: fill as unknown as Record<string, unknown> });
+    return fill;
+  }
+
+  const screen = await assessSwap(input.mint);
+  if (!screen.allowed && screen.kind === "buy") {
+    const fill: PaperFill = {
+      id: randomUUID(),
+      at: new Date().toISOString(),
+      mint: input.mint,
+      side: "buy",
+      amountSol: input.amountSol,
+      simulatedPriceUsd: screen.priceUsd,
+      status: "skipped",
+      note: `SyNScan blocked paper buy: ${screen.note}`,
+    };
+    await appendAlexisAudit(input.env, { userId: input.userId, kind: "skipped", payload: fill as unknown as Record<string, unknown> });
+    return fill;
+  }
+
+  const fill: PaperFill = {
+    id: randomUUID(),
+    at: new Date().toISOString(),
+    mint: input.mint,
+    side: "buy",
+    amountSol: input.amountSol,
+    simulatedPriceUsd: screen.priceUsd,
+    status: "paper_fill",
+    note: `Paper fill only. ${lockdown.note} SyNScan: ${screen.note}`,
+  };
+  await appendAlexisAudit(input.env, { userId: input.userId, kind: "paper", payload: fill as unknown as Record<string, unknown> });
+  return fill;
+}
