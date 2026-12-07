@@ -30,3 +30,4 @@ Alexus/
 
 # Local Apple Team ID (keep example tracked)
 ios/App/Team.xcconfig
+supabase/.temp/
