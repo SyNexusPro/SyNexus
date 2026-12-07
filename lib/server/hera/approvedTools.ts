@@ -11,6 +11,7 @@ import {
   listOfficialApiDocs,
   listAdapterCatalog,
 } from "../tradingGateway/registry.js";
+import { buildSentinelMonitor } from "./sentinelMonitor.js";
 
 export type ToolText = { ok: true; text: string } | { ok: false; error: "tool_not_approved" | "bad_arguments" };
 
@@ -20,6 +21,7 @@ export type ApprovedRunners = {
   routeCompare: (mint: string) => Promise<RouteComparison>;
   memorySearch: (query: string) => Promise<string>;
   gatewayStatus: () => Promise<string>;
+  sentinelStatus: () => Promise<string>;
 };
 
 const APPROVED = [
@@ -31,6 +33,11 @@ const APPROVED = [
     name: "gateway_status",
     description:
       "Read-only Titan AI Trading Gateway status: supported venues, docs links, simulate-first posture. Never trades.",
+  },
+  {
+    name: "sentinel_status",
+    description:
+      "Read-only Sentinel lane health (Aegis/Pulse/Leviathan/Cipher/Helix). LIVE vs UNAVAILABLE. Never trades.",
   },
 ] as const;
 
@@ -70,6 +77,14 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
       ];
       return lines.join("\n");
     },
+    sentinelStatus: async () => {
+      const snap = await buildSentinelMonitor(env);
+      return [
+        `Sentinel monitor @ ${snap.at}`,
+        ...snap.lanes.map((l) => `- ${l.name} [${l.status}] ${l.detail}`),
+        snap.note,
+      ].join("\n");
+    },
   };
 }
 
@@ -85,6 +100,7 @@ export async function callApprovedTool(
   if (name === "venue_desk") return { ok: true, text: await runners.venueDesk() };
   if (name === "alexus_learning") return { ok: true, text: await runners.alexusLearning() };
   if (name === "gateway_status") return { ok: true, text: await runners.gatewayStatus() };
+  if (name === "sentinel_status") return { ok: true, text: await runners.sentinelStatus() };
   if (name === "memory_search") {
     const query = typeof record.query === "string" ? record.query.trim() : "";
     if (query.length < 3) return { ok: false, error: "bad_arguments" };

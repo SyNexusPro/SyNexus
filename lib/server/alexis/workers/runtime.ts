@@ -6,6 +6,8 @@
 import { alexisPantheonFeatureEnabled } from "../featureFlag.js";
 import { alexisLiveTradingEnabled } from "../liveGate.js";
 import { gatewayLiveEnabled } from "../../tradingGateway/credentials.js";
+import { persistenceMode } from "../persistence.js";
+import { enqueueAlexisJob } from "../jobQueue.js";
 
 export type WorkerHealth = {
   id: string;
@@ -17,7 +19,8 @@ export type WorkerHealth = {
 
 export type WorkerRuntimeSnapshot = {
   frontendIndependent: true;
-  durableQueue: "process-local-pending";
+  durableQueue: "postgres" | "process-local-pending";
+  persistence: "durable-supabase" | "process-local-fallback";
   liveWorkersArmed: boolean;
   featureEnabled: boolean;
   workers: WorkerHealth[];
@@ -68,9 +71,14 @@ export function workerRuntimeSnapshot(
 ): WorkerRuntimeSnapshot {
   const feature = alexisPantheonFeatureEnabled(env);
   const live = alexisLiveTradingEnabled(env) && gatewayLiveEnabled(env);
+  const persistence = persistenceMode(env);
+  if (feature) {
+    void enqueueAlexisJob(env, { kind: "heartbeat", payload: { at: new Date().toISOString() } });
+  }
   return {
     frontendIndependent: true,
-    durableQueue: "process-local-pending",
+    durableQueue: persistence === "durable-supabase" ? "postgres" : "process-local-pending",
+    persistence,
     liveWorkersArmed: false,
     featureEnabled: feature,
     workers: workers.map((w) => ({

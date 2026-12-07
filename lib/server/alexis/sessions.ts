@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { assessSwap } from "../market/buyGate.js";
 import { alexisLiveBlockedReason, alexisLiveTradingEnabled } from "./liveGate.js";
+import { loadAlexisSettings } from "./persistence.js";
 import { proposeTrade } from "./myrmidon/orchestrator.js";
 import {
   clampCustomerRules,
@@ -120,6 +121,29 @@ function syncLegacyRisk(rules: CustomerTradingRules): AlexisRiskConfig {
     maxOpenPositions: rules.maxSimultaneousPositions,
     copyWallets: rules.copyWallets,
   };
+}
+
+
+/** Load durable settings into the process-local session map when DB is available. */
+export async function hydrateAlexisSessionFromDb(
+  userId: string,
+  scope: "member" | "owner",
+  env: Record<string, string | undefined>,
+): Promise<AlexisSession> {
+  const session = getOrCreateAlexisSession(userId, scope, env);
+  const row = await loadAlexisSettings(env, userId);
+  if (!row || !row.durable) return session;
+  if (row.customerRules && typeof row.customerRules === "object") {
+    session.customerRules = clampCustomerRules(row.customerRules as Partial<CustomerTradingRules>);
+    session.risk = syncLegacyRisk(session.customerRules);
+  }
+  session.setupStep = Math.max(1, Math.min(7, row.setupStep || 1));
+  if (row.emergencyStop) {
+    session.customerRules = { ...session.customerRules!, emergencyStop: true };
+    session.status = session.status === "running" ? "emergency_stop" : session.status;
+  }
+  session.updatedAt = nowIso();
+  return session;
 }
 
 export function getOrCreateAlexisSession(

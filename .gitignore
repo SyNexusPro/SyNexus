@@ -27,3 +27,6 @@ public/rc-test-config.js
 vendor/alexus-engine
 Alexus/
 
+
+# Local Apple Team ID (keep example tracked)
+ios/App/Team.xcconfig

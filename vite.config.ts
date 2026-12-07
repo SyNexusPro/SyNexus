@@ -42,6 +42,9 @@ import { configureCommunityShieldApi } from "./api/_routes/community/shield";
 import { configureAlexisApi } from "./api/_routes/alexis/index";
 import { configureTradingGatewayApi } from "./api/_routes/trading-gateway/index";
 import { configureMembershipApi } from "./api/_routes/membership/index";
+import { configureAppleMembershipWebhook } from "./api/_routes/membership/apple-webhook";
+import { configureAccountDeleteApi } from "./api/_routes/account/delete";
+import { configureHeraSentinelsApi } from "./api/_routes/hera/sentinels";
 import { configureTradeApi } from "./api/_routes/trade/quote";
 
 /** Client bundle reads only VITE_* from import.meta.env; Vercel often sets SUPABASE_* without the prefix. */
@@ -133,6 +136,9 @@ export default defineConfig(({ mode }) => {
           configureCommunityAccessApi(server, env);
           configureCommunityShieldApi(server, env);
           configureMembershipApi(server, env);
+          configureAppleMembershipWebhook(server, env);
+          configureAccountDeleteApi(server, env);
+          configureHeraSentinelsApi(server, env);
           configureAlexisApi(server, env);
           configureTradingGatewayApi(server, env);
           configureTradeApi(server, env);

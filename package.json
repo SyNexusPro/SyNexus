@@ -74,7 +74,14 @@
     "test:hera-venues": "tsx --test --test-concurrency=1 lib/server/hera/venueDesk.test.ts",
     "test:hera-upgrades": "tsx --test --test-concurrency=1 lib/server/hera/upgrades.test.ts",
     "test:hera-accuracy": "tsx --test --test-concurrency=1 lib/server/hera/accuracyQuiz.test.ts",
-    "test:promptfoo": "promptfoo eval -c promptfoo/promptfooconfig.yaml --no-cache --max-concurrency 1"
+    "test:promptfoo": "promptfoo eval -c promptfoo/promptfooconfig.yaml --no-cache --max-concurrency 1",
+    "test:account-delete": "tsx --test --test-concurrency=1 lib/server/account/deletion.test.ts",
+    "test:apple-iap": "tsx --test --test-concurrency=1 lib/server/membership/appleIap.test.ts",
+    "test:phase1": "npm run test:account-delete && npm run test:apple-iap && npm run test:wire-preserve",
+    "test:research-agents": "tsx --test --test-concurrency=1 lib/server/hera/researchAgents.test.ts",
+    "test:sentinel-monitor": "tsx --test --test-concurrency=1 lib/server/hera/sentinelMonitor.test.ts",
+    "test:alexis-persist": "tsx --test --test-concurrency=1 lib/server/alexis/persistence.test.ts",
+    "test:olympus-phase2": "npm run test:research-agents && npm run test:sentinel-monitor && npm run test:account-delete && npm run test:apple-iap"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^10.0.0",
@@ -120,5 +127,13 @@
     "tsx": "^4.23.15",
     "typescript": "~5.8.0",
     "vite": "^8.4.1"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.1",
+    "ws": "8.23.1",
+    "minimatch": "10.2.6",
+    "tar": "8.0.2",
+    "fast-xml-parser": "5.12.1",
+    "glob": "14.0.8"
   }
 }

@@ -11,6 +11,9 @@ import {
   type CustomerTradingRules,
 } from "../../../lib/server/alexis/sessions.js";
 import { workerRuntimeSnapshot } from "../../../lib/server/alexis/workers/runtime.js";
+import { buildMyrmidonHealthSnapshot } from "../../../lib/server/alexis/myrmidon/health.js";
+import { persistenceMode, saveAlexisSettings } from "../../../lib/server/alexis/persistence.js";
+import { hydrateAlexisSessionFromDb } from "../../../lib/server/alexis/sessions.js";
 import { useApiRoute, type ConnectHandler, type ViteDevServer } from "../viteDevServer.js";
 
 type Env = Record<string, string | undefined>;
@@ -49,8 +52,10 @@ async function dispatch(req: IncomingMessage, res: ServerResponse, env: Env) {
   const route = routeOf(req.url);
 
   if (req.method === "GET" && (route.endsWith("/alexis") || route.endsWith("/alexis/session"))) {
+    await hydrateAlexisSessionFromDb(userId, scope, env);
     const session = getOrCreateAlexisSession(userId, scope, env);
     return send(res, 200, {
+      persistence: persistenceMode(env),
       included: true,
       pantheon: membership.tier === "pantheon" || membership.owner,
       separateBotSubscription: false,
@@ -77,6 +82,7 @@ async function dispatch(req: IncomingMessage, res: ServerResponse, env: Env) {
   if (req.method === "GET" && route.endsWith("/alexis/legion")) {
     return send(res, 200, {
       ...legionStatus(),
+      health: buildMyrmidonHealthSnapshot(),
       openProposals: listProposals(userId).slice(0, 20),
     });
   }
@@ -102,7 +108,14 @@ async function dispatch(req: IncomingMessage, res: ServerResponse, env: Env) {
       env,
       scope,
     );
-    return send(res, 200, { session });
+    void saveAlexisSettings(env, {
+      userId,
+      customerRules: session.customerRules as unknown as Record<string, unknown>,
+      setupStep: session.setupStep ?? 1,
+      tradingAuthorized: session.mode !== "paper" && session.status === "running",
+      emergencyStop: Boolean(session.customerRules?.emergencyStop) || session.status === "emergency_stop",
+    });
+    return send(res, 200, { session, persistence: persistenceMode(env) });
   }
 
   if (req.method === "POST" && route.endsWith("/alexis/control")) {

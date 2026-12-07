@@ -15,6 +15,13 @@ import {
 } from "../lib/membershipClient";
 import { openOracleLogin } from "../lib/openOracleLogin";
 import { getOperatorAuthSnapshot, subscribeOperatorAuth } from "../lib/operatorAuthStore";
+import {
+  iosIapClientEnabled,
+  iosRequiresAppleIap,
+  IOS_IAP_HINT,
+  IOS_IAP_UNAVAILABLE_HINT,
+  openAppleSubscriptionManagement,
+} from "../lib/iosSubscription";
 
 export function Pricing() {
   const [tiers, setTiers] = useState<Tier[]>([]);
@@ -74,8 +81,20 @@ export function Pricing() {
         <p className="page__lede">
           Starter is $10/month and Advanced is $20/month. Pro sits between those offers.
           Advanced unlocks the members-only social network and zero SyNexus trading fees.
-          Paid checkout is not available in the app right now.
+          {iosRequiresAppleIap()
+            ? IOS_IAP_HINT
+            : "Paid web checkout stays disabled in-app; complimentary grants and restored store entitlements still apply."}
         </p>
+        {iosRequiresAppleIap() ? (
+          <p className="page__lede">
+            {iosIapClientEnabled()
+              ? "Apple In-App Purchase is armed for this build."
+              : IOS_IAP_UNAVAILABLE_HINT}{" "}
+            <button type="button" className="pricing-page__signin" onClick={() => void openAppleSubscriptionManagement()}>
+              Manage Apple subscriptions
+            </button>
+          </p>
+        ) : null}
         {!userId ? (
           <p className="page__lede">
             <button type="button" className="pricing-page__signin" onClick={() => openOracleLogin()}>
