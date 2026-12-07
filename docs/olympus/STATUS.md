@@ -27,6 +27,12 @@
 - Awakening `showMe` test aligned with Alexis lesson
 - See `SYSTEM_REAUDIT_REPORT.md` + `IOS_PROJECT_CANONICAL.md`
 
+## Internal AI model upgrade (2026-12-07)
+- Central pins: `lib/server/hera/modelDefaults.ts` (chat/realtime/live/STT/TTS/embeddings/Alexis)
+- Alexis assist default → `gpt-6.2-sol` (same as Hera chat); override via `ALEXIS_ASSIST_MODEL`
+- Realtime STT upgraded mini → `gpt-4o-transcribe`
+- Env hot-pins still win: `HERA_OPENAI_MODEL`, `OPENAI_REALTIME_MODEL`, `OPENAI_STT_MODEL`, `OPENAI_TTS_MODEL`, `ELEVENLABS_MODEL_ID`
+
 ## Owner actions still required (do not block further sim work)
 1. Apple Developer Team ID → `ios/App/Team.xcconfig`
 2. Xcode signing + App Store Connect IAP products

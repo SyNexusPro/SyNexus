@@ -5,6 +5,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { useApiRoute, type ViteDevServer } from "../viteDevServer.js";
 import { requireHeraUser } from "../../../lib/server/heraGuard.js";
+import { heraElevenLabsModel } from "../../../lib/server/hera/modelDefaults.js";
 
 function readBody(req: IncomingMessage): Promise<{ text?: string }> {
   return new Promise((resolve, reject) => {
@@ -70,7 +71,7 @@ async function elevenLabsTimestampStream(text: string, outputFormat: "pcm_24000"
   const key = process.env.ELEVENLABS_API_KEY?.trim();
   if (!key) return null;
   const voiceId = process.env.ELEVENLABS_VOICE_ID?.trim() || "21m00Tcm4TlvDq8ikWAM";
-  const modelId = process.env.ELEVENLABS_MODEL_ID?.trim() || "eleven_turbo_v2_5";
+  const modelId = heraElevenLabsModel(process.env);
   const res = await fetch(
     `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/stream/with-timestamps?output_format=${outputFormat}`,
     {

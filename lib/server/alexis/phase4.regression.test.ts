@@ -29,6 +29,12 @@ describe("Phase 4 — model routing", () => {
       assert.ok(d.denyTools.includes("live_swap"));
     }
   });
+
+  it("routes Alexis assist to Hera tip-of-line chat pin", () => {
+    const d = routeAlexisModel("customer_assist", {});
+    assert.equal(d.modelHint, "gpt-6.2-sol");
+    assert.equal(routeAlexisModel("hera_liaison", { ALEXIS_ASSIST_MODEL: "gpt-6.2-astra" }).modelHint, "gpt-6.2-astra");
+  });
 });
 
 describe("Phase 4 — agent memory + learning", () => {

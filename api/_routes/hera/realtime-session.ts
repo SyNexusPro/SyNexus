@@ -17,6 +17,7 @@ import { requireHeraUser } from "../../../lib/server/heraGuard.js";
 import type { TitanAuthPlan } from "../../../lib/server/titan/authPlan.js";
 import {
   HERA_REALTIME_MODEL,
+  heraTranscribeModel,
   liveModelLadder,
   realtimeModelLadder,
 } from "../../../lib/server/hera/modelDefaults.js";
@@ -117,7 +118,7 @@ function realtimeSessionConfig(model = realtimeModelName(), requestedVoice?: str
     temperature: 0.68,
         audio: {
           input: {
-            transcription: { model: "gpt-4o-mini-transcribe" },
+            transcription: { model: heraTranscribeModel(process.env) },
             noise_reduction: { type: "near_field" },
             turn_detection: {
               type: "semantic_vad",
@@ -311,7 +312,7 @@ async function mintLegacySecret(key: string, mind?: string): Promise<{ secret: s
       instructions: liveInstructions(mind),
       voice,
       temperature: 0.68,
-      input_audio_transcription: { model: "gpt-4o-mini-transcribe" },
+      input_audio_transcription: { model: heraTranscribeModel(process.env) },
       turn_detection: {
         type: "semantic_vad",
         eagerness: vadEagerness(),

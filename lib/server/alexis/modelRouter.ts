@@ -1,7 +1,9 @@
 /**
  * Secure model routing for Alexis / Myrmidon (Phase 4).
  * Never routes to live execution tools. Customer context stays isolated.
+ * Conversational assist tracks Hera tip-of-line chat pins via modelDefaults.
  */
+import { alexisAssistModel } from "../hera/modelDefaults.js";
 import { liveExecutionPermitted, liveLockdownSnapshot } from "./liveLockdown.js";
 
 export type ModelRoutePurpose =
@@ -69,12 +71,12 @@ export function routeAlexisModel(
       return {
         purpose,
         provider: String(env.OPENAI_API_KEY || "").trim() ? "openai-compatible" : "hera-research",
-        modelHint: String(env.ALEXIS_ASSIST_MODEL || "gpt-4o-mini"),
+        modelHint: alexisAssistModel(env),
         allowTools: ["briefing", "sandbox_catalog", "specialist_inspect"],
         denyTools: baseDeny,
         simulationOnly: true,
         mayExecuteLive: false,
-        note: "Conversational assist only. Live trade tools denied.",
+        note: "Conversational assist only (Hera tip-of-line chat pin). Live trade tools denied.",
       };
     case "learning_summary":
       return {
