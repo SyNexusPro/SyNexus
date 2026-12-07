@@ -6,6 +6,11 @@ import { loadAlexusLearningBrief } from "./alexusLearning.js";
 import { recallMemory, formatMemoryHits } from "./memory.js";
 import { compareSolanaRoute, type RouteComparison } from "./routeCompare.js";
 import { fetchVenueDeskBrief } from "./venueDesk.js";
+import {
+  gatewayStatusSnapshot,
+  listOfficialApiDocs,
+  listAdapterCatalog,
+} from "../tradingGateway/registry.js";
 
 export type ToolText = { ok: true; text: string } | { ok: false; error: "tool_not_approved" | "bad_arguments" };
 
@@ -14,6 +19,7 @@ export type ApprovedRunners = {
   alexusLearning: () => Promise<string>;
   routeCompare: (mint: string) => Promise<RouteComparison>;
   memorySearch: (query: string) => Promise<string>;
+  gatewayStatus: () => Promise<string>;
 };
 
 const APPROVED = [
@@ -21,6 +27,11 @@ const APPROVED = [
   { name: "alexus_learning", description: "Watch over Alexus — status and paper lessons. Not a trade or unpause." },
   { name: "route_compare", description: "Compare a Jupiter round-trip quote with the GMGN fee schedule. Quote only." },
   { name: "memory_search", description: "Retrieve previous Hera research and stored trade-pattern notes." },
+  {
+    name: "gateway_status",
+    description:
+      "Read-only Titan AI Trading Gateway status: supported venues, docs links, simulate-first posture. Never trades.",
+  },
 ] as const;
 
 export type ApprovedToolName = (typeof APPROVED)[number]["name"];
@@ -37,6 +48,28 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
     alexusLearning: () => loadAlexusLearningBrief(env),
     routeCompare: (mint) => compareSolanaRoute(mint, env),
     memorySearch: async (query) => formatMemoryHits(await recallMemory(env, query)),
+    gatewayStatus: async () => {
+      const status = gatewayStatusSnapshot(env);
+      const catalog = listAdapterCatalog();
+      const docs = listOfficialApiDocs();
+      const lines = [
+        `Gateway: ${status.name}`,
+        `Pantheon includes gateway + Alexis (no separate bot fee). Live: ${status.liveEnabled ? "on" : "off"}.`,
+        status.liveBlockedReason || "Live path available only when env gates and owner arming allow it.",
+        status.feeDisclosure,
+        "Venues:",
+        ...catalog.map(
+          (v) =>
+            `- ${v.name} (${v.id}): ${v.networks.join("/")} · ${v.authModel}` +
+            (v.authLimitation ? ` · LIMIT: ${v.authLimitation}` : "") +
+            (v.armed ? " · owner-armed" : " · unarmed"),
+        ),
+        "Official docs:",
+        ...docs.map((d) => `- ${d.name}: ${d.docsUrl}`),
+        "Wallet connect alone is never trade permission. Simulate-first. Never request seeds or private keys.",
+      ];
+      return lines.join("\n");
+    },
   };
 }
 
@@ -51,6 +84,7 @@ export async function callApprovedTool(
   const record = args && typeof args === "object" ? args as Record<string, unknown> : {};
   if (name === "venue_desk") return { ok: true, text: await runners.venueDesk() };
   if (name === "alexus_learning") return { ok: true, text: await runners.alexusLearning() };
+  if (name === "gateway_status") return { ok: true, text: await runners.gatewayStatus() };
   if (name === "memory_search") {
     const query = typeof record.query === "string" ? record.query.trim() : "";
     if (query.length < 3) return { ok: false, error: "bad_arguments" };

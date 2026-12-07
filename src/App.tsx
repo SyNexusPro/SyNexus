@@ -68,6 +68,15 @@ const NewsIntelligence = lazy(() =>
 const Automations = lazy(() =>
   import("./pages/Automations").then((m) => ({ default: m.Automations })),
 );
+const AlexisTradingCenter = lazy(() =>
+  import("./pages/AlexisTradingCenter").then((m) => ({ default: m.AlexisTradingCenter })),
+);
+const TitanTradingGateway = lazy(() =>
+  import("./pages/TitanTradingGateway").then((m) => ({ default: m.TitanTradingGateway })),
+);
+const AlexisSetup = lazy(() =>
+  import("./pages/AlexisSetup").then((m) => ({ default: m.AlexisSetup })),
+);
 const Watchlist = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.Watchlist })));
 const SiteAnalytics = lazy(() =>
   import("./pages/SiteAnalytics").then((m) => ({ default: m.SiteAnalytics })),
@@ -206,6 +215,9 @@ export default function App() {
             <Route path="news" element={<NewsIntelligence />} />
             <Route path="business" element={<Navigate to="/hub" replace />} />
             <Route path="automations" element={<Automations />} />
+            <Route path="alexis" element={<AlexisTradingCenter />} />
+            <Route path="alexis/setup" element={<AlexisSetup />} />
+            <Route path="trading-gateway" element={<TitanTradingGateway />} />
             <Route path="learn" element={<Navigate to="/blog" replace />} />
             <Route
               path="watchlist"

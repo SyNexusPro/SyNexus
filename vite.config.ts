@@ -39,6 +39,8 @@ import { configureRealtimeBridge } from "./api/_routes/realtime/bridge";
 import { configureCursorApi } from "./api/_routes/cursor/index";
 import { configureCommunityAccessApi } from "./api/_routes/community/access";
 import { configureCommunityShieldApi } from "./api/_routes/community/shield";
+import { configureAlexisApi } from "./api/_routes/alexis/index";
+import { configureTradingGatewayApi } from "./api/_routes/trading-gateway/index";
 import { configureMembershipApi } from "./api/_routes/membership/index";
 import { configureTradeApi } from "./api/_routes/trade/quote";
 
@@ -131,6 +133,8 @@ export default defineConfig(({ mode }) => {
           configureCommunityAccessApi(server, env);
           configureCommunityShieldApi(server, env);
           configureMembershipApi(server, env);
+          configureAlexisApi(server, env);
+          configureTradingGatewayApi(server, env);
           configureTradeApi(server, env);
           configureOwnerUnlockApi(server, env);
           configureOwnerBriefApi(server, env);

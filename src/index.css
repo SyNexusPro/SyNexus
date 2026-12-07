@@ -16461,3 +16461,189 @@ canvas {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Alexis Trading Center — ultraviolet Titan agent desk */
+.alexis-page {
+  --alexis-purple: #8b00ff;
+  color: #ffffff;
+  padding: 24px 18px 48px;
+  background:
+    radial-gradient(ellipse at top, rgba(139, 0, 255, 0.18), transparent 55%),
+    linear-gradient(180deg, #050508 0%, #000000 100%);
+  min-height: 100%;
+}
+
+.alexis-hero h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.02em;
+}
+
+.alexis-eyebrow {
+  color: var(--alexis-purple);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  margin: 0;
+}
+
+.alexis-lede,
+.alexis-status,
+.alexis-muted,
+.alexis-live-gate,
+.alexis-screen-note {
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+}
+
+.alexis-live-gate,
+.alexis-error {
+  color: #ffb4b4;
+  border: 1px solid rgba(255, 120, 120, 0.35);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(40, 0, 0, 0.35);
+}
+
+.alexis-controls,
+.alexis-actions,
+.alexis-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.alexis-emergency {
+  border-color: rgba(255, 60, 90, 0.7) !important;
+  color: #ff7a90 !important;
+  box-shadow: 0 0 18px rgba(255, 40, 80, 0.25);
+}
+
+.alexis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.alexis-panel {
+  border: 1px solid rgba(139, 0, 255, 0.45);
+  border-radius: 14px;
+  padding: 16px;
+  background: linear-gradient(165deg, rgba(18, 0, 32, 0.92), rgba(0, 0, 0, 0.94));
+  box-shadow: 0 0 24px rgba(139, 0, 255, 0.12);
+}
+
+.alexis-panel--wide {
+  grid-column: 1 / -1;
+}
+
+.alexis-panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.alexis-form {
+  display: grid;
+  gap: 10px;
+}
+
+.alexis-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.alexis-form input,
+.alexis-form select,
+.alexis-form textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 0, 255, 0.4);
+  background: #000;
+  color: #fff;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.alexis-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.alexis-history li {
+  border-top: 1px solid rgba(139, 0, 255, 0.25);
+  padding-top: 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.alexis-history span {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.82rem;
+}
+
+.syn-button--ghost {
+  background: transparent;
+  border: 1px solid rgba(139, 0, 255, 0.55);
+  color: #fff;
+}
+
+.titan-gateway-page .titan-gateway-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 0, 255, 0.35);
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.alexis-setup-steps {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.alexis-setup-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.9rem;
+}
+
+.alexis-setup-steps li span {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(139, 0, 255, 0.45);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.alexis-setup-steps li.is-active {
+  color: #fff;
+}
+
+.alexis-setup-steps li.is-active span,
+.alexis-setup-steps li.is-done span {
+  background: rgba(139, 0, 255, 0.35);
+  border-color: #8b00ff;
+}
+
+.alexis-setup-steps li.is-done {
+  color: rgba(255, 255, 255, 0.78);
+}

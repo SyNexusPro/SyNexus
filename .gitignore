@@ -22,3 +22,8 @@ android/KEYSTORE-BACKUP.txt
 .vercel
 .env*
 public/rc-test-config.js
+
+# Local Alexus engine (secrets; never commit)
+vendor/alexus-engine
+Alexus/
+

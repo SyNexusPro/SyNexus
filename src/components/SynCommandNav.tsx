@@ -76,6 +76,21 @@ export function SynCommandNav() {
           </li>
         ) : null}
         <li>
+          <NavLink to="/alexis" className={itemClass} onClick={closeSheet}>
+            Alexis
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/alexis/setup" className={itemClass} onClick={closeSheet}>
+            Alexis Setup
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/trading-gateway" className={itemClass} onClick={closeSheet}>
+            Gateway
+          </NavLink>
+        </li>
+        <li>
           <NavLink to="/hub" className={itemClass} onClick={closeSheet}>
             Hub
           </NavLink>

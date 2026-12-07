@@ -107,10 +107,17 @@ test("MCP lists only approved tools and refuses a swap", async () => {
     alexusLearning: async () => "lessons",
     routeCompare: async () => unavailableRoute("not called"),
     memorySearch: async () => "memory",
+    gatewayStatus: async () => "gateway ok",
   };
   const listed = await dispatchMcp({ jsonrpc: "2.0", id: 1, method: "tools/list" }, runners);
   const tools = (listed.json as { result: { tools: { name: string }[] } }).result.tools.map((tool) => tool.name);
-  assert.deepEqual(tools, ["venue_desk", "alexus_learning", "route_compare", "memory_search"]);
+  assert.deepEqual(tools, [
+    "venue_desk",
+    "alexus_learning",
+    "route_compare",
+    "memory_search",
+    "gateway_status",
+  ]);
   const refused = await callApprovedTool("swap", {}, runners);
   assert.equal(refused.ok, false);
   const called = await dispatchMcp({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "swap" } }, runners);
