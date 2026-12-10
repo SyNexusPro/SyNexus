@@ -5,6 +5,11 @@
  */
 import { RunnableLambda, RunnableSequence } from "@langchain/core/runnables";
 import { assessSwap } from "../market/buyGate.js";
+import { buildAlchemyWalletBrief } from "../alchemy/intelligence.js";
+import { isEvmAddress } from "../alchemy/client.js";
+import { buildDexMarketBrief } from "../market/dexscreener.js";
+import { fetchRaydiumMarket } from "../market/raydiumMarket.js";
+import { fetchRugcheckSummary } from "../market/rugcheck.js";
 import { parseSolanaMint } from "./solanaMint.js";
 import { traceHera } from "./aiTrace.js";
 import { recordResearchEval } from "./researchEval.js";
@@ -50,64 +55,60 @@ function extractMint(question: string, supplied: string): string | null {
   return null;
 }
 
-async function fetchDexScreener(mint: string, fetchImpl: typeof fetch): Promise<string | null> {
-  try {
-    const response = await fetchImpl(`https://api.dexscreener.com/latest/dex/tokens/${encodeURIComponent(mint)}`, {
-      headers: { accept: "application/json" },
-      signal: AbortSignal.timeout(8_000),
-    });
-    if (!response.ok) return null;
-    const body = (await response.json()) as {
-      pairs?: Array<{
-        chainId?: string;
-        dexId?: string;
-        priceUsd?: string;
-        liquidity?: { usd?: number };
-        volume?: { h24?: number };
-        priceChange?: { h24?: number };
-        baseToken?: { symbol?: string; name?: string };
-      }>;
-    };
-    const pairs = Array.isArray(body.pairs) ? body.pairs.filter((p) => (p.chainId || "").toLowerCase() === "solana") : [];
-    const top = pairs[0];
-    if (!top) return null;
-    const symbol = top.baseToken?.symbol || "unknown";
-    const name = top.baseToken?.name || symbol;
-    const price = top.priceUsd || "unavailable";
-    const liq = top.liquidity?.usd != null ? `$${Math.round(top.liquidity.usd)}` : "unavailable";
-    const vol = top.volume?.h24 != null ? `$${Math.round(top.volume.h24)}` : "unavailable";
-    const chg = top.priceChange?.h24 != null ? `${top.priceChange.h24}%` : "unavailable";
-    return [
-      `[LIVE] Market specialist DexScreener note for ${name} (${symbol}) on ${top.dexId || "dex"}.`,
-      `mint=${mint}`,
-      `priceUsd=${price}`,
-      `liquidityUsd=${liq}`,
-      `volume24hUsd=${vol}`,
-      `change24h=${chg}`,
-      "Prices move. This note is a snapshot, not advice.",
-    ].join(" ");
-  } catch {
-    return null;
-  }
+function extractEvmAddress(question: string, supplied: string): string | null {
+  const match = `${question}\n${supplied}`.match(/0x[a-fA-F0-9]{40}/);
+  return match && isEvmAddress(match[0]) ? match[0] : null;
 }
 
 async function fetchMarketNote(
   packet: ResearchPacket,
   fetchImpl: typeof fetch,
+  env: Record<string, string | undefined>,
 ): Promise<{ note: string; freshness: ResearchFreshness }> {
   const supplied = clip(packet.market);
   if (supplied) return { note: `[SUPPLIED] ${supplied}`, freshness: "SUPPLIED" };
   const mint = packet.mint || extractMint(packet.question, "");
-  if (!mint) {
+  if (mint) {
+    const brief = await buildDexMarketBrief({
+      address: mint,
+      chainId: "solana",
+      question: packet.question,
+      env,
+      fetchImpl,
+    });
+    const raydium = await fetchRaydiumMarket(mint, env, fetchImpl);
+    if (brief.ok) {
+      return {
+        note: clip(`Market specialist ${brief.summary} ${raydium.summary}`),
+        freshness: brief.freshness === "CACHED" ? "CACHED" : "LIVE",
+      };
+    }
+    if (raydium.ok) {
+      return {
+        note: clip(`Market specialist ${raydium.summary}`),
+        freshness: raydium.freshness === "CACHED" ? "CACHED" : "LIVE",
+      };
+    }
     return {
-      note: "Market specialist: UNAVAILABLE — no mint or live market note was supplied. Do not invent prices.",
+      note: `Market specialist: UNAVAILABLE — DexScreener did not return Solana pairs for ${mint}. ${raydium.summary} Do not invent prices.`,
       freshness: "UNAVAILABLE",
     };
   }
-  const live = await fetchDexScreener(mint, fetchImpl);
-  if (live) return { note: clip(live), freshness: "LIVE" };
+  const evm = extractEvmAddress(packet.question, "");
+  if (evm) {
+    const brief = await buildAlchemyWalletBrief({
+      address: evm,
+      question: packet.question,
+      env,
+      fetchImpl,
+    });
+    return {
+      note: clip(brief.summary),
+      freshness: brief.freshness === "CACHED" ? "CACHED" : brief.ok ? "LIVE" : "UNAVAILABLE",
+    };
+  }
   return {
-    note: `Market specialist: UNAVAILABLE — DexScreener did not return Solana pairs for ${mint}. Do not invent prices.`,
+    note: "Market specialist: UNAVAILABLE — no mint or live market note was supplied. Do not invent prices.",
     freshness: "UNAVAILABLE",
   };
 }
@@ -115,6 +116,7 @@ async function fetchMarketNote(
 async function fetchSecurityNote(
   packet: ResearchPacket,
   fetchImpl: typeof fetch,
+  env: Record<string, string | undefined>,
 ): Promise<{ note: string; freshness: ResearchFreshness }> {
   const supplied = clip(packet.security);
   // Prefer live GoPlus when a mint is present, even if a generic supplied hint exists.
@@ -132,7 +134,8 @@ async function fetchSecurityNote(
         screen.note,
         "A passing screen is not a guarantee the token is safe.",
       ].join(" ");
-      return { note: clip(note), freshness: "LIVE" };
+      const rug = await fetchRugcheckSummary(mint, env, fetchImpl);
+      return { note: clip(`${note} ${rug.summary}`), freshness: "LIVE" };
     } catch {
       /* fall through */
     }
@@ -151,6 +154,22 @@ async function fetchHistoryNote(
 ): Promise<{ note: string; freshness: ResearchFreshness }> {
   const supplied = clip(packet.history);
   if (supplied) return { note: `[SUPPLIED] ${supplied}`, freshness: "SUPPLIED" };
+
+  const evm = extractEvmAddress(packet.question, packet.market);
+  if (evm) {
+    const brief = await buildAlchemyWalletBrief({
+      address: evm,
+      question: packet.question,
+      env,
+      fetchImpl,
+    });
+    if (brief.ok) {
+      return {
+        note: clip(`History specialist Alchemy transfers/NFT sample. ${brief.summary}`),
+        freshness: brief.freshness === "CACHED" ? "CACHED" : "LIVE",
+      };
+    }
+  }
 
   const query = clip(packet.question, 400) || packet.mint || "";
   if (!query || query.length < 8) {
@@ -185,12 +204,12 @@ async function fetchHistoryNote(
 
 function buildSpecialistRunners(fetchImpl: typeof fetch, env: Record<string, string | undefined>) {
   const marketAgent = RunnableLambda.from(async (packet: ResearchPacket): Promise<ResearchPacket> => {
-    const { note, freshness } = await fetchMarketNote(packet, fetchImpl);
+    const { note, freshness } = await fetchMarketNote(packet, fetchImpl, env);
     return { ...packet, market: note, marketFreshness: freshness };
   });
 
   const securityAgent = RunnableLambda.from(async (packet: ResearchPacket): Promise<ResearchPacket> => {
-    const { note, freshness } = await fetchSecurityNote(packet, fetchImpl);
+    const { note, freshness } = await fetchSecurityNote(packet, fetchImpl, env);
     return { ...packet, security: note, securityFreshness: freshness };
   });
 

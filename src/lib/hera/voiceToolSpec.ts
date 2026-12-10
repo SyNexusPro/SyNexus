@@ -65,9 +65,29 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
       "Read-only Sentinel lane health (Aegis/Pulse/Leviathan/Cipher/Helix). LIVE vs UNAVAILABLE. Never trades.",
     parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
   },
+  {
+    type: "function",
+    name: "dexscreener_market",
+    description:
+      "Read-only Dex Screener market intel: token price/liquidity/mcap/volume, pair search, paid boosts, trending metas. Solana primary. Never trades.",
+    parameters: {
+      type: "object",
+      properties: {
+        address: { type: "string", description: "Token mint or contract address." },
+        chainId: { type: "string", description: "Chain id such as solana or ethereum. Default solana." },
+        query: { type: "string", description: "Pair discovery search query when address is unknown." },
+        mode: {
+          type: "string",
+          description: "token | search | boosts | trending. Defaults from address/query.",
+        },
+      },
+      required: [],
+      additionalProperties: false,
+    },
+  },
 ];
 
 export const HERA_TOOL_LINE =
-  "You can look up stored research, public venue prices, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
+  "You can look up stored research, public venue prices, Dex Screener market data, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
   "Call a tool only when the answer depends on it. A greeting or a question you can answer directly needs no tool. " +
   "If a tool says unavailable or empty, say that. Do not claim a lookup you did not receive. Do not place a trade or unpause Alexus. Live trading stays locked.";

@@ -3,6 +3,11 @@ import { defineConfig, loadEnv } from "vite";
 import { configureOwnerUnlockApi } from "./api/_routes/ownerUnlock";
 import { configureOwnerBriefApi } from "./api/_routes/owner/brief";
 import { configureOwnerHeliusApi } from "./api/_routes/owner/helius";
+import { configureOwnerAlchemyApi } from "./api/_routes/owner/alchemy";
+import { configureAlchemyWebhookApi } from "./api/_routes/alchemy/webhook";
+import { configureAlchemyWatchlistApi } from "./api/_routes/alchemy/watchlist";
+import { configureAlchemyWalletApi } from "./api/_routes/alchemy/wallet";
+import { configureAlchemyMemberMonitorApi } from "./api/_routes/alchemy/member-monitor";
 import { configureOwnerIntegrationsApi } from "./api/_routes/owner/integrations";
 import { configureOwnerHeraApi } from "./api/_routes/owner/hera";
 import { configureOwnerOlympusApi } from "./api/_routes/owner/olympus";
@@ -52,7 +57,17 @@ function resolveSupabaseForClientBuild(mode: string) {
   const viteEnv = loadEnv(mode, process.cwd(), "VITE");
   const merged = { ...process.env, ...viteEnv } as Record<string, string | undefined>;
   const rawUrl = merged.VITE_SUPABASE_URL || merged.SUPABASE_URL || "";
-  const rawAnon = merged.VITE_SUPABASE_ANON_KEY || merged.SUPABASE_ANON_KEY || "";
+  const candidates = [
+    merged.VITE_SUPABASE_ANON_KEY,
+    merged.VITE_SUPABASE_PUBLISHABLE_KEY,
+    merged.SUPABASE_PUBLISHABLE_KEY,
+    merged.SUPABASE_ANON_KEY,
+  ];
+  const rawAnon =
+    candidates.find((value) => {
+      const key = typeof value === "string" ? value.trim() : "";
+      return key.startsWith("sb_publishable_") || key.startsWith("eyJ");
+    }) || "";
   const url = typeof rawUrl === "string" ? rawUrl.trim() : "";
   const anon = typeof rawAnon === "string" ? rawAnon.trim() : "";
   return { url, anon };
@@ -145,6 +160,11 @@ export default defineConfig(({ mode }) => {
           configureOwnerUnlockApi(server, env);
           configureOwnerBriefApi(server, env);
           configureOwnerHeliusApi(server, env);
+          configureOwnerAlchemyApi(server, env);
+          configureAlchemyWebhookApi(server, env);
+          configureAlchemyWatchlistApi(server, env);
+          configureAlchemyWalletApi(server, env);
+          configureAlchemyMemberMonitorApi(server, env);
           configureOwnerIntegrationsApi(server, env);
           configureOwnerHeraApi(server, env);
           configureOwnerOlympusApi(server, env);

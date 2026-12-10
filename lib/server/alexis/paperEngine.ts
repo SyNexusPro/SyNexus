@@ -7,6 +7,7 @@ import { evaluateTradeRisk, type CustomerTradingRules } from "./riskEngine.js";
 import { proposeTrade } from "./myrmidon/orchestrator.js";
 import { appendAlexisAudit } from "./persistence.js";
 import { assessSwap } from "../market/buyGate.js";
+import { enforceSecurityVeto } from "./securityVeto.js";
 
 export type PaperFill = {
   id: string;
@@ -46,6 +47,37 @@ export async function executePaperTrade(input: {
   }
 
   const lockdown = liveLockdownSnapshot(input.env);
+
+  // Early deterministic veto (Hera honeypot / critical findings) before orchestration.
+  const earlyVeto = enforceSecurityVeto({
+    userId: input.userId,
+    mint: input.mint,
+    env: input.env,
+    rules: input.rules,
+    walletSol: input.simulatedWalletSol,
+    proposedAmountSol: input.amountSol,
+    openNotionalSol: input.openNotionalSol ?? 0,
+    openPositions: input.openPositions ?? 0,
+    realizedPnlDaySol: input.realizedPnlDaySol ?? 0,
+    platformId: input.platformId || "simulate",
+    requireScreen: false,
+    liveExecutionRequested: false,
+  });
+  if (!earlyVeto.allowed) {
+    const fill: PaperFill = {
+      id: randomUUID(),
+      at: new Date().toISOString(),
+      mint: input.mint,
+      side: "buy",
+      amountSol: input.amountSol,
+      simulatedPriceUsd: null,
+      status: "skipped",
+      note: `Security veto: ${earlyVeto.detail}`,
+    };
+    await appendAlexisAudit(input.env, { userId: input.userId, kind: "skipped", payload: { ...fill, veto: earlyVeto } as unknown as Record<string, unknown> });
+    return fill;
+  }
+
   const proposal = proposeTrade({
     userId: input.userId,
     mint: input.mint,
@@ -100,7 +132,21 @@ export async function executePaperTrade(input: {
   }
 
   const screen = await assessSwap(input.mint);
-  if (!screen.allowed && screen.kind === "buy") {
+  const gate = enforceSecurityVeto({
+    userId: input.userId,
+    mint: input.mint,
+    env: input.env,
+    screen,
+    rules: input.rules,
+    walletSol: input.simulatedWalletSol,
+    proposedAmountSol: input.amountSol,
+    openNotionalSol: input.openNotionalSol ?? 0,
+    openPositions: input.openPositions ?? 0,
+    realizedPnlDaySol: input.realizedPnlDaySol ?? 0,
+    platformId: input.platformId || "simulate",
+    requireScreen: true,
+  });
+  if (!gate.allowed || (!screen.allowed && screen.kind === "buy")) {
     const fill: PaperFill = {
       id: randomUUID(),
       at: new Date().toISOString(),
@@ -109,9 +155,11 @@ export async function executePaperTrade(input: {
       amountSol: input.amountSol,
       simulatedPriceUsd: screen.priceUsd,
       status: "skipped",
-      note: `SyNScan blocked paper buy: ${screen.note}`,
+      note: gate.allowed
+        ? `SyNScan blocked paper buy: ${screen.note}`
+        : `Security veto: ${gate.detail}`,
     };
-    await appendAlexisAudit(input.env, { userId: input.userId, kind: "skipped", payload: fill as unknown as Record<string, unknown> });
+    await appendAlexisAudit(input.env, { userId: input.userId, kind: "skipped", payload: { ...fill, veto: gate } as unknown as Record<string, unknown> });
     return fill;
   }
 

@@ -13,19 +13,48 @@ export type AgentMemoryEntry = {
   content: string;
   at: string;
   simulationOnly: true;
+  /** Knowledge version — unverified rows cannot overwrite verified facts with the same key. */
+  version: number;
+  verified: boolean;
+  source: string;
+  contentKey?: string;
 };
 
 const localByUser = new Map<string, AgentMemoryEntry[]>();
 
-export function rememberAgentFact(input: Omit<AgentMemoryEntry, "id" | "at" | "simulationOnly">): AgentMemoryEntry {
+function contentKeyOf(content: string): string {
+  return content.trim().toLowerCase().replace(/\s+/g, " ").slice(0, 160);
+}
+
+export function rememberAgentFact(
+  input: Omit<AgentMemoryEntry, "id" | "at" | "simulationOnly" | "version" | "verified" | "source" | "contentKey"> & {
+    verified?: boolean;
+    source?: string;
+    contentKey?: string;
+  },
+): AgentMemoryEntry {
+  const contentKey = input.contentKey || contentKeyOf(input.content);
+  const list = localByUser.get(input.userId) ?? [];
+  const existing = list.find((e) => e.contentKey === contentKey && e.agentId === input.agentId);
+  if (existing?.verified && input.verified === false) {
+    // Do not allow unverified info to overwrite established verified facts.
+    return existing;
+  }
   const entry: AgentMemoryEntry = {
-    ...input,
+    userId: input.userId,
+    agentId: input.agentId,
+    kind: input.kind,
+    content: input.content,
     id: randomUUID(),
     at: new Date().toISOString(),
     simulationOnly: true,
+    version: (existing?.version ?? 0) + 1,
+    verified: Boolean(input.verified),
+    source: input.source || input.agentId,
+    contentKey,
   };
-  const list = localByUser.get(input.userId) ?? [];
-  localByUser.set(input.userId, [entry, ...list].slice(0, 500));
+  const next = [entry, ...list.filter((e) => !(e.contentKey === contentKey && e.agentId === input.agentId))].slice(0, 500);
+  localByUser.set(input.userId, next);
   return entry;
 }
 

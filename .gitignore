@@ -31,3 +31,9 @@ Alexus/
 # Local Apple Team ID (keep example tracked)
 ios/App/Team.xcconfig
 supabase/.temp/
+
+.env.alchemy.pull
+.env.alchemy.local
+
+# Local ENV sync backups (never commit)
+.env-backups/

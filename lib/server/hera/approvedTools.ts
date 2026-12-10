@@ -12,6 +12,16 @@ import {
   listAdapterCatalog,
 } from "../tradingGateway/registry.js";
 import { buildSentinelMonitor } from "./sentinelMonitor.js";
+import { buildAlchemyWalletBrief } from "../alchemy/intelligence.js";
+import { isEvmAddress } from "../alchemy/client.js";
+import {
+  addAddressToWatchlist,
+  removeAddressFromWatchlist,
+  watchlistCapabilitySnapshot,
+} from "../alchemy/webhooks/watchlist.js";
+import { buildDexMarketBrief, searchDexPairs, fetchTrendingMetas, fetchTokenBoosts } from "../market/dexscreener.js";
+import { crossVerifyTokenMarket } from "../market/crossVerify.js";
+import { parseSolanaMint } from "./solanaMint.js";
 
 export type ToolText = { ok: true; text: string } | { ok: false; error: "tool_not_approved" | "bad_arguments" };
 
@@ -22,6 +32,19 @@ export type ApprovedRunners = {
   memorySearch: (query: string) => Promise<string>;
   gatewayStatus: () => Promise<string>;
   sentinelStatus: () => Promise<string>;
+  alchemyIntel: (address: string, question?: string) => Promise<string>;
+  alchemyWatchlist: (args: {
+    action: "add" | "remove" | "status";
+    address?: string;
+    network?: string;
+  }) => Promise<string>;
+  dexscreenerMarket: (args: {
+    address?: string;
+    chainId?: string;
+    query?: string;
+    mode?: "token" | "search" | "boosts" | "trending";
+  }) => Promise<string>;
+  marketCrossVerify: (args: { address: string; chainId?: string }) => Promise<string>;
 };
 
 const APPROVED = [
@@ -38,6 +61,26 @@ const APPROVED = [
     name: "sentinel_status",
     description:
       "Read-only Sentinel lane health (Aegis/Pulse/Leviathan/Cipher/Helix). LIVE vs UNAVAILABLE. Never trades.",
+  },
+  {
+    name: "alchemy_intel",
+    description:
+      "Read-only Alchemy multi-chain wallet/token intel (ETH/Base/Polygon/BNB/Avalanche/Arbitrum + BTC/BCH). Solana stays on Helius. Testnets labeled. Never trades. No Optimism.",
+  },
+  {
+    name: "alchemy_watchlist",
+    description:
+      "Add/remove public EVM addresses on Alchemy Address Activity webhooks (Hera/Alexis monitoring). Read-only alerts. Never trades.",
+  },
+  {
+    name: "dexscreener_market",
+    description:
+      "Read-only Dex Screener market intel: token price/liquidity/mcap/volume/buys-sells, pair search, paid boosts, trending metas. Solana primary; multichain supported. Never trades.",
+  },
+  {
+    name: "market_cross_verify",
+    description:
+      "Read-only cross-provider Solana intel: DexScreener + Helius + Birdeye + RugCheck + Nansen/Flux when keyed. Never clearance. Never trades.",
   },
 ] as const;
 
@@ -88,6 +131,96 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
         snap.note,
       ].join("\n");
     },
+    alchemyIntel: async (address, question) => {
+      const brief = await buildAlchemyWalletBrief({ address, question, env });
+      return brief.summary;
+    },
+    alchemyWatchlist: async (args) => {
+      if (args.action === "status") {
+        return JSON.stringify(watchlistCapabilitySnapshot(env));
+      }
+      if (!args.address || !isEvmAddress(args.address)) {
+        return "bad_arguments: EVM address required";
+      }
+      if (args.action === "remove") {
+        const result = await removeAddressFromWatchlist({
+          env,
+          address: args.address,
+          network: args.network,
+        });
+        return JSON.stringify(result);
+      }
+      const result = await addAddressToWatchlist({
+        env,
+        address: args.address,
+        network: args.network,
+        source: "hera",
+      });
+      return JSON.stringify(result);
+    },
+    marketCrossVerify: async (args) => {
+      const address = (args.address || "").trim();
+      if (!address) return "bad_arguments: address required";
+      const cross = await crossVerifyTokenMarket({
+        address,
+        chainId: args.chainId || "solana",
+        env,
+      });
+      return cross.summary;
+    },
+    dexscreenerMarket: async (args) => {
+      const mode = args.mode || (args.address ? "token" : args.query ? "search" : "trending");
+      if (mode === "boosts") {
+        const [latest, top] = await Promise.all([
+          fetchTokenBoosts("latest", fetch, env),
+          fetchTokenBoosts("top", fetch, env),
+        ]);
+        const solLatest = latest.filter((b) => (b.chainId || "").toLowerCase() === "solana").slice(0, 8);
+        const solTop = top.filter((b) => (b.chainId || "").toLowerCase() === "solana").slice(0, 8);
+        return [
+          "[LIVE] DexScreener paid boosts (Solana primary). Marketing signal only — not quality.",
+          `latest=${solLatest.map((b) => `${b.tokenAddress}:${b.amount ?? b.totalAmount ?? "?"}`).join(",") || "none"}`,
+          `top=${solTop.map((b) => `${b.tokenAddress}:${b.amount ?? b.totalAmount ?? "?"}`).join(",") || "none"}`,
+          "No live trading.",
+        ].join(" ");
+      }
+      if (mode === "trending") {
+        const metas = await fetchTrendingMetas(fetch, env);
+        if (!metas.length) return "DexScreener trending metas: UNAVAILABLE. Do not invent categories.";
+        return [
+          "[LIVE] DexScreener trending market categories:",
+          ...metas.slice(0, 10).map(
+            (m, i) =>
+              `${i + 1}. ${m.name || m.slug || "meta"} tokens=${m.tokenCount ?? "?"} mcap=${m.marketCap ?? "?"} vol=${m.volume ?? "?"}`,
+          ),
+          "Snapshot only. No live trading.",
+        ].join("\n");
+      }
+      if (mode === "search") {
+        const q = (args.query || "").trim();
+        if (q.length < 2) return "bad_arguments: query required";
+        const pairs = await searchDexPairs(q, fetch, env);
+        const sol = pairs.filter((p) => (p.chainId || "").toLowerCase() === "solana").slice(0, 8);
+        if (!sol.length) return `DexScreener search: no Solana pairs for q=${q}. Do not invent.`;
+        return [
+          `[LIVE] DexScreener pair discovery for q=${q} (Solana first):`,
+          ...sol.map(
+            (p) =>
+              `${p.baseToken?.symbol || "?"} ${p.baseToken?.address || "?"} price=${p.priceUsd ?? "n/a"} liq=${p.liquidity?.usd ?? "n/a"} vol24h=${p.volume?.h24 ?? "n/a"}`,
+          ),
+          "No live trading.",
+        ].join("\n");
+      }
+      const address = (args.address || "").trim();
+      const mint = parseSolanaMint(address) || (isEvmAddress(address) ? address : null);
+      if (!mint && !address) return "bad_arguments: address or query required";
+      const brief = await buildDexMarketBrief({
+        address: mint || address,
+        chainId: args.chainId || (isEvmAddress(address) ? "ethereum" : "solana"),
+        env,
+      });
+      return brief.summary;
+    },
   };
 }
 
@@ -108,6 +241,44 @@ export async function callApprovedTool(
     const query = typeof record.query === "string" ? record.query.trim() : "";
     if (query.length < 3) return { ok: false, error: "bad_arguments" };
     return { ok: true, text: await runners.memorySearch(query) };
+  }
+  if (name === "alchemy_intel") {
+    const address = typeof record.address === "string" ? record.address.trim() : "";
+    const question = typeof record.question === "string" ? record.question.trim() : undefined;
+    if (!isEvmAddress(address)) return { ok: false, error: "bad_arguments" };
+    return { ok: true, text: await runners.alchemyIntel(address, question) };
+  }
+  if (name === "alchemy_watchlist") {
+    const actionRaw = typeof record.action === "string" ? record.action.trim().toLowerCase() : "status";
+    const action =
+      actionRaw === "add" || actionRaw === "remove" || actionRaw === "status" ? actionRaw : "status";
+    const address = typeof record.address === "string" ? record.address.trim() : undefined;
+    const network = typeof record.network === "string" ? record.network.trim() : undefined;
+    if ((action === "add" || action === "remove") && (!address || !isEvmAddress(address))) {
+      return { ok: false, error: "bad_arguments" };
+    }
+    return { ok: true, text: await runners.alchemyWatchlist({ action, address, network }) };
+  }
+  if (name === "market_cross_verify") {
+    const address = typeof record.address === "string" ? record.address.trim() : "";
+    const chainId = typeof record.chainId === "string" ? record.chainId.trim() : undefined;
+    if (!address) return { ok: false, error: "bad_arguments" };
+    return { ok: true, text: await runners.marketCrossVerify({ address, chainId }) };
+  }
+  if (name === "dexscreener_market") {
+    const modeRaw = typeof record.mode === "string" ? record.mode.trim().toLowerCase() : "";
+    const mode =
+      modeRaw === "token" || modeRaw === "search" || modeRaw === "boosts" || modeRaw === "trending"
+        ? modeRaw
+        : undefined;
+    const address = typeof record.address === "string" ? record.address.trim() : undefined;
+    const chainId = typeof record.chainId === "string" ? record.chainId.trim() : undefined;
+    const query = typeof record.query === "string" ? record.query.trim() : undefined;
+    if (!mode && !address && !query) return { ok: false, error: "bad_arguments" };
+    return {
+      ok: true,
+      text: await runners.dexscreenerMarket({ address, chainId, query, mode }),
+    };
   }
   const mint = typeof record.mint === "string" ? record.mint.trim() : "";
   if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(mint)) return { ok: false, error: "bad_arguments" };

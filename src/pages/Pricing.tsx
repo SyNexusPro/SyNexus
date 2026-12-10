@@ -79,11 +79,12 @@ export function Pricing() {
       <section className="page__intro">
         <h1 className="page__headline">Pick what fits</h1>
         <p className="page__lede">
-          Starter is $10/month and Advanced is $20/month. Pro sits between those offers.
-          Advanced unlocks the members-only social network and zero SyNexus trading fees.
+          Next Level is $10/month. Pantheon is $20/month and includes the members-only social network plus Alexis
+          (paper/simulation; live trading stays hard-off). Next Level Priority is a Next Level entitlement for
+          deeper Hera access — it does not include social or Alexis.
           {iosRequiresAppleIap()
             ? IOS_IAP_HINT
-            : "Paid web checkout stays disabled in-app; complimentary grants and restored store entitlements still apply."}
+            : " Paid web checkout stays disabled in-app; complimentary grants and restored store entitlements still apply."}
         </p>
         {iosRequiresAppleIap() ? (
           <p className="page__lede">
@@ -162,7 +163,7 @@ export function Pricing() {
           disabled={busy || membership?.trialEligible === false}
           onClick={() => void trial()}
         >
-          Try Starter free for 30 days (no card)
+          Try Next Level free for 30 days (no card)
         </button>
         {message ? <p>{message}</p> : null}
         <p>

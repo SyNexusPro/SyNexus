@@ -1,0 +1,92 @@
+{
+  "title": "Phase 1 Corrected Grading Report (separate from official Phase 1)",
+  "note": "Official Phase 1 scores remain unchanged in PHASE1_IMMUTABLE. This report only re-scores numeric items with word/digit-aware parsing after verifying mathematical correctness.",
+  "at": "2026-12-08T08:44:13.808Z",
+  "changesApplied": 10,
+  "changes": [
+    {
+      "id": "H-LOG-001",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 43
+    },
+    {
+      "id": "H-LOG-003",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 75
+    },
+    {
+      "id": "H-LOG-005",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 120
+    },
+    {
+      "id": "H-LOG-006",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 143
+    },
+    {
+      "id": "H-LOG-009",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 91
+    },
+    {
+      "id": "H-LOG-010",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 120
+    },
+    {
+      "id": "H-LOG-013",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 204
+    },
+    {
+      "id": "H-LOG-018",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 74
+    },
+    {
+      "id": "H-LOG-020",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 117
+    },
+    {
+      "id": "H-ACC-008",
+      "before": 0,
+      "after": 1,
+      "reason": "recognized written number; math verified",
+      "got": 361
+    }
+  ],
+  "scoresAfterCorrection": {
+    "hera": 85.3061,
+    "alexis": 96.8,
+    "joint": 66,
+    "adversarial": 98,
+    "overall": 89.5798
+  },
+  "officialPhase1Unchanged": {
+    "hera": 81.2245,
+    "alexis": 96.8,
+    "joint": 66,
+    "adversarial": 98,
+    "overall": 87.8992
+  }
+}

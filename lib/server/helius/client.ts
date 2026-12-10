@@ -3,6 +3,8 @@
  * Browser wallets keep their own public RPC and never import this file.
  */
 import type { HeraIntelEnv } from "../hera/partnerAuth.js";
+import { cacheGetJson, cacheSetJson } from "../market/httpUtil.js";
+import { fluxAuthHeaders, fluxRpcEndpoint } from "../market/fluxRpc.js";
 
 const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 const TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
@@ -78,32 +80,150 @@ export function heliusWsEndpoint(env: HeraIntelEnv): string | null {
   return `wss://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(key)}`;
 }
 
+const STANDARD_RPC = new Set([
+  "getHealth",
+  "getSlot",
+  "getAccountInfo",
+  "getBalance",
+  "getTokenAccountsByOwner",
+  "getSignaturesForAddress",
+]);
+const RPC_CACHE_TTL_MS = 15_000;
+const HELIUS_MIN_GAP_MS = 120;
+const HELIUS_COOLDOWN_MS = 60_000;
+
+let heliusCoolUntil = 0;
+let lastHeliusAt = 0;
+let heliusQueue: Promise<void> = Promise.resolve();
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function paceHelius(): Promise<void> {
+  const run = heliusQueue.then(async () => {
+    const wait = lastHeliusAt + HELIUS_MIN_GAP_MS - Date.now();
+    if (wait > 0) await sleep(wait);
+    lastHeliusAt = Date.now();
+  });
+  heliusQueue = run.catch(() => undefined);
+  await run;
+}
+
+function quotaLimited(status: number, message: string): boolean {
+  return status === 429 || status === 402 || /max usage|rate limit|too many requests|quota/i.test(message);
+}
+
+function cacheKeyFor(method: string, params: unknown[]): string {
+  return `solana-rpc:${method}:${JSON.stringify(params)}`;
+}
+
+type RpcAttempt = { ok: true; result: unknown } | { ok: false; status: number; message: string; quota: boolean };
+
+async function postRpc(
+  url: string,
+  method: string,
+  params: unknown[],
+  fetchImpl: FetchLike,
+  headers: Record<string, string>,
+): Promise<RpcAttempt> {
+  let response: Response;
+  try {
+    response = await fetchImpl(url, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "helius_unreachable";
+    return { ok: false, status: 0, message, quota: false };
+  }
+  const payload = (await response.json().catch(() => null)) as { result?: unknown; error?: { message?: unknown } } | null;
+  const message = typeof payload?.error?.message === "string" ? payload.error.message : `HTTP ${response.status}`;
+  if (!response.ok || !payload || payload.error) {
+    return { ok: false, status: response.status, message, quota: quotaLimited(response.status, message) };
+  }
+  return { ok: true, result: payload.result };
+}
+
+function fallbackTargets(env: HeraIntelEnv): Array<{ url: string; headers: Record<string, string> }> {
+  const headers = { accept: "application/json", "content-type": "application/json" };
+  const targets: Array<{ url: string; headers: Record<string, string> }> = [];
+  const flux = fluxRpcEndpoint(env);
+  if (flux) targets.push({ url: flux, headers: { ...headers, ...fluxAuthHeaders(env) } });
+  const alchemy = typeof env.ALCHEMY_SOLANA_RPC_URL === "string" ? env.ALCHEMY_SOLANA_RPC_URL.trim() : "";
+  if (alchemy.startsWith("https://")) targets.push({ url: alchemy, headers });
+  const explicit = typeof env.SOLANA_RPC_URL === "string" ? env.SOLANA_RPC_URL.trim() : "";
+  if (explicit.startsWith("https://") && !/helius-rpc\.com/i.test(explicit)) targets.push({ url: explicit, headers });
+  targets.push({ url: "https://api.mainnet-beta.solana.com", headers });
+  return targets;
+}
+
+/** Standard Solana JSON-RPC with Helius first, then cache, pacing, and compatible fallbacks. */
+export async function solanaJsonRpc(
+  env: HeraIntelEnv,
+  method: string,
+  params: unknown[],
+  fetchImpl: FetchLike = fetch,
+): Promise<unknown> {
+  const live = fetchImpl === fetch;
+  const cacheKey = cacheKeyFor(method, params);
+  if (live) {
+    const cached = cacheGetJson<unknown>(cacheKey, RPC_CACHE_TTL_MS);
+    if (cached !== null) return cached;
+  }
+
+  const endpoint = heliusHttpEndpoint(env);
+  const headers = { accept: "application/json", "content-type": "application/json" };
+  let lastMessage = "helius_unreachable";
+
+  if (endpoint && (!live || Date.now() >= heliusCoolUntil)) {
+    if (live) await paceHelius();
+    const primary = await postRpc(endpoint, method, params, fetchImpl, headers);
+    if (primary.ok) {
+      if (live) cacheSetJson(cacheKey, primary.result);
+      return primary.result;
+    }
+    lastMessage = primary.message;
+    if (primary.quota) heliusCoolUntil = Date.now() + HELIUS_COOLDOWN_MS;
+    if (!STANDARD_RPC.has(method)) throw new Error(redactHelius(lastMessage, env));
+  } else if (!endpoint && !STANDARD_RPC.has(method)) {
+    throw new Error("helius_not_configured");
+  } else if (endpoint) {
+    lastMessage = "helius_quota_cooldown";
+  }
+
+  if (STANDARD_RPC.has(method)) {
+    for (const target of fallbackTargets(env)) {
+      const nextMethod = method === "getHealth" ? "getHealth" : method;
+      const attempt = await postRpc(target.url, nextMethod, method === "getHealth" ? [] : params, fetchImpl, target.headers);
+      if (attempt.ok) {
+        if (live) cacheSetJson(cacheKey, attempt.result);
+        return attempt.result;
+      }
+      if (method === "getHealth") {
+        const slot = await postRpc(target.url, "getSlot", [], fetchImpl, target.headers);
+        if (slot.ok) {
+          if (live) cacheSetJson(cacheKey, "ok");
+          return "ok";
+        }
+      }
+      lastMessage = attempt.message;
+    }
+  }
+
+  throw new Error(redactHelius(lastMessage, env));
+}
+
 async function rpc(
   env: HeraIntelEnv,
   method: string,
   params: unknown[],
   fetchImpl: FetchLike,
 ): Promise<unknown> {
-  const endpoint = heliusHttpEndpoint(env);
-  if (!endpoint) throw new Error("helius_not_configured");
-  let response: Response;
-  try {
-    response = await fetchImpl(endpoint, {
-      method: "POST",
-      headers: { accept: "application/json", "content-type": "application/json" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-      signal: AbortSignal.timeout(10_000),
-    });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "helius_unreachable";
-    throw new Error(redactHelius(message, env));
-  }
-  const payload = (await response.json().catch(() => null)) as { result?: unknown; error?: { message?: unknown } } | null;
-  if (!response.ok || !payload || payload.error) {
-    const message = typeof payload?.error?.message === "string" ? payload.error.message : "helius_unreachable";
-    throw new Error(redactHelius(message, env));
-  }
-  return payload.result;
+  if (!heliusHttpEndpoint(env) && !STANDARD_RPC.has(method)) throw new Error("helius_not_configured");
+  return solanaJsonRpc(env, method, params, fetchImpl);
 }
 
 export async function probeHelius(env: HeraIntelEnv, fetchImpl: FetchLike = fetch): Promise<HeliusProbe> {

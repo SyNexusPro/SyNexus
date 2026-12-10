@@ -111,7 +111,7 @@ Regression after fixes: `test:olympus-phase4` 31/31 · `test:phase1` wire/awaken
 ## 3. Alexis trading division
 
 ### Readiness assessment
-**Paper/simulation: YES (owner path).** **Member Pantheon surface: gated** (`ALEXIS_PANTHEON_ENABLED` default off). **Live trading: NO — hard-off by design.**
+**Paper/simulation: YES (owner path).** **Member Pantheon surface: gated** (`ALEXIS_PANTHEON_ENABLED` defaults **on** in current code — set `false` to hide). **Live trading: NO — hard-off by design.**
 
 ### Findings
 
@@ -119,7 +119,7 @@ Regression after fixes: `test:olympus-phase4` 31/31 · `test:phase1` wire/awaken
 |---|---|---|
 | UI integration `/alexis`, `/alexis/setup`, `/trading-gateway` | **PASS** | `App.tsx`, pages, nav |
 | Pantheon access gate (backend) | **PASS** | `lib/server/alexis/access.ts` |
-| Member feature flag default | **WARNING** | `ALEXIS_PANTHEON_ENABLED` off → Pantheon members 403 until owner enables |
+| Member feature flag default | **PASS (updated)** | `ALEXIS_PANTHEON_ENABLED` defaults **on**; set `false` to hide Pantheon Alexis surface. Live trading remains hard-off. |
 | Live hard-off | **PASS** | `ALEXIS_LIVE_EXECUTION_HARD_OFF`; env cannot arm; workers `liveWorkersArmed: false` |
 | Risk / 50% ceiling / copy defaults | **PASS** | `riskEngine.ts` + capitalSim/risk tests |
 | Paper engine / screen / simulate | **PASS** | `paperEngine.ts`, gateway simulate |
@@ -300,7 +300,7 @@ Regression after fixes: `test:olympus-phase4` 31/31 · `test:phase1` wire/awaken
 5. Keep live trading hard-off; do not set live env flags for customer use.
 
 ### P1 — Product completeness
-6. Decide when to set `ALEXIS_PANTHEON_ENABLED=true` for Pantheon members (paper only).  
+6. `ALEXIS_PANTHEON_ENABLED` already defaults on for Pantheon paper surface; set `false` only to hide. Live trading remains hard-off.  
 7. Wire History specialist → `recallMemory` (or document SUPPLIED-only).  
 8. Expose `gateway_status` / `sentinel_status` on voice tool list.  
 9. Clarify Gateway status so Hera never implies live-on while hard-off.  

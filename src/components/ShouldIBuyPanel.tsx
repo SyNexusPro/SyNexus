@@ -20,6 +20,7 @@ import { ShareScanButton } from "./ShareScanButton";
 import { ResearchTokenTutorialButton } from "./ResearchTokenTutorial";
 import { ScanHealthPanel } from "./ScanHealthPanel";
 import { TokenLogo } from "./TokenLogo";
+import { fetchAlchemySynScanAssist, looksLikeEvmAddress } from "../lib/alchemyWalletClient";
 
 const EASY_EXAMPLES = ["BONK", "SYN", "SOL"] as const;
 
@@ -112,6 +113,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
   const [query, setQuery] = useState(initialScan);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof analyzeShouldIBuy> | null>(null);
+  const [evmAssist, setEvmAssist] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [scanGate, setScanGate] = useState(false);
   const ranInitialScan = useRef(false);
@@ -139,7 +141,27 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
     setError(null);
     setScanGate(false);
     setResult(null);
+    setEvmAssist(null);
     try {
+      if (looksLikeEvmAddress(q)) {
+        const assist = await fetchAlchemySynScanAssist({ contract: q });
+        const security = assist.security;
+        const symbol = assist.token?.symbol ? ` Symbol ${assist.token.symbol}.` : "";
+        if (!assist.ok && !security) {
+          setEvmAssist(assist.note || assist.error || "EVM SyNScan unavailable.");
+          return;
+        }
+        const flags = security?.reasons?.length ? ` Flags: ${security.reasons.join(", ")}.` : "";
+        const gate = security
+          ? security.allowed
+            ? `GoPlus found no listed block flags${flags}`
+            : `GoPlus did not clear this token${flags}`
+          : "GoPlus screen unavailable";
+        setEvmAssist(
+          `SyNScan EVM: ${gate}. ${security?.note || ""} ${symbol} Alchemy metadata is assist-only and never a safety clearance. classifiedSafe=false. No live trading.`,
+        );
+        return;
+      }
       const hits = await searchTradeTokens(q, poolTokens);
       if (hits.length > 1 && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q)) {
         const choices = hits
@@ -244,8 +266,8 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
           data-tour="scan-input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Enter Token or Mint Address"
-          aria-label="Enter Token or Mint Address"
+          placeholder="Solana mint, symbol, or 0x EVM contract"
+          aria-label="Enter Token, Mint Address, or EVM contract"
           onKeyDown={(e) => {
             if (e.key === "Enter") void handleAnalyze();
           }}
@@ -255,6 +277,13 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
         </button>
       </div>
       {error ? <p className="should-i-buy__error">{error}</p> : null}
+      {evmAssist ? (
+        <div className="should-i-buy__result" role="status">
+          <p className="should-i-buy__eyebrow">SyNScan · Alchemy EVM assist</p>
+          <p className="should-i-buy__verdict-copy">{evmAssist}</p>
+          <p className="should-i-buy__lede">Not a security clearance. Live trading stays off.</p>
+        </div>
+      ) : null}
       {scanGate ? (
         <div className="should-i-buy__demo-gate" role="region" aria-label="Sign up to continue scanning">
           <p className="should-i-buy__demo-gate-title">You&apos;ve used your {DEEP_SCAN_FREE_LIMIT} free deep scans</p>

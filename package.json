@@ -86,7 +86,13 @@
     "test:olympus-phase2": "npm run test:research-agents && npm run test:sentinel-monitor && npm run test:account-delete && npm run test:apple-iap",
     "test:olympus-phase3": "npm run test:alexis-phase3",
     "test:alexis-phase4": "tsx --test --test-concurrency=1 lib/server/alexis/phase4.regression.test.ts",
-    "test:olympus-phase4": "npm run test:alexis-phase3 && npm run test:alexis-phase4"
+    "test:olympus-phase4": "npm run test:alexis-phase3 && npm run test:alexis-phase4",
+    "test:alchemy": "tsx --test --test-concurrency=1 lib/server/alchemy/client.test.ts lib/server/alchemy/webhooks/webhook.test.ts lib/server/alchemy/providerRouter.test.ts lib/server/alchemy/webhooks/memberMonitor.test.ts lib/server/alchemy/webhooks/isolation.test.ts lib/server/market/evmBuyGate.test.ts",
+    "alchemy:check": "node scripts/smoke-alchemy.mjs",
+    "test:dexscreener": "tsx --test --test-concurrency=1 lib/server/market/dexscreener.test.ts",
+    "dexscreener:check": "node scripts/smoke-dexscreener.mjs",
+    "test:phase5-market": "tsx --test --test-concurrency=1 lib/server/market/dexscreener.test.ts lib/server/market/rugcheck.test.ts",
+    "phase5:verify": "node scripts/phase5-provider-verify.mjs"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^10.0.0",

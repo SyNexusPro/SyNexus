@@ -3,8 +3,11 @@
  * Uses genuine market/security retrieval; never signs or broadcasts.
  */
 import { assessSwap } from "../market/buyGate.js";
+import { buildAlchemyWalletBrief } from "../alchemy/intelligence.js";
+import { isEvmAddress } from "../alchemy/client.js";
 import { coordinateResearchDetailed } from "../hera/researchAgents.js";
 import { parseSolanaMint } from "../hera/solanaMint.js";
+import { crossVerifyTokenMarket } from "../market/crossVerify.js";
 import { liveLockdownSnapshot } from "./liveLockdown.js";
 import { buildMyrmidonHealthSnapshot } from "./myrmidon/health.js";
 import { HARD_MAX_EXPOSURE_PCT, type CustomerTradingRules } from "./riskEngine.js";
@@ -66,14 +69,46 @@ export async function buildAlexisBriefing(input: {
     { fetchImpl: input.fetchImpl, env },
   );
 
-  // Optional extra security confirmation when mint present
+  // Optional extra security + DexScreener/Helius/Birdeye cross-check when mint present
   let securityExtra = research.brief;
+  let crossNote = "";
   if (mint) {
     try {
       const screen = await assessSwap(mint, input.fetchImpl || fetch);
       securityExtra = `SyNScan allowedBuy=${screen.allowed} reasons=${screen.reasons.join(",") || "none"}. ${screen.note}`;
     } catch {
       /* research brief already carries freshness */
+    }
+    try {
+      const cross = await crossVerifyTokenMarket({
+        address: mint,
+        chainId: "solana",
+        env,
+        fetchImpl: input.fetchImpl,
+      });
+      crossNote = cross.summary;
+    } catch {
+      crossNote = "";
+    }
+  }
+
+  const evmMatch = String(input.question || "").match(/0x[a-fA-F0-9]{40}/);
+  const evmAddress = evmMatch && isEvmAddress(evmMatch[0]) ? evmMatch[0] : null;
+  let alchemyNote = "";
+  if (evmAddress) {
+    try {
+      const brief = await buildAlchemyWalletBrief({
+        address: evmAddress,
+        question: input.question,
+        env,
+        fetchImpl: input.fetchImpl,
+      });
+      alchemyNote = brief.summary;
+      if (!mint) {
+        securityExtra = `${securityExtra}\nAlchemy/EVM: ${alchemyNote}`;
+      }
+    } catch {
+      alchemyNote = "Alchemy EVM note unavailable.";
     }
   }
 
@@ -97,9 +132,11 @@ export async function buildAlexisBriefing(input: {
     lead: "Hera",
     simulationOnly: true,
     lockdown,
-    market: research.brief,
+    market: [research.brief, crossNote, alchemyNote].filter(Boolean).join("\n"),
     security: securityExtra,
-    history: "Paper desk retains customer-isolated audit rows when Supabase is connected.",
+    history: alchemyNote
+      ? `Paper desk retains customer-isolated audit rows when Supabase is connected. EVM history sample via Alchemy (read-only).`
+      : "Paper desk retains customer-isolated audit rows when Supabase is connected.",
     researchFreshness: {
       market: research.marketFreshness,
       security: research.securityFreshness,
@@ -115,12 +152,15 @@ export async function buildAlexisBriefing(input: {
     },
     riskSummary,
     heraLiaison:
-      "Hermes/Command reports to Hera for intel approve/veto only. Hera never places member orders; Alexis commands the Myrmidon Legion under Titan AI.",
+      "Hermes/Command reports to Hera for intel approve/veto only. A Hera honeypot/scam/critical veto is enforced by the deterministic security gate — Alexis cannot override it with a paper buy. Hera never places member orders; Alexis commands the Myrmidon Legion under Titan AI.",
     customerGuidance: [
       "You are in simulation / paper mode — no real funds move.",
-      "Pantheon ($20/mo) includes Alexis; there is no separate bot fee.",
+      "Pantheon ($20/mo) includes Alexis; there is no separate bot fee. Next Level ($10/mo) does not include Pantheon, social, or Alexis.",
+      "SyNScan security screening is required; missing or blocked screens fail closed.",
+      "If Hera or SyNScan flags a honeypot, scam, malicious contract, or critical warning — skip the trade.",
       "Connect only officially permitted platform auth; Alexis will not bypass authorization.",
       "Live trading stays locked for Olympus until you explicitly authorize a future phase.",
+      "Simulated accuracy is not a guaranteed win rate or profit.",
     ],
     performanceDisclaimer: "Past or simulated results do not guarantee future profits or win rates.",
   };

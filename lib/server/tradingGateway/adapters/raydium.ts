@@ -4,6 +4,7 @@
  */
 import { simulateFill } from "../simulate.js";
 import type { VenueAdapter } from "../types.js";
+import { raydiumApiBase } from "../../market/raydiumMarket.js";
 
 export const raydiumAdapter: VenueAdapter = {
   meta: {
@@ -22,7 +23,7 @@ export const raydiumAdapter: VenueAdapter = {
   health: async () => {
     const started = Date.now();
     try {
-      const res = await fetch("https://api-v3.raydium.io/main/version", {
+      const res = await fetch(`${raydiumApiBase()}/main/version`, {
         signal: AbortSignal.timeout(6_000),
       });
       return {

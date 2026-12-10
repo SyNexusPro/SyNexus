@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { assessSwap } from "../market/buyGate.js";
+import { enforceSecurityVeto } from "./securityVeto.js";
 import { alexisLiveBlockedReason, alexisLiveTradingEnabled } from "./liveGate.js";
 import { coerceModeToPaperSafe, liveLockdownSnapshot } from "./liveLockdown.js";
 import { loadAlexisSettings } from "./persistence.js";
@@ -289,6 +290,40 @@ export async function screenAlexisTrade(
   const amount = Number(input.amountSol ?? 0.05);
   const platformId = String(input.platformId || "simulate");
 
+  // Deterministic Hera/security veto — cannot be overridden by prompts or mode.
+  const preVeto = enforceSecurityVeto({
+    userId,
+    mint,
+    env,
+    rules: session.customerRules,
+    walletSol: Math.max(session.customerRules.maxCapitalAllocationSol * 2, amount * 4),
+    proposedAmountSol: amount,
+    openNotionalSol: Math.max(0, -session.openPnlSol),
+    openPositions: session.trades.filter((t) => t.status === "paper" || t.status === "pending_approval").length,
+    realizedPnlDaySol: session.realizedPnlSol,
+    platformId,
+    requireScreen: false,
+    liveExecutionRequested: session.mode === "automated",
+  });
+  if (!preVeto.allowed) {
+    const skipped: AlexisTradeRecord = {
+      id: randomUUID(),
+      at: nowIso(),
+      side: "buy",
+      mint,
+      symbol: input.symbol?.trim() || mint.slice(0, 6),
+      amountSol: amount,
+      pnlSol: 0,
+      mode: session.mode,
+      status: "skipped",
+      note: `Security veto: ${preVeto.detail}`,
+    };
+    session.skippedTrades = [skipped, ...session.skippedTrades].slice(0, 100);
+    session.lastRiskScreen = { at: nowIso(), mint, passed: false, detail: skipped.note };
+    session.updatedAt = nowIso();
+    return { session, allowed: false, detail: skipped.note };
+  }
+
   const proposal = proposeTrade({
     userId,
     mint,
@@ -357,10 +392,19 @@ export async function screenAlexisTrade(
   }
 
   const screening = await assessSwap(mint);
-  const passed = screening.allowed;
-  const detail = passed
-    ? `SyNScan pipeline cleared this mint for paper/approval (${screening.note})`
-    : `SyNScan blocked this mint: ${screening.note}`;
+  const postVeto = enforceSecurityVeto({
+    userId,
+    mint,
+    env,
+    screen: screening,
+    requireScreen: true,
+  });
+  const passed = screening.allowed && postVeto.allowed;
+  const detail = !postVeto.allowed
+    ? `Security veto: ${postVeto.detail}`
+    : passed
+      ? `SyNScan pipeline cleared this mint for paper/approval (${screening.note})`
+      : `SyNScan blocked this mint: ${screening.note}`;
 
   session.lastRiskScreen = { at: nowIso(), mint, passed, detail };
   session.updatedAt = nowIso();

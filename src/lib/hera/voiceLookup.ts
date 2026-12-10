@@ -9,7 +9,11 @@ export type VoiceLookup =
   | { tool: "alexus_learning"; arguments: Record<string, never> }
   | { tool: "route_compare"; arguments: { mint: string } }
   | { tool: "gateway_status"; arguments: Record<string, never> }
-  | { tool: "sentinel_status"; arguments: Record<string, never> };
+  | { tool: "sentinel_status"; arguments: Record<string, never> }
+  | {
+      tool: "dexscreener_market";
+      arguments: { address?: string; query?: string; mode?: string; chainId?: string };
+    };
 
 export function voiceLookupForTranscript(text: string): VoiceLookup | null {
   const said = text.replace(/\s+/g, " ").trim();
@@ -28,6 +32,18 @@ export function voiceLookupForTranscript(text: string): VoiceLookup | null {
   if (/\b(sentinel(?:s)?(?: status)?|aegis|leviathan|cipher|helix lane|pulse (?:health|status))\b/.test(lower)) {
     return { tool: "sentinel_status", arguments: {} };
   }
+  if (/\b(dex ?screener|token boosts?|trending metas?|pair discovery|liquidity|volume|mcap|market ?cap)\b/.test(lower) || mint) {
+    if (/\bboosts?\b/.test(lower)) {
+      return { tool: "dexscreener_market", arguments: { mode: "boosts" } };
+    }
+    if (/\btrending|metas?\b/.test(lower)) {
+      return { tool: "dexscreener_market", arguments: { mode: "trending" } };
+    }
+    if (mint) {
+      return { tool: "dexscreener_market", arguments: { address: mint, chainId: "solana", mode: "token" } };
+    }
+    return { tool: "dexscreener_market", arguments: { query: said.slice(0, 120), mode: "search" } };
+  }
   if (
     /\b(remember|you told me|research note|last time we|youtube|video|headline|news about|what (?:have you|did you) learn|trading (?:tip|advice|setup)|learn(?:ed|ing)? about)\b/.test(
       lower,
@@ -38,7 +54,7 @@ export function voiceLookupForTranscript(text: string): VoiceLookup | null {
   if (/\b(price|priced|trading at|last price|venues?|ticker|how much is|market (?:for|on)|what's going on with)\b/.test(lower)) {
     return { tool: "venue_desk", arguments: {} };
   }
-  if (/\b(coin|token|solana|crypto|chart|liquidity|volume|mcap|holders?)\b/.test(lower) && said.length >= 12) {
+  if (/\b(coin|token|solana|crypto|chart|holders?)\b/.test(lower) && said.length >= 12) {
     return { tool: "memory_search", arguments: { query: said.slice(0, 240) } };
   }
   return null;

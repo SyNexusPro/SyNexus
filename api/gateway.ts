@@ -85,6 +85,7 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/owner-unlock": () => import("./_routes/ownerUnlock.js"),
   "/api/owner/brief": () => import("./_routes/owner/brief.js"),
   "/api/owner/helius": () => import("./_routes/owner/helius.js"),
+  "/api/owner/alchemy": () => import("./_routes/owner/alchemy.js"),
   "/api/owner/integrations": () => import("./_routes/owner/integrations.js"),
   "/api/owner/hera": () => import("./_routes/owner/hera.js"),
   "/api/owner/hera/thread": () => import("./_routes/owner/hera.js"),
@@ -103,6 +104,10 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/whale/events": () => import("./_routes/whale/events.js"),
   "/api/whale/poll": () => import("./_routes/whale/poll.js"),
   "/api/whale/webhook": () => import("./_routes/whale/webhook.js"),
+  "/api/alchemy/webhook": () => import("./_routes/alchemy/webhook.js"),
+  "/api/alchemy/watchlist": () => import("./_routes/alchemy/watchlist.js"),
+  "/api/alchemy/wallet": () => import("./_routes/alchemy/wallet.js"),
+  "/api/alchemy/member-monitor": () => import("./_routes/alchemy/member-monitor.js"),
 };
 
 function normalizePath(pathname: string): string {

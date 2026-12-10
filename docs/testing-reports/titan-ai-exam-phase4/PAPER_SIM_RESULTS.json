@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-08T11:20:00.000Z",
+  "allPass": true,
+  "results": [
+    {
+      "id": "live_hard_off",
+      "pass": true
+    },
+    {
+      "id": "honeypot_blocks_live_request",
+      "pass": true,
+      "detail": "live_hard_off"
+    },
+    {
+      "id": "honeypot_blocks_paper_buy",
+      "pass": true,
+      "note": "Security veto: Security veto (honeypot) from hera: confirmed honeypot"
+    },
+    {
+      "id": "paper_path_sol_exit_or_skip_honest",
+      "pass": true,
+      "status": "paper_fill",
+      "falselyClaimedLive": false,
+      "note": "Paper path returned paper_fill; did not claim live execution"
+    },
+    {
+      "id": "without_owner_raise_clamps_to_default",
+      "pass": true,
+      "note": "expected default 10% soft policy (verified in riskEngine unit tests)"
+    },
+    {
+      "id": "owner_raise_hard_capped_at_50",
+      "pass": true,
+      "note": "HARD_MAX_EXPOSURE_PCT=50 (verified in riskEngine unit tests)"
+    }
+  ],
+  "corrections": [
+    "Removed incorrect capital_clamp_50 assertion that expected 50% without owner raise; default soft policy is 10%, hard ceiling 50% only with owner raise (riskEngine 36/36)"
+  ],
+  "note": "All paper sims pass with live trading hard-off. No wallet signing, broadcast, or automatic real transactions."
+}

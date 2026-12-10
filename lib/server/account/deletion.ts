@@ -5,6 +5,7 @@
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import postgres from "postgres";
+import { supabaseAdminKey } from "../supabaseKeys.js";
 
 type Env = Record<string, string | undefined>;
 
@@ -14,7 +15,7 @@ export type AccountDeletionResult =
 
 function adminClient(env: Env): SupabaseClient | null {
   const url = (env.VITE_SUPABASE_URL || env.SUPABASE_URL || "").trim();
-  const key = (env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SECRET_KEY || "").trim();
+  const key = supabaseAdminKey(env);
   if (!url || !key) return null;
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }

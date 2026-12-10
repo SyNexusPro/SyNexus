@@ -49,7 +49,7 @@ export function routeAlexisModel(
         purpose,
         provider: "hera-research",
         modelHint: "synexus-research-desk",
-        allowTools: ["dexscreener", "goplus", "buyGate", "myrmidon_health"],
+        allowTools: ["dexscreener", "dexscreener_market", "goplus", "buyGate", "myrmidon_health", "synScan"],
         denyTools: baseDeny,
         simulationOnly: true,
         mayExecuteLive: false,

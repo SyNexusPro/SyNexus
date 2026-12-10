@@ -1,0 +1,119 @@
+{
+  "at": "2026-12-10T08:29:32.293Z",
+  "liveTrading": false,
+  "summary": {
+    "FAIL": 3,
+    "PASS": 6,
+    "NOT_CONFIGURED": 6
+  },
+  "rows": [
+    {
+      "name": "dexscreener_token",
+      "status": "FAIL",
+      "detail": "632ms HTTP 429 pairs=0 price=n/a",
+      "ms": 632,
+      "kind": "real",
+      "at": "2026-12-10T08:29:14.738Z"
+    },
+    {
+      "name": "rugcheck_summary",
+      "status": "PASS",
+      "detail": "657ms HTTP 200 score=101 risks=1",
+      "ms": 657,
+      "kind": "real",
+      "at": "2026-12-10T08:29:15.396Z"
+    },
+    {
+      "name": "birdeye_price",
+      "status": "PASS",
+      "detail": "372ms HTTP 200 price=0.0000019024814042299496",
+      "ms": 372,
+      "kind": "real",
+      "at": "2026-12-10T08:29:15.768Z"
+    },
+    {
+      "name": "helius_health",
+      "status": "FAIL",
+      "detail": "Unexpected token 'm', \"max usage reached\" is not valid JSON",
+      "kind": "real",
+      "at": "2026-12-10T08:29:15.954Z"
+    },
+    {
+      "name": "nansen",
+      "status": "NOT_CONFIGURED",
+      "detail": "NANSEN_API_KEY not available as a real local value (Vercel pull stores [SENSITIVE] placeholders). Client wired; live auth unverified until owner syncs key locally.",
+      "kind": "integration_ready",
+      "at": "2026-12-10T08:29:15.954Z"
+    },
+    {
+      "name": "flux",
+      "status": "NOT_CONFIGURED",
+      "detail": "FLUX_RPC_URL not available as a real local value (Vercel pull stores [SENSITIVE] placeholders). Client wired; live auth unverified until owner syncs key locally.",
+      "kind": "integration_ready",
+      "at": "2026-12-10T08:29:15.954Z"
+    },
+    {
+      "name": "gemini",
+      "status": "NOT_CONFIGURED",
+      "detail": "Gemini_API_Key not available as a real local value (Vercel pull stores [SENSITIVE] placeholders). Client wired; live auth unverified until owner syncs key locally.",
+      "kind": "integration_ready",
+      "at": "2026-12-10T08:29:15.954Z"
+    },
+    {
+      "name": "module_rugcheck",
+      "status": "PASS",
+      "detail": "[LIVE] RugCheck DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 score=101 scoreNorm=7 rugged=n/a risks=Mutable metadata(warn) Advisory only — never SyNScan clearan",
+      "kind": "real",
+      "at": "2026-12-10T08:29:32.292Z"
+    },
+    {
+      "name": "module_birdeye",
+      "status": "PASS",
+      "detail": "[LIVE] Birdeye priceUsd=0.0000019012199716936988",
+      "kind": "real",
+      "at": "2026-12-10T08:29:32.292Z"
+    },
+    {
+      "name": "module_dex",
+      "status": "FAIL",
+      "detail": "freshness=UNAVAILABLE",
+      "kind": "real",
+      "at": "2026-12-10T08:29:32.292Z"
+    },
+    {
+      "name": "module_cross",
+      "status": "PASS",
+      "detail": "agreement=aligned providers={\"dexscreener\":\"LIVE\",\"helius\":\"UNAVAILABLE\",\"birdeye\":\"LIVE\",\"rugcheck\":\"LIVE\",\"nansen\":\"NOT_CONFIGURED\",\"flux\":\"NOT_CONFIGURED\"}",
+      "kind": "real",
+      "at": "2026-12-10T08:29:32.292Z"
+    },
+    {
+      "name": "module_nansen",
+      "status": "NOT_CONFIGURED",
+      "detail": "Nansen: NOT_CONFIGURED — NANSEN_API_KEY absent locally. Do not invent smart-money data.",
+      "kind": "real",
+      "at": "2026-12-10T08:29:32.292Z"
+    },
+    {
+      "name": "module_flux",
+      "status": "NOT_CONFIGURED",
+      "detail": "FluxRPC: NOT_CONFIGURED — FLUX_RPC_URL absent or still a Vercel placeholder locally.",
+      "kind": "real",
+      "at": "2026-12-10T08:29:32.292Z"
+    },
+    {
+      "name": "module_gemini",
+      "status": "NOT_CONFIGURED",
+      "detail": "Gemini: NOT_CONFIGURED — Gemini_API_Key / GEMINI_API_KEY absent locally (Vercel may still hold it).",
+      "kind": "real",
+      "at": "2026-12-10T08:29:32.292Z"
+    },
+    {
+      "name": "alexis_lockdown",
+      "status": "PASS",
+      "detail": "hardOff=true mayExecute=false",
+      "kind": "real",
+      "at": "2026-12-10T08:29:32.292Z"
+    }
+  ]
+}
