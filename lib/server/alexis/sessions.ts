@@ -1,4 +1,5 @@
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
+import { measurePaperConditions } from "./paperMarket.js";
 import { assessSwap } from "../market/buyGate.js";
 import { enforceSecurityVeto } from "./securityVeto.js";
 import { alexisLiveBlockedReason, alexisLiveTradingEnabled } from "./liveGate.js";
@@ -349,6 +350,26 @@ export async function screenAlexisTrade(
     return { session, allowed: false, detail: proposal.reason };
   }
 
+  const market = await measurePaperConditions({ mint, amountSol: amount, env });
+  if (!market.ok) {
+    const skipped: AlexisTradeRecord = {
+      id: randomUUID(),
+      at: nowIso(),
+      side: "buy",
+      mint,
+      symbol: input.symbol?.trim() || mint.slice(0, 6),
+      amountSol: amount,
+      pnlSol: 0,
+      mode: session.mode,
+      status: "skipped",
+      note: `${market.reason} ${market.note}`,
+    };
+    session.skippedTrades = [skipped, ...session.skippedTrades].slice(0, 100);
+    session.lastRiskScreen = { at: nowIso(), mint, passed: false, detail: skipped.note };
+    session.updatedAt = nowIso();
+    return { session, allowed: false, detail: skipped.note };
+  }
+
   const risk = evaluateTradeRisk({
     rules: session.customerRules,
     walletSol: Math.max(session.customerRules.maxCapitalAllocationSol * 2, amount * 4),
@@ -359,10 +380,10 @@ export async function screenAlexisTrade(
     proposedSide: "buy",
     proposedMint: mint,
     proposedAmountSol: amount,
-    estimatedSlippageBps: 40,
-    estimatedNetworkFeeSol: 0.002,
-    estimatedTradingFeeSol: 0.01,
-    estimatedLiquidityUsd: 50_000,
+    estimatedSlippageBps: market.slippageBps,
+    estimatedNetworkFeeSol: market.networkFeeSol,
+    estimatedTradingFeeSol: market.tradingFeeSol,
+    estimatedLiquidityUsd: market.liquidityUsd,
     platformId,
     isCopyTrade: false,
   });
@@ -398,6 +419,10 @@ export async function screenAlexisTrade(
     env,
     screen: screening,
     requireScreen: true,
+    estimatedLiquidityUsd: market.liquidityUsd,
+    estimatedSlippageBps: market.slippageBps,
+    estimatedNetworkFeeSol: market.networkFeeSol,
+    estimatedTradingFeeSol: market.tradingFeeSol,
   });
   const passed = screening.allowed && postVeto.allowed;
   const detail = !postVeto.allowed
@@ -435,7 +460,6 @@ export async function screenAlexisTrade(
     // paper practice still allowed; approval mode remains for wallet sign path
   }
 
-  const digest = createHash("sha256").update(`${userId}:${mint}`).digest();
   const trade: AlexisTradeRecord = {
     id: randomUUID(),
     at: nowIso(),
@@ -443,13 +467,13 @@ export async function screenAlexisTrade(
     mint,
     symbol: input.symbol?.trim() || mint.slice(0, 6),
     amountSol: amount,
-    pnlSol: session.mode === "paper" ? Number(((digest[1]! / 255) * 0.04 - 0.015).toFixed(4)) : 0,
+    pnlSol: 0,
     mode: session.mode,
     status: session.mode === "paper" ? "paper" : "pending_approval",
-    feesSol: 0.01,
+    feesSol: Number((market.networkFeeSol + market.tradingFeeSol).toFixed(6)),
     note:
       session.mode === "paper"
-        ? "Paper fill via Titan AI Trading Gateway simulate path. No wallet signature and no private key used. Not a live result."
+        ? `Paper fill via Titan AI Trading Gateway simulate path. Entry PnL is 0 until an exit price is observed. Estimated fees ${market.networkFeeSol + market.tradingFeeSol} SOL and slippage ${market.slippageBps} bps use measured liquidity. No wallet signature and no private key used. Not a live result.`
         : "Manual approval required. SyNexus never stores seed phrases or private keys. Profits are never guaranteed.",
   };
   if (trade.status === "paper") {

@@ -87,6 +87,8 @@ const STANDARD_RPC = new Set([
   "getBalance",
   "getTokenAccountsByOwner",
   "getSignaturesForAddress",
+  "getTokenLargestAccounts",
+  "getTokenSupply",
 ]);
 const RPC_CACHE_TTL_MS = 15_000;
 const HELIUS_MIN_GAP_MS = 120;

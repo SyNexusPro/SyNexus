@@ -166,6 +166,10 @@ export function enforceSecurityVeto(input: {
   /** When true, missing SyNScan screen fails closed. */
   requireScreen?: boolean;
   liveExecutionRequested?: boolean;
+  estimatedLiquidityUsd?: number | null;
+  estimatedSlippageBps?: number;
+  estimatedNetworkFeeSol?: number;
+  estimatedTradingFeeSol?: number;
 }): SecurityDecision {
   const env = input.env ?? process.env;
   const findings = listSecurityFindings(input.userId, input.mint);
@@ -277,10 +281,10 @@ export function enforceSecurityVeto(input: {
       proposedSide: "buy",
       proposedMint: input.mint,
       proposedAmountSol: input.proposedAmountSol,
-      estimatedSlippageBps: 40,
-      estimatedNetworkFeeSol: 0.002,
-      estimatedTradingFeeSol: 0.01,
-      estimatedLiquidityUsd: 50_000,
+      estimatedSlippageBps: input.estimatedSlippageBps ?? 0,
+      estimatedNetworkFeeSol: input.estimatedNetworkFeeSol ?? 0,
+      estimatedTradingFeeSol: input.estimatedTradingFeeSol ?? 0,
+      estimatedLiquidityUsd: input.estimatedLiquidityUsd ?? null,
       platformId: input.platformId || "simulate",
       isCopyTrade: input.isCopyTrade,
     });

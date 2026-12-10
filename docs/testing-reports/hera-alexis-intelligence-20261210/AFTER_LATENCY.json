@@ -1,0 +1,13 @@
+{
+  "heraMs": 2820,
+  "alexisMs": 505,
+  "heraMarket": "LIVE",
+  "heraSecurity": "LIVE",
+  "heraHasTimestamp": true,
+  "heraHasConfidence": true,
+  "heraHasBirdeye": true,
+  "heraHasConflict": true,
+  "alexisSimulationOnly": true,
+  "alexisLiveFills": false,
+  "alexisHasHeraResearch": true
+}

@@ -63,9 +63,10 @@ export async function fetchBirdeyePriceUsd(
   }
 
   const cacheKey = `birdeye:price:${address}`;
-  const cached = cacheGetJson<BirdeyePrice>(cacheKey, PRICE_TTL_MS);
+  const liveFetch = fetchImpl === fetch;
+  const cached = liveFetch ? cacheGetJson<BirdeyePrice>(cacheKey, PRICE_TTL_MS) : null;
   if (cached) return { ...cached, freshness: "CACHED" };
-  const failCached = cacheGetJson<BirdeyePrice>(`birdeye:fail:${address}`, FAIL_TTL_MS);
+  const failCached = liveFetch ? cacheGetJson<BirdeyePrice>(`birdeye:fail:${address}`, FAIL_TTL_MS) : null;
   if (failCached) return failCached;
 
   try {
@@ -94,7 +95,7 @@ export async function fetchBirdeyePriceUsd(
           priceUsd: null,
           summary: "Birdeye: QUOTA — compute units / rate limited. Using other providers.",
         };
-        cacheSetJson(`birdeye:fail:${address}`, quota);
+        if (liveFetch) cacheSetJson(`birdeye:fail:${address}`, quota);
         return quota;
       }
       const fail: BirdeyePrice = {
@@ -103,7 +104,7 @@ export async function fetchBirdeyePriceUsd(
         priceUsd: null,
         summary: `Birdeye: UNAVAILABLE — HTTP ${res.status}.`,
       };
-      cacheSetJson(`birdeye:fail:${address}`, fail);
+      if (liveFetch) cacheSetJson(`birdeye:fail:${address}`, fail);
       return fail;
     }
     const body = JSON.parse(text) as { data?: { value?: number; price?: number }; success?: boolean };
@@ -120,7 +121,7 @@ export async function fetchBirdeyePriceUsd(
         priceUsd: null,
         summary: "Birdeye: UNAVAILABLE — no price field.",
       };
-      cacheSetJson(`birdeye:fail:${address}`, fail);
+      if (liveFetch) cacheSetJson(`birdeye:fail:${address}`, fail);
       return fail;
     }
     const out: BirdeyePrice = {
@@ -129,7 +130,7 @@ export async function fetchBirdeyePriceUsd(
       priceUsd: price,
       summary: `[LIVE] Birdeye priceUsd=${price}`,
     };
-    cacheSetJson(cacheKey, out);
+    if (liveFetch) cacheSetJson(cacheKey, out);
     return out;
   } catch (err) {
     const fail: BirdeyePrice = {
@@ -138,7 +139,7 @@ export async function fetchBirdeyePriceUsd(
       priceUsd: null,
       summary: `Birdeye: UNAVAILABLE — ${err instanceof Error ? err.message : "error"}.`,
     };
-    cacheSetJson(`birdeye:fail:${address}`, fail);
+    if (liveFetch) cacheSetJson(`birdeye:fail:${address}`, fail);
     return fail;
   }
 }

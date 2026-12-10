@@ -159,10 +159,11 @@ export async function fetchDexJson(
   env: Record<string, string | undefined> = process.env,
 ): Promise<unknown> {
   const url = urlOrPath.startsWith("http") ? urlOrPath : dexUrl(urlOrPath, env);
-  const cached = cacheGet<unknown>(url);
+  const liveFetch = fetchImpl === fetch;
+  const cached = liveFetch ? cacheGet<unknown>(url) : null;
   if (cached !== null) return cached;
 
-  const rate = takeRate();
+  const rate = liveFetch ? takeRate() : { ok: true as const };
   if (!rate.ok) throw new Error(`dexscreener_rate_limited:${rate.retryAfterSec}`);
 
   const heavy = /\/tokens\/v1\/|\/token-pairs\/v1\/|\/latest\/dex\/tokens\//.test(url);
@@ -203,7 +204,7 @@ export async function fetchDexJson(
   if (response.status === 429) throw new Error("dexscreener_rate_limited:60");
   if (!response.ok) throw new Error(`dexscreener_${response.status}`);
   const payload = await response.json();
-  cacheSet(url, payload);
+  if (liveFetch) cacheSet(url, payload);
   return payload;
 }
 

@@ -8,6 +8,7 @@ import { proposeTrade } from "./myrmidon/orchestrator.js";
 import { appendAlexisAudit } from "./persistence.js";
 import { assessSwap } from "../market/buyGate.js";
 import { enforceSecurityVeto } from "./securityVeto.js";
+import { evaluateCopyWallet, measurePaperConditions } from "./paperMarket.js";
 
 export type PaperFill = {
   id: string;
@@ -31,6 +32,7 @@ export async function executePaperTrade(input: {
   openPositions?: number;
   realizedPnlDaySol?: number;
   platformId?: string;
+  copyWallet?: string;
 }): Promise<PaperFill> {
   if (liveExecutionPermitted(input.env)) {
     // Should be unreachable under Olympus hard-off.
@@ -100,6 +102,50 @@ export async function executePaperTrade(input: {
     return fill;
   }
 
+  const market = await measurePaperConditions({
+    mint: input.mint,
+    amountSol: input.amountSol,
+    env: input.env,
+  });
+  if (!market.ok) {
+    const fill: PaperFill = {
+      id: randomUUID(),
+      at: new Date().toISOString(),
+      mint: input.mint,
+      side: "buy",
+      amountSol: input.amountSol,
+      simulatedPriceUsd: market.priceUsd,
+      status: "skipped",
+      note: `${market.reason} ${market.note}`,
+    };
+    await appendAlexisAudit(input.env, { userId: input.userId, kind: "skipped", payload: fill as unknown as Record<string, unknown> });
+    return fill;
+  }
+
+  let copyNote = "";
+  if (input.copyWallet) {
+    const copy = await evaluateCopyWallet({
+      wallet: input.copyWallet,
+      enabled: input.rules.copyTradingEnabled,
+      env: input.env,
+    });
+    copyNote = copy.reason;
+    if (!copy.ok) {
+      const fill: PaperFill = {
+        id: randomUUID(),
+        at: new Date().toISOString(),
+        mint: input.mint,
+        side: "buy",
+        amountSol: input.amountSol,
+        simulatedPriceUsd: market.priceUsd,
+        status: "skipped",
+        note: copy.reason,
+      };
+      await appendAlexisAudit(input.env, { userId: input.userId, kind: "skipped", payload: fill as unknown as Record<string, unknown> });
+      return fill;
+    }
+  }
+
   const risk = evaluateTradeRisk({
     rules: input.rules,
     walletSol: input.simulatedWalletSol,
@@ -110,11 +156,12 @@ export async function executePaperTrade(input: {
     proposedSide: "buy",
     proposedMint: input.mint,
     proposedAmountSol: input.amountSol,
-    estimatedSlippageBps: 35,
-    estimatedNetworkFeeSol: 0.001,
-    estimatedTradingFeeSol: 0.005,
-    estimatedLiquidityUsd: 75_000,
+    estimatedSlippageBps: market.slippageBps,
+    estimatedNetworkFeeSol: market.networkFeeSol,
+    estimatedTradingFeeSol: market.tradingFeeSol,
+    estimatedLiquidityUsd: market.liquidityUsd,
     platformId: input.platformId || "simulate",
+    isCopyTrade: Boolean(input.copyWallet),
   });
   if (!risk.allowed) {
     const fill: PaperFill = {
@@ -145,6 +192,10 @@ export async function executePaperTrade(input: {
     realizedPnlDaySol: input.realizedPnlDaySol ?? 0,
     platformId: input.platformId || "simulate",
     requireScreen: true,
+    estimatedLiquidityUsd: market.liquidityUsd,
+    estimatedSlippageBps: market.slippageBps,
+    estimatedNetworkFeeSol: market.networkFeeSol,
+    estimatedTradingFeeSol: market.tradingFeeSol,
   });
   if (!gate.allowed || (!screen.allowed && screen.kind === "buy")) {
     const fill: PaperFill = {
@@ -171,7 +222,7 @@ export async function executePaperTrade(input: {
     amountSol: input.amountSol,
     simulatedPriceUsd: screen.priceUsd,
     status: "paper_fill",
-    note: `Paper fill only. ${lockdown.note} SyNScan: ${screen.note}`,
+    note: `Paper fill only. Simulated entry cost includes estimated fees ${market.networkFeeSol + market.tradingFeeSol} SOL and slippage ${market.slippageBps} bps against measured liquidity $${market.liquidityUsd}. PnL is not claimed until an exit price is observed. ${copyNote} ${market.note} ${lockdown.note} SyNScan: ${screen.note}`,
   };
   await appendAlexisAudit(input.env, { userId: input.userId, kind: "paper", payload: fill as unknown as Record<string, unknown> });
   return fill;

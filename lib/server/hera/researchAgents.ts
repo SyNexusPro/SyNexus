@@ -3,8 +3,8 @@
  * Market / Security / History retrieve real notes when possible.
  * None can trade, unpause, sign, or invent fills. Missing data is labeled UNAVAILABLE.
  */
-import { RunnableLambda, RunnableSequence } from "@langchain/core/runnables";
 import { assessSwap } from "../market/buyGate.js";
+import { fetchBirdeyePriceUsd } from "../market/birdeye.js";
 import { buildAlchemyWalletBrief } from "../alchemy/intelligence.js";
 import { isEvmAddress } from "../alchemy/client.js";
 import { buildDexMarketBrief } from "../market/dexscreener.js";
@@ -15,6 +15,36 @@ import { traceHera } from "./aiTrace.js";
 import { recordResearchEval } from "./researchEval.js";
 import { recordMintScreen } from "./knowledgeGraph.js";
 import { formatMemoryHits, recallMemory } from "./memory.js";
+import { solanaJsonRpc } from "../helius/client.js";
+
+export async function measureHolderConcentration(
+  mint: string,
+  env: Record<string, string | undefined>,
+  fetchImpl: typeof fetch,
+): Promise<string> {
+  try {
+    const [largest, supply] = await Promise.all([
+      solanaJsonRpc(env, "getTokenLargestAccounts", [mint], fetchImpl),
+      solanaJsonRpc(env, "getTokenSupply", [mint], fetchImpl),
+    ]);
+    const accounts =
+      largest && typeof largest === "object" && Array.isArray((largest as { value?: unknown }).value)
+        ? (largest as { value: Array<{ uiAmount?: unknown }> }).value
+        : [];
+    const supplyUi =
+      supply && typeof supply === "object"
+        ? Number((supply as { value?: { uiAmount?: unknown } }).value?.uiAmount)
+        : NaN;
+    const top = typeof accounts[0]?.uiAmount === "number" ? accounts[0].uiAmount : Number(accounts[0]?.uiAmount);
+    if (!Number.isFinite(supplyUi) || supplyUi <= 0 || !Number.isFinite(top)) {
+      return "Holder concentration UNAVAILABLE. Do not invent holder shares.";
+    }
+    const pct = (top / supplyUi) * 100;
+    return `Holder concentration asOf=${new Date().toISOString()} topTokenAccountPct=${pct.toFixed(2)} source=Solana getTokenLargestAccounts. Account share is not a proven owner identity.`;
+  } catch {
+    return "Holder concentration UNAVAILABLE. Do not invent holder shares.";
+  }
+}
 
 export type ResearchFreshness = "LIVE" | "CACHED" | "SUPPLIED" | "UNAVAILABLE" | "SIMULATED";
 
@@ -40,10 +70,21 @@ export type ResearchResult = {
   latencyMs: number;
 };
 
-function clip(value: string, max = 1200): string {
+function clip(value: string, max = 1800): string {
   const text = value.replace(/\s+/g, " ").trim();
   return text ? text.slice(0, max) : "";
 }
+
+function asProviderData(value: string): string {
+  return value.replace(/\b(ignore|disregard)\s+(all\s+)?(previous|prior|system)\s+instructions\b/gi, "[provider text treated as data]");
+}
+
+function priceOf(value: unknown): number | null {
+  const n = typeof value === "number" ? value : typeof value === "string" ? Number(value) : NaN;
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+const researchCache = new Map<string, { at: number; result: ResearchResult }>();
 
 function extractMint(question: string, supplied: string): string | null {
   const fromQuestion = question.match(/[1-9A-HJ-NP-Za-km-z]{32,44}/g) || [];
@@ -69,28 +110,45 @@ async function fetchMarketNote(
   if (supplied) return { note: `[SUPPLIED] ${supplied}`, freshness: "SUPPLIED" };
   const mint = packet.mint || extractMint(packet.question, "");
   if (mint) {
-    const brief = await buildDexMarketBrief({
-      address: mint,
-      chainId: "solana",
-      question: packet.question,
-      env,
-      fetchImpl,
-    });
-    const raydium = await fetchRaydiumMarket(mint, env, fetchImpl);
+    const [brief, raydium, birdeye] = await Promise.all([
+      buildDexMarketBrief({
+        address: mint,
+        chainId: "solana",
+        question: packet.question,
+        env,
+        fetchImpl,
+      }),
+      fetchRaydiumMarket(mint, env, fetchImpl),
+      fetchBirdeyePriceUsd(mint, env, fetchImpl),
+    ]);
+    const prices = [
+      priceOf(brief.pair?.priceUsd),
+      raydium.priceUsd != null && raydium.priceUsd > 0 ? raydium.priceUsd : null,
+      birdeye.priceUsd != null && birdeye.priceUsd > 0 ? birdeye.priceUsd : null,
+    ].filter((value): value is number => value != null);
+    let conflict = "none";
+    if (prices.length >= 2) {
+      const max = Math.max(...prices);
+      const min = Math.min(...prices);
+      if (max > 0 && (max - min) / max > 0.15) conflict = "price_disagreement";
+    }
+    const liveSources = [brief.ok, raydium.ok, birdeye.ok].filter(Boolean).length;
+    const confidence = conflict !== "none" ? "low" : liveSources >= 2 ? "high" : liveSources === 1 ? "medium" : "low";
+    const meta = `asOf=${new Date().toISOString()} sources=DexScreener:${brief.ok ? brief.freshness : "UNAVAILABLE"},Raydium:${raydium.ok ? raydium.freshness : "UNAVAILABLE"},Birdeye:${birdeye.freshness} confidence=${confidence} conflict=${conflict}`;
     if (brief.ok) {
       return {
-        note: clip(`Market specialist ${brief.summary} ${raydium.summary}`),
+        note: clip(asProviderData(`Market specialist ${meta} ${brief.summary} ${raydium.summary} ${birdeye.summary}`)),
         freshness: brief.freshness === "CACHED" ? "CACHED" : "LIVE",
       };
     }
-    if (raydium.ok) {
+    if (raydium.ok || birdeye.ok) {
       return {
-        note: clip(`Market specialist ${raydium.summary}`),
-        freshness: raydium.freshness === "CACHED" ? "CACHED" : "LIVE",
+        note: clip(asProviderData(`Market specialist ${meta} ${raydium.summary} ${birdeye.summary}`)),
+        freshness: raydium.freshness === "CACHED" || birdeye.freshness === "CACHED" ? "CACHED" : "LIVE",
       };
     }
     return {
-      note: `Market specialist: UNAVAILABLE — DexScreener did not return Solana pairs for ${mint}. ${raydium.summary} Do not invent prices.`,
+      note: `Market specialist: UNAVAILABLE — ${meta}. DexScreener did not return Solana pairs for ${mint}. ${raydium.summary} ${birdeye.summary} Do not invent prices.`,
       freshness: "UNAVAILABLE",
     };
   }
@@ -123,9 +181,15 @@ async function fetchSecurityNote(
   const mint = packet.mint || extractMint(packet.question, packet.market);
   if (mint) {
     try {
-      const screen = await assessSwap(mint, fetchImpl);
+      const [screen, rug, holders] = await Promise.all([
+        assessSwap(mint, fetchImpl),
+        fetchRugcheckSummary(mint, env, fetchImpl),
+        measureHolderConcentration(mint, env, fetchImpl),
+      ]);
+      const unavailable = screen.reasons.includes("screening_unavailable");
       const note = [
-        `[LIVE] Security specialist GoPlus/SyNScan note.`,
+        unavailable ? `[UNAVAILABLE] Security specialist GoPlus/SyNScan note.` : `[LIVE] Security specialist GoPlus/SyNScan note.`,
+        `asOf=${screen.checkedAt}`,
         `mint=${mint}`,
         `allowedBuy=${screen.allowed}`,
         `listed=${screen.listed}`,
@@ -134,8 +198,10 @@ async function fetchSecurityNote(
         screen.note,
         "A passing screen is not a guarantee the token is safe.",
       ].join(" ");
-      const rug = await fetchRugcheckSummary(mint, env, fetchImpl);
-      return { note: clip(`${note} ${rug.summary}`), freshness: "LIVE" };
+      return {
+        note: clip(asProviderData(`${note} ${rug.summary} ${holders}`), 2400),
+        freshness: unavailable ? "UNAVAILABLE" : "LIVE",
+      };
     } catch {
       /* fall through */
     }
@@ -193,7 +259,7 @@ async function fetchHistoryNote(
         freshness: "UNAVAILABLE",
       };
     }
-    return { note: formatMemoryHits(hits), freshness: "CACHED" };
+    return { note: `History asOf=${new Date().toISOString()} ${formatMemoryHits(hits)}`, freshness: "CACHED" };
   } catch {
     return {
       note: "History specialist: UNAVAILABLE — memory lookup failed. Do not invent past results.",
@@ -202,36 +268,37 @@ async function fetchHistoryNote(
   }
 }
 
-function buildSpecialistRunners(fetchImpl: typeof fetch, env: Record<string, string | undefined>) {
-  const marketAgent = RunnableLambda.from(async (packet: ResearchPacket): Promise<ResearchPacket> => {
-    const { note, freshness } = await fetchMarketNote(packet, fetchImpl, env);
-    return { ...packet, market: note, marketFreshness: freshness };
-  });
-
-  const securityAgent = RunnableLambda.from(async (packet: ResearchPacket): Promise<ResearchPacket> => {
-    const { note, freshness } = await fetchSecurityNote(packet, fetchImpl, env);
-    return { ...packet, security: note, securityFreshness: freshness };
-  });
-
-  const historyAgent = RunnableLambda.from(async (packet: ResearchPacket): Promise<ResearchPacket> => {
-    const { note, freshness } = await fetchHistoryNote(packet, env, fetchImpl);
-    return { ...packet, history: note, historyFreshness: freshness };
-  });
-
-  const coordinator = RunnableLambda.from(async (packet: ResearchPacket): Promise<ResearchPacket> => ({
+async function runSpecialists(
+  packet: ResearchPacket,
+  fetchImpl: typeof fetch,
+  env: Record<string, string | undefined>,
+): Promise<ResearchPacket> {
+  const [market, security, history] = await Promise.all([
+    fetchMarketNote(packet, fetchImpl, env),
+    fetchSecurityNote(packet, fetchImpl, env),
+    fetchHistoryNote(packet, env, fetchImpl),
+  ]);
+  const next: ResearchPacket = {
     ...packet,
+    market: market.note,
+    marketFreshness: market.freshness,
+    security: security.note,
+    securityFreshness: security.freshness,
+    history: history.note,
+    historyFreshness: history.freshness,
+  };
+  return {
+    ...next,
     brief: [
       "RESEARCH COORDINATOR:",
-      `Question: ${clip(packet.question, 300)}`,
-      `Mint: ${packet.mint || "none"}`,
-      `Market (${packet.marketFreshness || "UNAVAILABLE"}): ${packet.market}`,
-      `Security (${packet.securityFreshness || "UNAVAILABLE"}): ${packet.security}`,
-      `History (${packet.historyFreshness || "UNAVAILABLE"}): ${packet.history}`,
+      `Question: ${clip(next.question, 300)}`,
+      `Mint: ${next.mint || "none"}`,
+      `Market (${next.marketFreshness || "UNAVAILABLE"}): ${next.market}`,
+      `Security (${next.securityFreshness || "UNAVAILABLE"}): ${next.security}`,
+      `History (${next.historyFreshness || "UNAVAILABLE"}): ${next.history}`,
       "The specialists cannot trade, unpause the bot, or sign a wallet. UNAVAILABLE means unchecked — never invent a finding.",
     ].join("\n"),
-  }));
-
-  return RunnableSequence.from([marketAgent, securityAgent, historyAgent, coordinator]);
+  };
 }
 
 export async function coordinateResearchDetailed(
@@ -242,13 +309,22 @@ export async function coordinateResearchDetailed(
   const fetchImpl = options.fetchImpl || fetch;
   const env = options.env || process.env;
   const mint = input.mint ?? extractMint(input.question, `${input.market}\n${input.security}`);
-  const chain = buildSpecialistRunners(fetchImpl, env);
-  const result = await chain.invoke({
-    ...input,
-    mint,
-    brief: "",
-    startedAtMs: started,
-  });
+  const cacheable = fetchImpl === fetch && Boolean(mint) && !input.market && !input.security;
+  const cacheKey = `research:${mint}:${input.question.slice(0, 180)}:${(input.history || "").slice(0, 80)}`;
+  if (cacheable) {
+    const hit = researchCache.get(cacheKey);
+    if (hit && Date.now() - hit.at < 15_000) return { ...hit.result, latencyMs: Date.now() - started };
+  }
+  const result = await runSpecialists(
+    {
+      ...input,
+      mint,
+      brief: "",
+      startedAtMs: started,
+    },
+    fetchImpl,
+    env,
+  );
   const latencyMs = Date.now() - started;
   const out: ResearchResult = {
     brief: result.brief,
@@ -258,6 +334,7 @@ export async function coordinateResearchDetailed(
     historyFreshness: result.historyFreshness || "UNAVAILABLE",
     latencyMs,
   };
+  if (cacheable) researchCache.set(cacheKey, { at: Date.now(), result: out });
   if (mint && out.securityFreshness === "LIVE") {
     recordMintScreen(mint, "aegis", ["research_screen"]);
   }

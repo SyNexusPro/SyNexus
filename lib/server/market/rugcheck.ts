@@ -181,14 +181,15 @@ export async function fetchRugcheckSummary(
   const token = mint.trim();
   if (!token) return unavailable(token, "empty mint");
   const cacheKey = `rugcheck:summary:${token}`;
-  const cached = cacheGetJson<RugCheckSummary>(cacheKey, CACHE_TTL_MS);
+  const liveFetch = fetchImpl === fetch;
+  const cached = liveFetch ? cacheGetJson<RugCheckSummary>(cacheKey, CACHE_TTL_MS) : null;
   if (cached) return { ...cached, freshness: "CACHED" };
 
   try {
     const primary = await readSummary(rugcheckApiBase(env), token, keyOf(env), fetchImpl);
     if (primary.body) {
       const out = parseSummary(token, primary.body);
-      cacheSetJson(cacheKey, out);
+      if (liveFetch) cacheSetJson(cacheKey, out);
       return out;
     }
 
@@ -198,7 +199,7 @@ export async function fetchRugcheckSummary(
       const fallback = await readSummary(RUGCHECK_SHIELD_BASE, token, shield, fetchImpl);
       if (fallback.body) {
         const out = parseSummary(token, fallback.body);
-        cacheSetJson(cacheKey, out);
+        if (liveFetch) cacheSetJson(cacheKey, out);
         return out;
       }
       return unavailable(token, `HTTP ${primary.status}; shield HTTP ${fallback.status}`);
@@ -214,7 +215,7 @@ export async function fetchRugcheckSummary(
         const fallback = await readSummary(RUGCHECK_SHIELD_BASE, token, shield, fetchImpl);
         if (fallback.body) {
           const out = parseSummary(token, fallback.body);
-          cacheSetJson(cacheKey, out);
+          if (liveFetch) cacheSetJson(cacheKey, out);
           return out;
         }
       } catch {

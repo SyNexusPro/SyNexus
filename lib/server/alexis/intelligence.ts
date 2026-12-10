@@ -2,7 +2,6 @@
  * Alexis trading intelligence — paper/simulation only.
  * Uses genuine market/security retrieval; never signs or broadcasts.
  */
-import { assessSwap } from "../market/buyGate.js";
 import { buildAlchemyWalletBrief } from "../alchemy/intelligence.js";
 import { isEvmAddress } from "../alchemy/client.js";
 import { coordinateResearchDetailed } from "../hera/researchAgents.js";
@@ -73,12 +72,7 @@ export async function buildAlexisBriefing(input: {
   let securityExtra = research.brief;
   let crossNote = "";
   if (mint) {
-    try {
-      const screen = await assessSwap(mint, input.fetchImpl || fetch);
-      securityExtra = `SyNScan allowedBuy=${screen.allowed} reasons=${screen.reasons.join(",") || "none"}. ${screen.note}`;
-    } catch {
-      /* research brief already carries freshness */
-    }
+    securityExtra = research.brief;
     try {
       const cross = await crossVerifyTokenMarket({
         address: mint,
@@ -87,8 +81,11 @@ export async function buildAlexisBriefing(input: {
         fetchImpl: input.fetchImpl,
       });
       crossNote = cross.summary;
+      if (cross.agreement === "conflict") {
+        crossNote = `${crossNote} Conflicting market readings were not treated as confirmed prices.`;
+      }
     } catch {
-      crossNote = "";
+      crossNote = "Cross-provider verification UNAVAILABLE.";
     }
   }
 
@@ -152,7 +149,7 @@ export async function buildAlexisBriefing(input: {
     },
     riskSummary,
     heraLiaison:
-      "Hermes/Command reports to Hera for intel approve/veto only. A Hera honeypot/scam/critical veto is enforced by the deterministic security gate — Alexis cannot override it with a paper buy. Hera never places member orders; Alexis commands the Myrmidon Legion under Titan AI.",
+      `Hermes/Command reports to Hera for intel approve/veto only. A Hera honeypot/scam/critical veto is enforced by the deterministic security gate — Alexis cannot override it with a paper buy. Hera never places member orders; Alexis commands the Myrmidon Legion under Titan AI. Alexis market analysis for Hera: freshness market=${research.marketFreshness} security=${research.securityFreshness}; paper results stay customer-isolated and are not mixed into another user's research.`,
     customerGuidance: [
       "You are in simulation / paper mode — no real funds move.",
       "Pantheon ($20/mo) includes Alexis; there is no separate bot fee. Next Level ($10/mo) does not include Pantheon, social, or Alexis.",

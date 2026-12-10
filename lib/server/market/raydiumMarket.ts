@@ -59,7 +59,8 @@ export async function fetchRaydiumMarket(
   const token = mint.trim();
   if (!token) return unavailable(token, "empty mint");
   const cacheKey = `raydium:market:${token}`;
-  const cached = cacheGetJson<RaydiumMarketSnapshot>(cacheKey, CACHE_TTL_MS);
+  const liveFetch = fetchImpl === fetch;
+  const cached = liveFetch ? cacheGetJson<RaydiumMarketSnapshot>(cacheKey, CACHE_TTL_MS) : null;
   if (cached) return { ...cached, freshness: "CACHED" };
 
   const base = raydiumApiBase(env);
@@ -118,7 +119,7 @@ export async function fetchRaydiumMarket(
       ].join(" "),
       liveTrading: false,
     };
-    cacheSetJson(cacheKey, out);
+    if (liveFetch) cacheSetJson(cacheKey, out);
     return out;
   } catch (err) {
     return unavailable(token, err instanceof Error ? err.message : "error");

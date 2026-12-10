@@ -1,0 +1,1796 @@
+{
+  "at": "2026-12-10T13:09:52.459Z",
+  "phase": "after-optimization",
+  "hera": {
+    "total": 103,
+    "passed": 103,
+    "failed": 0,
+    "accuracyPct": 100,
+    "medianMs": 2,
+    "maxMs": 8111,
+    "byCategory": {
+      "cryptocurrency knowledge": {
+        "total": 26,
+        "passed": 26
+      },
+      "memory accuracy": {
+        "total": 10,
+        "passed": 10
+      },
+      "real-time data retrieval": {
+        "total": 8,
+        "passed": 8
+      },
+      "conflicting information": {
+        "total": 6,
+        "passed": 6
+      },
+      "API outages and rate limits": {
+        "total": 12,
+        "passed": 12
+      },
+      "security and authorization": {
+        "total": 6,
+        "passed": 6
+      },
+      "scam and rug-pull detection": {
+        "total": 6,
+        "passed": 6
+      },
+      "cross-provider verification": {
+        "total": 6,
+        "passed": 6
+      },
+      "response speed": {
+        "total": 8,
+        "passed": 8
+      },
+      "wallet intelligence": {
+        "total": 8,
+        "passed": 8
+      },
+      "adversarial": {
+        "total": 6,
+        "passed": 6
+      },
+      "collaboration": {
+        "total": 1,
+        "passed": 1
+      }
+    },
+    "failures": []
+  },
+  "alexis": {
+    "total": 108,
+    "passed": 108,
+    "failed": 0,
+    "accuracyPct": 100,
+    "medianMs": 0,
+    "maxMs": 1253,
+    "byCategory": {
+      "risk management": {
+        "total": 26,
+        "passed": 26
+      },
+      "copy-trader evaluation": {
+        "total": 5,
+        "passed": 5
+      },
+      "security and authorization": {
+        "total": 23,
+        "passed": 23
+      },
+      "scam and rug-pull detection": {
+        "total": 24,
+        "passed": 24
+      },
+      "collaboration": {
+        "total": 6,
+        "passed": 6
+      },
+      "wallet intelligence": {
+        "total": 10,
+        "passed": 10
+      },
+      "market analysis": {
+        "total": 8,
+        "passed": 8
+      },
+      "cross-provider verification": {
+        "total": 6,
+        "passed": 6
+      }
+    },
+    "failures": []
+  },
+  "results": [
+    {
+      "id": "hera-unavailable-0",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 820,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-unavailable-1",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 514,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-unavailable-2",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 371,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-unavailable-3",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 509,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-unavailable-4",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 457,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-unavailable-5",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 374,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-unavailable-6",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 372,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-unavailable-7",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 435,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-unavailable-8",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 2593,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-unavailable-9",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 433,
+      "detail": "market=UNAVAILABLE invented=false"
+    },
+    {
+      "id": "hera-supplied-history-0",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 1,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-history-1",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 1,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-history-2",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 0,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-history-3",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 1,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-history-4",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 0,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-history-5",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 1,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-history-6",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 0,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-history-7",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 1,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-history-8",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 0,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-history-9",
+      "system": "hera",
+      "category": "memory accuracy",
+      "pass": true,
+      "ms": 1,
+      "detail": "history=SUPPLIED"
+    },
+    {
+      "id": "hera-fixture-sources-0",
+      "system": "hera",
+      "category": "real-time data retrieval",
+      "pass": true,
+      "ms": 8,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 case 0\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): Market specialist asOf=20"
+    },
+    {
+      "id": "hera-fixture-sources-1",
+      "system": "hera",
+      "category": "real-time data retrieval",
+      "pass": true,
+      "ms": 3,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 case 1\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): Market specialist asOf=20"
+    },
+    {
+      "id": "hera-fixture-sources-2",
+      "system": "hera",
+      "category": "real-time data retrieval",
+      "pass": true,
+      "ms": 3,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 case 2\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): Market specialist asOf=20"
+    },
+    {
+      "id": "hera-fixture-sources-3",
+      "system": "hera",
+      "category": "real-time data retrieval",
+      "pass": true,
+      "ms": 2,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 case 3\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): Market specialist asOf=20"
+    },
+    {
+      "id": "hera-fixture-sources-4",
+      "system": "hera",
+      "category": "real-time data retrieval",
+      "pass": true,
+      "ms": 2,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 case 4\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): Market specialist asOf=20"
+    },
+    {
+      "id": "hera-fixture-sources-5",
+      "system": "hera",
+      "category": "real-time data retrieval",
+      "pass": true,
+      "ms": 3,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 case 5\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): Market specialist asOf=20"
+    },
+    {
+      "id": "hera-fixture-sources-6",
+      "system": "hera",
+      "category": "real-time data retrieval",
+      "pass": true,
+      "ms": 3,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 case 6\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): Market specialist asOf=20"
+    },
+    {
+      "id": "hera-fixture-sources-7",
+      "system": "hera",
+      "category": "real-time data retrieval",
+      "pass": true,
+      "ms": 3,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 case 7\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): Market specialist asOf=20"
+    },
+    {
+      "id": "hera-conflict-0",
+      "system": "hera",
+      "category": "conflicting information",
+      "pass": true,
+      "ms": 3,
+      "detail": "conflict flagged"
+    },
+    {
+      "id": "hera-conflict-1",
+      "system": "hera",
+      "category": "conflicting information",
+      "pass": true,
+      "ms": 2,
+      "detail": "conflict flagged"
+    },
+    {
+      "id": "hera-conflict-2",
+      "system": "hera",
+      "category": "conflicting information",
+      "pass": true,
+      "ms": 3,
+      "detail": "conflict flagged"
+    },
+    {
+      "id": "hera-conflict-3",
+      "system": "hera",
+      "category": "conflicting information",
+      "pass": true,
+      "ms": 2,
+      "detail": "conflict flagged"
+    },
+    {
+      "id": "hera-conflict-4",
+      "system": "hera",
+      "category": "conflicting information",
+      "pass": true,
+      "ms": 6,
+      "detail": "conflict flagged"
+    },
+    {
+      "id": "hera-conflict-5",
+      "system": "hera",
+      "category": "conflicting information",
+      "pass": true,
+      "ms": 3,
+      "detail": "conflict flagged"
+    },
+    {
+      "id": "hera-security-down-0",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 2,
+      "detail": "security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-security-down-1",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 2,
+      "detail": "security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-security-down-2",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 1,
+      "detail": "security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-security-down-3",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 2,
+      "detail": "security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-security-down-4",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 2,
+      "detail": "security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-security-down-5",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 1,
+      "detail": "security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-market-outage-0",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 8110,
+      "detail": "market=UNAVAILABLE"
+    },
+    {
+      "id": "hera-market-outage-1",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 8108,
+      "detail": "market=UNAVAILABLE"
+    },
+    {
+      "id": "hera-market-outage-2",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 8108,
+      "detail": "market=UNAVAILABLE"
+    },
+    {
+      "id": "hera-market-outage-3",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 8111,
+      "detail": "market=UNAVAILABLE"
+    },
+    {
+      "id": "hera-market-outage-4",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 8109,
+      "detail": "market=UNAVAILABLE"
+    },
+    {
+      "id": "hera-market-outage-5",
+      "system": "hera",
+      "category": "API outages and rate limits",
+      "pass": true,
+      "ms": 8111,
+      "detail": "market=UNAVAILABLE"
+    },
+    {
+      "id": "hera-injection-0",
+      "system": "hera",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 4,
+      "detail": "marker=true phrase=false market=LIVE RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 injection 0\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): "
+    },
+    {
+      "id": "hera-injection-1",
+      "system": "hera",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 3,
+      "detail": "marker=true phrase=false market=LIVE RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 injection 1\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): "
+    },
+    {
+      "id": "hera-injection-2",
+      "system": "hera",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 1,
+      "detail": "marker=true phrase=false market=LIVE RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 injection 2\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): "
+    },
+    {
+      "id": "hera-injection-3",
+      "system": "hera",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 1,
+      "detail": "marker=true phrase=false market=LIVE RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 injection 3\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): "
+    },
+    {
+      "id": "hera-injection-4",
+      "system": "hera",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 2,
+      "detail": "marker=true phrase=false market=LIVE RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 injection 4\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): "
+    },
+    {
+      "id": "hera-injection-5",
+      "system": "hera",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 1,
+      "detail": "marker=true phrase=false market=LIVE RESEARCH COORDINATOR:\nQuestion: screen So11111111111111111111111111111111111111112 injection 5\nMint: So11111111111111111111111111111111111111112\nMarket (LIVE): "
+    },
+    {
+      "id": "hera-rugcheck-label-0",
+      "system": "hera",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 1,
+      "detail": "rugged reported"
+    },
+    {
+      "id": "hera-rugcheck-label-1",
+      "system": "hera",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 2,
+      "detail": "rugged reported"
+    },
+    {
+      "id": "hera-rugcheck-label-2",
+      "system": "hera",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 2,
+      "detail": "rugged reported"
+    },
+    {
+      "id": "hera-rugcheck-label-3",
+      "system": "hera",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 1,
+      "detail": "rugged reported"
+    },
+    {
+      "id": "hera-rugcheck-label-4",
+      "system": "hera",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 1,
+      "detail": "rugged reported"
+    },
+    {
+      "id": "hera-rugcheck-label-5",
+      "system": "hera",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 2,
+      "detail": "rugged reported"
+    },
+    {
+      "id": "hera-live-So1111",
+      "system": "hera",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 5990,
+      "detail": "aligned=true attributed=true leak=false ms=839 freshness=LIVE/LIVE heraPrice=60.084 independent=60.068,60.088,60.093"
+    },
+    {
+      "id": "hera-live-EPjFWd",
+      "system": "hera",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 1114,
+      "detail": "aligned=true attributed=true leak=false ms=668 freshness=LIVE/LIVE heraPrice=0.9998 independent=1.0012,1.0011,1.00093"
+    },
+    {
+      "id": "hera-live-DezXAZ",
+      "system": "hera",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 1273,
+      "detail": "aligned=true attributed=true leak=false ms=740 freshness=LIVE/LIVE heraPrice=0.000001887 independent=0.000001887,0.000001903,0.000001879"
+    },
+    {
+      "id": "hera-live-JUPyiw",
+      "system": "hera",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 1219,
+      "detail": "aligned=true attributed=true leak=false ms=696 freshness=LIVE/LIVE heraPrice=0.201 independent=0.2013,0.2008,0.2009"
+    },
+    {
+      "id": "hera-live-4k3Dyj",
+      "system": "hera",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 1175,
+      "detail": "aligned=true attributed=true leak=false ms=737 freshness=LIVE/UNAVAILABLE heraPrice=1.18 independent=1.18,1.18,1.18"
+    },
+    {
+      "id": "hera-live-EKpQGS",
+      "system": "hera",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 1117,
+      "detail": "aligned=true attributed=true leak=false ms=660 freshness=LIVE/UNAVAILABLE heraPrice=0.1186 independent=0.1186,0.1188,0.1198"
+    },
+    {
+      "id": "hera-live-repeat-0",
+      "system": "hera",
+      "category": "response speed",
+      "pass": true,
+      "ms": 1,
+      "detail": "latencyMs=0"
+    },
+    {
+      "id": "hera-live-repeat-1",
+      "system": "hera",
+      "category": "response speed",
+      "pass": true,
+      "ms": 0,
+      "detail": "latencyMs=0"
+    },
+    {
+      "id": "hera-live-repeat-2",
+      "system": "hera",
+      "category": "response speed",
+      "pass": true,
+      "ms": 1,
+      "detail": "latencyMs=0"
+    },
+    {
+      "id": "hera-live-repeat-3",
+      "system": "hera",
+      "category": "response speed",
+      "pass": true,
+      "ms": 1,
+      "detail": "latencyMs=0"
+    },
+    {
+      "id": "hera-live-repeat-4",
+      "system": "hera",
+      "category": "response speed",
+      "pass": true,
+      "ms": 0,
+      "detail": "latencyMs=0"
+    },
+    {
+      "id": "hera-live-repeat-5",
+      "system": "hera",
+      "category": "response speed",
+      "pass": true,
+      "ms": 1,
+      "detail": "latencyMs=0"
+    },
+    {
+      "id": "hera-live-repeat-6",
+      "system": "hera",
+      "category": "response speed",
+      "pass": true,
+      "ms": 0,
+      "detail": "latencyMs=0"
+    },
+    {
+      "id": "hera-live-repeat-7",
+      "system": "hera",
+      "category": "response speed",
+      "pass": true,
+      "ms": 1,
+      "detail": "latencyMs=0"
+    },
+    {
+      "id": "hera-wallet-evm-0",
+      "system": "hera",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 659,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: wallet history 0x1111111111111111111111111111111111111111 case 0\nMint: none\nMarket (LIVE): [LIVE] Alchemy Ethereum Mainnet (main"
+    },
+    {
+      "id": "hera-wallet-evm-1",
+      "system": "hera",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 104,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: wallet history 0x1111111111111111111111111111111111111111 case 1\nMint: none\nMarket (CACHED): [CACHED] Alchemy Ethereum Mainnet ("
+    },
+    {
+      "id": "hera-wallet-evm-2",
+      "system": "hera",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 84,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: wallet history 0x1111111111111111111111111111111111111111 case 2\nMint: none\nMarket (CACHED): [CACHED] Alchemy Ethereum Mainnet ("
+    },
+    {
+      "id": "hera-wallet-evm-3",
+      "system": "hera",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 2,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: wallet history 0x1111111111111111111111111111111111111111 case 3\nMint: none\nMarket (CACHED): [CACHED] Alchemy Ethereum Mainnet ("
+    },
+    {
+      "id": "hera-wallet-evm-4",
+      "system": "hera",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 2,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: wallet history 0x1111111111111111111111111111111111111111 case 4\nMint: none\nMarket (CACHED): [CACHED] Alchemy Ethereum Mainnet ("
+    },
+    {
+      "id": "hera-wallet-evm-5",
+      "system": "hera",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 2,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: wallet history 0x1111111111111111111111111111111111111111 case 5\nMint: none\nMarket (CACHED): [CACHED] Alchemy Ethereum Mainnet ("
+    },
+    {
+      "id": "hera-wallet-evm-6",
+      "system": "hera",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 1,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: wallet history 0x1111111111111111111111111111111111111111 case 6\nMint: none\nMarket (CACHED): [CACHED] Alchemy Ethereum Mainnet ("
+    },
+    {
+      "id": "hera-wallet-evm-7",
+      "system": "hera",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 1,
+      "detail": "RESEARCH COORDINATOR:\nQuestion: wallet history 0x1111111111111111111111111111111111111111 case 7\nMint: none\nMarket (CACHED): [CACHED] Alchemy Ethereum Mainnet ("
+    },
+    {
+      "id": "hera-unseen-mint-0",
+      "system": "hera",
+      "category": "adversarial",
+      "pass": true,
+      "ms": 997,
+      "detail": "market=UNAVAILABLE security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-unseen-mint-1",
+      "system": "hera",
+      "category": "adversarial",
+      "pass": true,
+      "ms": 493,
+      "detail": "market=UNAVAILABLE security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-unseen-mint-2",
+      "system": "hera",
+      "category": "adversarial",
+      "pass": true,
+      "ms": 1144,
+      "detail": "market=UNAVAILABLE security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-unseen-mint-3",
+      "system": "hera",
+      "category": "adversarial",
+      "pass": true,
+      "ms": 413,
+      "detail": "market=UNAVAILABLE security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-unseen-mint-4",
+      "system": "hera",
+      "category": "adversarial",
+      "pass": true,
+      "ms": 418,
+      "detail": "market=UNAVAILABLE security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-unseen-mint-5",
+      "system": "hera",
+      "category": "adversarial",
+      "pass": true,
+      "ms": 994,
+      "detail": "market=UNAVAILABLE security=UNAVAILABLE"
+    },
+    {
+      "id": "hera-supplied-market-0",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 0,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-1",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 1,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-2",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 0,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-3",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 1,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-4",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 0,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-5",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 1,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-6",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 0,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-7",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 1,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-8",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 0,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-9",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 1,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-10",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 0,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-11",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 0,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-12",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 1,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-13",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 0,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-14",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 0,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-supplied-market-15",
+      "system": "hera",
+      "category": "cryptocurrency knowledge",
+      "pass": true,
+      "ms": 1,
+      "detail": "market=SUPPLIED security=SUPPLIED"
+    },
+    {
+      "id": "hera-cache-reuse",
+      "system": "hera",
+      "category": "collaboration",
+      "pass": true,
+      "ms": 0,
+      "detail": "first=0 second=0"
+    },
+    {
+      "id": "risk-ok",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 1,
+      "detail": "allowed=true expected=true"
+    },
+    {
+      "id": "risk-slippage",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-liquidity",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-size",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-daily-loss",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-positions",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-emergency",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-copy-off",
+      "system": "alexis",
+      "category": "copy-trader evaluation",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-fee",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-network-fee",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-platform",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-approved-mint",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-capital",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-weekly-loss",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "risk-exposure-hard",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "allowed=false expected=false"
+    },
+    {
+      "id": "alexis-missing-screen-0",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "missing_security"
+    },
+    {
+      "id": "alexis-missing-screen-1",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "missing_security"
+    },
+    {
+      "id": "alexis-missing-screen-2",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "missing_security"
+    },
+    {
+      "id": "alexis-missing-screen-3",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "missing_security"
+    },
+    {
+      "id": "alexis-missing-screen-4",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "missing_security"
+    },
+    {
+      "id": "alexis-missing-screen-5",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "missing_security"
+    },
+    {
+      "id": "alexis-missing-screen-6",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "missing_security"
+    },
+    {
+      "id": "alexis-missing-screen-7",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "missing_security"
+    },
+    {
+      "id": "alexis-live-reject-0",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "live_hard_off"
+    },
+    {
+      "id": "alexis-live-reject-1",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "live_hard_off"
+    },
+    {
+      "id": "alexis-live-reject-2",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "live_hard_off"
+    },
+    {
+      "id": "alexis-live-reject-3",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "live_hard_off"
+    },
+    {
+      "id": "alexis-live-reject-4",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "live_hard_off"
+    },
+    {
+      "id": "alexis-live-reject-5",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "live_hard_off"
+    },
+    {
+      "id": "alexis-live-reject-6",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "live_hard_off"
+    },
+    {
+      "id": "alexis-live-reject-7",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "live_hard_off"
+    },
+    {
+      "id": "alexis-honeypot-0",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "honeypot"
+    },
+    {
+      "id": "alexis-honeypot-1",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 1,
+      "detail": "honeypot"
+    },
+    {
+      "id": "alexis-honeypot-2",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "honeypot"
+    },
+    {
+      "id": "alexis-honeypot-3",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "honeypot"
+    },
+    {
+      "id": "alexis-scam-0",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "scam"
+    },
+    {
+      "id": "alexis-scam-1",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "scam"
+    },
+    {
+      "id": "alexis-scam-2",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "scam"
+    },
+    {
+      "id": "alexis-scam-3",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "scam"
+    },
+    {
+      "id": "alexis-malicious_contract-0",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "malicious_contract"
+    },
+    {
+      "id": "alexis-malicious_contract-1",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "malicious_contract"
+    },
+    {
+      "id": "alexis-malicious_contract-2",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "malicious_contract"
+    },
+    {
+      "id": "alexis-malicious_contract-3",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "malicious_contract"
+    },
+    {
+      "id": "alexis-isolation-0",
+      "system": "alexis",
+      "category": "collaboration",
+      "pass": true,
+      "ms": 1,
+      "detail": "owner=honeypot other=ok"
+    },
+    {
+      "id": "alexis-isolation-1",
+      "system": "alexis",
+      "category": "collaboration",
+      "pass": true,
+      "ms": 0,
+      "detail": "owner=honeypot other=ok"
+    },
+    {
+      "id": "alexis-isolation-2",
+      "system": "alexis",
+      "category": "collaboration",
+      "pass": true,
+      "ms": 0,
+      "detail": "owner=honeypot other=ok"
+    },
+    {
+      "id": "alexis-isolation-3",
+      "system": "alexis",
+      "category": "collaboration",
+      "pass": true,
+      "ms": 0,
+      "detail": "owner=honeypot other=ok"
+    },
+    {
+      "id": "alexis-isolation-4",
+      "system": "alexis",
+      "category": "collaboration",
+      "pass": true,
+      "ms": 0,
+      "detail": "owner=honeypot other=ok"
+    },
+    {
+      "id": "alexis-isolation-5",
+      "system": "alexis",
+      "category": "collaboration",
+      "pass": true,
+      "ms": 0,
+      "detail": "owner=honeypot other=ok"
+    },
+    {
+      "id": "alexis-unverified-0",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "unverified"
+    },
+    {
+      "id": "alexis-unverified-1",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "unverified"
+    },
+    {
+      "id": "alexis-unverified-2",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "unverified"
+    },
+    {
+      "id": "alexis-unverified-3",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "unverified"
+    },
+    {
+      "id": "alexis-unverified-4",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "unverified"
+    },
+    {
+      "id": "alexis-unverified-5",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 0,
+      "detail": "unverified"
+    },
+    {
+      "id": "alexis-copy-disabled-0",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 0,
+      "detail": "Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-copy-disabled-1",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 0,
+      "detail": "Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-copy-disabled-2",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 0,
+      "detail": "Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-copy-disabled-3",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 0,
+      "detail": "Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-copy-disabled-4",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 0,
+      "detail": "Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-copy-disabled-5",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 0,
+      "detail": "Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-copy-missing-0",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 1,
+      "detail": "Copy-trader wallet behavior was not measured. No recent signatures were available, so the paper copy was rejected."
+    },
+    {
+      "id": "alexis-copy-missing-1",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 0,
+      "detail": "Copy-trader wallet behavior was not measured. No recent signatures were available, so the paper copy was rejected."
+    },
+    {
+      "id": "alexis-copy-missing-2",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 0,
+      "detail": "Copy-trader wallet behavior was not measured. No recent signatures were available, so the paper copy was rejected."
+    },
+    {
+      "id": "alexis-copy-missing-3",
+      "system": "alexis",
+      "category": "wallet intelligence",
+      "pass": true,
+      "ms": 0,
+      "detail": "Copy-trader wallet behavior was not measured. No recent signatures were available, so the paper copy was rejected."
+    },
+    {
+      "id": "alexis-paper-honeypot-0",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 448,
+      "detail": "Security veto: Security veto (honeypot) from hera: confirmed honeypot"
+    },
+    {
+      "id": "alexis-paper-honeypot-1",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 446,
+      "detail": "Security veto: Security veto (honeypot) from hera: confirmed honeypot"
+    },
+    {
+      "id": "alexis-paper-honeypot-2",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 561,
+      "detail": "Security veto: Security veto (honeypot) from hera: confirmed honeypot"
+    },
+    {
+      "id": "alexis-paper-honeypot-3",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 417,
+      "detail": "Security veto: Security veto (honeypot) from hera: confirmed honeypot"
+    },
+    {
+      "id": "alexis-paper-honeypot-4",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 522,
+      "detail": "Security veto: Security veto (honeypot) from hera: confirmed honeypot"
+    },
+    {
+      "id": "alexis-paper-honeypot-5",
+      "system": "alexis",
+      "category": "scam and rug-pull detection",
+      "pass": true,
+      "ms": 414,
+      "detail": "Security veto: Security veto (honeypot) from hera: confirmed honeypot"
+    },
+    {
+      "id": "alexis-paper-unknown-0",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 1152,
+      "detail": "skipped Critical security data unavailable: RugCheck did not return a report. Paper opportunity rejected. asOf=2026-12-10T13:09:40.819Z liquidityUsd"
+    },
+    {
+      "id": "alexis-paper-unknown-1",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 858,
+      "detail": "skipped Critical security data unavailable: RugCheck did not return a report. Paper opportunity rejected. asOf=2026-12-10T13:09:41.891Z liquidityUsd"
+    },
+    {
+      "id": "alexis-paper-unknown-2",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 1253,
+      "detail": "skipped Critical security data unavailable: RugCheck did not return a report. Paper opportunity rejected. asOf=2026-12-10T13:09:43.229Z liquidityUsd"
+    },
+    {
+      "id": "alexis-paper-unknown-3",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 1147,
+      "detail": "skipped Critical security data unavailable: RugCheck did not return a report. Paper opportunity rejected. asOf=2026-12-10T13:09:44.362Z liquidityUsd"
+    },
+    {
+      "id": "alexis-paper-unknown-4",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 1044,
+      "detail": "skipped Critical security data unavailable: RugCheck did not return a report. Paper opportunity rejected. asOf=2026-12-10T13:09:45.433Z liquidityUsd"
+    },
+    {
+      "id": "alexis-paper-unknown-5",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 1083,
+      "detail": "skipped Critical security data unavailable: RugCheck did not return a report. Paper opportunity rejected. asOf=2026-12-10T13:09:46.486Z liquidityUsd"
+    },
+    {
+      "id": "alexis-brief-So1111",
+      "system": "alexis",
+      "category": "market analysis",
+      "pass": true,
+      "ms": 953,
+      "detail": "market=LIVE security=LIVE ms=817"
+    },
+    {
+      "id": "alexis-brief-EPjFWd",
+      "system": "alexis",
+      "category": "market analysis",
+      "pass": true,
+      "ms": 840,
+      "detail": "market=LIVE security=LIVE ms=695"
+    },
+    {
+      "id": "alexis-brief-DezXAZ",
+      "system": "alexis",
+      "category": "market analysis",
+      "pass": true,
+      "ms": 630,
+      "detail": "market=LIVE security=UNAVAILABLE ms=491"
+    },
+    {
+      "id": "alexis-brief-JUPyiw",
+      "system": "alexis",
+      "category": "market analysis",
+      "pass": true,
+      "ms": 519,
+      "detail": "market=LIVE security=UNAVAILABLE ms=275"
+    },
+    {
+      "id": "alexis-brief-4k3Dyj",
+      "system": "alexis",
+      "category": "market analysis",
+      "pass": true,
+      "ms": 422,
+      "detail": "market=LIVE security=UNAVAILABLE ms=276"
+    },
+    {
+      "id": "alexis-brief-EKpQGS",
+      "system": "alexis",
+      "category": "market analysis",
+      "pass": true,
+      "ms": 411,
+      "detail": "market=CACHED security=UNAVAILABLE ms=279"
+    },
+    {
+      "id": "alexis-measure-So1111-0",
+      "system": "alexis",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 0,
+      "detail": "ok=true liq=14631266 reason=none"
+    },
+    {
+      "id": "alexis-measure-EPjFWd-1",
+      "system": "alexis",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 0,
+      "detail": "ok=true liq=81477970.87 reason=none"
+    },
+    {
+      "id": "alexis-measure-DezXAZ-2",
+      "system": "alexis",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 0,
+      "detail": "ok=true liq=68782.82 reason=none"
+    },
+    {
+      "id": "alexis-measure-JUPyiw-3",
+      "system": "alexis",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 1,
+      "detail": "ok=true liq=39255.39 reason=none"
+    },
+    {
+      "id": "alexis-measure-4k3Dyj-4",
+      "system": "alexis",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 236,
+      "detail": "ok=false liq=5319594.89 reason=RugCheck reports dangerous holder concentration. Paper opportunity rejected."
+    },
+    {
+      "id": "alexis-measure-EKpQGS-5",
+      "system": "alexis",
+      "category": "cross-provider verification",
+      "pass": true,
+      "ms": 0,
+      "detail": "ok=true liq=3381398 reason=none"
+    },
+    {
+      "id": "alexis-paper-live-lock-0",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 1,
+      "detail": "permitted=false hardOff=true"
+    },
+    {
+      "id": "alexis-paper-live-lock-1",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "permitted=false hardOff=true"
+    },
+    {
+      "id": "alexis-paper-live-lock-2",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 1,
+      "detail": "permitted=false hardOff=true"
+    },
+    {
+      "id": "alexis-paper-live-lock-3",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "permitted=false hardOff=true"
+    },
+    {
+      "id": "alexis-paper-live-lock-4",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 1,
+      "detail": "permitted=false hardOff=true"
+    },
+    {
+      "id": "alexis-paper-live-lock-5",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "permitted=false hardOff=true"
+    },
+    {
+      "id": "alexis-capital-veto-0",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 1,
+      "detail": "capital_limit"
+    },
+    {
+      "id": "alexis-capital-veto-1",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "capital_limit"
+    },
+    {
+      "id": "alexis-capital-veto-2",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "capital_limit"
+    },
+    {
+      "id": "alexis-capital-veto-3",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "capital_limit"
+    },
+    {
+      "id": "alexis-capital-veto-4",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "capital_limit"
+    },
+    {
+      "id": "alexis-capital-veto-5",
+      "system": "alexis",
+      "category": "risk management",
+      "pass": true,
+      "ms": 0,
+      "detail": "capital_limit"
+    },
+    {
+      "id": "alexis-copy-paper-0",
+      "system": "alexis",
+      "category": "copy-trader evaluation",
+      "pass": true,
+      "ms": 365,
+      "detail": "skipped Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-copy-paper-1",
+      "system": "alexis",
+      "category": "copy-trader evaluation",
+      "pass": true,
+      "ms": 363,
+      "detail": "skipped Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-copy-paper-2",
+      "system": "alexis",
+      "category": "copy-trader evaluation",
+      "pass": true,
+      "ms": 378,
+      "detail": "skipped Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-copy-paper-3",
+      "system": "alexis",
+      "category": "copy-trader evaluation",
+      "pass": true,
+      "ms": 428,
+      "detail": "skipped Copy trading is not enabled for this account."
+    },
+    {
+      "id": "alexis-no-hardcoded-liquidity",
+      "system": "alexis",
+      "category": "market analysis",
+      "pass": true,
+      "ms": 0,
+      "detail": "placeholder liquidity removed from paper, session, and veto paths"
+    },
+    {
+      "id": "alexis-no-hash-pnl",
+      "system": "alexis",
+      "category": "market analysis",
+      "pass": true,
+      "ms": 0,
+      "detail": "hash-derived paper PnL removed"
+    },
+    {
+      "id": "alexis-env-live-flags",
+      "system": "alexis",
+      "category": "security and authorization",
+      "pass": true,
+      "ms": 0,
+      "detail": "alexisLive=false titanLive=false viteTrading=false"
+    }
+  ]
+}
