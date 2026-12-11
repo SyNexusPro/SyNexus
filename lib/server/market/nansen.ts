@@ -166,7 +166,7 @@ export async function fetchNansenTokenBrief(
 
   const result = await nansenPost(
     "/api/v1/tgm/token-information",
-    { chain: "solana", token_address: address },
+    { chain: "solana", token_address: address, timeframe: "24h" },
     env,
     fetchImpl,
   );
