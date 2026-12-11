@@ -37,3 +37,7 @@ supabase/.temp/
 
 # Local ENV sync backups (never commit)
 .env-backups/
+
+# Owner Hera development jobs and isolated worktrees
+.hera-owner-jobs/
+.hera-worktrees/

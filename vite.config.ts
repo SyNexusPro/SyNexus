@@ -12,6 +12,7 @@ import { configureOwnerIntegrationsApi } from "./api/_routes/owner/integrations"
 import { configureOwnerHeraApi } from "./api/_routes/owner/hera";
 import { configureOwnerOlympusApi } from "./api/_routes/owner/olympus";
 import { configureOwnerDeveloperApi } from "./api/_routes/owner/developer";
+import { configureOwnerHeraJobsApi } from "./api/_routes/owner/heraJobs";
 import { configureHeraDeveloperCron } from "./api/_routes/cron/hera-developer";
 import { configureHeraAccuracyCron } from "./api/_routes/cron/hera-accuracy";
 import { configureAnalyticsApi } from "./api/_routes/analytics";
@@ -169,6 +170,7 @@ export default defineConfig(({ mode }) => {
           configureOwnerHeraApi(server, env);
           configureOwnerOlympusApi(server, env);
           configureOwnerDeveloperApi(server, env);
+          configureOwnerHeraJobsApi(server, env);
           configureHeraDeveloperCron(server, env);
           configureHeraAccuracyCron(server, env);
           configureAnalyticsApi(server);

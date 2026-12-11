@@ -84,7 +84,12 @@ export async function handleOwnerHera(req: IncomingMessage, res: ServerResponse,
 }
 
 export function configureOwnerHeraApi(server: ViteDevServer, env: Env) {
-  const middleware: ConnectHandler = async (req, res) => {
+  const middleware: ConnectHandler = async (req, res, next) => {
+    const path = `${req.url ?? ""}`;
+    if (path.includes("/jobs")) {
+      next();
+      return;
+    }
     await handleOwnerHera(req, res, env);
   };
   useApiRoute(server, "/api/owner/hera", middleware);

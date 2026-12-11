@@ -517,7 +517,9 @@ export class HeraRealtimeController {
   ): void {
     const text = content.trim();
     if (!text && !delegationId) return;
-    this.send({ type, event_id: newId(), delegation_id: delegationId, content: text.slice(0, 1800) });
+    const companion = typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
+    const limit = companion ? 900 : 1800;
+    this.send({ type, event_id: newId(), delegation_id: delegationId, content: text.slice(0, limit) });
   }
 
   private async primeConversation(): Promise<void> {
@@ -823,6 +825,15 @@ export class HeraRealtimeController {
    * assistant activity are inferred from transcript fragments going quiet.
    */
   private noteLiveUserSpeech(): void {
+    const companion = typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
+    const heard = this.userPartial.replace(/\s+/g, " ").trim();
+    const backchannel = /^(m+h*m*|h+m+|u+h+|o+h+|a+h+|mm+|hmm+)$/i.test(heard.replace(/[^a-z]/gi, ""));
+    if (companion && heard.length >= 3 && !backchannel && (this.state === "speaking" || this.outputLive)) {
+      this.interrupt();
+    }
+    if (companion && heard.length >= 3 && typeof window !== "undefined") {
+      window.speechSynthesis?.cancel();
+    }
     if (!this.userSpeaking) {
       this.userSpeaking = true;
       this.emit("onUserSpeaking", true);

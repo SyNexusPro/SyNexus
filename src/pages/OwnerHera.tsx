@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Navigate, useNavigate } from "react-router-dom";
 import { GodModeLogin } from "../components/GodModeLogin";
 import { isOwnerScreen } from "../lib/ownerScreen";
 import { HeraHologramPortrait } from "../components/hera/HeraHologramPortrait";
 import { HeraScreen } from "../components/hera/HeraScreen";
+import { HeraOwnerCommandCenter } from "../components/hera/HeraOwnerCommandCenter";
 import { DEFAULT_TITAN_BOT_NAME } from "../config/titanBot";
 import { useTitanBotName } from "../hooks/useTitanBotName";
 import { watchHeraSelfUpdate } from "../lib/hera/heraSelfUpdate";
@@ -130,32 +132,37 @@ export function OwnerHera() {
 
   if (status === "denied") {
     if (!isOwnerScreen()) return <Navigate to="/" replace />;
-    return (
+    return createPortal(
       <div className="hera-screen" role="dialog" aria-modal="true" aria-label="Hera">
         <GodModeLogin redirectTo="/owner/hera" />
-      </div>
+      </div>,
+      document.body,
     );
   }
 
   if (!ready) {
-    return (
+    return createPortal(
       <div className="hera-screen" role="dialog" aria-modal="true" aria-label="Hera">
         <div className="hera-screen__stage">
           <HeraHologramPortrait state="idle" isActive={false} emotion="neutral" audioLevel={0} viseme="sil" />
         </div>
-      </div>
+      </div>,
+      document.body,
     );
   }
 
   return (
-    <HeraScreen
-      context={context}
-      voiceActivation
-      autoListen
-      onClose={() => {
-        heraLiveVoice.disconnect();
-        navigate("/");
-      }}
-    />
+    <>
+      <HeraScreen
+        context={context}
+        voiceActivation
+        autoListen
+        onClose={() => {
+          heraLiveVoice.disconnect();
+          navigate("/");
+        }}
+      />
+      {createPortal(<HeraOwnerCommandCenter />, document.body)}
+    </>
   );
 }
