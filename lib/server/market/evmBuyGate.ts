@@ -6,6 +6,7 @@
 import { isEvmAddress } from "../alchemy/client.js";
 import type { AlchemyNetworkId } from "../alchemy/networks.js";
 import type { BuyScreen } from "./buyGate.js";
+import { fetchGoPlusJson } from "./goplusClient.js";
 
 export const GOPLUS_EVM_CHAIN_IDS: Partial<Record<AlchemyNetworkId, number>> = {
   "eth-mainnet": 1,
@@ -164,21 +165,23 @@ export async function assessEvmToken(
   }
 
   let goplus: unknown = null;
+  let authNote = "";
   try {
-    const headers: Record<string, string> = { accept: "application/json" };
-    const appKey = (env.GOPLUS_APP_KEY || "").trim();
-    if (appKey) headers.Authorization = `Bearer ${appKey}`;
-    const response = await fetchImpl(
-      `https://api.gopluslabs.io/api/v1/token_security/${chainId}?contract_addresses=${encodeURIComponent(contractAddress)}`,
-      { headers, signal: AbortSignal.timeout(8_000) },
+    const reading = await fetchGoPlusJson(
+      `/token_security/${chainId}?contract_addresses=${encodeURIComponent(contractAddress)}`,
+      env,
+      fetchImpl,
     );
-    goplus = response.ok ? await response.json() : null;
+    goplus = reading.ok ? reading.body : null;
+    authNote = reading.authenticated ? " GoPlus authenticated security reading." : " GoPlus public security reading.";
   } catch {
     goplus = null;
   }
 
+  const screen = screenFromGoPlusEvm(contractAddress, goplus, checkedAt, network);
   return {
-    ...screenFromGoPlusEvm(contractAddress, goplus, checkedAt, network),
+    ...screen,
+    note: `${screen.note}${authNote}`,
     ...base,
   };
 }

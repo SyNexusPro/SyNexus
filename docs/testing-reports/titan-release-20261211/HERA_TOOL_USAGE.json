@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T09:54:25.349Z",
+  "generatedAt": "2026-12-11T11:51:56.929Z",
   "liveTradingExecuted": false,
   "liveExecutionPermitted": false,
   "research": {
@@ -7,7 +7,7 @@
     "mentionsUnavailable": true,
     "mentionsNansen": true,
     "mentionsRugcheck": true,
-    "excerpt": "Hera research finished in 2953ms. LIVE readings are measurements. Anything else is context, not a prediction presented as fact. Resolved BONK DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263. Resolved from the known SyNexus symbol map. Cross-verify DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 on solana via route primary=helius market=birdeye cross=dexscreener. D"
+    "excerpt": "Hera research finished in 1551ms. LIVE readings are measurements. Anything else is context, not a prediction presented as fact. Resolved BONK DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263. Resolved from the known SyNexus symbol map. Cross-verify DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 on solana via route primary=helius market=birdeye cross=dexscreener. D"
   },
   "crossVerify": {
     "ok": true,

@@ -182,7 +182,7 @@ async function fetchSecurityNote(
   if (mint) {
     try {
       const [screen, rug, holders] = await Promise.all([
-        assessSwap(mint, fetchImpl),
+        assessSwap(mint, fetchImpl, new Date(), env),
         fetchRugcheckSummary(mint, env, fetchImpl),
         measureHolderConcentration(mint, env, fetchImpl),
       ]);

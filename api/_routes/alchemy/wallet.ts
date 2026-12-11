@@ -17,6 +17,7 @@ import { providerRoutingSnapshot, selectChainProvider } from "../../../lib/serve
 import { isAlchemyNetworkId, type AlchemyNetworkId } from "../../../lib/server/alchemy/networks.js";
 import { alchemyEvmTokenAssist } from "../../../lib/server/alchemy/intelligence.js";
 import { assessEvmToken } from "../../../lib/server/market/evmBuyGate.js";
+import { assessSwap } from "../../../lib/server/market/buyGate.js";
 import { noteAlchemyWebhookRequest } from "../../../lib/server/alchemy/webhooks/rateLimit.js";
 
 type Env = Record<string, string | undefined>;
@@ -92,9 +93,33 @@ export async function handleAlchemyWallet(
     if (view === "token" || view === "synscan") {
       const target = contract || address;
       if (!isEvmAddress(target)) {
+        if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(target)) {
+          const security = await assessSwap(target, fetch, new Date(), env);
+          send(res, 200, {
+            ok: true,
+            view: "synscan",
+            network: "solana",
+            product: "SyNScan",
+            security: {
+              provider: "goplus",
+              allowed: security.allowed,
+              guarantee: false,
+              listed: security.listed,
+              reasons: security.reasons,
+              note: security.note,
+            },
+            metadataAssist: null,
+            note: `SyNScan Solana GoPlus screen: ${security.note} classifiedSafe=false. No live trading.`,
+            token: null,
+            clearance: false,
+            classifiedSafe: false,
+            liveTrading: false,
+          });
+          return;
+        }
         send(res, 400, {
-          error: "evm_contract_required",
-          note: "SyNScan Solana path uses GoPlus/Helius. Paste a 0x contract for Alchemy metadata assist only.",
+          error: "contract_required",
+          note: "SyNScan needs a Solana mint or a 0x contract. A missing record is not a safety clearance.",
         });
         return;
       }

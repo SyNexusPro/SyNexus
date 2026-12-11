@@ -14,7 +14,17 @@ import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
     private static final int MIC_REQUEST = 41;
+    private static final String MIC_GUARD =
+        "(function(){if(window.__heraMicGuard)return;window.__heraMicGuard=true;window.__heraMicPaused=false;window.__heraStreams=[];window.__heraRecs=[];"
+            + "var media=navigator.mediaDevices;if(media&&media.getUserMedia){var original=media.getUserMedia.bind(media);"
+            + "media.getUserMedia=function(constraints){if(window.__heraMicPaused){return Promise.reject(new DOMException('paused','NotAllowedError'));}"
+            + "return original(constraints).then(function(stream){window.__heraStreams.push(stream);return stream;});};}"
+            + "var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;if(Ctor&&Ctor.prototype&&Ctor.prototype.start){var start=Ctor.prototype.start;"
+            + "Ctor.prototype.start=function(){if(window.__heraMicPaused)return;window.__heraRecs.push(this);return start.apply(this,arguments);};}"
+            + "window.__heraStopMic=function(){window.__heraMicPaused=true;(window.__heraStreams||[]).forEach(function(stream){try{stream.getTracks().forEach(function(track){track.stop();});}catch(e){}});"
+            + "window.__heraStreams=[];(window.__heraRecs||[]).forEach(function(rec){try{rec.abort();}catch(e){}});window.__heraRecs=[];};})();";
     private WebView webView;
+    private boolean companionPaused;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +48,16 @@ public class MainActivity extends Activity {
         }
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                view.evaluateJavascript(MIC_GUARD, null);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                view.evaluateJavascript(MIC_GUARD, null);
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (request == null || !request.isForMainFrame()) return false;
                 String url = request.getUrl() == null ? "" : request.getUrl().toString();
@@ -58,11 +78,14 @@ public class MainActivity extends Activity {
 
     private void stopCompanionAudio() {
         if (webView == null) return;
-        webView.evaluateJavascript(
-            "(function(){try{window.dispatchEvent(new Event('pagehide'));document.dispatchEvent(new Event('visibilitychange'));if(window.speechSynthesis){window.speechSynthesis.cancel();}}catch(e){}})();",
-            null
+        companionPaused = true;
+        final WebView target = webView;
+        target.evaluateJavascript(
+            "(function(){try{if(window.__heraStopMic){window.__heraStopMic();}window.dispatchEvent(new Event('pagehide'));document.dispatchEvent(new Event('visibilitychange'));if(window.speechSynthesis){window.speechSynthesis.cancel();}}catch(e){}return document.visibilityState;})();",
+            value -> {
+                if (webView == target) target.onPause();
+            }
         );
-        webView.onPause();
     }
 
     @Override
@@ -90,7 +113,12 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (webView != null) webView.onResume();
+        if (webView == null) return;
+        webView.onResume();
+        if (companionPaused) {
+            companionPaused = false;
+            webView.loadUrl("http://127.0.0.1:5173/hera.html");
+        }
     }
 
     @Override

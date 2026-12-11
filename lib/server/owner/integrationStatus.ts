@@ -179,7 +179,12 @@ export function integrationPresence(env: Env): IntegrationRow[] {
       required: false,
     },
     { service: "CoinGecko", variable: "COINGECKO_API_KEY", configured: present(env, "COINGECKO_API_KEY"), required: false },
-    { service: "GoPlus", variable: "GOPLUS_APP_KEY", configured: present(env, "GOPLUS_APP_KEY"), required: false },
+    {
+      service: "GoPlus",
+      variable: "GOPLUS_API_KEY",
+      configured: present(env, "GOPLUS_API_KEY", "GOPLUS_APP_KEY") && present(env, "GOPLUS_API_SECRET"),
+      required: false,
+    },
     { service: "Cron", variable: "CRON_SECRET", configured: present(env, "CRON_SECRET"), required: true },
     { service: "ElevenLabs", variable: "ELEVENLABS_API_KEY", configured: present(env, "ELEVENLABS_API_KEY"), required: false },
   ];

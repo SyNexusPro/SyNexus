@@ -178,7 +178,7 @@ export async function executePaperTrade(input: {
     return fill;
   }
 
-  const screen = await assessSwap(input.mint);
+  const screen = await assessSwap(input.mint, fetch, new Date(), input.env);
   const gate = enforceSecurityVeto({
     userId: input.userId,
     mint: input.mint,

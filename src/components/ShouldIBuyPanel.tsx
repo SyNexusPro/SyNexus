@@ -114,6 +114,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof analyzeShouldIBuy> | null>(null);
   const [evmAssist, setEvmAssist] = useState<string | null>(null);
+  const [goPlusNote, setGoPlusNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [scanGate, setScanGate] = useState(false);
   const ranInitialScan = useRef(false);
@@ -142,6 +143,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
     setScanGate(false);
     setResult(null);
     setEvmAssist(null);
+    setGoPlusNote(null);
     try {
       if (looksLikeEvmAddress(q)) {
         const assist = await fetchAlchemySynScanAssist({ contract: q });
@@ -189,6 +191,18 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
         return;
       }
       setResult(analyzeShouldIBuy(token));
+      const mint = token.mintAddress?.trim() || "";
+      if (mint) {
+        const security = await fetchAlchemySynScanAssist({ contract: mint });
+        const flags = security.security?.reasons?.length ? ` Flags: ${security.security.reasons.join(", ")}.` : "";
+        setGoPlusNote(
+          security.security
+            ? security.security.allowed
+              ? `GoPlus found no listed block flags.${flags} ${security.security.note}`
+              : `GoPlus did not clear this token.${flags} ${security.security.note}`
+            : "GoPlus screen unavailable. That absence is not a safety clearance.",
+        );
+      }
       recordDeepScan(token, linked);
       if (clearScanFromUrl.current && typeof window !== "undefined") {
         clearScanFromUrl.current = false;
@@ -336,6 +350,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
 
           <p className="should-i-buy__explanation">{result.explanation}</p>
           {synscan ? <SyNScanFacts token={result.token} /> : null}
+          {synscan && goPlusNote ? <p className="should-i-buy__explanation">{goPlusNote}</p> : null}
           {synscan ? (
             <button
               type="button"

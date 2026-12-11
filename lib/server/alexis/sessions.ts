@@ -412,7 +412,7 @@ export async function screenAlexisTrade(
     return { session, allowed: false, detail: skipped.note };
   }
 
-  const screening = await assessSwap(mint);
+  const screening = await assessSwap(mint, fetch, new Date(), env);
   const postVeto = enforceSecurityVeto({
     userId,
     mint,

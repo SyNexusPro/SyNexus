@@ -3,6 +3,7 @@
  * Exits into SOL, USDC, or USDT stay available even when the token would fail a buy.
  */
 import { fetchRugcheckSummary } from "./rugcheck.js";
+import { fetchGoPlusJson } from "./goplusClient.js";
 
 const SOL_MINT = "So11111111111111111111111111111111111111112";
 const USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
@@ -79,30 +80,34 @@ export async function assessSwap(
   outputMint: string,
   fetchImpl: FetchLike = fetch,
   now = new Date(),
+  env: Record<string, string | undefined> = process.env,
 ): Promise<BuyScreen> {
   const checkedAt = now.toISOString();
   if (isExitMint(outputMint)) {
     return { kind: "exit", allowed: true, guarantee: false, checkedAt, listed: null, priceUsd: null, reasons: [], note: EXIT_NOTE };
   }
   let goplus: unknown = null;
+  let authNote = "";
   try {
-    const response = await fetchImpl(
-      `https://api.gopluslabs.io/api/v1/solana/token_security?contract_addresses=${encodeURIComponent(outputMint)}`,
-      { headers: { accept: "application/json" }, signal: AbortSignal.timeout(8_000) },
+    const reading = await fetchGoPlusJson(
+      `/solana/token_security?contract_addresses=${encodeURIComponent(outputMint)}`,
+      env,
+      fetchImpl,
     );
-    goplus = response.ok ? await response.json() : null;
+    goplus = reading.ok ? reading.body : null;
+    authNote = reading.authenticated ? " GoPlus authenticated security reading." : " GoPlus public security reading.";
   } catch {
     goplus = null;
   }
   const screen = screenFromGoPlus(outputMint, goplus, checkedAt);
   let rugNote = "";
   try {
-    const rug = await fetchRugcheckSummary(outputMint, process.env, fetchImpl);
+    const rug = await fetchRugcheckSummary(outputMint, env, fetchImpl);
     rugNote = ` RugCheck assist (never a clearance): ${rug.summary}`;
   } catch {
     rugNote = " RugCheck assist (never a clearance): UNAVAILABLE. Do not invent risk scores.";
   }
-  const screened = { ...screen, note: `${screen.note}${rugNote}` };
+  const screened = { ...screen, note: `${screen.note}${authNote}${rugNote}` };
   if (!screened.allowed) return screened;
   try {
     const response = await fetchImpl(
