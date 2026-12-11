@@ -1,0 +1,992 @@
+{
+  "generatedAt": "2026-12-11T07:28:22.250Z",
+  "tableCount": 57,
+  "rlsEnabled": 57,
+  "withoutRls": [],
+  "withoutPolicy": [],
+  "policyCount": 109,
+  "tables": [
+    {
+      "table": "alchemy_watchlist_addresses",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "alchemy_watchlist_no_client"
+      ]
+    },
+    {
+      "table": "alchemy_webhook_events",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "alchemy_webhook_events_no_client"
+      ]
+    },
+    {
+      "table": "alexis_customer_settings",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "alexis_settings_own"
+      ]
+    },
+    {
+      "table": "alexis_trade_audit",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "alexis_audit_own"
+      ]
+    },
+    {
+      "table": "alexus_reports",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "communities",
+      "rls": true,
+      "policyCount": 4,
+      "policies": [
+        "communities_read",
+        "communities_staff_delete",
+        "communities_staff_insert",
+        "communities_staff_update"
+      ]
+    },
+    {
+      "table": "community_appeals",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_appeals_insert",
+        "community_appeals_read",
+        "community_appeals_staff_update"
+      ]
+    },
+    {
+      "table": "community_blocks",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_blocks_delete",
+        "community_blocks_insert",
+        "community_blocks_read"
+      ]
+    },
+    {
+      "table": "community_bookmarks",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_bookmarks_delete_own",
+        "community_bookmarks_insert_own",
+        "community_bookmarks_read_own"
+      ]
+    },
+    {
+      "table": "community_comments",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_comments_delete",
+        "community_comments_insert",
+        "community_comments_read"
+      ]
+    },
+    {
+      "table": "community_follows",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_follows_delete",
+        "community_follows_insert",
+        "community_follows_read"
+      ]
+    },
+    {
+      "table": "community_hera_replies",
+      "rls": true,
+      "policyCount": 2,
+      "policies": [
+        "community_hera_replies_insert",
+        "community_hera_replies_read"
+      ]
+    },
+    {
+      "table": "community_members",
+      "rls": true,
+      "policyCount": 4,
+      "policies": [
+        "community_members_join_self",
+        "community_members_leave_self",
+        "community_members_read",
+        "community_members_staff_update"
+      ]
+    },
+    {
+      "table": "community_notifications",
+      "rls": true,
+      "policyCount": 2,
+      "policies": [
+        "community_notifications_read",
+        "community_notifications_update"
+      ]
+    },
+    {
+      "table": "community_poll_options",
+      "rls": true,
+      "policyCount": 2,
+      "policies": [
+        "community_poll_options_insert",
+        "community_poll_options_read"
+      ]
+    },
+    {
+      "table": "community_poll_votes",
+      "rls": true,
+      "policyCount": 4,
+      "policies": [
+        "community_poll_votes_delete",
+        "community_poll_votes_insert",
+        "community_poll_votes_read",
+        "community_poll_votes_update"
+      ]
+    },
+    {
+      "table": "community_polls",
+      "rls": true,
+      "policyCount": 2,
+      "policies": [
+        "community_polls_insert",
+        "community_polls_read"
+      ]
+    },
+    {
+      "table": "community_post_likes",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_post_likes_delete_self",
+        "community_post_likes_insert_self",
+        "community_post_likes_read"
+      ]
+    },
+    {
+      "table": "community_posts",
+      "rls": true,
+      "policyCount": 4,
+      "policies": [
+        "community_posts_delete_own_or_staff",
+        "community_posts_insert_member",
+        "community_posts_read",
+        "community_posts_staff_update"
+      ]
+    },
+    {
+      "table": "community_profiles",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_profiles_insert_self",
+        "community_profiles_read",
+        "community_profiles_update_self"
+      ]
+    },
+    {
+      "table": "community_reports",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_reports_insert",
+        "community_reports_read",
+        "community_reports_staff_update"
+      ]
+    },
+    {
+      "table": "community_reposts",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_reposts_delete",
+        "community_reposts_insert",
+        "community_reposts_read"
+      ]
+    },
+    {
+      "table": "community_security_events",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "community_security_events_staff_read"
+      ]
+    },
+    {
+      "table": "community_settings",
+      "rls": true,
+      "policyCount": 2,
+      "policies": [
+        "community_settings_admin_update",
+        "community_settings_read"
+      ]
+    },
+    {
+      "table": "community_staff",
+      "rls": true,
+      "policyCount": 5,
+      "policies": [
+        "community_staff_admin_delete",
+        "community_staff_admin_insert",
+        "community_staff_admin_update",
+        "community_staff_read",
+        "community_staff_select_authenticated"
+      ]
+    },
+    {
+      "table": "community_stories",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "community_stories_delete_own_or_staff",
+        "community_stories_insert_member",
+        "community_stories_read_live"
+      ]
+    },
+    {
+      "table": "community_story_views",
+      "rls": true,
+      "policyCount": 2,
+      "policies": [
+        "community_story_views_insert_own",
+        "community_story_views_read_own"
+      ]
+    },
+    {
+      "table": "community_wire_bots",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "community_wire_bots_read"
+      ]
+    },
+    {
+      "table": "community_wire_items",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "community_wire_items_read"
+      ]
+    },
+    {
+      "table": "guardian_alerts",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "guardian_alerts_select_signed_in"
+      ]
+    },
+    {
+      "table": "hera_developer_audit",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "hera_developer_proposals",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "hera_developer_runs",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "hera_memory",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "hera_mind_audit",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "hera_mind_consent",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "hera_personal_memory",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "hera_shared_lessons",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "membership_accounts",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "membership_webhook_events",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "moderation_rules",
+      "rls": true,
+      "policyCount": 4,
+      "policies": [
+        "moderation_rules_read_active",
+        "moderation_rules_staff_delete",
+        "moderation_rules_staff_insert",
+        "moderation_rules_staff_update"
+      ]
+    },
+    {
+      "table": "olympus_control",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "olympus_control_no_client"
+      ]
+    },
+    {
+      "table": "olympus_tasks",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "olympus_tasks_no_client"
+      ]
+    },
+    {
+      "table": "owner_hera_audit",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "owner_hera_direct",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "service_role_only_no_client"
+      ]
+    },
+    {
+      "table": "profiles",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "profiles_insert_own",
+        "profiles_select_own",
+        "profiles_update_own"
+      ]
+    },
+    {
+      "table": "push_subscriptions",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "push_subs_own"
+      ]
+    },
+    {
+      "table": "referrals",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "referrals_no_client"
+      ]
+    },
+    {
+      "table": "reports",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "reports_own"
+      ]
+    },
+    {
+      "table": "scans",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "scans_own"
+      ]
+    },
+    {
+      "table": "titan_events",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "titan_events_pro_read"
+      ]
+    },
+    {
+      "table": "titan_notifications",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "titan_notifications_own"
+      ]
+    },
+    {
+      "table": "token_reports",
+      "rls": true,
+      "policyCount": 2,
+      "policies": [
+        "token_reports_insert_own",
+        "token_reports_select_own"
+      ]
+    },
+    {
+      "table": "tracked_tokens",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "tracked_tokens_insert_signed_in",
+        "tracked_tokens_select_signed_in",
+        "tracked_tokens_update_signed_in"
+      ]
+    },
+    {
+      "table": "user_trust_scores",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "user_trust_scores_read_self_or_staff"
+      ]
+    },
+    {
+      "table": "watchlist_tokens",
+      "rls": true,
+      "policyCount": 3,
+      "policies": [
+        "watchlist_tokens_delete_own",
+        "watchlist_tokens_insert_own",
+        "watchlist_tokens_select_own"
+      ]
+    },
+    {
+      "table": "watchlists",
+      "rls": true,
+      "policyCount": 1,
+      "policies": [
+        "watchlists_all_own"
+      ]
+    }
+  ],
+  "anonymousReads": [
+    {
+      "table": "alchemy_watchlist_addresses",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "alchemy_webhook_events",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "alexis_customer_settings",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "alexis_trade_audit",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "alexus_reports",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "communities",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_appeals",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_blocks",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_bookmarks",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_comments",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_follows",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_hera_replies",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_members",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_notifications",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_poll_options",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_poll_votes",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_polls",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_post_likes",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_posts",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_profiles",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_reports",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_reposts",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_security_events",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_settings",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_staff",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_stories",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_story_views",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_wire_bots",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "community_wire_items",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "guardian_alerts",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "hera_developer_audit",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "hera_developer_proposals",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "hera_developer_runs",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "hera_memory",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "hera_mind_audit",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "hera_mind_consent",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "hera_personal_memory",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "hera_shared_lessons",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "membership_accounts",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "membership_webhook_events",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "moderation_rules",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "olympus_control",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "olympus_tasks",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "owner_hera_audit",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "owner_hera_direct",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "profiles",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "push_subscriptions",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "referrals",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "reports",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "scans",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "titan_events",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "titan_notifications",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "token_reports",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "tracked_tokens",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "user_trust_scores",
+      "anonCount": 0,
+      "anonError": null,
+      "anonSeesRows": false
+    },
+    {
+      "table": "watchlist_tokens",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    },
+    {
+      "table": "watchlists",
+      "anonCount": null,
+      "anonError": "error",
+      "anonSeesRows": false
+    }
+  ],
+  "anonymousTablesWithRows": [],
+  "anonymousWrites": [
+    {
+      "table": "referrals",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "olympus_control",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "olympus_tasks",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "alchemy_webhook_events",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "alchemy_watchlist_addresses",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "profiles",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "watchlists",
+      "anonInsertRejected": true,
+      "code": "42501"
+    }
+  ],
+  "crossAccountIsolation": {
+    "testedWithTwoSignedInAccounts": false,
+    "reason": "No second authenticated test session was available. Checked tables currently expose zero anonymous rows. Populated cross-account isolation was not demonstrated."
+  },
+  "serviceCounts": {
+    "checked": 57,
+    "populated": [
+      {
+        "table": "alexus_reports",
+        "serviceCount": 5330,
+        "anonCount": null,
+        "anonError": "error"
+      },
+      {
+        "table": "communities",
+        "serviceCount": 9,
+        "anonCount": 0,
+        "anonError": null
+      },
+      {
+        "table": "community_settings",
+        "serviceCount": 1,
+        "anonCount": 0,
+        "anonError": null
+      },
+      {
+        "table": "community_wire_bots",
+        "serviceCount": 5,
+        "anonCount": 0,
+        "anonError": null
+      },
+      {
+        "table": "community_wire_items",
+        "serviceCount": 8,
+        "anonCount": 0,
+        "anonError": null
+      },
+      {
+        "table": "hera_developer_proposals",
+        "serviceCount": 2,
+        "anonCount": null,
+        "anonError": "error"
+      },
+      {
+        "table": "hera_developer_runs",
+        "serviceCount": 1,
+        "anonCount": null,
+        "anonError": "error"
+      },
+      {
+        "table": "hera_memory",
+        "serviceCount": 60,
+        "anonCount": null,
+        "anonError": "error"
+      },
+      {
+        "table": "moderation_rules",
+        "serviceCount": 5,
+        "anonCount": 0,
+        "anonError": null
+      },
+      {
+        "table": "owner_hera_audit",
+        "serviceCount": 135,
+        "anonCount": null,
+        "anonError": "error"
+      },
+      {
+        "table": "owner_hera_direct",
+        "serviceCount": 1,
+        "anonCount": null,
+        "anonError": "error"
+      },
+      {
+        "table": "titan_events",
+        "serviceCount": 58,
+        "anonCount": 0,
+        "anonError": null
+      }
+    ],
+    "populatedAndHiddenFromAnon": [
+      "communities",
+      "community_settings",
+      "community_wire_bots",
+      "community_wire_items",
+      "moderation_rules",
+      "titan_events"
+    ],
+    "populatedAndVisibleToAnon": [],
+    "emptyTables": 45,
+    "serviceErrors": []
+  }
+}

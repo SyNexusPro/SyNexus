@@ -82,10 +82,16 @@ export type DexOrderStatus = {
 };
 
 type CacheEntry = { at: number; payload: unknown };
+type DexReadFreshness = "LIVE" | "CACHED";
 type RateBucket = { count: number; resetAt: number };
 
 const cache = new Map<string, CacheEntry>();
+const staleCache = new Map<string, CacheEntry>();
+const inflight = new Map<string, Promise<unknown>>();
+const readFreshness = new Map<string, DexReadFreshness>();
+const pairReadFreshness = new Map<string, DexReadFreshness>();
 const CACHE_TTL_MS = 8_000;
+const STALE_TTL_MS = 90_000;
 const CACHE_MAX = 500;
 const rateBucket: RateBucket = { count: 0, resetAt: 0 };
 /** Soft ceiling under DexScreener's ~60/min class limits. */
@@ -93,8 +99,16 @@ const RATE_LIMIT = 55;
 const RATE_WINDOW_MS = 60_000;
 const BATCH = 30;
 
+export function expireDexScreenerFreshCacheForTest(): void {
+  cache.clear();
+}
+
 export function resetDexScreenerClientState(): void {
   cache.clear();
+  staleCache.clear();
+  inflight.clear();
+  readFreshness.clear();
+  pairReadFreshness.clear();
   rateBucket.count = 0;
   rateBucket.resetAt = 0;
 }
@@ -119,7 +133,26 @@ function cacheSet(key: string, payload: unknown): void {
     const first = cache.keys().next().value;
     if (first) cache.delete(first);
   }
-  cache.set(key, { at: Date.now(), payload });
+  const entry = { at: Date.now(), payload };
+  cache.set(key, entry);
+  staleCache.set(key, entry);
+}
+
+function staleGet<T>(key: string): T | null {
+  const hit = staleCache.get(key);
+  if (!hit) return null;
+  if (Date.now() - hit.at > STALE_TTL_MS) {
+    staleCache.delete(key);
+    return null;
+  }
+  return hit.payload as T;
+}
+
+function retryDelayMs(response: Response | null, attempt: number): number {
+  const header = response?.headers.get("retry-after");
+  const retryAfter = header ? Number(header) : NaN;
+  if (Number.isFinite(retryAfter) && retryAfter > 0) return Math.min(8_000, retryAfter * 1000);
+  return Math.min(4_000, 400 * 2 ** attempt);
 }
 
 function takeRate(): { ok: true } | { ok: false; retryAfterSec: number } {
@@ -161,10 +194,37 @@ export async function fetchDexJson(
   const url = urlOrPath.startsWith("http") ? urlOrPath : dexUrl(urlOrPath, env);
   const liveFetch = fetchImpl === fetch;
   const cached = liveFetch ? cacheGet<unknown>(url) : null;
-  if (cached !== null) return cached;
+  if (cached !== null) {
+    readFreshness.set(url, "CACHED");
+    return cached;
+  }
+  if (liveFetch) {
+    const pending = inflight.get(url);
+    if (pending) return pending;
+  }
 
+  const run = fetchDexJsonUncached(url, fetchImpl, liveFetch);
+  if (liveFetch) {
+    inflight.set(url, run);
+    try {
+      return await run;
+    } finally {
+      inflight.delete(url);
+    }
+  }
+  return run;
+}
+
+async function fetchDexJsonUncached(url: string, fetchImpl: typeof fetch, liveFetch: boolean): Promise<unknown> {
   const rate = liveFetch ? takeRate() : { ok: true as const };
-  if (!rate.ok) throw new Error(`dexscreener_rate_limited:${rate.retryAfterSec}`);
+  if (!rate.ok) {
+    const stale = liveFetch ? staleGet<unknown>(url) : null;
+    if (stale !== null) {
+      readFreshness.set(url, "CACHED");
+      return stale;
+    }
+    throw new Error(`dexscreener_rate_limited:${rate.retryAfterSec}`);
+  }
 
   const heavy = /\/tokens\/v1\/|\/token-pairs\/v1\/|\/latest\/dex\/tokens\//.test(url);
   const timeoutMs = heavy ? 20_000 : 14_000;
@@ -184,7 +244,7 @@ export async function fetchDexJson(
           signal: AbortSignal.timeout(timeoutMs),
         });
         if ([408, 425, 429, 500, 502, 503, 504].includes(response.status) && attempt < retries) {
-          await new Promise((r) => setTimeout(r, 450 * (attempt + 1)));
+          await new Promise((r) => setTimeout(r, retryDelayMs(response, attempt)));
           continue;
         }
         lastErr = null;
@@ -192,19 +252,32 @@ export async function fetchDexJson(
       } catch (err) {
         lastErr = err;
         if (attempt >= retries) break;
-        await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+        await new Promise((r) => setTimeout(r, retryDelayMs(null, attempt)));
       }
     }
     if (lastErr || !response) {
       throw lastErr instanceof Error ? lastErr : new Error("dexscreener_unreachable");
     }
   } catch (err) {
+    const stale = liveFetch ? staleGet<unknown>(url) : null;
+    if (stale !== null) {
+      readFreshness.set(url, "CACHED");
+      return stale;
+    }
     throw new Error(`dexscreener_unreachable:${err instanceof Error ? err.message : "error"}`);
   }
-  if (response.status === 429) throw new Error("dexscreener_rate_limited:60");
+  if (response.status === 429) {
+    const stale = liveFetch ? staleGet<unknown>(url) : null;
+    if (stale !== null) {
+      readFreshness.set(url, "CACHED");
+      return stale;
+    }
+    throw new Error("dexscreener_rate_limited:60");
+  }
   if (!response.ok) throw new Error(`dexscreener_${response.status}`);
   const payload = await response.json();
   if (liveFetch) cacheSet(url, payload);
+  readFreshness.set(url, "LIVE");
   return payload;
 }
 
@@ -325,7 +398,10 @@ export async function fetchPairsForToken(
       const pairs = pairsFromDexPayload(data).filter((p) =>
         chain === "any" ? true : (p.chainId || "").toLowerCase() === chain,
       );
-      if (pairs.length) return pairs;
+      if (pairs.length) {
+        pairReadFreshness.set(token, readFreshness.get(dexUrl(path, env)) ?? "LIVE");
+        return pairs;
+      }
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err));
     }
@@ -516,6 +592,7 @@ export async function buildDexMarketBrief(input: {
       fetchPaidOrders(chainId, address, fetchImpl, env),
     ]);
     const pair = pickBestPair(pairs, chainId);
+    const readState = pairReadFreshness.get(address) ?? "LIVE";
     if (!pair) {
       return {
         ...base,
@@ -546,13 +623,13 @@ export async function buildDexMarketBrief(input: {
     return {
       ...base,
       ok: true,
-      freshness: "LIVE",
+      freshness: readState,
       pair,
       boostActive,
       paidOrders: orders,
       summary: clip(
         [
-          `[LIVE] DexScreener ${pair.baseToken?.symbol || "?"} (${pair.baseToken?.name || "unnamed"}) on ${pair.dexId || "dex"} / ${pair.chainId}.`,
+          `[${readState}] DexScreener ${pair.baseToken?.symbol || "?"} (${pair.baseToken?.name || "unnamed"}) on ${pair.dexId || "dex"} / ${pair.chainId}.`,
           `address=${address}`,
           `priceUsd=${pair.priceUsd ?? "n/a"}`,
           `liquidityUsd=${pair.liquidity?.usd ?? "n/a"}`,

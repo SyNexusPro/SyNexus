@@ -1,0 +1,65 @@
+[
+  {
+    "table": "profiles",
+    "anonCount": null,
+    "anonError": "error",
+    "serviceCount": 0,
+    "anonSeesRows": false
+  },
+  {
+    "table": "watchlists",
+    "anonCount": null,
+    "anonError": "error",
+    "serviceCount": 0,
+    "anonSeesRows": false
+  },
+  {
+    "table": "referrals",
+    "anonCount": 0,
+    "anonError": null,
+    "serviceCount": 0,
+    "anonSeesRows": false
+  },
+  {
+    "table": "olympus_control",
+    "anonCount": 0,
+    "anonError": null,
+    "serviceCount": 0,
+    "anonSeesRows": false
+  },
+  {
+    "table": "olympus_tasks",
+    "anonCount": 0,
+    "anonError": null,
+    "serviceCount": 0,
+    "anonSeesRows": false
+  },
+  {
+    "table": "alchemy_webhook_events",
+    "anonCount": 0,
+    "anonError": null,
+    "serviceCount": 0,
+    "anonSeesRows": false
+  },
+  {
+    "table": "alchemy_watchlist_addresses",
+    "anonCount": 0,
+    "anonError": null,
+    "serviceCount": 0,
+    "anonSeesRows": false
+  },
+  {
+    "table": "alexis_customer_settings",
+    "anonCount": 0,
+    "anonError": null,
+    "serviceCount": 0,
+    "anonSeesRows": false
+  },
+  {
+    "table": "alexis_trade_audit",
+    "anonCount": 0,
+    "anonError": null,
+    "serviceCount": 0,
+    "anonSeesRows": false
+  }
+]

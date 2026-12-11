@@ -147,11 +147,10 @@ async function main() {
     }
   }
 
-  // Nansen / Flux / Gemini — only if real keys present
+  // Nansen / Flux — only if real keys present
   for (const [name, present, note] of [
     ["nansen", Boolean((env.NANSEN_API_KEY || "").trim()), "NANSEN_API_KEY"],
     ["flux", Boolean((env.FLUX_RPC_URL || "").trim()?.startsWith?.("https://") || (env.FLUX_API_KEY || "").trim()), "FLUX_RPC_URL"],
-    ["gemini", Boolean((env.GEMINI_API_KEY || env.Gemini_API_Key || "").trim()), "Gemini_API_Key"],
   ]) {
     if (!present) {
       rec(
@@ -174,7 +173,6 @@ import { buildDexMarketBrief, resetDexScreenerClientState } from "../lib/server/
 import { crossVerifyTokenMarket } from "../lib/server/market/crossVerify.ts";
 import { fetchNansenSolanaScreenerBrief } from "../lib/server/market/nansen.ts";
 import { probeFluxHealth } from "../lib/server/market/fluxRpc.ts";
-import { probeGeminiModels } from "../lib/server/ai/gemini.ts";
 import { liveLockdownSnapshot } from "../lib/server/alexis/liveLockdown.ts";
 
 resetDexScreenerClientState();
@@ -188,7 +186,6 @@ out.dex = await buildDexMarketBrief({ address: mint, chainId: "solana", env });
 out.cross = await crossVerifyTokenMarket({ address: mint, chainId: "solana", env });
 out.nansen = await fetchNansenSolanaScreenerBrief(env);
 out.flux = await probeFluxHealth(env);
-out.gemini = await probeGeminiModels(env);
 out.lockdown = liveLockdownSnapshot(env);
 console.log(JSON.stringify(out));
 `,
@@ -241,12 +238,6 @@ console.log(JSON.stringify(out));
         "module_flux",
         data.flux?.ok ? "PASS" : data.flux?.freshness === "NOT_CONFIGURED" ? "NOT_CONFIGURED" : "FAIL",
         data.flux?.summary?.slice(0, 160) || "",
-        { kind: "real" },
-      );
-      rec(
-        "module_gemini",
-        data.gemini?.ok ? "PASS" : data.gemini?.freshness === "NOT_CONFIGURED" ? "NOT_CONFIGURED" : "FAIL",
-        data.gemini?.summary?.slice(0, 160) || "",
         { kind: "real" },
       );
       rec(

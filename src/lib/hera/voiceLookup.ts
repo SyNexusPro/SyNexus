@@ -22,6 +22,9 @@ export function voiceLookupForTranscript(text: string): VoiceLookup | null {
   if (said.length < 3) return null;
   const lower = said.toLowerCase();
   const mint = said.match(/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/)?.[0];
+  if (/\b(multiplied by|divided by|percent of|market value|calculate|compute)\b/.test(lower) && /\d/.test(said)) {
+    return { tool: "research", arguments: { query: said.slice(0, 240) } };
+  }
   if (/\b(jupiter|round-?trip|fee schedule|gmgn)\b/.test(lower) && mint) {
     return { tool: "route_compare", arguments: { mint } };
   }

@@ -97,6 +97,11 @@ const HELIUS_COOLDOWN_MS = 60_000;
 let heliusCoolUntil = 0;
 let lastHeliusAt = 0;
 let heliusQueue: Promise<void> = Promise.resolve();
+let lastRpcSource: "helius" | "fallback" | "cache" | "none" = "none";
+
+export function lastSolanaRpcSource(): "helius" | "fallback" | "cache" | "none" {
+  return lastRpcSource;
+}
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -173,7 +178,10 @@ export async function solanaJsonRpc(
   const cacheKey = cacheKeyFor(method, params);
   if (live) {
     const cached = cacheGetJson<unknown>(cacheKey, RPC_CACHE_TTL_MS);
-    if (cached !== null) return cached;
+    if (cached !== null) {
+      lastRpcSource = "cache";
+      return cached;
+    }
   }
 
   const endpoint = heliusHttpEndpoint(env);
@@ -184,6 +192,7 @@ export async function solanaJsonRpc(
     if (live) await paceHelius();
     const primary = await postRpc(endpoint, method, params, fetchImpl, headers);
     if (primary.ok) {
+      lastRpcSource = "helius";
       if (live) cacheSetJson(cacheKey, primary.result);
       return primary.result;
     }
@@ -201,12 +210,14 @@ export async function solanaJsonRpc(
       const nextMethod = method === "getHealth" ? "getHealth" : method;
       const attempt = await postRpc(target.url, nextMethod, method === "getHealth" ? [] : params, fetchImpl, target.headers);
       if (attempt.ok) {
+        lastRpcSource = "fallback";
         if (live) cacheSetJson(cacheKey, attempt.result);
         return attempt.result;
       }
       if (method === "getHealth") {
         const slot = await postRpc(target.url, "getSlot", [], fetchImpl, target.headers);
         if (slot.ok) {
+          lastRpcSource = "fallback";
           if (live) cacheSetJson(cacheKey, "ok");
           return "ok";
         }

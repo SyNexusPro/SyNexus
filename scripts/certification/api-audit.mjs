@@ -259,11 +259,6 @@ async function main() {
   }
 
   {
-    const key = (env.GEMINI_API_KEY || env.Gemini_API_Key || "").trim();
-    rec({ name: "gemini", status: key ? "CONFIGURED_UNTESTED" : "NOT_CONFIGURED", ms: 0, detail: key ? "key present" : "Gemini key missing", configured: Boolean(key) });
-  }
-
-  {
     const r = await req("https://min-api.cryptocompare.com/data/v2/news/?lang=EN");
     rec({ name: "cryptocompare_news", status: r.ok ? "PASS" : "FAIL", ms: r.ms, detail: `HTTP ${r.status}`, configured: false });
   }

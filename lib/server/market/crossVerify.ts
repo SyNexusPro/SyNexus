@@ -9,7 +9,7 @@ import { fetchRugcheckSummary, type RugCheckSummary } from "./rugcheck.js";
 import { fetchRaydiumMarket, type RaydiumMarketSnapshot } from "./raydiumMarket.js";
 import { fetchNansenTokenBrief, type NansenBrief } from "./nansen.js";
 import { probeFluxHealth, type FluxHealth } from "./fluxRpc.js";
-import { heliusConfigured, solanaJsonRpc } from "../helius/client.js";
+import { heliusConfigured, lastSolanaRpcSource, solanaJsonRpc } from "../helius/client.js";
 import { selectChainProvider } from "../alchemy/providerRouter.js";
 
 export type CrossVerifyResult = {
@@ -49,10 +49,12 @@ async function probeHeliusMint(
     const result = (await solanaJsonRpc(env, "getAccountInfo", [mint, { encoding: "base64" }], fetchImpl)) as {
       value?: unknown;
     } | null;
+    const source = lastSolanaRpcSource();
+    const via = source === "fallback" ? "Solana fallback" : source === "cache" ? "cached Solana read" : "Helius";
     if (!result || result.value == null) {
-      return { status: "LIVE", note: "Helius: account not found (mint may be inactive)." };
+      return { status: "LIVE", note: `${via}: account not found (mint may be inactive).` };
     }
-    return { status: "LIVE", note: "Helius: account present on Solana." };
+    return { status: "LIVE", note: `${via}: account present on Solana.` };
   } catch (err) {
     return {
       status: "UNAVAILABLE",
@@ -122,8 +124,8 @@ export async function crossVerifyTokenMarket(input: {
 
   const summary = [
     `Cross-verify ${address} on ${chainId} via route primary=${route.primary} market=${route.marketData} cross=${route.marketCrossCheck}.`,
-    `DexScreener=${dex.ok ? "LIVE" : "UNAVAILABLE"}`,
-    `Helius=${helius.status}`,
+    `DexScreener=${dex.ok ? dex.freshness : "UNAVAILABLE"}`,
+    `Helius=${helius.status}${helius.note.startsWith("Solana fallback") ? " via Solana fallback" : helius.note.startsWith("cached Solana read") ? " via cache" : ""}`,
     `Birdeye=${birdeyeStatus}`,
     `RugCheck=${rug?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED"}`,
     `Raydium=${raydium?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED"}`,

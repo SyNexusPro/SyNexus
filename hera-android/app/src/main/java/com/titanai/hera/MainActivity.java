@@ -56,6 +56,43 @@ public class MainActivity extends Activity {
         webView.loadUrl("http://127.0.0.1:5173/hera.html");
     }
 
+    private void stopCompanionAudio() {
+        if (webView == null) return;
+        webView.evaluateJavascript(
+            "(function(){try{window.dispatchEvent(new Event('pagehide'));document.dispatchEvent(new Event('visibilitychange'));if(window.speechSynthesis){window.speechSynthesis.cancel();}}catch(e){}})();",
+            null
+        );
+        webView.onPause();
+    }
+
+    @Override
+    protected void onPause() {
+        stopCompanionAudio();
+        super.onPause();
+    }
+
+    @Override
+    protected void onStop() {
+        stopCompanionAudio();
+        super.onStop();
+    }
+
+    @Override
+    protected void onDestroy() {
+        stopCompanionAudio();
+        if (webView != null) {
+            webView.destroy();
+            webView = null;
+        }
+        super.onDestroy();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) webView.onResume();
+    }
+
     @Override
     public void onBackPressed() {
         if (webView != null && webView.canGoBack()) {

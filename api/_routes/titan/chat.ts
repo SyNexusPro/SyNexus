@@ -699,6 +699,22 @@ export async function handleTitanChatStream(
     }
   }
 
+  const { deterministicCalculation, formatDeterministicCalculation } = await import("../../../lib/server/hera/deterministicMath.js");
+  const calculated = formatDeterministicCalculation(parsed.message);
+  if (calculated) {
+    parsed.researchBrief = [parsed.researchBrief, calculated].filter(Boolean).join("\n");
+  }
+  const pureCalculation = deterministicCalculation(parsed.message);
+  if (pureCalculation && /\b(reply with the number|what is|calculate|compute|market value|market cap)\b/i.test(parsed.message)) {
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+    res.setHeader("Cache-Control", "no-cache, no-transform");
+    res.write(`data: ${JSON.stringify({ delta: pureCalculation.value })}\n\n`);
+    res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
+    res.end();
+    return;
+  }
+
   const researchPlan = planHeraResearch(parsed.message);
   if (
     researchPlan.market ||

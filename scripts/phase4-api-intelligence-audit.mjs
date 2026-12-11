@@ -108,7 +108,7 @@ async function main() {
   // ---- Inventory
   const vercelNames = [
     "ALCHEMY_API_KEY","ALCHEMY_SOLANA_RPC_URL","BIRDEYE_API_KEY","BIRDEYE_API_URL","COINGECKO_API_KEY","COINGECKO_API_URL",
-    "COMMUNITY_ENABLED","DEXSCREENER_API_URL","FLUX_RPC_URL","FLUX_SHIELD_KEY","FLUX_WEBSOCKET_URL","Gemini_API_Key",
+    "COMMUNITY_ENABLED","DEXSCREENER_API_URL","FLUX_RPC_URL","FLUX_SHIELD_KEY","FLUX_WEBSOCKET_URL",
     "HELIUS_API_KEY","HELIUS_RPC_URL","HERA_INGEST_TOKEN","JUPITER_API_KEY","LANGFUSE_PUBLIC_KEY","LANGFUSE_SECRET_KEY",
     "NANSEN_API_KEY","NANSEN_API_URL","OPENAI_API_KEY","RAYDIUM_API_URL","RUGCHECK_API_KEY","SUPABASE_URL","SUPABASE_SECRET_KEY",
     "SUPABASE_SERVICE_ROLE_KEY","SYNEXUS_TITAN_API_KEY","TITAN_API_KEY","TITAN_API_BASE","VAPID_PUBLIC_KEY","VAPID_PRIVATE_KEY",
@@ -256,7 +256,12 @@ async function main() {
   {
     const r = await timed(async () => {
       const headers = { accept: "application/json" };
-      if ((env.COINGECKO_API_KEY || "").trim()) headers["x-cg-pro-api-key"] = env.COINGECKO_API_KEY.trim();
+      if ((env.COINGECKO_API_KEY || "").trim()) {
+        const plan = (env.COINGECKO_API_PLAN || "").trim().toLowerCase();
+        const configured = (env.COINGECKO_API_URL || "").trim();
+        if (plan === "pro" || configured.includes("pro-api.coingecko.com")) headers["x-cg-pro-api-key"] = env.COINGECKO_API_KEY.trim();
+        else headers["x-cg-demo-api-key"] = env.COINGECKO_API_KEY.trim();
+      }
       const res = await fetch(
         `https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=${WSOL}&vs_currencies=usd`,
         { headers, signal: AbortSignal.timeout(12_000) },
@@ -431,7 +436,6 @@ async function main() {
     { id: "Nansen", vars: ["NANSEN_API_KEY", "NANSEN_API_URL"], patterns: ["NANSEN_API", "nansen"] },
     { id: "RugCheck", vars: ["RUGCHECK_API_KEY"], patterns: ["RUGCHECK", "rugcheck"] },
     { id: "Flux", vars: ["FLUX_RPC_URL", "FLUX_SHIELD_KEY", "FLUX_WEBSOCKET_URL"], patterns: ["FLUX_RPC", "FLUX_SHIELD", "flux.?shield"] },
-    { id: "Gemini", vars: ["Gemini_API_Key"], patterns: ["Gemini_API_Key", "google.?generative"] },
     { id: "Raydium API URL env", vars: ["RAYDIUM_API_URL"], patterns: ["RAYDIUM_API_URL"] },
   ];
   for (const u of unusedOnVercel) {
@@ -740,7 +744,7 @@ console.log(JSON.stringify(out));
   md.push("");
   md.push("1. Rename or add `VITE_SOLANA_RPC_URL` — fix `VITE_SOLONA_RPC_URL` typo on Vercel.");
   md.push("2. Remove or rename orphan `sba_…` Vercel env key.");
-  md.push("3. Either integrate or document-as-unused: Nansen, RugCheck, Flux, Gemini, `RAYDIUM_API_URL`, `BIRDEYE_API_URL`, `COINGECKO_API_URL`, `HELIUS_RPC_URL`.");
+  md.push("3. Either integrate or document-as-unused: Nansen, RugCheck, Flux, `RAYDIUM_API_URL`, `BIRDEYE_API_URL`, `COINGECKO_API_URL`, `HELIUS_RPC_URL`.");
   md.push("4. Restore a valid local `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_SECRET_KEY` (do not commit); keep quarantined invalid key.");
   md.push("5. Sync Alchemy multi-net RPC URLs + Notify webhook IDs to Vercel when Address Activity is ready.");
   md.push("6. Add `CRON_SECRET` / `GOPLUS_APP_KEY` / `ELEVENLABS` to inventory if used in prod crons/voice.");
@@ -748,7 +752,7 @@ console.log(JSON.stringify(out));
   md.push("");
   md.push("## Additional APIs genuinely needed?");
   md.push("");
-  md.push("Do **not** add new paid APIs until unused Vercel keys (Nansen/RugCheck/Flux/Gemini) are either integrated or removed. Existing stack (Helius + Alchemy + DexScreener + Birdeye + GoPlus + Jupiter + CoinGecko) covers Solana-primary + multichain intel if keys are synced and wired.");
+  md.push("Do **not** add new paid APIs until unused Vercel keys (Nansen/RugCheck/Flux) are either integrated or removed. Existing stack (Helius + Alchemy + DexScreener + Birdeye + GoPlus + Jupiter + CoinGecko) covers Solana-primary + multichain intel if keys are synced and wired.");
   md.push("");
 
   writeFileSync(join(OUT, "PHASE4-API-INTELLIGENCE-AUDIT.md"), md.join("\n"));

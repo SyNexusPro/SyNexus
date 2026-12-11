@@ -178,12 +178,6 @@ export function integrationPresence(env: Env): IntegrationRow[] {
       configured: present(env, "FLUX_SHIELD_KEY"),
       required: false,
     },
-    {
-      service: "Google Gemini (optional secondary LLM)",
-      variable: "Gemini_API_Key",
-      configured: present(env, "Gemini_API_Key", "GEMINI_API_KEY"),
-      required: false,
-    },
     { service: "CoinGecko", variable: "COINGECKO_API_KEY", configured: present(env, "COINGECKO_API_KEY"), required: false },
     { service: "GoPlus", variable: "GOPLUS_APP_KEY", configured: present(env, "GOPLUS_APP_KEY"), required: false },
     { service: "Cron", variable: "CRON_SECRET", configured: present(env, "CRON_SECRET"), required: true },

@@ -23,6 +23,7 @@ describe("voiceLookupForTranscript", () => {
     assert.equal(voiceLookupForTranscript(`compare the jupiter route for ${mint}`)?.tool, "route_compare");
     assert.equal(voiceLookupForTranscript("what is the gateway status")?.tool, "gateway_status");
     assert.equal(voiceLookupForTranscript("is live trading locked")?.tool, "gateway_status");
+    assert.equal(voiceLookupForTranscript("what is 47 multiplied by 8")?.tool, "research");
     assert.equal(voiceLookupForTranscript("check sentinel status")?.tool, "sentinel_status");
     assert.equal(voiceLookupForTranscript("how is aegis doing")?.tool, "sentinel_status");
   });

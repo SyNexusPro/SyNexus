@@ -160,14 +160,6 @@ async function main() {
     }
   }
   {
-    const key = (env.GEMINI_API_KEY || env.Gemini_API_Key || "").trim();
-    if (!key) rec("gemini", "NOT_CONFIGURED", 0, "Gemini key missing");
-    else {
-      const r = await req(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-      rec("gemini", r.ok ? "PASS" : "FAIL", r.ms, `HTTP ${r.status}`);
-    }
-  }
-  {
     const key = (env.NANSEN_API_KEY || "").trim();
     rec("nansen", key ? "CONFIGURED_UNTESTED" : "NOT_CONFIGURED", 0, key ? "key present" : "NANSEN_API_KEY empty");
   }

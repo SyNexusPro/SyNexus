@@ -5,6 +5,7 @@ import {
   buildDexMarketBrief,
   dexscreenerApiBase,
   dexUrl,
+  expireDexScreenerFreshCacheForTest,
   fetchPairsForToken,
   pairsFromDexPayload,
   pickBestPair,
@@ -92,6 +93,31 @@ describe("dexscreener client", () => {
     assert.equal(brief.liveTrading, false);
     assert.match(brief.summary, /priceUsd=1\.25/);
     assert.match(brief.summary, /boostActive=2/);
+  });
+
+  it("returns the last measured payload when DexScreener rate-limits a repeated read", async () => {
+    let calls = 0;
+    const original = globalThis.fetch;
+    globalThis.fetch = (async () => {
+      calls += 1;
+      if (calls === 1) {
+        return new Response(JSON.stringify({ pairs: [{ chainId: "solana", priceUsd: "1.5" }] }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      return new Response("slow down", { status: 429, headers: { "retry-after": "0" } });
+    }) as typeof fetch;
+    try {
+      const { fetchDexJson } = await import("./dexscreener.js");
+      const first = await fetchDexJson("https://api.dexscreener.com/latest/dex/tokens/MintCache");
+      expireDexScreenerFreshCacheForTest();
+      const second = await fetchDexJson("https://api.dexscreener.com/latest/dex/tokens/MintCache");
+      assert.deepEqual(second, first);
+      assert.ok(calls >= 2);
+    } finally {
+      globalThis.fetch = original;
+    }
   });
 
   it("search returns empty on hard failure without throwing", async () => {

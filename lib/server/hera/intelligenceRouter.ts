@@ -97,10 +97,18 @@ async function resolveAddress(query: string, env: Env): Promise<{ address: strin
   return { address: chosen[0], symbol: chosen[1].symbol, note };
 }
 
-async function coinGeckoPrice(address: string): Promise<string> {
+async function coinGeckoPrice(address: string, env: Env = {}): Promise<string> {
+  const key = (env.COINGECKO_API_KEY || "").trim();
+  const plan = (env.COINGECKO_API_PLAN || "").trim().toLowerCase();
+  const configured = (env.COINGECKO_API_URL || "").trim();
+  const pro = plan === "pro" || configured.includes("pro-api.coingecko.com");
+  const base = key && pro ? "https://pro-api.coingecko.com/api/v3" : "https://api.coingecko.com/api/v3";
+  const headers: Record<string, string> = { accept: "application/json" };
+  if (key && pro) headers["x-cg-pro-api-key"] = key;
+  else if (key) headers["x-cg-demo-api-key"] = key;
   const response = await fetch(
-    `https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=${encodeURIComponent(address)}&vs_currencies=usd`,
-    { signal: AbortSignal.timeout(8_000) },
+    `${base}/simple/token_price/solana?contract_addresses=${encodeURIComponent(address)}&vs_currencies=usd`,
+    { headers, signal: AbortSignal.timeout(8_000) },
   );
   if (!response.ok) return `CoinGecko: UNAVAILABLE (HTTP ${response.status}).`;
   const body = (await response.json()) as Record<string, { usd?: number }>;
@@ -110,36 +118,8 @@ async function coinGeckoPrice(address: string): Promise<string> {
 }
 
 async function newsHeadlines(): Promise<string> {
-  const response = await fetch("https://min-api.cryptocompare.com/data/v2/news/?lang=EN&extraParams=synexus-hera", {
-    signal: AbortSignal.timeout(8_000),
-  });
-  if (response.ok) {
-    const body = (await response.json()) as { Data?: Array<{ title?: string; source_info?: { name?: string } }> };
-    const items = (body.Data ?? []).slice(0, 5).map((item) => `${item.source_info?.name || "news"}: ${item.title || "untitled"}`);
-    if (items.length) return `News headlines: ${items.join(" | ")}`;
-  }
-  const feeds = [
-    ["CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"],
-    ["Cointelegraph", "https://cointelegraph.com/rss"],
-  ] as const;
-  const headlines: string[] = [];
-  for (const [source, url] of feeds) {
-    try {
-      const feed = await fetch(url, { signal: AbortSignal.timeout(8_000), headers: { accept: "application/rss+xml, text/xml" } });
-      if (!feed.ok) continue;
-      const xml = await feed.text();
-      const titles = [...xml.matchAll(/<item[\s\S]*?<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/gi)]
-        .map((match) => match[1]?.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim())
-        .filter((title): title is string => Boolean(title && title.length >= 12))
-        .slice(0, 3);
-      for (const title of titles) headlines.push(`${source}: ${title}`);
-    } catch {
-      /* try the next Wire feed */
-    }
-    if (headlines.length >= 5) break;
-  }
-  if (!headlines.length) return `News feed: UNAVAILABLE (HTTP ${response.status}).`;
-  return `News headlines from The Wire sources: ${headlines.slice(0, 5).join(" | ")}`;
+  const { fetchCryptoHeadlines, formatCryptoHeadlines } = await import("../market/cryptoNewsFeed.js");
+  return formatCryptoHeadlines(await fetchCryptoHeadlines());
 }
 
 function compact(text: string, limit: number): string {
@@ -149,6 +129,8 @@ function compact(text: string, limit: number): string {
 
 export async function researchHeraQuestion(query: string, env: Env): Promise<string> {
   const started = Date.now();
+  const { formatDeterministicCalculation } = await import("./deterministicMath.js");
+  const calculated = formatDeterministicCalculation(query);
   const plan = planHeraResearch(query);
   const runners = defaultRunners(env);
   const jobs: Array<Promise<string>> = [];
@@ -173,7 +155,7 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
       if (!resolved) return "Market research: no token was resolved from the question. Do not invent a price or a safety result.";
       const [cross, gecko] = await Promise.all([
         runners.marketCrossVerify({ address: resolved.address, chainId: "solana" }),
-        coinGeckoPrice(resolved.address).catch(() => "CoinGecko: UNAVAILABLE."),
+        coinGeckoPrice(resolved.address, env).catch(() => "CoinGecko: UNAVAILABLE."),
       ]);
       return `Resolved ${resolved.symbol || "token"} ${resolved.address}. ${resolved.note} ${cross} ${gecko}`;
     })());
@@ -196,6 +178,7 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
     [
       `Hera research finished in ${Date.now() - started}ms.`,
       "LIVE readings are measurements. Anything else is context, not a prediction presented as fact.",
+      calculated || "",
       ...parts,
       "Advisory only. Live trading stays off.",
     ].join(" "),
