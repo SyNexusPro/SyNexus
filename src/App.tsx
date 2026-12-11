@@ -188,6 +188,7 @@ export default function App() {
             <Route path="god" element={<GodMode />} />
             <Route path="hera-developer" element={<HeraDeveloper />} />
             <Route path="owner/hera" element={<OwnerHera />} />
+            <Route path="owner/hera/command" element={<OwnerHera />} />
             <Route path="owner/olympus" element={<OwnerOlympus />} />
             <Route path="owner/integrations" element={<OwnerIntegrations />} />
             <Route path="reset-password" element={<ResetPassword />} />

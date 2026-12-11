@@ -1,11 +1,12 @@
-import { describe, expect, it } from "vitest";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import { mergePulsePrices, resolveBinancePair } from "./pulseBoard";
 
 describe("pulseBoard", () => {
   it("maps known gecko ids to Binance USDT pairs", () => {
-    expect(resolveBinancePair("bitcoin", "btc")).toBe("BTCUSDT");
-    expect(resolveBinancePair("solana", "sol")).toBe("SOLUSDT");
-    expect(resolveBinancePair("unknown-coin", "xyz")).toBe("XYZUSDT");
+    assert.equal(resolveBinancePair("bitcoin", "btc"), "BTCUSDT");
+    assert.equal(resolveBinancePair("solana", "sol"), "SOLUSDT");
+    assert.equal(resolveBinancePair("unknown-coin", "xyz"), "XYZUSDT");
   });
 
   it("prefers Binance prices and Jupiter for SOL", () => {
@@ -43,12 +44,12 @@ describe("pulseBoard", () => {
       77,
     );
 
-    expect(rows[0]?.priceSource).toBe("binance");
-    expect(rows[0]?.priceUsd).toBe(111);
-    expect(rows[0]?.change24hPct).toBe(4.5);
-    expect(rows[1]?.priceSource).toBe("jupiter");
-    expect(rows[1]?.priceUsd).toBe(77);
-    expect(rows[2]?.priceSource).toBe("coingecko");
-    expect(rows[2]?.priceUsd).toBe(3);
+    assert.equal(rows[0]?.priceSource, "binance");
+    assert.equal(rows[0]?.priceUsd, 111);
+    assert.equal(rows[0]?.change24hPct, 4.5);
+    assert.equal(rows[1]?.priceSource, "jupiter");
+    assert.equal(rows[1]?.priceUsd, 77);
+    assert.equal(rows[2]?.priceSource, "coingecko");
+    assert.equal(rows[2]?.priceUsd, 3);
   });
 });

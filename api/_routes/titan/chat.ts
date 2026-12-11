@@ -23,6 +23,8 @@ import { personalNoteFromUtterance } from "../../../lib/server/hera/unifiedMind.
 import { traceHera, type TokenUsage } from "../../../lib/server/hera/aiTrace.js";
 import { formatMemoryHits, recallMemory, rememberText } from "../../../lib/server/hera/memory.js";
 import { coordinateResearch } from "../../../lib/server/hera/researchAgents.js";
+import { planHeraResearch, researchHeraQuestion } from "../../../lib/server/hera/intelligenceRouter.js";
+import { saveOwnerDecision } from "../../../lib/server/hera/systemAwareness.js";
 import { fetchVenueDeskBrief, needsVenueDesk } from "../../../lib/server/hera/venueDesk.js";
 import {
   HERA_CHAT_MODEL,
@@ -598,6 +600,7 @@ export async function handleTitanChatStream(
     parsed.heraMind = mind.context;
     const note = personalNoteFromUtterance(parsed.message);
     if (note && mind.personalMemory) void savePersonalNote(env, auth.userId, note).catch(() => undefined);
+    if (auth.owner) saveOwnerDecision(parsed.message);
   }
   parsed.ownerBrief = null;
   if (auth.owner) {
@@ -693,6 +696,26 @@ export async function handleTitanChatStream(
       });
     } catch {
       parsed.researchBrief = "RESEARCH COORDINATOR unavailable. Do not invent a specialist finding.";
+    }
+  }
+
+  const researchPlan = planHeraResearch(parsed.message);
+  if (
+    researchPlan.market ||
+    researchPlan.news ||
+    researchPlan.sentinels ||
+    researchPlan.gateway ||
+    researchPlan.system ||
+    researchPlan.findings ||
+    researchPlan.external ||
+    /\b0x[a-fA-F0-9]{40}\b/.test(parsed.message)
+  ) {
+    try {
+      const combined = await researchHeraQuestion(parsed.message, env);
+      parsed.researchBrief = [parsed.researchBrief, combined].filter(Boolean).join("\n");
+      parsed.fastMode = false;
+    } catch {
+      parsed.researchBrief = [parsed.researchBrief, "COMBINED RESEARCH unavailable. Do not invent a provider reading."].filter(Boolean).join("\n");
     }
   }
 

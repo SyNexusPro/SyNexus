@@ -53,7 +53,7 @@ export function HeraOwnerCommandCenter() {
     const onCommand = (event: Event) => {
       const text = (event as CustomEvent<{ text?: string }>).detail?.text?.trim() ?? "";
       if (!text) return;
-      if (!/\b(diagnos|diagnostic|health|test|repair|fix|upgrade|develop|deploy|build|monitor|security|performance|progress|stop|agent)\b/i.test(text)) {
+      if (!/\b(diagnos|diagnostic|health|test|repair|fix|upgrade|develop|deploy|build|monitor|security|performance|progress|stop|agent|investigate|inspect)\b/i.test(text)) {
         return;
       }
       void submit(text);

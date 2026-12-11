@@ -1,0 +1,266 @@
+{
+  "generatedAt": "2026-12-11T05:32:30.754Z",
+  "counts": {
+    "FAIL": 3,
+    "PASS": 20,
+    "DISABLED": 1,
+    "NOT_CONFIGURED": 3,
+    "SET": 1,
+    "KNOWLEDGE_ONLY": 1,
+    "ARCHIVED": 1
+  },
+  "rows": [
+    {
+      "name": "dexscreener",
+      "status": "FAIL",
+      "ms": 247,
+      "detail": "HTTP 429",
+      "configured": true,
+      "sample": null
+    },
+    {
+      "name": "rugcheck",
+      "status": "PASS",
+      "ms": 413,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": {
+        "score": 101,
+        "rugged": null
+      }
+    },
+    {
+      "name": "helius",
+      "status": "FAIL",
+      "ms": 201,
+      "detail": "HTTP 429",
+      "configured": true,
+      "sample": null
+    },
+    {
+      "name": "alchemy_eth",
+      "status": "PASS",
+      "ms": 298,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": "0x195f55f"
+    },
+    {
+      "name": "alchemy_bnb",
+      "status": "PASS",
+      "ms": 350,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": "0x843e390"
+    },
+    {
+      "name": "alchemy_solana",
+      "status": "PASS",
+      "ms": 668,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": "ok"
+    },
+    {
+      "name": "alchemy_base",
+      "status": "PASS",
+      "ms": 373,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": "0x41b1585"
+    },
+    {
+      "name": "alchemy_polygon",
+      "status": "PASS",
+      "ms": 276,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": "0x5e43202"
+    },
+    {
+      "name": "alchemy_arbitrum",
+      "status": "PASS",
+      "ms": 335,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": "0x1fb9b396"
+    },
+    {
+      "name": "alchemy_avalanche",
+      "status": "PASS",
+      "ms": 300,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": "0x620df71"
+    },
+    {
+      "name": "alchemy_bitcoin",
+      "status": "PASS",
+      "ms": 255,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": 979646
+    },
+    {
+      "name": "alchemy_bitcoin_cash",
+      "status": "DISABLED",
+      "ms": 0,
+      "detail": "ALCHEMY_BITCOIN_CASH_DISABLED=true",
+      "configured": true
+    },
+    {
+      "name": "birdeye",
+      "status": "PASS",
+      "ms": 598,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": {
+        "solUsd": 57.65126245907271,
+        "updateUnixTime": 1796967145
+      }
+    },
+    {
+      "name": "flux",
+      "status": "PASS",
+      "ms": 413,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": {
+        "slot": 480085994
+      }
+    },
+    {
+      "name": "jupiter",
+      "status": "PASS",
+      "ms": 150,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": {
+        "outAmount": "57662",
+        "priceImpactPct": "0.0000128578005840410529369735",
+        "routePlan": 1
+      }
+    },
+    {
+      "name": "coingecko",
+      "status": "PASS",
+      "ms": 204,
+      "detail": "HTTP 200 key=absent_public",
+      "configured": true,
+      "sample": {
+        "solUsd": 57.7,
+        "btcUsd": 46672,
+        "solUpdated": 1796967134
+      }
+    },
+    {
+      "name": "raydium",
+      "status": "PASS",
+      "ms": 339,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": {
+        "id": "89H89zom8X3x52soiNLhscxSP1WWfsGLMj8LABUxsAJg",
+        "tvl": 14104574.28
+      }
+    },
+    {
+      "name": "goplus",
+      "status": "PASS",
+      "ms": 436,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": "report"
+    },
+    {
+      "name": "nansen",
+      "status": "NOT_CONFIGURED",
+      "ms": 0,
+      "detail": "NANSEN_API_KEY empty",
+      "configured": false
+    },
+    {
+      "name": "supabase",
+      "status": "PASS",
+      "ms": 1146,
+      "detail": "HTTP 200",
+      "configured": true
+    },
+    {
+      "name": "openai",
+      "status": "PASS",
+      "ms": 921,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": {
+        "modelCount": 100
+      }
+    },
+    {
+      "name": "gemini",
+      "status": "NOT_CONFIGURED",
+      "ms": 0,
+      "detail": "Gemini key missing",
+      "configured": false
+    },
+    {
+      "name": "cryptocompare_news",
+      "status": "FAIL",
+      "ms": 152,
+      "detail": "HTTP 401",
+      "configured": false
+    },
+    {
+      "name": "coindesk_rss",
+      "status": "PASS",
+      "ms": 260,
+      "detail": "HTTP 200",
+      "configured": true
+    },
+    {
+      "name": "cointelegraph_rss",
+      "status": "PASS",
+      "ms": 158,
+      "detail": "HTTP 200",
+      "configured": true
+    },
+    {
+      "name": "wikipedia",
+      "status": "PASS",
+      "ms": 148,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": {
+        "title": "Solana"
+      }
+    },
+    {
+      "name": "walletconnect",
+      "status": "SET",
+      "ms": 0,
+      "detail": "project id presence only; no session created",
+      "configured": true
+    },
+    {
+      "name": "gmgn",
+      "status": "KNOWLEDGE_ONLY",
+      "ms": 0,
+      "detail": "no runtime API configured",
+      "configured": false
+    },
+    {
+      "name": "elevenlabs",
+      "status": "NOT_CONFIGURED",
+      "ms": 0,
+      "detail": "ELEVENLABS_API_KEY empty; OpenAI TTS remains the fallback",
+      "configured": false
+    },
+    {
+      "name": "revenuecat",
+      "status": "ARCHIVED",
+      "ms": 0,
+      "detail": "subscription provider archive flags recorded without printing keys",
+      "configured": true
+    }
+  ]
+}

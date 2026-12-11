@@ -59,6 +59,9 @@ export function classifyOwnerCommand(raw: string): OwnerCommandPlan {
   if (/\b(enable|turn on|allow)\b.*\b(live trading|live execution)\b/.test(text) || /\blive trading\b.*\b(enable|on)\b/.test(text)) {
     return plan("live_trading", "Live trading stays disabled.", "Live trading cannot be enabled.");
   }
+  if (/\b(prepare|draft)\b.*\b(deploy|release)\b/.test(text) || /\bprepare deployment\b/.test(text)) {
+    return plan("prepare_deploy", "Prepare a release candidate for owner review. Production is not updated.");
+  }
   if (/\b(deploy|ship|release)\b.*\b(production|prod|synexus\.pro)\b/.test(text) || /\bproduction deploy/.test(text)) {
     return plan("production_deploy", "Production deployment requires owner approval and is not executed automatically.");
   }
@@ -74,16 +77,13 @@ export function classifyOwnerCommand(raw: string): OwnerCommandPlan {
   if (/\b(transfer|withdraw|send funds|swap|buy|sell|trade|payment)\b/.test(text)) {
     return plan("financial", "Financial transactions require owner approval and live trading stays off.");
   }
-  if (/\b(prepare|draft)\b.*\b(deploy|release)\b/.test(text) || /\bprepare deployment\b/.test(text)) {
-    return plan("prepare_deploy", "Prepare a release candidate for owner review. Production is not updated.");
-  }
   if (/\b(android|apk|pixel)\b/.test(text) && /\b(build|prepare|apk)\b/.test(text)) {
     return plan("prepare_android", "Prepare an Android build without publishing it.");
   }
   if (/\b(ios|iphone|testflight|apple)\b/.test(text) && /\b(build|prepare)\b/.test(text)) {
     return plan("prepare_ios", "Prepare an Apple build without submitting it.");
   }
-  if (/\bdiagnos/.test(text) || /\bsystem health\b/.test(text) || /\bhealth check\b/.test(text)) {
+  if (/\bdiagnos/.test(text) || /\bsystem health\b/.test(text) || /\bhealth check\b/.test(text) || /\b(investigate|inspect)\b.*\b(system|synexus|integration|error)\b/.test(text)) {
     return plan("diagnostics", "Run system diagnostics and report health.");
   }
   if (/\b(run|execute)\b.*\btests?\b/.test(text) || /\bautomated tests\b/.test(text)) {

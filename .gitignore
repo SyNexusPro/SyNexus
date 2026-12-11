@@ -41,3 +41,10 @@ supabase/.temp/
 # Owner Hera development jobs and isolated worktrees
 .hera-owner-jobs/
 .hera-worktrees/
+
+# Local Android build output for the standalone Hera companion
+hera-android/.gradle/
+hera-android/app/build/
+hera-android/build/
+hera-android/local.properties
+releases/*.apk

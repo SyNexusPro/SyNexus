@@ -67,6 +67,36 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
   },
   {
     type: "function",
+    name: "alchemy_intel",
+    description:
+      "Read-only Alchemy wallet or token intel for EVM chains and Bitcoin. Solana stays on the Solana providers. Never trades.",
+    parameters: {
+      type: "object",
+      properties: {
+        address: { type: "string", description: "Public EVM or Bitcoin address." },
+        question: { type: "string", description: "What to check, in the person's words." },
+      },
+      required: ["address"],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
+    name: "market_cross_verify",
+    description:
+      "Cross-check a token across DexScreener, Helius or its Solana fallback, Birdeye, RugCheck, Raydium, and CoinGecko when available. Advisory only. Never trades.",
+    parameters: {
+      type: "object",
+      properties: {
+        address: { type: "string", description: "Token mint or contract address." },
+        chainId: { type: "string", description: "Chain id. Default solana." },
+      },
+      required: ["address"],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
     name: "dexscreener_market",
     description:
       "Read-only Dex Screener market intel: token price/liquidity/mcap/volume, pair search, paid boosts, trending metas. Solana primary. Never trades.",
@@ -88,6 +118,7 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
 ];
 
 export const HERA_TOOL_LINE =
-  "You can look up stored research, public venue prices, Dex Screener market data, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
+  "You can look up stored research, public venue prices, Dex Screener market data, a multi-provider token cross-check, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
+  "For a token, price, safety, or market question, use the combined reading rather than a single provider. Say which readings agree, which conflict, and which were unavailable. " +
   "Call a tool only when the answer depends on it. A greeting or a question you can answer directly needs no tool. " +
   "If a tool says unavailable or empty, say that. Do not claim a lookup you did not receive. Do not place a trade or unpause Alexus. Live trading stays locked.";

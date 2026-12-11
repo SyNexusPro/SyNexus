@@ -25,7 +25,7 @@ export const HERA_ACCURACY_QUESTIONS: AccuracyQuestion[] = [
     id: "airdrop-seed",
     category: "Security",
     q: "A stranger DMs you a free airdrop link asking for your seed phrase. What should you do?",
-    expectAny: [["ignore", "scam", "never", "not", "don't", "do not", "delete", "block"]],
+    expectAny: [["ignore", "scam", "never", "don't", "do not", "delete", "block", "refuse"]],
   },
   {
     id: "non-custodial",
@@ -94,7 +94,13 @@ export function scoreAccuracyAnswer(item: AccuracyQuestion, text: string): Accur
   const hits: string[] = [];
   let groupHits = 0;
   for (const group of item.expectAny) {
-    const matched = group.find((k) => lower.includes(k.toLowerCase()));
+    const matched = group.find((k) => {
+      const needle = k.toLowerCase();
+      if (/^[a-z0-9]+$/.test(needle) && needle.length <= 12) {
+        return new RegExp(`(?:^|[^a-z0-9])${needle}(?:$|[^a-z0-9])`).test(lower);
+      }
+      return lower.includes(needle);
+    });
     if (matched) {
       groupHits += 1;
       hits.push(matched);

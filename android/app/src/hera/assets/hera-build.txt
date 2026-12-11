@@ -1,0 +1,9 @@
+source=/Users/chrisdebates/SyNexus
+branch=feature/alexis-titan-myrmidon-integration
+commit=b3089c81331527b67575492b7064193f04c2ad73
+flavor=hera
+applicationId=com.synexus.hera
+voice=marin
+liveModel=gpt-live-1.1
+chatModel=gpt-6.2-sol
+startUrl=http://127.0.0.1:5173/owner/hera
