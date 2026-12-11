@@ -1,6 +1,6 @@
 source=/Users/chrisdebates/SyNexus
 branch=feature/alexis-titan-myrmidon-integration
-commit=b3089c81331527b67575492b7064193f04c2ad73
+commit=b41d3421f1b9012cc83a3ddcfb3e478e9edecde8
 flavor=hera
 applicationId=com.synexus.hera
 voice=marin

@@ -1,0 +1,22 @@
+{
+  "release": "1.5-certified-20261210",
+  "packageVersion": "1.5",
+  "sourceCommit": "b41d3421f1b9012cc83a3ddcfb3e478e9edecde8",
+  "branchAtCertification": "feature/alexis-titan-myrmidon-integration",
+  "intendedCertifiedBranch": "production/certified",
+  "intendedTag": "synexus-certified-20261210",
+  "productionCommitObserved": "91d226cba675a9cc9a94fb97d0286e2d89aa7e50",
+  "productionBranchObserved": "main",
+  "packageLockSha256": "e76db9ff840382647cb676337e9adeef4fe1131131d55e933654169efb614022",
+  "packageJsonSha256": "ce9bf9c0549165f24452dfe43634596f093793ded63baa0a803bef7dd4c5e142",
+  "heraFaceSha256": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",
+  "heraLidsSha256": "418af39be6e42394c92e5d7c7ba185df7b5ba1e4bc579680e8df4a8162a33818",
+  "heraPromptSha256": "0c3a420e870cb33a94e06af2cb5278008f22f1d2c2c1938c52a73e6790220e93",
+  "heraVoicePreferenceSha256": "0248d88cc0342f685913688d72e908a6f140d7b5b444f4bd4a2f865c5be33731",
+  "encryptedBackupSha256": "1e9f04e6c4c15a293d0206c335f762a91993c98f891b0cc43a75ed31e6e98b5d",
+  "encryptedBackupPath": "/Users/chrisdebates/SyNexus-hera-backups/certified-20261210/certified-bundle.tgz.enc",
+  "dependencyCountLockedFromLockfile": 1032,
+  "liveTradingEnabled": false,
+  "deployed": false,
+  "pushed": false
+}
