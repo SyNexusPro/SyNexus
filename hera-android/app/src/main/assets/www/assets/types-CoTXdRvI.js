@@ -1,0 +1,1 @@
+var e=`synexus-hera-awakening`;export{e as HERA_AWAKENING_EVENT};

@@ -15,7 +15,7 @@ describe("owner session", () => {
     const result = await ownerFromPassword("someone@example.com", "not-the-owner", {
       ...env,
       SUPABASE_URL: "https://example.supabase.co",
-      SUPABASE_ANON_KEY: "public-anon",
+      SUPABASE_ANON_KEY: "eyJhbGciOiJub25lIn0.public-anon",
     });
     assert.equal(result.ok, false);
     if (!result.ok) assert.equal(result.status, 401);
@@ -117,6 +117,6 @@ describe("owner briefing", () => {
     assert.match(brief.detail, /Recorded payment ledger, last 24 hours: \$0\.00/);
     assert.match(brief.detail, /Profiles marked subscription active: 0/);
     assert.match(brief.detail, /no digest row was written/);
-    assert.match(brief.detail, /App store subscription charges: Data unavailable/);
+    assert.match(brief.detail, /Subscription charges: Data unavailable/);
   });
 });

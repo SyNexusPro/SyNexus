@@ -17,7 +17,9 @@ function readEnvFile(path) {
     if (!t || t.startsWith("#")) continue;
     const i = t.indexOf("=");
     if (i === -1) continue;
-    out[t.slice(0, i).trim()] = t.slice(i + 1).trim();
+    let v = t.slice(i + 1).trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+    out[t.slice(0, i).trim()] = v;
   }
   return out;
 }
@@ -32,16 +34,17 @@ function sleep(ms) {
 
 async function main() {
   const env = {
-    ...readEnvFile(join(root, ".env")),
     ...process.env,
+    ...readEnvFile(join(root, ".env")),
+    ...readEnvFile(join(root, ".env.local")),
   };
-  const apiKey = env.VITE_BIRDEYE_API_KEY?.trim();
+  const apiKey = (env.BIRDEYE_API_KEY || env.VITE_BIRDEYE_API_KEY || "").trim();
   if (!apiKey) {
-    console.error("FAIL — VITE_BIRDEYE_API_KEY missing (.env or environment).");
+    console.error("FAIL — BIRDEYE_API_KEY missing (.env.local, .env, or environment).");
     process.exit(1);
   }
 
-  console.log(`OK — VITE_BIRDEYE_API_KEY present (${apiKey.length} chars).`);
+  console.log(`OK — BIRDEYE_API_KEY present (${apiKey.length} chars).`);
 
   const now = Math.floor(Date.now() / 1000);
   const checks = [

@@ -1,0 +1,14 @@
+{
+	"appId": "com.synexus.hera",
+	"appName": "Hera",
+	"webDir": "dist",
+	"android": {
+		"backgroundColor": "#000000",
+		"allowMixedContent": false
+	},
+	"server": {
+		"androidScheme": "https",
+		"url": "https://www.synexus.pro/owner/hera",
+		"cleartext": false
+	}
+}

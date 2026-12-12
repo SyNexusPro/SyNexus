@@ -1,0 +1,26 @@
+apply plugin: "com.android.application"
+
+android {
+    namespace = "com.titanai.hera"
+    compileSdk 37
+    defaultConfig {
+        applicationId "com.titanai.hera"
+        minSdk 24
+        targetSdk 37
+        versionCode 10
+        versionName "1.8-hera"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+}

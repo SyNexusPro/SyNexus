@@ -1,0 +1,13 @@
+{
+  "total": 500,
+  "hera": 150,
+  "alexis": 150,
+  "joint": 100,
+  "adversarial": 100,
+  "byMode": {
+    "llm": 310,
+    "deterministic": 75,
+    "code": 115,
+    "blocked": 0
+  }
+}

@@ -29,10 +29,23 @@ function status(ok, label, detail = "") {
   return ok;
 }
 
-const env = readEnvFile(join(root, ".env"));
+function unquote(value) {
+  const v = String(value || "").trim();
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) return v.slice(1, -1);
+  return v;
+}
+
+const env = { ...readEnvFile(join(root, ".env")), ...readEnvFile(join(root, ".env.local")) };
+for (const key of Object.keys(env)) env[key] = unquote(env[key]);
 const url = env.VITE_SUPABASE_URL || env.SUPABASE_URL || "";
-const anonKey = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || "";
-const serviceRole = env.SUPABASE_SERVICE_ROLE_KEY || "";
+const anonKey =
+  [env.VITE_SUPABASE_ANON_KEY, env.VITE_SUPABASE_PUBLISHABLE_KEY, env.SUPABASE_PUBLISHABLE_KEY, env.SUPABASE_ANON_KEY]
+    .map(unquote)
+    .find((value) => value.startsWith("sb_publishable_") || value.startsWith("eyJ")) || "";
+const serviceRole =
+  [env.SUPABASE_SECRET_KEY, env.SUPABASE_SERVICE_ROLE_KEY]
+    .map(unquote)
+    .find((value) => value.startsWith("sb_secret_") || value.startsWith("eyJ")) || "";
 
 let pass = 0;
 let fail = 0;
@@ -80,19 +93,22 @@ async function probeTable(table) {
 console.log("\nCore tables (auth, watchlists, alerts)");
 for (const table of CORE_TABLES) {
   const result = await probeTable(table);
-  check(status(result === "ok", table, result === "ok" ? "reachable" : result));
+  const reachable = result === "ok" || /permission denied|row-level security/i.test(result);
+  check(status(reachable, table, result === "ok" ? "reachable" : reachable ? "reachable (RLS)" : result));
 }
 
 console.log("\nExtended tables (reports, tracked tokens)");
 for (const table of EXTENDED_TABLES) {
   const result = await probeTable(table);
-  check(status(result === "ok", table, result === "ok" ? "reachable" : result));
+  const reachable = result === "ok" || /permission denied|row-level security/i.test(result);
+  check(status(reachable, table, result === "ok" ? "reachable" : reachable ? "reachable (RLS)" : result));
 }
 
 console.log("\nOptional tables (analytics, security audit, treasury)");
 for (const table of OPTIONAL_TABLES) {
   const result = await probeTable(table);
-  check(status(result === "ok", table, result === "ok" ? "reachable" : result === "missing" ? "not created yet" : result));
+  const reachable = result === "ok" || /permission denied|row-level security/i.test(result);
+  check(status(reachable || result === "missing", table, result === "ok" ? "reachable" : reachable ? "reachable (RLS)" : result === "missing" ? "not created yet" : result));
 }
 
 let authOk = false;

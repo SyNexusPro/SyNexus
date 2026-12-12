@@ -1,0 +1,28 @@
+{
+  "checkpoint": "hera-android-restore-1.14-20261211",
+  "approvedVoice": "marin",
+  "wakeAliases": [
+    "hera",
+    "titan"
+  ],
+  "files": {
+    "hera-android/app/src/main/java/com/titanai/hera/MainActivity.java": "36451e0677525fb367832ac3c8ab05fe6919bd7ab63ab87a8e7cff761deb8c6a",
+    "hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java": "04370a633d950d3fb5673b5cab647070fb3802cdb32dfafcbc634ec7a65ffab3",
+    "hera-android/app/src/main/java/com/titanai/hera/HeraWakeService.java": "2d62e799a0aaa52e054cda5b19ede7e05953013ae8b8b4b98c2f5947e0c7d03b",
+    "hera-android/app/src/main/java/com/titanai/hera/CloudHttp.java": "3ef93649bed42cd4ec15fcdea0dbe0b04807cf8ec32d64661a404bdf21081b03",
+    "hera-android/app/src/main/AndroidManifest.xml": "ffabeaa4386649de73ced6c410f3ca286ae0b35ff88dd2b92462a7fb02508d04",
+    "hera-android/app/build.gradle": "14a0d422589fde38be8e1ae43253f4340c7542c36cea4ccd996bd14806211ab5",
+    "src/pages/OwnerHera.tsx": "95c19267593e44ccccac31a3c16c9c82f117832f21d07cc339a8070a85bb6ba1",
+    "src/lib/hera/heraVoicePreference.ts": "270a5d374ee637fff0573ac1b701de46f49f4c41f19a0e2bfde586c41d2b74e0",
+    "src/hera-companion/main.tsx": "42f4bc95f58b10c2ce58f4b375db71f3ac0318aba5b9a4068bc2f8b4042ede51",
+    "src/lib/hera/HeraRealtimeController.ts": "776c85db4fd8c523c48146876bbb95c286c18c5e2047e218d8156ee2f16e9039",
+    "src/config/heraVoices.ts": "0edf053ed7959d960952ba62d74264f28ec9c7cb8940ef40c223ddb9b157d7c3",
+    "src/lib/hera/hologramPerf.ts": "aeecc87d3f6c274164b011e3aba244425d7822c4b2e28d1c67dd6327050853b6",
+    "public/hera/backup/hera-face.jpg": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",
+    "public/hera/backup/hera-lids.png": "418af39be6e42394c92e5d7c7ba185df7b5ba1e4bc579680e8df4a8162a33818",
+    "public/hera/hera-face-alt.png": "d0ffc6ab782d9cd337ea14eea73831cff619a3ff3c8450eb2d0c6d2646d058d3",
+    "public/hera/hera-face.jpg": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",
+    "public/hera/hera-face.png": "d0ffc6ab782d9cd337ea14eea73831cff619a3ff3c8450eb2d0c6d2646d058d3",
+    "public/hera/hera-lids.png": "418af39be6e42394c92e5d7c7ba185df7b5ba1e4bc579680e8df4a8162a33818"
+  }
+}

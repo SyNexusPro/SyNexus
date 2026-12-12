@@ -240,9 +240,9 @@ function dexLead(row: DexTokenRef, source: string, title: string): LaunchLead | 
 
 async function scanDexProfiles(): Promise<LaunchLead[]> {
   const [latest, updated, takeovers] = await Promise.all([
-    fetchDexTokenRefsAllChains(["https://api.dexscreener.com/token-profiles/latest/v1"]),
-    fetchDexTokenRefsAllChains(["https://api.dexscreener.com/token-profiles/recent-updates/v1"]),
-    fetchDexTokenRefsAllChains(["https://api.dexscreener.com/community-takeovers/latest/v1"]),
+    fetchDexTokenRefsAllChains(["/token-profiles/latest/v1"]),
+    fetchDexTokenRefsAllChains(["/token-profiles/recent-updates/v1"]),
+    fetchDexTokenRefsAllChains(["/community-takeovers/latest/v1"]),
   ]);
   const leads: LaunchLead[] = [];
   const seen = new Set<string>();

@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-11",
+  "authoritativeRepository": "/Users/chrisdebates/SyNexus",
+  "localBranch": "release/blocker-remediation-20261211",
+  "localHead": "0e97b39b2c7eb8a7c544aa7a4d4dcde9390d98e6",
+  "workingTreeCommitted": false,
+  "productionCertified": "0e97b39b2c7eb8a7c544aa7a4d4dcde9390d98e6",
+  "certifiedTag": "synexus-certified-20261210",
+  "certifiedTagTarget": "0e97b39b2c7eb8a7c544aa7a4d4dcde9390d98e6",
+  "main": "91d226cba675a9cc9a94fb97d0286e2d89aa7e50",
+  "originMain": "91d226cba675a9cc9a94fb97d0286e2d89aa7e50",
+  "githubFeature": "b3089c81331527b67575492b7064193f04c2ad73",
+  "githubHasProductionCertified": false,
+  "vercelProduction": {
+    "branch": "main",
+    "commit": "91d226cba675a9cc9a94fb97d0286e2d89aa7e50",
+    "state": "READY"
+  },
+  "vercelLatestPreview": {
+    "branch": "feature/alexis-titan-myrmidon-integration",
+    "commit": "b3089c81331527b67575492b7064193f04c2ad73",
+    "state": "READY"
+  },
+  "packageVersion": "1.5",
+  "androidPublic": { "applicationId": "com.synexus.app", "versionName": "1.5", "versionCode": 7 },
+  "androidHeraFlavor": { "applicationId": "com.synexus.hera" },
+  "androidStandaloneHera": { "applicationId": "com.titanai.hera", "versionName": "1.8-hera", "versionCode": 10 },
+  "ios": { "bundleId": "com.synexus.app", "marketingVersion": "1.5", "build": "3" },
+  "installedDeviceVersionsCompared": false,
+  "rollbackTarget": "production/certified@0e97b39b2c7eb8a7c544aa7a4d4dcde9390d98e6",
+  "productionRollbackTarget": "main@91d226cba675a9cc9a94fb97d0286e2d89aa7e50",
+  "deployed": false,
+  "pushed": false
+}

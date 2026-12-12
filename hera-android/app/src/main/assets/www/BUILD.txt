@@ -1,0 +1,7 @@
+builtAt=2026-12-12T04:42:25.510Z
+source=/Users/chrisdebates/SyNexus
+apiOrigin=https://www.synexus.pro
+entry=hera.html
+versionCode=16
+versionName=1.14-hera
+standalone=true

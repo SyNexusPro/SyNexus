@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Navigate, useNavigate } from "react-router-dom";
 import { GodModeLogin } from "../components/GodModeLogin";
 import { isOwnerScreen } from "../lib/ownerScreen";
 import { HeraHologramPortrait } from "../components/hera/HeraHologramPortrait";
 import { HeraScreen } from "../components/hera/HeraScreen";
+import { HeraOwnerCommandCenter } from "../components/hera/HeraOwnerCommandCenter";
 import { DEFAULT_TITAN_BOT_NAME } from "../config/titanBot";
 import { useTitanBotName } from "../hooks/useTitanBotName";
 import { watchHeraSelfUpdate } from "../lib/hera/heraSelfUpdate";
@@ -27,6 +29,53 @@ import { useOracleMarketFeed } from "../lib/useOracleMarketFeed";
 import { useSolanaMoversBoard } from "../lib/useSolanaMoversBoard";
 import { warmTitanBrain } from "../lib/titanConversation";
 
+function isCompanionShell(): boolean {
+  return typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
+}
+
+type HeraNativeBridge = {
+  hasDeviceBinding?: () => boolean;
+  startWakeWord?: (phrase: string) => boolean;
+  stopWakeWord?: () => void;
+  wakeWordAvailable?: () => boolean;
+  approvedVoiceId?: () => string;
+};
+
+function getHeraNative(): HeraNativeBridge | undefined {
+  return (window as Window & { HeraNative?: HeraNativeBridge }).HeraNative;
+}
+
+function startCompanionWakeWord(): void {
+  const native = getHeraNative();
+  if (!native?.startWakeWord) return;
+  try {
+    native.startWakeWord("hera");
+  } catch {
+    /* native bridge unavailable */
+  }
+}
+
+function stopCompanionWakeWord(): void {
+  try {
+    getHeraNative()?.stopWakeWord?.();
+  } catch {
+    /* ignore */
+  }
+}
+
+function hasRestoredOwnerSession(): boolean {
+  try {
+    if (localStorage.getItem("synexus_owner_grant")) return true;
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i) || "";
+      if (key.includes("auth-token") || key.includes("supabase")) return true;
+    }
+  } catch {
+    /* ignore */
+  }
+  return Boolean(getHeraNative()?.hasDeviceBinding?.());
+}
+
 /**
  * Owner-only full-screen Hera. The face, voice, and conversation are the existing ones.
  * The microphone starts after the server confirms the owner, and stops when this view closes.
@@ -42,22 +91,31 @@ export function OwnerHera() {
   useEffect(() => {
     let alive = true;
     let stopThreadWatch: (() => void) | null = null;
+    let retryTimer = 0;
     const stopMic = () => {
       heraLiveVoice.setMuted(true);
       heraLiveVoice.disconnect();
     };
     /** Off-screen: wake-word only. Never answer ambient talk while hidden. */
     const onHide = () => {
-      if (document.hidden) stopMic();
+      if (document.hidden) {
+        stopMic();
+        if (isCompanionShell()) startCompanionWakeWord();
+        return;
+      }
+      if (isCompanionShell()) stopCompanionWakeWord();
     };
     const onPageHide = () => {
       stopMic();
+      if (isCompanionShell()) startCompanionWakeWord();
     };
     const onSleep = () => {
       stopMic();
+      if (isCompanionShell()) startCompanionWakeWord();
     };
     const onWake = (event: Event) => {
-      if (!isOwnerScreen()) return;
+      if (!isOwnerScreen() && !isCompanionShell()) return;
+      stopCompanionWakeWord();
       const detail = (event as CustomEvent<{ remainder?: string }>).detail;
       const remainder = detail?.remainder?.trim() ?? "";
       heraLiveVoice.setMuted(false);
@@ -68,11 +126,30 @@ export function OwnerHera() {
       if (remainder.length >= 3) void heraLiveVoice.sendText(remainder);
     };
 
-    const enterReady = async () => {
+    const enterReady = async (attempt = 0) => {
       setStatus("checking");
       const allowed = await verifyOwnerHera();
       if (!alive) return;
       if (!allowed.ok) {
+        // Companion: keep face up and silently retry when a vault/session exists.
+        // Only show God-mode when the device has never been bound.
+        // Bound devices retry silently. Fresh unbound installs surface God-mode after a short probe.
+        if (isCompanionShell() && hasRestoredOwnerSession() && attempt < 8) {
+          setStatus("checking");
+          window.clearTimeout(retryTimer);
+          retryTimer = window.setTimeout(() => {
+            void enterReady(attempt + 1);
+          }, 1200 + attempt * 800);
+          return;
+        }
+        if (isCompanionShell() && !hasRestoredOwnerSession() && attempt < 2) {
+          setStatus("checking");
+          window.clearTimeout(retryTimer);
+          retryTimer = window.setTimeout(() => {
+            void enterReady(attempt + 1);
+          }, 900);
+          return;
+        }
         setStatus("denied");
         return;
       }
@@ -94,25 +171,38 @@ export function OwnerHera() {
     window.addEventListener("pagehide", onPageHide);
     window.addEventListener("titan-hera-sleep", onSleep);
     window.addEventListener("titan-hera-wake", onWake as EventListener);
+    window.addEventListener("hera-native-wake", onWake as EventListener);
     window.addEventListener(OWNER_ACCESS_CHANGED, onOwnerAccess);
     const stopUpdateWatch = watchHeraSelfUpdate();
 
-    if (document.hidden) stopMic();
-    void enterReady();
+    if (document.hidden) {
+      stopMic();
+      if (isCompanionShell()) startCompanionWakeWord();
+    } else if (isCompanionShell()) {
+      stopCompanionWakeWord();
+    }
+    // Give the Android vault a beat to restore localStorage before the first verify.
+    const bootDelay = isCompanionShell() ? 350 : 0;
+    const bootTimer = window.setTimeout(() => {
+      void enterReady();
+    }, bootDelay);
 
     return () => {
       alive = false;
       stopMic();
+      stopCompanionWakeWord();
       stopThreadWatch?.();
+      window.clearTimeout(retryTimer);
+      window.clearTimeout(bootTimer);
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", onPageHide);
       window.removeEventListener("titan-hera-sleep", onSleep);
       window.removeEventListener("titan-hera-wake", onWake as EventListener);
+      window.removeEventListener("hera-native-wake", onWake as EventListener);
       window.removeEventListener(OWNER_ACCESS_CHANGED, onOwnerAccess);
       stopUpdateWatch();
     };
   }, []);
-
   const context = useMemo<OracleConversationContext>(
     () => ({
       operatorName: resolveOperatorName(null),
@@ -130,32 +220,56 @@ export function OwnerHera() {
 
   if (status === "denied") {
     if (!isOwnerScreen()) return <Navigate to="/" replace />;
-    return (
+    return createPortal(
       <div className="hera-screen" role="dialog" aria-modal="true" aria-label="Hera">
+        <div className="hera-screen__stage">
+          <HeraHologramPortrait
+            state="idle"
+            isActive
+            emotion="neutral"
+            audioLevel={0}
+            viseme="sil"
+            reducedMotion={false}
+            lowPerf={false}
+          />
+        </div>
         <GodModeLogin redirectTo="/owner/hera" />
-      </div>
+      </div>,
+      document.body,
     );
   }
 
   if (!ready) {
-    return (
+    return createPortal(
       <div className="hera-screen" role="dialog" aria-modal="true" aria-label="Hera">
         <div className="hera-screen__stage">
-          <HeraHologramPortrait state="idle" isActive={false} emotion="neutral" audioLevel={0} viseme="sil" />
+          <HeraHologramPortrait
+            state="listening"
+            isActive
+            emotion="neutral"
+            audioLevel={0.08}
+            viseme="sil"
+            reducedMotion={false}
+            lowPerf={false}
+          />
         </div>
-      </div>
+      </div>,
+      document.body,
     );
   }
 
   return (
-    <HeraScreen
-      context={context}
-      voiceActivation
-      autoListen
-      onClose={() => {
-        heraLiveVoice.disconnect();
-        navigate("/");
-      }}
-    />
+    <>
+      <HeraScreen
+        context={context}
+        voiceActivation
+        autoListen
+        onClose={() => {
+          heraLiveVoice.disconnect();
+          navigate("/");
+        }}
+      />
+      {createPortal(<HeraOwnerCommandCenter />, document.body)}
+    </>
   );
 }

@@ -1,0 +1,180 @@
+/**
+ * Authorized read-only view of the running SyNexus system for Hera.
+ * Secret values are never included. Nothing here deploys, deletes, or trades.
+ */
+import { execFile } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { integrationPresence } from "../owner/integrationStatus.js";
+import { existingAgents, workforceRoster } from "./olympus.js";
+import { listOwnerJobs } from "../heraDeveloper/ownerJobs.js";
+import { liveTradingMustStayDisabled } from "../heraDeveloper/ownerCommand.js";
+
+const execFileAsync = promisify(execFile);
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
+const DECISION_PATH = join(ROOT, ".hera-owner-jobs", "decisions.json");
+
+type Env = Record<string, string | undefined>;
+
+function git(args: string[]): Promise<string> {
+  return execFileAsync("git", args, { cwd: ROOT, timeout: 12_000 })
+    .then((result) => result.stdout.trim())
+    .catch(() => "");
+}
+
+function flagState(env: Env, name: string): string {
+  const value = (env[name] ?? "").trim().toLowerCase();
+  if (!value) return "unset";
+  return value === "true" ? "true" : "false";
+}
+
+export function decisionFromUtterance(text: string): string | null {
+  const cleaned = text.replace(/\s+/g, " ").trim();
+  if (cleaned.length < 12 || cleaned.length > 280) return null;
+  if (/\b(?:sk-|password|private key|seed phrase|api key)\b/i.test(cleaned)) return null;
+  if (!/\b(?:we decided|remember that|the plan is|keep|do not|don't|from now on|i want you to)\b/i.test(cleaned)) return null;
+  return cleaned;
+}
+
+export function saveOwnerDecision(text: string): boolean {
+  const note = decisionFromUtterance(text);
+  if (!note) return false;
+  mkdirSync(dirname(DECISION_PATH), { recursive: true });
+  let notes: string[] = [];
+  try {
+    const parsed = JSON.parse(readFileSync(DECISION_PATH, "utf8")) as { notes?: string[] };
+    notes = Array.isArray(parsed.notes) ? parsed.notes : [];
+  } catch {
+    notes = [];
+  }
+  if (!notes.includes(note)) notes.unshift(note);
+  writeFileSync(DECISION_PATH, JSON.stringify({ notes: notes.slice(0, 40) }, null, 2));
+  return true;
+}
+
+export function readOwnerDecisions(): string[] {
+  try {
+    if (!existsSync(DECISION_PATH)) return [];
+    const parsed = JSON.parse(readFileSync(DECISION_PATH, "utf8")) as { notes?: string[] };
+    return Array.isArray(parsed.notes) ? parsed.notes.slice(0, 8) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function searchCode(query: string): Promise<string> {
+  const words = query.match(/\b[A-Za-z][A-Za-z0-9_]{3,40}\b/g) ?? [];
+  const term = words.find((word) => /[a-z][A-Z]/.test(word)) ?? words.find((word) => /^(hera|alexis|synexus|titan)/i.test(word) && word.length > 6);
+  if (!term) return "";
+  try {
+    const result = await execFileAsync("git", ["grep", "-l", "-I", term, "--", "src", "lib", "api"], {
+      cwd: ROOT,
+      timeout: 12_000,
+      maxBuffer: 200_000,
+    });
+    const files = result.stdout
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line && !line.includes(".env"))
+      .sort((a, b) => Number(b.includes(term)) - Number(a.includes(term)))
+      .slice(0, 8);
+    return files.length ? `Code references for ${term}: ${files.join(", ")}.` : `No source file matched ${term}.`;
+  } catch {
+    return `Source search for ${term} returned no readable match.`;
+  }
+}
+
+export async function investigateSyNexus(query: string, env: Env): Promise<string> {
+  const [branch, sha, dirty] = await Promise.all([
+    git(["rev-parse", "--abbrev-ref", "HEAD"]),
+    git(["rev-parse", "--short", "HEAD"]),
+    git(["status", "--porcelain"]),
+  ]);
+  const changed = dirty ? dirty.split("\n").filter(Boolean).length : 0;
+  const integrations = integrationPresence(env);
+  const configured = integrations.filter((row) => row.configured).map((row) => row.service);
+  const missing = integrations.filter((row) => !row.configured).map((row) => row.service);
+  const jobs = listOwnerJobs();
+  const open = jobs.jobs.filter((job) => !["completed", "cancelled", "failed"].includes(job.status));
+  const agents = existingAgents().slice(0, 16);
+  const decisions = readOwnerDecisions();
+  const code = /\b(code|file|function|component|where|implement|bug|error)\b/i.test(query) ? await searchCode(query) : "";
+  const version = existsSync(join(ROOT, "package.json"))
+    ? (JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { version?: string }).version || "unknown"
+    : "unknown";
+
+  return [
+    `SyNexus investigation of the running system.`,
+    `Version ${version}. Branch ${branch || "unknown"} at ${sha || "unknown"}. Uncommitted paths: ${changed}.`,
+    `Live trading flags: ALEXIS_LIVE_TRADING_ENABLED=${flagState(env, "ALEXIS_LIVE_TRADING_ENABLED")}, TITAN_GATEWAY_LIVE_ENABLED=${flagState(env, "TITAN_GATEWAY_LIVE_ENABLED")}, VITE_TRADING_ENABLED=${flagState(env, "VITE_TRADING_ENABLED")}. Live trading disabled: ${liveTradingMustStayDisabled(env) ? "yes" : "no"}.`,
+    `Configured integrations: ${configured.join(", ") || "none"}.`,
+    missing.length ? `Integrations without a local value: ${missing.join(", ")}.` : "Every listed integration has a local value.",
+    `Olympus agents: ${agents.join(", ") || "none listed"}. Workforce roles: ${workforceRoster().length}.`,
+    open.length ? `Open assignments: ${open.map((job) => `${job.kind} ${job.status}`).join(", ")}.` : "No development assignments are open.",
+    decisions.length ? `Remembered owner decisions: ${decisions.join(" | ")}` : "No owner decision has been stored yet.",
+    code,
+    "Secret values were not read. Production was not changed.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+export async function collectHeraFindings(env: Env): Promise<string> {
+  const investigation = await investigateSyNexus("system health and missing integrations", env);
+  const findings: string[] = [];
+  if (!env.NANSEN_API_KEY?.trim()) findings.push("Nansen has no local key, so wallet-intelligence reads from Nansen stay unavailable.");
+  if (!env.HELIUS_API_KEY?.trim()) findings.push("Helius has no local key.");
+  else findings.push("Helius is configured. A quota failure still falls back to the Solana RPC path.");
+  if (!env.COINGECKO_API_KEY?.trim()) findings.push("CoinGecko has no key and uses public access, which can rate-limit.");
+  if (liveTradingMustStayDisabled(env)) findings.push("Live trading remains disabled.");
+  return `Proactive findings, held until asked and never spoken over a conversation. ${findings.join(" ")} ${investigation}`;
+}
+
+export function needsSystemInvestigation(query: string): boolean {
+  return /\b(synexus|titan|codebase|deployment|deployments|database|feature|agents?|error|errors|repository|branch|integration|integrations|system state|what(?:'s| is) broken|investigate|implemented|where is)\b/i.test(
+    query,
+  );
+}
+
+export function needsExternalResearch(query: string): boolean {
+  return /\b(research|look up|who is|explain|history of|what is)\b/i.test(query) && !/\b(price|token|mint|liquidity)\b/i.test(query);
+}
+
+export async function researchExternalTopic(query: string): Promise<string> {
+  const topic = query
+    .replace(/^(please\s+)?(research|look up|explain|who is|what is|history of)\s+/i, "")
+    .replace(/[?.!]+$/, "")
+    .trim()
+    .slice(0, 80);
+  if (topic.length < 3) return "External research: no topic was clear enough to look up.";
+  const headers = { accept: "application/json", "user-agent": "SyNexusHera/1.5 (owner research; read-only)" };
+  const named = topic.match(/\b(Solana|Bitcoin|Ethereum|SyNexus)\b/i)?.[0];
+  let title = named || topic;
+  const summary = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`, {
+    signal: AbortSignal.timeout(8_000),
+    headers,
+  });
+  if (!summary.ok) {
+    const search = await fetch(
+      `https://en.wikipedia.org/w/api.php?action=opensearch&limit=1&namespace=0&format=json&search=${encodeURIComponent(named || topic)}`,
+      { signal: AbortSignal.timeout(8_000), headers },
+    );
+    if (!search.ok) return `External research: UNAVAILABLE (HTTP ${summary.status}). Do not invent the missing facts.`;
+    const found = (await search.json()) as [string, string[]];
+    title = found[1]?.[0] || "";
+    if (!title) return "External research found no matching public page. Do not invent the missing facts.";
+  }
+  if (!summary.ok && named) title = named;
+  const response = summary.ok
+    ? summary
+    : await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`, {
+        signal: AbortSignal.timeout(8_000),
+        headers,
+      });
+  if (!response.ok) return `External research: UNAVAILABLE (HTTP ${response.status}). Do not invent the missing facts.`;
+  const body = (await response.json()) as { title?: string; extract?: string; description?: string };
+  if (!body.extract) return "External research returned no summary. Do not invent one.";
+  return `External source Wikipedia, ${body.title || title}: ${body.extract.slice(0, 500)}`;
+}

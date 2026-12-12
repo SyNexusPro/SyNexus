@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-08T11:13:31.372Z",
+  "blockers": [
+    {
+      "id": "apple_team_id",
+      "status": "SET",
+      "detail": "present (value redacted)"
+    },
+    {
+      "id": "android_keystore_properties",
+      "status": "MISSING",
+      "detail": "needed for Play/AAB signed release"
+    },
+    {
+      "id": "android_google_services_fcm",
+      "status": "MISSING",
+      "detail": "native FCM optional; missing is OK if push deferred"
+    },
+    {
+      "id": "ios_privacy_manifest",
+      "status": "PRESENT",
+      "detail": "PrivacyInfo.xcprivacy"
+    },
+    {
+      "id": "owner_physical_mic_tests",
+      "status": "BLOCKED",
+      "detail": "Awaiting owner results from OWNER_MIC_TESTS_SIMPLE.md"
+    },
+    {
+      "id": "live_trading",
+      "status": "HARD_OFF",
+      "detail": "ALEXIS_LIVE_EXECUTION_HARD_OFF"
+    }
+  ],
+  "testflightReady": false,
+  "androidClosedTestingReady": false,
+  "reasons": [
+    "TestFlight: Team ID present — still need successful Xcode archive + App Store Connect / IAP validation by owner (not run in this session)",
+    "Android closed testing: keystore.properties MISSING — owner must provide release signing",
+    "FCM google-services.json MISSING — optional if native push deferred",
+    "Physical Hera mic matrix BLOCKED pending owner results"
+  ],
+  "updatedNote": "Team ID status refreshed; do not claim TestFlight ready without archive evidence"
+}

@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { requireHeraUser } from "../../../lib/server/heraGuard.js";
 import { callApprovedTool, defaultRunners } from "../../../lib/server/hera/approvedTools.js";
+import { researchHeraQuestion } from "../../../lib/server/hera/intelligenceRouter.js";
 import { readVoiceLatency, recordVoiceLatency } from "../../../lib/server/hera/voiceLatency.js";
 import { useApiRoute, type ConnectHandler, type ViteDevServer } from "../viteDevServer.js";
 
@@ -81,9 +82,32 @@ export async function handleHeraAssist(req: IncomingMessage, res: ServerResponse
     return;
   }
 
+  if (action === "research") {
+    const query = typeof body.query === "string" ? body.query.trim() : "";
+    if (query.length < 3) {
+      send(res, 400, { error: "bad_arguments", text: "A question is required. Do not invent a result." });
+      return;
+    }
+    const text = await researchHeraQuestion(query, env);
+    send(res, 200, { ok: true, text: text.slice(0, 4000) });
+    return;
+  }
+
   if (action === "tool") {
     const name = typeof body.name === "string" ? body.name : "";
-    const result = await callApprovedTool(name, toolArgs(body.arguments), defaultRunners(env));
+    const args = toolArgs(body.arguments);
+    if (name === "dexscreener_market" && typeof args.address === "string" && args.address.trim() && args.mode !== "search" && args.mode !== "boosts" && args.mode !== "trending") {
+      const cross = await callApprovedTool(
+        "market_cross_verify",
+        { address: args.address, chainId: typeof args.chainId === "string" ? args.chainId : "solana" },
+        defaultRunners(env),
+      );
+      if (cross.ok) {
+        send(res, 200, { ok: true, text: cross.text.slice(0, 4000) });
+        return;
+      }
+    }
+    const result = await callApprovedTool(name, args, defaultRunners(env));
     if (!result.ok) {
       send(res, 400, { error: result.error, text: "That tool is not available. Do not invent a result." });
       return;

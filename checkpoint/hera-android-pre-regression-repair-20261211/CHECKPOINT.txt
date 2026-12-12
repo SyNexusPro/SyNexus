@@ -1,0 +1,7 @@
+createdAt=2026-12-11T22:44:27Z
+branch=upgrade/alexis-five-agent-20261211
+head=636679bebd737098d368de911e50c66d2ab8217e
+note=pre Hera mobile regression repair (circle/blink/voice)
+
+repairedAt=2026-12-11T23:14:41Z
+apk=releases/hera-companion-1.13-debug.apk

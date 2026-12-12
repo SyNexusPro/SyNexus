@@ -22,3 +22,35 @@ android/KEYSTORE-BACKUP.txt
 .vercel
 .env*
 public/rc-test-config.js
+
+# Local Alexus engine (secrets; never commit)
+vendor/alexus-engine
+Alexus/
+
+
+# Local Apple Team ID (keep example tracked)
+ios/App/Team.xcconfig
+supabase/.temp/
+
+.env.alchemy.pull
+.env.alchemy.local
+
+# Local ENV sync backups (never commit)
+.env-backups/
+
+# Append-only Alexis intelligence journal (runtime records, never secrets)
+.alexis-intelligence/
+
+# Owner Hera development jobs and isolated worktrees
+.hera-owner-jobs/
+.hera-worktrees/
+
+# Local Android build output for the standalone Hera companion
+hera-android/.gradle/
+hera-android/app/build/
+hera-android/build/
+hera-android/local.properties
+releases/*.apk
+
+# Nested companion APK artifacts (binaries stay local)
+releases/**/*.apk

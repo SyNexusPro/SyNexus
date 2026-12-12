@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Companion UI is local HTTPS via WebViewAssetLoader; APIs use live SyNexus HTTPS. -->
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">synexus.pro</domain>
+        <domain includeSubdomains="true">www.synexus.pro</domain>
+        <domain includeSubdomains="false">appassets.androidplatform.net</domain>
+    </domain-config>
+</network-security-config>

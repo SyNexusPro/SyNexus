@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-09T23:15:26.978Z",
+  "base": "https://api.dexscreener.com",
+  "synMint": "9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump",
+  "liveTrading": false,
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "results": [
+    {
+      "name": "base_reachability",
+      "passed": true,
+      "detail": "HTTP 200 in 7459ms rows=26",
+      "at": "2026-12-09T23:15:15.535Z"
+    },
+    {
+      "name": "token_prices_liquidity_volume_txns",
+      "passed": true,
+      "detail": "price=61.99 liq=14794536.51 vol24h=82466821.94 buys=34061 sells=43510 mcap=undefined",
+      "at": "2026-12-09T23:15:16.535Z"
+    },
+    {
+      "name": "trading_pair_discovery",
+      "passed": true,
+      "detail": "HTTP 200 pairs=30 solana=15",
+      "at": "2026-12-09T23:15:17.406Z"
+    },
+    {
+      "name": "token_profiles_latest",
+      "passed": true,
+      "detail": "HTTP 200 rows=30",
+      "at": "2026-12-09T23:15:18.321Z"
+    },
+    {
+      "name": "trending_market_categories",
+      "passed": true,
+      "detail": "HTTP 200 metas=18",
+      "at": "2026-12-09T23:15:19.134Z"
+    },
+    {
+      "name": "paid_token_boost_detection",
+      "passed": true,
+      "detail": "latest=26 top=26",
+      "at": "2026-12-09T23:15:20.092Z"
+    },
+    {
+      "name": "orders_paid_status",
+      "passed": true,
+      "detail": "HTTP 200 token=4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump paidRows=3",
+      "at": "2026-12-09T23:15:23.501Z"
+    },
+    {
+      "name": "syn_mint_snapshot",
+      "passed": true,
+      "detail": "HTTP 200 no Solana pairs (feed empty for SYN — not an API outage)",
+      "at": "2026-12-09T23:15:24.551Z"
+    },
+    {
+      "name": "failover_latest_dex_tokens",
+      "passed": true,
+      "detail": "HTTP 200 pairs=30",
+      "at": "2026-12-09T23:15:25.138Z"
+    },
+    {
+      "name": "token_pairs_endpoint",
+      "passed": true,
+      "detail": "HTTP 200 pairs=30",
+      "at": "2026-12-09T23:15:26.233Z"
+    },
+    {
+      "name": "discovery_feeds",
+      "passed": true,
+      "detail": "takeovers=4 updates=30",
+      "at": "2026-12-09T23:15:26.977Z"
+    }
+  ]
+}

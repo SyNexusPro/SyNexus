@@ -1,0 +1,1 @@
+import{i as e,n as t,r as n,t as r}from"./hera-wh-pTzGz.js";var i=e();function a(e){let a=e.reducedMotion??n(),o=e.lowPerf??t();return(0,i.jsx)(r,{...e,reducedMotion:a,lowPerf:o})}export{a as HeraHologram,a as default};

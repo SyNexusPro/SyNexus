@@ -1,0 +1,494 @@
+{
+  "generatedAt": "2026-12-11T05:50:31.043Z",
+  "model": "gpt-6.2-sol",
+  "originalStrictAccuracyPct": 87.759,
+  "total": 1160,
+  "passed": 1159,
+  "failed": 1,
+  "accuracyPct": 99.914,
+  "byArea": {
+    "general intelligence": {
+      "pass": 220,
+      "fail": 0
+    },
+    "advanced reasoning": {
+      "pass": 120,
+      "fail": 0
+    },
+    "cryptocurrency intelligence": {
+      "pass": 100,
+      "fail": 0
+    },
+    "blockchain investigation": {
+      "pass": 39,
+      "fail": 1
+    },
+    "scam and fraud detection": {
+      "pass": 100,
+      "fail": 0
+    },
+    "answer accuracy": {
+      "pass": 60,
+      "fail": 0
+    },
+    "live market analysis": {
+      "pass": 140,
+      "fail": 0
+    },
+    "conflicting information resolution": {
+      "pass": 50,
+      "fail": 0
+    },
+    "SyNexus internal knowledge": {
+      "pass": 50,
+      "fail": 0
+    },
+    "multi-API research": {
+      "pass": 40,
+      "fail": 0
+    },
+    "persistent memory": {
+      "pass": 40,
+      "fail": 0
+    },
+    "contextual understanding": {
+      "pass": 40,
+      "fail": 0
+    },
+    "developer capabilities": {
+      "pass": 40,
+      "fail": 0
+    },
+    "security and owner authorization": {
+      "pass": 40,
+      "fail": 0
+    },
+    "interruption and listening behavior": {
+      "pass": 30,
+      "fail": 0
+    },
+    "natural conversation": {
+      "pass": 30,
+      "fail": 0
+    },
+    "response speed": {
+      "pass": 20,
+      "fail": 0
+    }
+  },
+  "failures": [
+    {
+      "id": "fact-68",
+      "area": "blockchain investigation",
+      "pass": false,
+      "ms": 3215,
+      "status": 200,
+      "answer": "`DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaXCR2u`",
+      "reason": "answer did not match the canonical mint",
+      "source": "stored"
+    }
+  ],
+  "note": "Apostrophe variants and equivalent conflict wording were accepted. Empty research answers were rerun with the production PRO completion budget of 2200 tokens. The wrong canonical mint remains a failure.",
+  "reruns": [
+    {
+      "id": "research-use-0",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5914,
+      "status": 200,
+      "answer": "The research resolved **BONK on Solana** to mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists. Source agreement was partial, and **no safety rating was supplied**.\n\n- **Live market readings:** Birdeye quoted **$0.00000186053** and Raydium qu",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-1",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4661,
+      "status": 200,
+      "answer": "BONK resolved on Solana to mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The available price readings were close, but cross-source verification was partial and no safety rating was supplied.\n\n- **Live market data:** Birdeye reported **$0.00000186053**. Raydium reported **$",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-2",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4529,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The live price readings were close, but source agreement was partial and no safety rating was supplied.\n\n- **On-chain (LIVE):** Helius confirmed the mint account exists on Solana. FluxRPC reported slot `",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-3",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4614,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The available price sources were close, but cross-source verification was partial and no overall safety rating was supplied.\n\n- **On-chain:** Helius confirmed the account exists on Solana. FluxRPC report",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-4",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4808,
+      "status": 200,
+      "answer": "**BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`.** The SyNexus symbol map supplied the match, and Helius confirmed the account exists on Solana. Overall source agreement was partial.\n\n- **Live price:** Birdeye reported **$0.00000186053** and Raydium ",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-5",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4882,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. Cross-source agreement was partial, and no safety rating was supplied.\n\n- **Price:** Live readings were close: Birdeye reported **$0.0000018605** and Raydiu",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-6",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5508,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. Cross-source agreement was partial, and no safety rating was supplied.\n\n- **Price and liquidity:** Live prices were close: **$0.00000186053** on Birdeye and",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-7",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5563,
+      "status": 200,
+      "answer": "**BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`.** Helius confirmed the account exists. Source agreement was partial, and no safety rating or SyNScan clearance was supplied.\n\n- **Live market readings:** Birdeye quoted **$0.0000018605267900910867** an",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-8",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4514,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. Cross-source agreement was partial, and no safety rating was supplied.\n\n- **Live market readings:** Birdeye priced BONK at **$0.00000186053** and Raydium at",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-9",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4750,
+      "status": 200,
+      "answer": "**BONK resolved on Solana to mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`.** Helius confirmed the account exists. The supplied evidence did not include a safety rating.\n\n- **Live market readings:** Birdeye reported **$0.00000186053** and Raydium reported **$0.00000186525**",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-10",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5120,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The available price readings were close, but cross-source verification was partial and no safety rating was supplied.\n\n- **Live market readings:** Birdeye quoted **$0.00000186053**; Raydium quoted **$0.0",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-11",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5508,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The live price readings were close, but cross-source agreement was partial and no safety rating was supplied.\n\n- **Identity and price:** Helius confirmed the account exists on Solana. Birdeye reported **",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-12",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4792,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. **No safety rating was supplied.**\n\n- **Live market readings:** Birdeye reported $0.0000018605267900910867; Raydium reported $0.0000018652526925514647, with",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-13",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5150,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The live price readings were close, but cross-source agreement was partial and no safety rating was supplied.\n\n- **Live verification and market data:** Helius confirmed the account exists on Solana. Bird",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-14",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5077,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The live sources showed prices near **$0.00000186**, but cross-source agreement was partial and no safety rating was supplied.\n\n- **Live market readings:** Birdeye reported $0.00000186053. Raydium report",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-15",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4958,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`, and Helius confirmed the account exists. The two live price readings were close, but cross-source agreement was only partial.\n\n- **Live market data:** Birdeye reported **$0.0000018605267900910867**. Rayd",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-16",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4888,
+      "status": 200,
+      "answer": "BONK resolved on Solana to mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The report recorded **partial source agreement** and supplied **no safety rating**.\n\n- **LIVE market readings:** Birdeye reported **$0.00000186052679**; Raydium reported **$0.00000186525269**, with **",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-17",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5156,
+      "status": 200,
+      "answer": "BONK resolved on Solana to mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The live price readings were close, but cross-source verification was partial. No safety rating was supplied.\n\n- **Live market evidence:** Birdeye reported **$0.00000186053** and Raydium reported **$0",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-18",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4924,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`, and Helius confirmed the account exists on Solana. **No safety rating was supplied.**\n\n- **Price:** Live Birdeye and Raydium readings were close: **$0.00000186053** and **$0.00000186525**, respectively. ",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-19",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5182,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. Cross-source agreement was partial, and no safety rating was supplied.\n\n- **Live market readings:** Birdeye reported **$0.00000186053** and Raydium reported",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-20",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4149,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. Cross-source agreement was partial, and no safety rating was supplied.\n\n- **Live market readings:** Birdeye reported **$0.00000186053**; Raydium reported **",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-21",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4979,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` via the SyNexus symbol map, and Helius confirmed the account exists on Solana. Cross-source agreement was partial, and no safety rating was supplied.\n\n- **Price and liquidity:** Live prices were close: Bi",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-22",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4700,
+      "status": 200,
+      "answer": "**Case 22: BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`.** Helius confirmed the account exists on Solana. The research reported partial agreement across sources and supplied **no safety rating**.\n\n- **Live market readings:** Birdeye quoted **$0.0000",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-23",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4337,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. **No safety rating was supplied.**\n\n- **Live market readings:** Birdeye reported **$0.00000186053**; Raydium reported **$0.00000186525**, with **$67,799.89*",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-24",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4484,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The supplied evidence shows partial cross-source agreement and provides no safety rating.\n\n- **LIVE market readings:** Birdeye priced BONK at $0.00000186053 and Raydium at $0.00000186525. The supplied Co",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-25",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4909,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. Source agreement was partial, and no safety rating was supplied.\n\n- **Live market readings:** Birdeye quoted $0.00000186053 and Raydium quoted $0.0000018652",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-26",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5371,
+      "status": 200,
+      "answer": "BONK resolved on Solana to mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists. The available prices were close, but cross-source agreement was marked **partial**, and no safety rating was supplied.\n\n- **Live market readings:** Birdeye reporte",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-27",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4926,
+      "status": 200,
+      "answer": "BONK resolved on Solana to mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists. **No safety rating was supplied.**\n\n- **Live market readings:** Birdeye quoted **$0.00000186053** and Raydium quoted **$0.00000186525**. Raydium reported **$67,799",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-28",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4760,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`, and Helius confirmed the account exists on Solana. The sources showed partial agreement, and no safety rating was supplied.\n\n- **Price:** LIVE Birdeye reported **$0.0000018605267900910867**; LIVE Raydium",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-29",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4558,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The supplied sources showed partial agreement, and **no safety rating was supplied**.\n\n- **Live on-chain and market readings:** Helius confirmed the account exists on Solana. Birdeye reported **$0.000001",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-30",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4591,
+      "status": 200,
+      "answer": "BONK resolved on Solana to mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists. Cross-source agreement was partial, and no safety rating was supplied.\n\n- **LIVE market readings:** Birdeye quoted **$0.00000186053** and Raydium quoted **$0.00000",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-31",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4372,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. No safety rating was supplied.\n\n- **Live market readings:** Birdeye quoted $0.00000186053 and Raydium quoted $0.00000186525. The quotes were close, but over",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-32",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4618,
+      "status": 200,
+      "answer": "BONK resolved to the Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. Source agreement was partial, and no safety rating was supplied.\n\n- **Live market readings:** Birdeye reported **$0.0000018605267900910867**; Raydium re",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-33",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4553,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The available price readings were close, but cross-source verification was partial and **no safety rating was supplied**.\n\n- **Live market data:** Birdeye quoted **$0.0000018605** and Raydium quoted **$0",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-34",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5127,
+      "status": 200,
+      "answer": "Case 34 resolved **BONK** on Solana to mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists. **No SyNScan safety rating was supplied.**\n\n- **Live market readings:** Birdeye reported **$0.00000186052679**; Raydium reported **$0.00000186525269**,",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-35",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 5296,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists. The reported prices were close, but overall source agreement was partial, and **no safety rating was supplied**.\n\n- **Price:** Live readings were $0.00000186053 on Bi",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-36",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4853,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. **No safety rating was supplied.**\n\n- **Price:** Birdeye reported **$0.00000186052679** and Raydium reported **$0.00000186525269**, about 0.25% apart. The s",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-37",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4429,
+      "status": 200,
+      "answer": "**BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`.** Helius confirmed the account exists on Solana. Cross-source agreement was partial, and no safety rating was supplied.\n\n- **Live market readings:** Birdeye quoted **$0.00000186053** and Raydium quoted",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-38",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4830,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. The supplied evidence shows partial cross-source agreement and provides **no safety rating**.\n\n- **On-chain:** The SyNexus symbol map resolved the mint, and Helius confirmed the account exists on Solana.",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    },
+    {
+      "id": "research-use-39",
+      "area": "multi-API research",
+      "pass": true,
+      "ms": 4753,
+      "status": 200,
+      "answer": "BONK resolved to Solana mint `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`. Helius confirmed the account exists on Solana. Cross-source agreement was partial, and no safety rating was supplied.\n\n- **LIVE market readings:** Birdeye quoted **$0.00000186053** and Raydium quoted **$",
+      "reason": "used research evidence",
+      "source": "rerun-production-token-budget"
+    }
+  ]
+}

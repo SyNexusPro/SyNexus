@@ -141,7 +141,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "What is SyNexus's refund policy?",
-    a: "Starter / Pro / Advanced plans start around $10–$20/month. Subscription fees are generally non-refundable once a billing period starts. We may refund duplicate or erroneous charges and other cases described in the Refund Policy at /refund-policy.",
+    a: "Next Level is $10/month and Pantheon is $20/month (legacy store labels may still say Starter / Pro / Advanced). Subscription fees are generally non-refundable once a billing period starts. We may refund duplicate or erroneous charges and other cases described in the Refund Policy at /refund-policy.",
   },
   {
     q: "Is Sentinel, Titan, or “Avoid / Watch / OK” financial advice?",
