@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-11T09:58:00.000Z",
+  "branch": "release/blocker-remediation-20261211",
+  "lockedHeraHashesMatch": true,
+  "companionIcon": "purple X on black",
+  "standaloneApk": {
+    "package": "com.titanai.hera",
+    "versionName": "1.8-hera",
+    "versionCode": 10,
+    "label": "Hera",
+    "path": "releases/hera-companion-1.8-debug.apk",
+    "sha256": "1b9765b5c46bca87916beb6808aac6694f8ea6d162ef09c584cce034c6f32128",
+    "installed": false,
+    "reason": "No Pixel was connected over USB."
+  },
+  "backend": {
+    "heraHtmlStatus": 200,
+    "entry": "/src/hera-companion/main.tsx",
+    "companionUrl": "http://127.0.0.1:5173/hera.html",
+    "usbReverseVerified": false
+  },
+  "regression": { "passed": 292, "failed": 0, "status": "passed" },
+  "typecheck": "passed",
+  "liveTradingExecuted": false,
+  "twoAccountIsolation": "NOT_RUN",
+  "phoneMfa": "NOT_RUN",
+  "voiceInterruptionPhysical": "NOT_RUN",
+  "physicalDeviceTesting": "NOT_RUN",
+  "productionDependencyAudit": { "high": 17, "moderate": 11, "compatibleFixApplied": false },
+  "historicalSecrets": {
+    "envCommitted": true,
+    "stillTracked": false,
+    "repositoryPublic": true,
+    "stripeSecretWasTestKey": true,
+    "stripeSecretStillLocal": false,
+    "supabaseAnonKeyMatchesHistoricalCommit": true,
+    "rotationRequired": [
+      "Historical Stripe test secret committed in public history. Rotate it if that Stripe account is still active.",
+      "Rotate any credential that was copied into the untracked local file docs/testing-reports/titan-ai-exam-20261208/ENV_LOCAL_BACKUP_KEYS_REDACTED.txt if that file was shared. It is not tracked."
+    ]
+  }
+}

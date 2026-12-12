@@ -1,0 +1,6 @@
+url=true keyLen=40 dbUrl=true
+MIGRATION_APPLIED via postgres.js
+VERIFY_alchemy_webhook_events: ERROR  Invalid API key
+VERIFY_alchemy_watchlist_addresses: ERROR  Invalid API key
+RLS_ANON_alchemy_webhook_events: DENIED (Could not find the table 'public.alchemy_webhook_events' in the schema cache)
+applied=true

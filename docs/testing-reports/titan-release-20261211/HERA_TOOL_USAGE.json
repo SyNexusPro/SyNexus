@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-11T11:51:56.929Z",
+  "liveTradingExecuted": false,
+  "liveExecutionPermitted": false,
+  "research": {
+    "usedMarketData": true,
+    "mentionsUnavailable": true,
+    "mentionsNansen": true,
+    "mentionsRugcheck": true,
+    "excerpt": "Hera research finished in 1551ms. LIVE readings are measurements. Anything else is context, not a prediction presented as fact. Resolved BONK DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263. Resolved from the known SyNexus symbol map. Cross-verify DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 on solana via route primary=helius market=birdeye cross=dexscreener. D"
+  },
+  "crossVerify": {
+    "ok": true,
+    "providers": {
+      "dexscreener": "LIVE",
+      "helius": "LIVE",
+      "birdeye": "LIVE",
+      "rugcheck": "LIVE",
+      "raydium": "LIVE",
+      "nansen": "CACHED",
+      "flux": "CACHED"
+    },
+    "agreement": "aligned",
+    "dexFreshness": "CACHED",
+    "nansenFreshness": "CACHED",
+    "nansenOk": true,
+    "rugcheckOk": true,
+    "heliusNote": "cached Solana read: account present on Solana.",
+    "liveTrading": false
+  },
+  "nansen": {
+    "screenerOk": true,
+    "screenerFreshness": "LIVE",
+    "tokenOk": true,
+    "tokenFreshness": "LIVE",
+    "liveTrading": false
+  },
+  "coinGecko": {
+    "status": 200,
+    "usdPresent": true
+  },
+  "dexscreener": {
+    "pairs": 30,
+    "symbol": "Bonk",
+    "pricePresent": true
+  },
+  "rugcheck": {
+    "ok": true
+  },
+  "solana": {
+    "probeOk": true,
+    "slotPresent": true,
+    "source": "fallback"
+  },
+  "alchemy": {
+    "ethConfigured": true,
+    "ethOk": true,
+    "ethBlockPresent": true,
+    "solConfigured": true,
+    "solOk": true,
+    "solSlotPresent": true
+  }
+}

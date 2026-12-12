@@ -1,0 +1,20 @@
+---
+description: Permanent forward-only development and baseline protection for SyNexus, Hera, and Alexis
+alwaysApply: true
+---
+
+# Forward-only development
+
+SyNexus, Hera, and Alexis advance from the verified baseline. An update must not silently remove, downgrade, overwrite, or replace a verified capability.
+
+- Preserve Hera as executive intelligence and Alexis as commander of trading intelligence.
+- Do not reset memory, historical records, learned strategies, artwork, voice, or branding.
+- Do not automatically restore an older version of Hera, Alexis, or SyNexus.
+- Emergency recovery is owner-authorized only, must keep newer user data, and must not silently downgrade functionality.
+- If validation fails, stop deployment and keep the current working system.
+- Live trading flags stay false. `ALEXIS_LIVE_EXECUTION_HARD_OFF` stays true unless the owner explicitly authorizes a later change.
+- Do not commit secrets. Do not deploy unfinished work.
+- Destructive changes, file deletion, and production deployment require explicit owner approval.
+- Baseline reference (authoritative): annotated tag `SYNEXUS-LOCKED-BASELINE-V1` and branch `baseline/SYNEXUS-LOCKED-V1`.
+- Prior verified checkpoint `baseline/synexus-verified-20261211` remains historical only — do not restore it over the locked baseline.
+- See also `.cursor/rules/synexus-locked-baseline-v1.mdc`.

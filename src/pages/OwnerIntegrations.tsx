@@ -70,6 +70,8 @@ export function OwnerIntegrations() {
       )}
       <p>
         <Link to="/owner/olympus">Olympus</Link>
+        {" · "}
+        <Link to="/owner/intelligence">Intelligence</Link>
       </p>
     </section>
   );

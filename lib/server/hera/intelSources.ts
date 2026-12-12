@@ -1,5 +1,9 @@
-import { heliusHttpEndpoint } from "../helius/client.js";
-import { pairsFromDexPayload, type DexPair } from "../market/dexscreener.js";
+import { heliusHttpEndpoint, solanaJsonRpc } from "../helius/client.js";
+import {
+  fetchPairsForToken,
+  pairsFromDexPayload,
+  type DexPair,
+} from "../market/dexscreener.js";
 import type { HeraIntelEnv } from "./partnerAuth.js";
 
 const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
@@ -255,18 +259,10 @@ async function readJson(response: Response): Promise<unknown | null> {
 export async function loadMarketReading(mint: string, fetchImpl: FetchLike = fetch): Promise<MarketReading> {
   const sources: MarketSourceResult[] = [];
   try {
-    const response = await fetchImpl(`https://api.dexscreener.com/tokens/v1/solana/${encodeURIComponent(mint)}`, {
-      headers: { accept: "application/json" },
-      signal: AbortSignal.timeout(10_000),
-    });
-    const payload = response.ok ? await readJson(response) : null;
-    if (!response.ok || payload == null) {
-      sources.push({ name: "DexScreener", status: "failed" });
-    } else {
-      const match = marketFromDexPayload(mint, payload);
-      if (match) return { ...match, sources: [...sources, { name: "DexScreener", status: "match" }] };
-      sources.push({ name: "DexScreener", status: "no_pair" });
-    }
+    const pairs = await fetchPairsForToken(mint, "solana", fetchImpl);
+    const match = marketFromDexPayload(mint, pairs);
+    if (match) return { ...match, sources: [...sources, { name: "DexScreener", status: "match" }] };
+    sources.push({ name: "DexScreener", status: "no_pair" });
   } catch {
     sources.push({ name: "DexScreener", status: "failed" });
   }
@@ -406,6 +402,13 @@ export async function loadSecurityReading(
   const endpoint = solanaRpcEndpoint(env);
   if (!endpoint) return blankSecurity("not_configured");
   try {
+    if (fetchImpl === fetch || endpoint.includes("helius-rpc.com")) {
+      const result = (await solanaJsonRpc(env, "getAccountInfo", [mint, { encoding: "jsonParsed" }], fetchImpl)) as {
+        value?: unknown;
+      } | null;
+      if (!result || !("value" in result)) return blankSecurity("unavailable");
+      return interpretMintAccount(result.value);
+    }
     const response = await fetchImpl(endpoint, {
       method: "POST",
       headers: { accept: "application/json", "content-type": "application/json" },
@@ -417,6 +420,13 @@ export async function loadSecurityReading(
       }),
       signal: AbortSignal.timeout(10_000),
     });
+    if (response.status === 429) {
+      const result = (await solanaJsonRpc(env, "getAccountInfo", [mint, { encoding: "jsonParsed" }], fetchImpl)) as {
+        value?: unknown;
+      } | null;
+      if (!result || !("value" in result)) return blankSecurity("unavailable");
+      return interpretMintAccount(result.value);
+    }
     if (!response.ok) return blankSecurity("unavailable");
     const payload = (await readJson(response)) as { error?: unknown; result?: { value?: unknown } } | null;
     if (!payload || payload.error || !payload.result || !("value" in payload.result)) {

@@ -24,7 +24,12 @@ test("opening uses the learner name and plain breakdown language", () => {
   const step = lesson.steps[0]!;
   assert.match(spokenLine(step, "beginner", "Amina"), /^Amina\. Let me break that down/);
   assert.match(spokenLine(step, "advanced", null), /I am Hera/);
-  assert.equal(lessonById("copy-trading")?.steps[0]?.unavailable?.includes("not implemented"), true);
+  // Alexis is included with Pantheon — lesson routes to /alexis (paper/simulation; live remains hard-off).
+  const copyTrading = lessonById("copy-trading");
+  assert.ok(copyTrading);
+  assert.equal(copyTrading.steps[0]?.unavailable, undefined);
+  assert.equal(copyTrading.steps[0]?.route, "/alexis");
+  assert.match(copyTrading.steps[0]?.speak || "", /Alexis/i);
 });
 
 test("lesson completion is idempotent and merge never drops lessons", () => {

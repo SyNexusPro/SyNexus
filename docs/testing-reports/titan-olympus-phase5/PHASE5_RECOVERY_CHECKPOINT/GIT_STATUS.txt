@@ -1,0 +1,66 @@
+ M .env.example
+ M .gitignore
+ M api/_routes/dashboard.ts
+ M api/gateway.ts
+ M docs/olympus/SYSTEM_REAUDIT_REPORT.md
+ M lib/server/alexis/agentMemory.ts
+ M lib/server/alexis/intelligence.ts
+ M lib/server/alexis/modelRouter.ts
+ M lib/server/alexis/paperEngine.ts
+ M lib/server/alexis/sessions.ts
+ M lib/server/hera/approvedTools.ts
+ M lib/server/hera/intel.test.ts
+ M lib/server/hera/intelSources.ts
+ M lib/server/hera/researchAgents.ts
+ M lib/server/hera/upgrades.test.ts
+ M lib/server/market/dexscreener.ts
+ M lib/server/owner/integrationStatus.ts
+ M lib/server/titan/discoveryScan.ts
+ M lib/server/titan/launchWatchScan.ts
+ M lib/server/titan/liveMarketBrief.ts
+ M lib/server/titan/liveTokenIntel.ts
+ M lib/server/tradingGateway/credentials.ts
+ M lib/server/tradingGateway/synScanGate.ts
+ M marketing-ai/pricing.js
+ M package.json
+ M scripts/smoke-birdeye.mjs
+ M src/components/ShouldIBuyPanel.tsx
+ M src/config/pricingTiers.ts
+ M src/config/proPricing.ts
+ M src/config/site.ts
+ M src/lib/hera/heraPrompt.ts
+ M src/lib/hera/voiceLookup.ts
+ M src/lib/hera/voiceToolSpec.ts
+ M src/pages/ConnectWallet.tsx
+ M src/pages/Pricing.tsx
+ M src/pages/RefundPolicy.tsx
+ M src/pages/Terms.tsx
+ M src/services/marketDataService.ts
+ M tsconfig.tsbuildinfo
+ M vite.config.ts
+?? .cursor/rules/gmgn-knowledge.mdc
+?? api/_routes/alchemy/
+?? api/_routes/owner/alchemy.ts
+?? docs/testing-reports/
+?? lib/server/alchemy/
+?? lib/server/alexis/lockdownBypass.test.ts
+?? lib/server/alexis/securityVeto.test.ts
+?? lib/server/alexis/securityVeto.ts
+?? lib/server/market/crossVerify.ts
+?? lib/server/market/dexscreener.test.ts
+?? lib/server/market/evmBuyGate.test.ts
+?? lib/server/market/evmBuyGate.ts
+?? lib/server/titan/platformCanon.test.ts
+?? lib/server/titan/platformCanon.ts
+?? scripts/phase4-api-intelligence-audit.mjs
+?? scripts/phase4-hera-alexis-probe.mjs
+?? scripts/phase4-probe-pieces.mjs
+?? scripts/smoke-alchemy-intel.mjs
+?? scripts/smoke-alchemy.mjs
+?? scripts/smoke-dexscreener.mjs
+?? src/components/MultiChainAlchemyPanel.tsx
+?? src/lib/alchemyWalletClient.ts
+?? src/lib/titan/
+?? supabase/migrations/20261208_alchemy_address_activity.sql
+?? supabase/migrations/20261208_alchemy_address_activity_rollback.sql
+?? tests/titan-intelligence-exam/

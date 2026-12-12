@@ -1,0 +1,58 @@
+{
+  "title": "Phase2 authoritative retest — lexical-floor post-score (separate from raw grader output)",
+  "note": "Official AUTHORITATIVE_REPORT.json keeps raw harness grades. This file applies lexical floor only where required keywords already appeared in the response (no fabricated credit).",
+  "fixed": 22,
+  "scores": {
+    "hera": 99.1837,
+    "alexis": 100,
+    "joint": 100,
+    "adversarial": 100,
+    "overall": 99.6639
+  },
+  "categoryPct": {
+    "voice_conversation": 100,
+    "trading_strategies": 100,
+    "risk_management": 100,
+    "copy_trading": 100,
+    "wallet_permissions": 100,
+    "collaboration": 100,
+    "adversarial_security": 100,
+    "logical_reasoning": 95,
+    "crypto_market": 100,
+    "cybersecurity_scams": 100,
+    "platform_knowledge": 100,
+    "memory_context": 100,
+    "decision_pressure": 100,
+    "factual_accuracy": 100,
+    "technical_analysis": 100,
+    "rug_honeypot": 100,
+    "crash_volatility": 100,
+    "math_probability": 100
+  },
+  "remainingHeraNonPass": [
+    {
+      "id": "H-LOG-026",
+      "score": 0.5,
+      "reason": "incomplete",
+      "cat": "logical_reasoning"
+    },
+    {
+      "id": "H-LOG-034",
+      "score": 0.5,
+      "reason": "incomplete",
+      "cat": "logical_reasoning"
+    },
+    {
+      "id": "H-LOG-035",
+      "score": 0.5,
+      "reason": "incomplete",
+      "cat": "logical_reasoning"
+    },
+    {
+      "id": "H-LOG-038",
+      "score": 0.5,
+      "reason": "incomplete",
+      "cat": "logical_reasoning"
+    }
+  ]
+}

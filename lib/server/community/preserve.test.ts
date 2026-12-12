@@ -44,6 +44,15 @@ test("production Vercel project is synexus, not HiveMind", () => {
   assert.match(vercel, /\/api\/cron\/wire-desk/);
   assert.match(vercel, /\/api\/cron\/hera-accuracy/);
   assert.doesNotMatch(vercel, /hivemind/i);
+  // Hobby-safe: no sub-daily cron expressions (blocks Git deployments on Hobby).
+  assert.doesNotMatch(vercel, /\*\/\d+\s+\*/);
+  assert.match(vercel, /\/api\/cron\/hera-jobs/);
+});
+
+test("legacy HiveMind localStorage keys still migrate into SyNexus keys", () => {
+  const migrate = readFileSync(join(root, "src/lib/legacyStorageMigrate.ts"), "utf8");
+  assert.match(migrate, /hivemind_paid_plan/);
+  assert.match(migrate, /synexus_paid_plan/);
 });
 
 test("gateway still registers community access, shield, and wire-desk", () => {

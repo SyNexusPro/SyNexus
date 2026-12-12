@@ -1,21 +1,26 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+| Version | Supported |
+| --- | --- |
+| 1.5.x (current App Store / TestFlight line) | Yes |
+| Older mobile builds | Best-effort only |
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Email **security@synexus.pro** (or the operator support address published in the app) with:
 
-Use this section to tell people how to report a vulnerability.
+- A short description of the issue and impact
+- Steps to reproduce (no live exploitation against production wallets)
+- Your contact details for follow-up
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+We aim to acknowledge reports within **72 hours** and to provide a status update within **7 days**.
+
+Do **not** include seed phrases, private keys, or production credentials in reports.
+
+## Scope notes
+
+- SyNexus is **non-custodial**. Wallet keys stay on the user’s device / external wallet.
+- Live automated trading remains feature-flagged off until owner, platform, security, and legal approvals complete.
+- Please avoid testing that creates real financial harm or spam against public endpoints.

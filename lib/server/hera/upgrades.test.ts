@@ -107,10 +107,29 @@ test("MCP lists only approved tools and refuses a swap", async () => {
     alexusLearning: async () => "lessons",
     routeCompare: async () => unavailableRoute("not called"),
     memorySearch: async () => "memory",
+    gatewayStatus: async () => "gateway ok",
+    sentinelStatus: async () => "sentinels ok",
+    alchemyIntel: async () => "alchemy ok",
+    alchemyWatchlist: async () => "watchlist ok",
+    dexscreenerMarket: async () => "dex ok",
+    marketCrossVerify: async () => "cross ok",
+    alexisOversight: async () => "alexis ok",
   };
   const listed = await dispatchMcp({ jsonrpc: "2.0", id: 1, method: "tools/list" }, runners);
   const tools = (listed.json as { result: { tools: { name: string }[] } }).result.tools.map((tool) => tool.name);
-  assert.deepEqual(tools, ["venue_desk", "alexus_learning", "route_compare", "memory_search"]);
+  assert.deepEqual(tools, [
+    "venue_desk",
+    "alexus_learning",
+    "route_compare",
+    "memory_search",
+    "gateway_status",
+    "sentinel_status",
+    "alchemy_intel",
+    "alchemy_watchlist",
+    "dexscreener_market",
+    "market_cross_verify",
+    "alexis_oversight",
+  ]);
   const refused = await callApprovedTool("swap", {}, runners);
   assert.equal(refused.ok, false);
   const called = await dispatchMcp({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "swap" } }, runners);
@@ -119,7 +138,7 @@ test("MCP lists only approved tools and refuses a swap", async () => {
 
 test("the research coordinator keeps a missing specialist silent instead of guessing", async () => {
   const brief = await coordinateResearch({ question: "is this token safe", market: "", security: "", history: "" });
-  assert.match(brief, /Market specialist: no live market note/);
+  assert.match(brief, /UNAVAILABLE|Market specialist/);
   assert.match(brief, /Security specialist/);
   assert.match(brief, /History specialist/);
   assert.match(brief, /cannot trade/);

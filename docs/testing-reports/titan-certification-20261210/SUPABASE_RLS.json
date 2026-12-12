@@ -1,0 +1,13 @@
+{
+  "tableCount": 57,
+  "rlsEnabled": 57,
+  "withoutRls": [],
+  "rlsWithoutPolicy": [
+    "alchemy_watchlist_addresses",
+    "alchemy_webhook_events",
+    "olympus_control",
+    "olympus_tasks",
+    "referrals"
+  ],
+  "policyCount": 104
+}

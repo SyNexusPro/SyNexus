@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
   appName: "SyNexus",
   webDir: "dist",
   android: {
-    backgroundColor: "#071007",
+    backgroundColor: "#000000",
     allowMixedContent: false,
   },
   ios: {

@@ -56,13 +56,23 @@ public class MainActivity extends BridgeActivity {
     openOwnerHera(intent);
   }
 
+  private String heraStartUrl() {
+    int id = getResources().getIdentifier("hera_start_url", "string", getPackageName());
+    if (id == 0) id = getResources().getIdentifier("hera_start_url", "string", "com.synexus.app");
+    if (id != 0) {
+      String value = getString(id);
+      if (value != null && !value.trim().isEmpty()) return value.trim();
+    }
+    return "https://www.synexus.pro/owner/hera";
+  }
+
   private void openOwnerHera(Intent intent) {
     try {
       Uri data = intent == null ? null : intent.getData();
       if (data == null || data.getPath() == null || !data.getPath().startsWith("/owner/hera")) return;
       Bridge bridge = getBridge();
       if (bridge == null || bridge.getWebView() == null) return;
-      bridge.getWebView().loadUrl("https://www.synexus.pro/owner/hera");
+      bridge.getWebView().loadUrl(heraStartUrl());
     } catch (Throwable t) {
       Log.e(TAG, "openOwnerHera", t);
     }
@@ -94,7 +104,7 @@ public class MainActivity extends BridgeActivity {
       webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
       WebSettings settings = webView.getSettings();
-      settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+      settings.setCacheMode("com.synexus.hera".equals(getPackageName()) ? WebSettings.LOAD_NO_CACHE : WebSettings.LOAD_DEFAULT);
       settings.setDomStorageEnabled(true);
       settings.setJavaScriptEnabled(true);
       settings.setMediaPlaybackRequiresUserGesture(false);
@@ -104,6 +114,28 @@ public class MainActivity extends BridgeActivity {
       settings.setOffscreenPreRaster(true);
       settings.setUseWideViewPort(true);
       settings.setLoadWithOverviewMode(true);
+
+      if ("com.synexus.hera".equals(getPackageName())) {
+        String agent = settings.getUserAgentString();
+        if (agent == null) agent = "";
+        if (!agent.contains("TitanHeraOwner")) {
+          settings.setUserAgentString(agent + " TitanHeraOwner");
+        }
+        webView.setBackgroundColor(0xFF000000);
+        webView.evaluateJavascript("window.__titanHeraOwner=true;", null);
+        String current = webView.getUrl();
+        String start = heraStartUrl();
+        Uri startUri = Uri.parse(start);
+        Uri currentUri = current == null ? null : Uri.parse(current);
+        boolean sameOrigin = currentUri != null
+          && startUri.getHost() != null
+          && startUri.getHost().equals(currentUri.getHost())
+          && startUri.getPort() == currentUri.getPort();
+        boolean onOwnerHera = currentUri != null && currentUri.getPath() != null && currentUri.getPath().startsWith("/owner/hera");
+        if (!sameOrigin || !onOwnerHera) {
+          webView.loadUrl(start);
+        }
+      }
 
       if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
         WebSettingsCompat.setAlgorithmicDarkeningAllowed(settings, true);

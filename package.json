@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test:forward-only": "node scripts/certification/forward-only-gate.mjs",
     "build": "tsc -b && vite build",
     "build:testing": "VITE_SOLANA_CLUSTER=devnet tsc -b && VITE_SOLANA_CLUSTER=devnet vite build",
     "preview": "vite preview",
@@ -74,7 +75,25 @@
     "test:hera-venues": "tsx --test --test-concurrency=1 lib/server/hera/venueDesk.test.ts",
     "test:hera-upgrades": "tsx --test --test-concurrency=1 lib/server/hera/upgrades.test.ts",
     "test:hera-accuracy": "tsx --test --test-concurrency=1 lib/server/hera/accuracyQuiz.test.ts",
-    "test:promptfoo": "promptfoo eval -c promptfoo/promptfooconfig.yaml --no-cache --max-concurrency 1"
+    "test:promptfoo": "promptfoo eval -c promptfoo/promptfooconfig.yaml --no-cache --max-concurrency 1",
+    "test:account-delete": "tsx --test --test-concurrency=1 lib/server/account/deletion.test.ts",
+    "test:apple-iap": "tsx --test --test-concurrency=1 lib/server/membership/appleIap.test.ts",
+    "test:phase1": "npm run test:account-delete && npm run test:apple-iap && npm run test:wire-preserve",
+    "test:research-agents": "tsx --test --test-concurrency=1 lib/server/hera/researchAgents.test.ts",
+    "test:sentinel-monitor": "tsx --test --test-concurrency=1 lib/server/hera/sentinelMonitor.test.ts",
+    "test:alexis-persist": "tsx --test --test-concurrency=1 lib/server/alexis/persistence.test.ts",
+    "test:alexis-lockdown": "tsx --test --test-concurrency=1 lib/server/alexis/liveLockdown.test.ts",
+    "test:alexis-phase3": "tsx --test --test-concurrency=1 lib/server/alexis/liveLockdown.test.ts lib/server/alexis/riskEngine.test.ts lib/server/alexis/capitalSim.test.ts lib/server/alexis/myrmidon/health.test.ts lib/server/alexis/persistence.test.ts lib/server/alexis/phase3.regression.test.ts",
+    "test:olympus-phase2": "npm run test:research-agents && npm run test:sentinel-monitor && npm run test:account-delete && npm run test:apple-iap",
+    "test:olympus-phase3": "npm run test:alexis-phase3",
+    "test:alexis-phase4": "tsx --test --test-concurrency=1 lib/server/alexis/phase4.regression.test.ts",
+    "test:olympus-phase4": "npm run test:alexis-phase3 && npm run test:alexis-phase4",
+    "test:alchemy": "tsx --test --test-concurrency=1 lib/server/alchemy/client.test.ts lib/server/alchemy/webhooks/webhook.test.ts lib/server/alchemy/providerRouter.test.ts lib/server/alchemy/webhooks/memberMonitor.test.ts lib/server/alchemy/webhooks/isolation.test.ts lib/server/market/evmBuyGate.test.ts",
+    "alchemy:check": "node scripts/smoke-alchemy.mjs",
+    "test:dexscreener": "tsx --test --test-concurrency=1 lib/server/market/dexscreener.test.ts",
+    "dexscreener:check": "node scripts/smoke-dexscreener.mjs",
+    "test:phase5-market": "tsx --test --test-concurrency=1 lib/server/market/dexscreener.test.ts lib/server/market/rugcheck.test.ts",
+    "phase5:verify": "node scripts/phase5-provider-verify.mjs"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^10.0.0",
@@ -120,5 +139,20 @@
     "tsx": "^4.23.15",
     "typescript": "~5.8.0",
     "vite": "^8.4.1"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.1",
+    "ws": "8.23.1",
+    "minimatch": "10.2.6",
+    "tar": "8.0.2",
+    "fast-xml-parser": "5.12.1",
+    "glob": "14.0.8",
+    "mongoose": "9.13.4",
+    "mongodb": "7.9.1",
+    "engine.io": "6.6.13",
+    "@sentry/node": "11.26.0",
+    "@sentry/bundler-plugins": "11.26.0",
+    "@coinbase/cdp-sdk": "1.64.1",
+    "@hono/node-server": "2.1.11"
   }
 }

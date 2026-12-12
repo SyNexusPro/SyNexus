@@ -1,0 +1,176 @@
+{
+  "at": "2026-12-09T22:33:37.061Z",
+  "optimism": "excluded",
+  "solanaPrimary": "helius",
+  "liveTrading": false,
+  "readOnly": true,
+  "summary": {
+    "operational": 10,
+    "missingCredentials": 0,
+    "failedProbes": 1
+  },
+  "networks": [
+    {
+      "id": "eth-mainnet",
+      "lane": "mainnet",
+      "family": "evm",
+      "envVar": "ALCHEMY_ETH_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_ETH_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "nativeBalance": true,
+        "tokenBalances": true,
+        "tokenMetadata": true
+      },
+      "detail": "probe_ok"
+    },
+    {
+      "id": "base-mainnet",
+      "lane": "mainnet",
+      "family": "evm",
+      "envVar": "ALCHEMY_BASE_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_BASE_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "nativeBalance": true,
+        "tokenBalances": true
+      },
+      "detail": "probe_ok"
+    },
+    {
+      "id": "polygon-mainnet",
+      "lane": "mainnet",
+      "family": "evm",
+      "envVar": "ALCHEMY_POLYGON_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_POLYGON_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "nativeBalance": true,
+        "tokenBalances": true
+      },
+      "detail": "probe_ok"
+    },
+    {
+      "id": "bnb-mainnet",
+      "lane": "mainnet",
+      "family": "evm",
+      "envVar": "ALCHEMY_BNB_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_BNB_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "nativeBalance": true,
+        "tokenBalances": true
+      },
+      "detail": "probe_ok"
+    },
+    {
+      "id": "avalanche-mainnet",
+      "lane": "mainnet",
+      "family": "evm",
+      "envVar": "ALCHEMY_AVALANCHE_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_AVALANCHE_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "nativeBalance": true,
+        "tokenBalances": true
+      },
+      "detail": "probe_ok"
+    },
+    {
+      "id": "arbitrum-mainnet",
+      "lane": "mainnet",
+      "family": "evm",
+      "envVar": "ALCHEMY_ARBITRUM_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_ARBITRUM_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "nativeBalance": true,
+        "tokenBalances": true
+      },
+      "detail": "probe_ok"
+    },
+    {
+      "id": "solana-mainnet",
+      "lane": "mainnet",
+      "family": "solana",
+      "envVar": "ALCHEMY_SOLANA_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_SOLANA_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "secondarySlot": true
+      },
+      "detail": "probe_ok; helius_remains_primary"
+    },
+    {
+      "id": "bitcoin-mainnet",
+      "lane": "mainnet",
+      "family": "utxo",
+      "envVar": "ALCHEMY_BITCOIN_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_BITCOIN_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "utxoProbe": true
+      },
+      "detail": "probe_ok"
+    },
+    {
+      "id": "bitcoin-cash-mainnet",
+      "lane": "mainnet",
+      "family": "utxo",
+      "envVar": "ALCHEMY_BITCOIN_CASH_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_API_KEY",
+      "probeOk": false,
+      "capabilities": {},
+      "detail": "fetch failed"
+    },
+    {
+      "id": "eth-sepolia",
+      "lane": "testnet",
+      "family": "evm",
+      "envVar": "ALCHEMY_ETH_SEPOLIA_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_ETH_SEPOLIA_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "nativeBalance": true,
+        "tokenBalances": true
+      },
+      "detail": "probe_ok"
+    },
+    {
+      "id": "base-sepolia",
+      "lane": "testnet",
+      "family": "evm",
+      "envVar": "ALCHEMY_BASE_SEPOLIA_RPC_URL",
+      "credential": "configured",
+      "source": "ALCHEMY_BASE_SEPOLIA_RPC_URL",
+      "probeOk": true,
+      "capabilities": {
+        "probe": true,
+        "nativeBalance": true,
+        "tokenBalances": true
+      },
+      "detail": "probe_ok"
+    }
+  ],
+  "testflightReady": false,
+  "testflightNote": "Alchemy is server-side intelligence only. TestFlight readiness still depends on store/archive/keystore gates — not on Alchemy alone."
+}

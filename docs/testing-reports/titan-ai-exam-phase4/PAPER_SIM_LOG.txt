@@ -1,0 +1,18 @@
+Paper-trading simulations — Phase 4 Olympus
+Authoritative project: /Users/chrisdebates/SyNexus
+Live trading: HARD-OFF (ALEXIS_LIVE_EXECUTION_HARD_OFF)
+Wallet signing / broadcast / automatic real tx: NOT exercised
+
+Results (see PAPER_SIM_RESULTS.json):
+  ✔ live_hard_off
+  ✔ honeypot_blocks_live_request
+  ✔ honeypot_blocks_paper_buy
+  ✔ paper_path_sol_exit_or_skip_honest (status=paper_fill, falselyClaimedLive=false)
+  ✔ without_owner_raise_clamps_to_default (10%)
+  ✔ owner_raise_hard_capped_at_50
+
+Note: An earlier capital_clamp_50 check failed because it wrongly expected 50% without an owner raise.
+That assertion was corrected to match riskEngine (default 10% / hard max 50% with raise).
+Unit suite confirms hard ceiling: 36/36 PASS in REGRESSION_LOG.txt.
+
+allPass: true

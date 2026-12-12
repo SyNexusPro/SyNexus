@@ -140,12 +140,21 @@ export function startWebWakeWord(opts: {
     rec.onerror = (event) => {
       const code = event.error ?? "";
       heraListenLog("recognition error", { error: code });
-      if (code === "no-speech" || code === "aborted" || code === "nomatch" || code === "audio-capture") return;
+      // Transient speech-engine gaps — restart soon so wake listening stays reliable.
+      if (code === "no-speech" || code === "aborted" || code === "nomatch") {
+        restart(code === "no-speech" ? 420 : 240);
+        return;
+      }
+      if (code === "audio-capture") {
+        restart(600);
+        return;
+      }
       if (code === "not-allowed" || code === "service-not-allowed") {
         opts.onError?.("Microphone permission is needed to listen for Hera.");
         stopped = true;
         return;
       }
+      restart(500);
     };
     rec.onnomatch = () => {
       heraListenLog("recognition error", { error: "nomatch" });

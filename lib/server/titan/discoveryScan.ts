@@ -61,7 +61,7 @@ export async function scanEmergingSolanaAssets(limit = 24, env?: Env): Promise<D
 
   if (mintSet.size < 6) {
     try {
-      const search = await fetchDexJson("https://api.dexscreener.com/latest/dex/search?q=SOL");
+      const search = await fetchDexJson("/latest/dex/search?q=SOL");
       for (const pair of pairsFromDexPayload(search)) {
         const addr = pair.baseToken?.address;
         if (addr && addr !== "So11111111111111111111111111111111111111112") mintSet.add(addr);

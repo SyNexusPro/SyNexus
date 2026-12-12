@@ -87,24 +87,17 @@ async function learnCryptoNews(env: Env, fetchImpl: FetchImpl): Promise<{ stored
   let stored = 0;
   let skipped = 0;
   try {
-    const response = await fetchImpl(
-      "https://min-api.cryptocompare.com/data/v2/news/?lang=EN&extraParams=synexus-hera-learn",
-      { signal: AbortSignal.timeout(8_000) },
-    );
-    if (!response.ok) return { stored: 0, skipped: 1 };
-    const json = (await response.json()) as { Data?: NewsArticle[] };
-    const articles = Array.isArray(json.Data) ? json.Data.slice(0, 12) : [];
-    for (const article of articles) {
-      const title = (article.title || "").replace(/\s+/g, " ").trim();
+    const { fetchCryptoHeadlines } = await import("../market/cryptoNewsFeed.js");
+    const articles = await fetchCryptoHeadlines(fetchImpl, env);
+    if (!articles.length) return { stored: 0, skipped: 1 };
+    for (const article of articles.slice(0, 12)) {
+      const title = article.title.replace(/\s+/g, " ").trim();
       if (title.length < 12) {
         skipped += 1;
         continue;
       }
-      const source = article.source_info?.name?.trim() || "Crypto news";
-      const body = (article.body || "").replace(/\s+/g, " ").trim().slice(0, 280);
-      const content = body
-        ? `Crypto news (${source}): ${title}. ${body}`
-        : `Crypto news (${source}): ${title}.`;
+      const source = article.source.trim() || "Crypto news";
+      const content = `Crypto news (${source}): ${title}.`;
       const result = await rememberText(
         env,
         { kind: "research", source: `news:${source}`, content: content.slice(0, 900) },

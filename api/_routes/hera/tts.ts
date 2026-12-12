@@ -5,6 +5,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { useApiRoute, type ViteDevServer } from "../viteDevServer.js";
 import { requireHeraUser } from "../../../lib/server/heraGuard.js";
+import { heraElevenLabsModel, heraTtsModel } from "../../../lib/server/hera/modelDefaults.js";
 
 function readBody(req: IncomingMessage): Promise<{ text?: string }> {
   return new Promise((resolve, reject) => {
@@ -35,7 +36,7 @@ async function elevenLabsTts(text: string): Promise<{ buffer: ArrayBuffer; conte
     },
     body: JSON.stringify({
       text: text.slice(0, 2500),
-      model_id: process.env.ELEVENLABS_MODEL_ID?.trim() || "eleven_turbo_v2_5",
+      model_id: heraElevenLabsModel(process.env),
       voice_settings: {
         stability: 0.62,
         similarity_boost: 0.82,
@@ -65,7 +66,7 @@ async function openAiTts(text: string): Promise<{ buffer: ArrayBuffer; contentTy
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: process.env.OPENAI_TTS_MODEL?.trim() || "gpt-4o-mini-tts",
+      model: heraTtsModel(process.env),
       voice: process.env.OPENAI_TTS_VOICE?.trim() || "coral",
       instructions: process.env.OPENAI_TTS_INSTRUCTIONS?.trim() || HERA_TTS_INSTRUCTIONS,
       input: text.slice(0, 2500),
