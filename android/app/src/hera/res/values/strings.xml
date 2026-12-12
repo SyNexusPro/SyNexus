@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hera</string>
+    <string name="title_activity_main">Hera</string>
+    <string name="package_name">com.synexus.hera</string>
+    <string name="custom_url_scheme">com.synexus.hera</string>
+    <string name="hera_start_url">http://127.0.0.1:5173/owner/hera</string>
+</resources>

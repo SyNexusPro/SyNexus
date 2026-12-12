@@ -1,0 +1,66 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> synexus-app@1.5 go-live:check
+> node scripts/go-live-check.mjs
+
+
+Web app (synexus.pro)
+─────────────────────
+  ✗ Supabase URL
+  ✗ Supabase anon key
+  ✗ Service role (analytics API) — Vercel server env
+  ✓ App origin — defaults to synexus.pro
+
+Payments
+────────
+  ✓ Card checkout — removed
+
+Owner / analytics dashboard
+───────────────────────────
+  ✗ Owner email
+  ✗ Owner password
+
+Marketing — Telegram + YouTube
+──────────────────────────────
+  ✗ Telegram bot token
+  ✗ Telegram chat ID
+  ✗ YouTube refresh token — npm run youtube:oauth in marketing-ai
+
+Marketing — needs attention
+───────────────────────────
+  ✗ X/Twitter API — missing or broken
+  ✗ Meta (FB/IG) — run: cd marketing-ai && npm run meta:auth
+
+Hype creatives
+──────────────
+  ○ 01-whale-alert → whale-alert (READY TO POST)
+  · 02-rise-above → rise-above (no file)
+  ○ 03-level-up → level-up (READY TO POST)
+  · 04-ai-mode → ai-mode (no file)
+  · 05-to-the-moon → to-the-moon (no file)
+  · 06-ai-sees → ai-sees (no file)
+  · 07-fast-moves → fast-moves (no file)
+  ○ 08-burn-risk → burn-risk (READY TO POST)
+  · 09-trust-ai → trust-ai (no file)
+  · 10-ai-chill → ai-chill (no file)
+
+Database SQL (run once in Supabase)
+───────────────────────────────────
+  ✓ schema.sql — exists locally
+  ✓ site_analytics.sql — exists locally
+  ✓ security_events.sql — exists locally
+
+Summary
+───────
+  Checks passed: 5
+  Gaps: 10
+
+  Next hype posts (one at a time):
+    cd marketing-ai && npm run hype:post -- --only=whale-alert
+    cd marketing-ai && npm run hype:post -- --only=level-up
+    cd marketing-ai && npm run hype:post -- --only=burn-risk
+
+  Share scan links look like: https://synexus.pro/?scan=BONK
+  Analytics dashboard: /analytics (after command code on Pulse)
+  Full checklist: LAUNCH_CHECKLIST.md
+

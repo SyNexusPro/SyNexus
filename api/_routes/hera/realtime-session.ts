@@ -17,6 +17,7 @@ import { requireHeraUser } from "../../../lib/server/heraGuard.js";
 import type { TitanAuthPlan } from "../../../lib/server/titan/authPlan.js";
 import {
   HERA_REALTIME_MODEL,
+  heraTranscribeModel,
   liveModelLadder,
   realtimeModelLadder,
 } from "../../../lib/server/hera/modelDefaults.js";
@@ -114,20 +115,20 @@ function realtimeSessionConfig(model = realtimeModelName(), requestedVoice?: str
     model,
     instructions: liveInstructions(mind),
     output_modalities: ["audio"] as const,
-    temperature: 0.68,
-        audio: {
-          input: {
-            transcription: { model: "gpt-4o-mini-transcribe" },
-            noise_reduction: { type: "near_field" },
-            turn_detection: {
-              type: "semantic_vad",
-              eagerness: vadEagerness(requestedPatience),
-              create_response: true,
-              interrupt_response: true,
-            },
-          },
-          output: { voice, instructions: HERA_VOICE_INSTRUCTIONS },
+    // Do not send session.temperature — OpenAI client_secrets rejects it as unknown_parameter.
+    audio: {
+      input: {
+        transcription: { model: heraTranscribeModel(process.env) },
+        noise_reduction: { type: "near_field" },
+        turn_detection: {
+          type: "semantic_vad",
+          eagerness: vadEagerness(requestedPatience),
+          create_response: true,
+          interrupt_response: true,
         },
+      },
+      output: { voice, instructions: HERA_VOICE_INSTRUCTIONS },
+    },
     tools: HERA_VOICE_TOOLS,
     tool_choice: "auto",
   };
@@ -271,6 +272,20 @@ async function createRealtimeCall(
   return null;
 }
 
+async function readUpstreamJson(upstream: Response): Promise<Record<string, unknown> | null> {
+  const text = await upstream.text();
+  try {
+    return JSON.parse(text) as Record<string, unknown>;
+  } catch {
+    console.error(
+      "[hera/realtime-session] non-JSON upstream",
+      upstream.status,
+      text.slice(0, 180),
+    );
+    return null;
+  }
+}
+
 async function mintGaSecret(key: string, mind?: string): Promise<{ secret: string; raw: Record<string, unknown> } | null> {
   const models = realtimeModelCandidates();
   for (const model of models) {
@@ -283,7 +298,8 @@ async function mintGaSecret(key: string, mind?: string): Promise<{ secret: strin
       },
       body: JSON.stringify({ session: realtimeSessionConfig(model, undefined, undefined, mind) }),
     });
-    const json = (await upstream.json()) as Record<string, unknown>;
+    const json = await readUpstreamJson(upstream);
+    if (!json) continue;
     if (!upstream.ok) {
       console.error("[hera/realtime-session] client_secrets failed", model, upstream.status, json);
       continue;
@@ -310,8 +326,7 @@ async function mintLegacySecret(key: string, mind?: string): Promise<{ secret: s
       modalities: ["audio", "text"],
       instructions: liveInstructions(mind),
       voice,
-      temperature: 0.68,
-      input_audio_transcription: { model: "gpt-4o-mini-transcribe" },
+      input_audio_transcription: { model: heraTranscribeModel(process.env) },
       turn_detection: {
         type: "semantic_vad",
         eagerness: vadEagerness(),
@@ -320,7 +335,8 @@ async function mintLegacySecret(key: string, mind?: string): Promise<{ secret: s
       },
     }),
   });
-  const json = (await upstream.json()) as Record<string, unknown>;
+  const json = await readUpstreamJson(upstream);
+  if (!json) return null;
   if (!upstream.ok) {
     console.error("[hera/realtime-session] sessions failed", upstream.status, json);
     return null;

@@ -122,6 +122,10 @@ export function OracleSupremeChat({
       ? `Connected external wallet (read-only): ${context.connectedWalletBrief}`
       : undefined,
     onUserTurn: (text) => {
+      const companion = typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
+      if (onOwnerHeraRoute || companion) {
+        window.dispatchEvent(new CustomEvent("hera-owner-command", { detail: { text } }));
+      }
       if (ownerPhone && isOwnerDeskShowCommand(text)) {
         setDeskOpen(true);
         return;
@@ -299,6 +303,15 @@ export function OracleSupremeChat({
       } catch {
         /* ignore */
       }
+      const companion = document.documentElement.classList.contains("hera-companion");
+      if (companion) {
+        try {
+          sessionStorage.setItem("hera_daily_report_queue", brief.spoken);
+        } catch {
+          /* The report stays unspoken until the owner asks for it. */
+        }
+        return;
+      }
       appendOracle(brief.detail);
       if (liveVoiceRef.current) {
         speakTitan(brief.spoken, {
@@ -319,6 +332,8 @@ export function OracleSupremeChat({
 
   function speakReply(text: string) {
     if (!text.trim()) return;
+    const companion = typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
+    if (companion && liveVoice) return;
     if (voiceMode) {
       unlockTitanSpeech();
       void voiceOut.speak(text);
@@ -351,6 +366,11 @@ export function OracleSupremeChat({
       setAwaitingDayReply(false);
       setLastUserTopic(trimmed);
       appendUser(trimmed);
+      if (document.documentElement.classList.contains("hera-companion")) {
+        realtime.interrupt();
+        stopTitanSpeech();
+        voiceOut.stop();
+      }
       const brief = await fetchOwnerBriefDetailed();
       if (!brief.ok) {
         appendOracle(brief.message);
@@ -375,6 +395,11 @@ export function OracleSupremeChat({
       setAwaitingDayReply(false);
       setLastUserTopic(trimmed);
       appendUser(trimmed);
+      if (document.documentElement.classList.contains("hera-companion")) {
+        realtime.interrupt();
+        stopTitanSpeech();
+        voiceOut.stop();
+      }
       const report = await fetchDeveloperReportDetailed();
       if (!report.ok) {
         appendOracle(report.message);

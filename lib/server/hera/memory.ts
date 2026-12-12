@@ -4,6 +4,7 @@
  */
 import crypto from "node:crypto";
 import { supabaseAdminFromEnv } from "../titan/authPlan.js";
+import { heraEmbeddingModel } from "./modelDefaults.js";
 
 export type MemoryKind = "research" | "trade_pattern" | "lesson";
 
@@ -17,8 +18,6 @@ export type MemoryHit = {
 type Env = Record<string, string | undefined>;
 type FetchImpl = (url: string, init?: RequestInit) => Promise<Response>;
 
-const EMBED_MODEL = "text-embedding-3-small";
-
 export async function embedText(env: Env, text: string, fetchImpl: FetchImpl = fetch): Promise<number[] | null> {
   const key = env.OPENAI_API_KEY?.trim();
   const cleaned = text.replace(/\s+/g, " ").trim();
@@ -26,7 +25,7 @@ export async function embedText(env: Env, text: string, fetchImpl: FetchImpl = f
   const response = await fetchImpl("https://api.openai.com/v1/embeddings", {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ model: EMBED_MODEL, input: cleaned.slice(0, 4000) }),
+    body: JSON.stringify({ model: heraEmbeddingModel(env), input: cleaned.slice(0, 4000) }),
     signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) return null;

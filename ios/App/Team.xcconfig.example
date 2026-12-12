@@ -1,0 +1,3 @@
+// Copy to Team.xcconfig after owner authorizes the Apple Developer Team ID.
+// APPLE_DEVELOPMENT_TEAM = YOURTEAMID
+APPLE_DEVELOPMENT_TEAM =

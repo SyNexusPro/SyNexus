@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { supabaseAdminKey } from "../../lib/server/supabaseKeys.js";
 import { useApiRoute, type ViteDevServer } from "./viteDevServer.js";
 import { verifyOwnerGrant } from "../../lib/server/ownerGrant.js";
 
@@ -22,7 +23,7 @@ function clampDays(raw: unknown): number {
 
 function supabaseAdmin() {
   const url = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = supabaseAdminKey(process.env);
   if (!url?.trim() || !key?.trim()) return null;
   return createClient(url.trim(), key.trim(), {
     auth: { persistSession: false, autoRefreshToken: false },

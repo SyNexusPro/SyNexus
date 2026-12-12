@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-09T21:06:59.141Z",
+  "pieces": [
+    {
+      "name": "market",
+      "ok": true,
+      "status": 0,
+      "json": {
+        "ms": 36280,
+        "status": "available",
+        "source": "GeckoTerminal",
+        "priceUsd": 0.000001894334077,
+        "liquidityUsd": 187092.7811,
+        "volume24hUsd": 166553.059588061,
+        "marketCapUsd": null,
+        "buys24h": 3467,
+        "sells24h": 4508
+      },
+      "err": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "raw": "{\"ms\":36280,\"status\":\"available\",\"source\":\"GeckoTerminal\",\"priceUsd\":0.000001894334077,\"liquidityUsd\":187092.7811,\"volume24hUsd\":166553.059588061,\"marketCapUsd\":null,\"buys24h\":3467,\"sells24h\":4508}"
+    },
+    {
+      "name": "dexbrief",
+      "ok": true,
+      "status": 0,
+      "json": {
+        "ms": 36013,
+        "ok": false,
+        "freshness": "UNAVAILABLE",
+        "boost": null
+      },
+      "err": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "raw": "{\"ms\":36013,\"ok\":false,\"freshness\":\"UNAVAILABLE\",\"boost\":null}"
+    },
+    {
+      "name": "research",
+      "ok": true,
+      "status": 0,
+      "json": {
+        "ms": 13187,
+        "marketFreshness": "LIVE",
+        "securityFreshness": "LIVE",
+        "hasLive": true,
+        "hasUnavailable": true,
+        "cannotTrade": true
+      },
+      "err": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "raw": "{\"ms\":13187,\"marketFreshness\":\"LIVE\",\"securityFreshness\":\"LIVE\",\"hasLive\":true,\"hasUnavailable\":true,\"cannotTrade\":true}"
+    },
+    {
+      "name": "synscan",
+      "ok": true,
+      "status": 0,
+      "json": {
+        "ms": 13399,
+        "allowed": true,
+        "guarantee": false,
+        "reasons": [],
+        "gateSynScan": true,
+        "dexAssistPresent": true
+      },
+      "err": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "raw": "{\"ms\":13399,\"allowed\":true,\"guarantee\":false,\"reasons\":[],\"gateSynScan\":true,\"dexAssistPresent\":true}"
+    },
+    {
+      "name": "cross",
+      "ok": true,
+      "status": 0,
+      "json": {
+        "ms": 36730,
+        "ok": true,
+        "agreement": "unavailable",
+        "providers": {
+          "dexscreener": "UNAVAILABLE",
+          "helius": "LIVE",
+          "birdeye": "UNAVAILABLE"
+        }
+      },
+      "err": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "raw": "{\"ms\":36730,\"ok\":true,\"agreement\":\"unavailable\",\"providers\":{\"dexscreener\":\"UNAVAILABLE\",\"helius\":\"LIVE\",\"birdeye\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "name": "alexis",
+      "ok": true,
+      "status": 0,
+      "json": {
+        "ms": 46331,
+        "simulationOnly": true,
+        "hardOff": true,
+        "mayExecuteRealFills": false,
+        "liveWorkersArmed": false,
+        "marketLen": 1507,
+        "securityLen": 123,
+        "guidanceLocksLive": true
+      },
+      "err": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "raw": "{\"ms\":46331,\"simulationOnly\":true,\"hardOff\":true,\"mayExecuteRealFills\":false,\"liveWorkersArmed\":false,\"marketLen\":1507,\"securityLen\":123,\"guidanceLocksLive\":true}"
+    }
+  ]
+}

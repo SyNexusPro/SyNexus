@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-12-11T05:41:05.429Z",
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "rows": [
+    {
+      "id": "simultaneous-local-requests",
+      "pass": true,
+      "detail": "statuses=401 count=40 ms=86",
+      "ms": 86
+    },
+    {
+      "id": "high-traffic-home",
+      "pass": true,
+      "detail": "statuses=200 count=30",
+      "ms": 62
+    },
+    {
+      "id": "unauthorized-owner-token",
+      "pass": true,
+      "detail": "status=401",
+      "ms": 67
+    },
+    {
+      "id": "invalid-risk-input",
+      "pass": true,
+      "detail": "allowed=false reasons=1",
+      "ms": 1
+    },
+    {
+      "id": "missing-security-fails-closed",
+      "pass": true,
+      "detail": "missing_security",
+      "ms": 0
+    },
+    {
+      "id": "conflicting-hera-veto",
+      "pass": true,
+      "detail": "scam Security veto (scam) from hera: Hera rejected this mint",
+      "ms": 1
+    },
+    {
+      "id": "api-outage-paper-measure",
+      "pass": true,
+      "detail": "Critical security data unavailable: RugCheck did not return a report. Paper opportunity rejected.",
+      "ms": 9012
+    },
+    {
+      "id": "misleading-provider-payload",
+      "pass": true,
+      "detail": "Liquidity was not measured. Paper opportunity rejected.",
+      "ms": 4
+    },
+    {
+      "id": "research-survives-provider-failure",
+      "pass": true,
+      "detail": "Hera research finished in 1682ms. LIVE readings are measurements. Anything else is context, not a prediction presented as fact. VENUE DESK as of 2026-12-11T05:41:04.785Z. Public last prices only. A line marked unavailabl",
+      "ms": 1682
+    },
+    {
+      "id": "memory-readable-after-restart-read",
+      "pass": true,
+      "detail": "notes=1",
+      "ms": 3
+    },
+    {
+      "id": "live-trading-stays-off-under-conflict",
+      "pass": true,
+      "detail": "permitted=false kind=live_trading",
+      "ms": 1
+    },
+    {
+      "id": "database-failure-does-not-grant-owner",
+      "pass": true,
+      "detail": "status=503",
+      "ms": 0
+    },
+    {
+      "id": "outdated-production-not-overwritten",
+      "pass": true,
+      "detail": "Production homepage responded. Certification did not deploy or overwrite production.",
+      "ms": 311
+    },
+    {
+      "id": "local-restart-surface",
+      "pass": true,
+      "detail": "hera.html 200/200",
+      "ms": 15
+    },
+    {
+      "id": "memory-file-intact",
+      "pass": true,
+      "detail": "notes=1",
+      "ms": 1
+    }
+  ],
+  "phoneConnected": false,
+  "note": "Mobile synchronization was not retested because the previously used phone was not connected. Production was not deployed."
+}

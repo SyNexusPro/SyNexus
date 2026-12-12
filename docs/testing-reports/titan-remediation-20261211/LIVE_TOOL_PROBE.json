@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-11T07:21:40.724Z",
+  "durationMs": 51330,
+  "dex": {
+    "ok": false,
+    "ms": 25640,
+    "detail": "dexscreener_rate_limited:60"
+  },
+  "rpc": {
+    "ok": true,
+    "ms": 800,
+    "source": "fallback",
+    "detail": "account payload returned"
+  },
+  "news": {
+    "ok": true,
+    "ms": 411,
+    "count": 6,
+    "sources": [
+      "CoinDesk"
+    ],
+    "sample": [
+      "CoinDesk: Zcash’s quantum-resistant payment upgrade goes live on official testnet",
+      "CoinDesk: No one is immune: New Zealand central bank pulls website offline, citing vulnerabilities",
+      "CoinDesk: Goldman pulls the plug on its Bitcoin income ETF before it ever launches"
+    ]
+  },
+  "hera": {
+    "ms": 24078,
+    "mentionsMint": true,
+    "mentionsLiquidity": true,
+    "mentionsUnavailable": true,
+    "newsUsedFallbackOrHeadlines": true,
+    "researchExcerpt": "Hera research finished in 23173ms. LIVE readings are measurements. Anything else is context, not a prediction presented as fact. Resolved BONK DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263. Resolved from the known SyNexus symbol map. Cross-verify DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 on solana via route primary=helius market=birdeye cross=dexscreener. DexScreener=LIVE Helius=LIVE Birdeye=LIVE RugCheck=LIVE Rayd",
+    "headlineExcerpt": "Hera research finished in 904ms. LIVE readings are measurements. Anything else is context, not a prediction presented as fact. News headlines from The Wire sources: CoinDesk: Zcash’s quantum-resistant payment upgrade goes live on official testnet | CoinDesk: No one is immune: New"
+  },
+  "alexis": {
+    "ms": 401,
+    "ok": true,
+    "reason": null,
+    "liquidityUsd": 67432.57,
+    "priceUsd": 0.0000018551473216786354,
+    "slippageBps": 1,
+    "networkFeeSol": 0.000005,
+    "tradingFeeSol": 0.00025,
+    "liveExecutionPermitted": false
+  },
+  "liveTradingExecuted": false
+}

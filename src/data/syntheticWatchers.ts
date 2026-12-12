@@ -31,6 +31,9 @@ export type SyntheticSentinel = {
   status: string;
   lesson: string;
   accent: "green" | "gold" | "danger";
+  /** Backend operational label when /api/hera/sentinels is available. */
+  operationalStatus?: "LIVE" | "DEGRADED" | "UNAVAILABLE" | "IDLE" | "SIMULATED";
+  operationalDetail?: string;
   /** Commander synthetic bot (user-renamable; default Hera). */
   isCommander?: boolean;
   /** @deprecated Use isCommander */
@@ -254,4 +257,42 @@ export function buildOracleSupremeDailyReport(
           ? "Something moved across lanes. Verify before acting — your commander won't spam orders until you're ready."
           : `Markets look calm from ${commanderName}'s chair — good time to grow the watchlist.`,
   };
+}
+
+
+export type SentinelOperationalLane = {
+  id: string;
+  status: "LIVE" | "DEGRADED" | "UNAVAILABLE" | "IDLE";
+  detail?: string;
+};
+
+/** Preserve XP/rank cosmetics while overlaying backend LIVE/UNAVAILABLE truth. */
+export function applySentinelOperationalOverlay(
+  sentinels: SyntheticSentinel[],
+  lanes: SentinelOperationalLane[] | null | undefined,
+): SyntheticSentinel[] {
+  if (!lanes?.length) {
+    return sentinels.map((s) => ({
+      ...s,
+      operationalStatus: "SIMULATED" as const,
+      operationalDetail: "Backend monitor not loaded yet — UI cosmetics only.",
+    }));
+  }
+  const byId = new Map(lanes.map((l) => [l.id, l]));
+  return sentinels.map((s) => {
+    const lane = byId.get(s.id) || (s.laneId ? byId.get(s.laneId) : undefined);
+    if (!lane) {
+      return {
+        ...s,
+        operationalStatus: "SIMULATED" as const,
+        operationalDetail: "No backend lane report for this card.",
+      };
+    }
+    return {
+      ...s,
+      operationalStatus: lane.status,
+      operationalDetail: lane.detail,
+      status: `[${lane.status}] ${s.status}`,
+    };
+  });
 }

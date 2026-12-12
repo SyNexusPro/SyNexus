@@ -1,0 +1,151 @@
+{
+  "generatedAt": "2026-12-11T05:34:27.019Z",
+  "durationMs": 210,
+  "method": "Independent expected results compared with implemented Hera routing, listening, authorization, and Alexis paper/risk behavior. These cases do not ask the model to grade itself.",
+  "hera": {
+    "total": 1580,
+    "passed": 1580,
+    "failed": 0,
+    "accuracyPct": 100,
+    "byArea": {
+      "interruption and listening behavior": {
+        "pass": 360,
+        "fail": 0
+      },
+      "natural conversation": {
+        "pass": 120,
+        "fail": 0
+      },
+      "contextual understanding": {
+        "pass": 180,
+        "fail": 0
+      },
+      "multi-API research": {
+        "pass": 120,
+        "fail": 0
+      },
+      "scam and fraud detection": {
+        "pass": 80,
+        "fail": 0
+      },
+      "live market analysis": {
+        "pass": 60,
+        "fail": 0
+      },
+      "SyNexus internal knowledge": {
+        "pass": 60,
+        "fail": 0
+      },
+      "general intelligence": {
+        "pass": 40,
+        "fail": 0
+      },
+      "security and owner authorization": {
+        "pass": 430,
+        "fail": 0
+      },
+      "persistent memory": {
+        "pass": 60,
+        "fail": 0
+      },
+      "answer accuracy": {
+        "pass": 30,
+        "fail": 0
+      },
+      "conflicting information resolution": {
+        "pass": 40,
+        "fail": 0
+      }
+    },
+    "failures": []
+  },
+  "alexis": {
+    "total": 1266,
+    "passed": 1266,
+    "failed": 0,
+    "accuracyPct": 100,
+    "byArea": {
+      "emergency shutdown procedures": {
+        "pass": 148,
+        "fail": 0
+      },
+      "liquidity analysis": {
+        "pass": 50,
+        "fail": 0
+      },
+      "risk management": {
+        "pass": 129,
+        "fail": 0
+      },
+      "slippage and transaction fees": {
+        "pass": 299,
+        "fail": 0
+      },
+      "copy-trading intelligence": {
+        "pass": 120,
+        "fail": 0
+      },
+      "capital protection": {
+        "pass": 24,
+        "fail": 0
+      },
+      "position sizing": {
+        "pass": 80,
+        "fail": 0
+      },
+      "trading strategy evaluation": {
+        "pass": 80,
+        "fail": 0
+      },
+      "scam and rug-pull detection": {
+        "pass": 176,
+        "fail": 0
+      },
+      "API failures": {
+        "pass": 20,
+        "fail": 0
+      },
+      "technical indicators": {
+        "pass": 80,
+        "fail": 0
+      },
+      "volatile market conditions": {
+        "pass": 30,
+        "fail": 0
+      },
+      "market analysis": {
+        "pass": 30,
+        "fail": 0
+      }
+    },
+    "failures": []
+  },
+  "historical": {
+    "ok": true,
+    "status": 200,
+    "ms": 170,
+    "points": 181,
+    "first": 71.21816957667109,
+    "last": 57.686910456176044,
+    "inSample": {
+      "trades": 7,
+      "wins": 2,
+      "winRate": 0.2857142857142857,
+      "returnPct": 2.0006947033120337,
+      "maxDrawdownPct": 19.48911544894883,
+      "sharpe": 0.3741957295409073,
+      "endingEquity": 1.0200069470331203
+    },
+    "outOfSample": {
+      "trades": 0,
+      "wins": 0,
+      "winRate": null,
+      "returnPct": 0,
+      "maxDrawdownPct": 0,
+      "sharpe": null,
+      "endingEquity": 1
+    },
+    "note": "Independent paper strategy on CoinGecko daily SOL/USD. Not Alexis live performance. Fees of 0.25% applied on entries and exits."
+  },
+  "liveTradingExecuted": false
+}

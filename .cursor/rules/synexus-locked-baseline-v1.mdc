@@ -1,0 +1,40 @@
+---
+description: Permanent SYNEXUS-LOCKED-BASELINE-V1 — forward development only; no unauthorized regressions
+alwaysApply: true
+---
+
+# SYNEXUS-LOCKED-BASELINE-V1
+
+Effective permanently. The annotated Git tag **`SYNEXUS-LOCKED-BASELINE-V1`** and branch **`baseline/SYNEXUS-LOCKED-V1`** are the official development baseline for SyNexus, Titan AI, Hera, and Alexis.
+
+## Forward only
+
+- Build on top of this baseline. Do not restore outdated files, APKs, voice configs, artwork, wake-word engines, or agent code from older branches, checkpoints, or backups unless the owner explicitly authorizes a recovery.
+- Do not redesign, downgrade, replace, or remove approved capabilities to “make a test pass” or “simplify.”
+- If a test fails, preserve current work, report the failure, and fix forward. Never roll back the baseline to greenwash CI.
+
+## Protected surfaces (do not silently change)
+
+- Hera voice (**Marin**), personality, intelligence, conversation, and barge-in behavior
+- Hera standalone Android companion (`com.titanai.hera`), Titan/Hera wake word, foreground wake service
+- Hera developer / owner remote capabilities and SyNexus cloud connectivity
+- Alexis and specialist trading agents (paper / hard-off live trading unless owner authorizes)
+- API integrations, auth, subscriptions, wallets, SyncScan / SyNScan, social
+- Artwork, animations, branding, colors, fonts, logos, purple X icon
+
+## Git safety
+
+- No force-push to `main`, `baseline/SYNEXUS-LOCKED-V1`, or `backup/SYNEXUS-LOCKED-BASELINE-V1`
+- No deleting those refs or the tag `SYNEXUS-LOCKED-BASELINE-V1`
+- No history rewrite (`reset --hard`, `rebase -i` onto shared baseline, `push --force`) without explicit owner authorization
+- Owner approval required before reverting any approved feature
+
+## Secrets and deploys
+
+- Never commit `.env*`, private keys, service-role keys, or credentials
+- Production deploy and live-trading flags require explicit owner approval
+- Android companion version must only move forward; never ship an older APK over a newer approved build
+
+## Regression gates
+
+Before merging changes that touch Hera companion, voice, wake, or Alexis paper paths, run the relevant automated guards (including `tests/hera-voice/companionRestoreGuards.test.ts` and `scripts/verify-hera-companion-protected.mjs` when those surfaces change).

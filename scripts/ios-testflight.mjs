@@ -59,6 +59,31 @@ if (!pbx.includes("PRODUCT_BUNDLE_IDENTIFIER = com.synexus.app;")) {
   fail("Bundle id is not com.synexus.app.");
 }
 
+const privacy = resolve(root, "ios/App/App/PrivacyInfo.xcprivacy");
+if (!existsSync(privacy)) {
+  fail("PrivacyInfo.xcprivacy is missing under ios/App/App/.");
+}
+if (!pbx.includes("PrivacyInfo.xcprivacy")) {
+  fail("PrivacyInfo.xcprivacy is not referenced in the Xcode project.");
+}
+if (!/DEVELOPMENT_TEAM/.test(pbx)) {
+  fail("DEVELOPMENT_TEAM is not configured in the Xcode project.");
+}
+const teamConfig = resolve(root, "ios/App/Team.xcconfig");
+const teamText = existsSync(teamConfig) ? readFileSync(teamConfig, "utf8") : "";
+const teamMatch = teamText.match(/APPLE_DEVELOPMENT_TEAM\s*=\s*(\S+)/);
+const teamId = teamMatch?.[1] && teamMatch[1] !== "$(APPLE_DEVELOPMENT_TEAM)" ? teamMatch[1] : "";
+if (!teamId) {
+  fail(
+    "Apple Development Team ID is empty.\n" +
+      "1. Open Apple Developer → Membership and copy your Team ID\n" +
+      "2. Put it in ios/App/Team.xcconfig as APPLE_DEVELOPMENT_TEAM = YOURTEAMID\n" +
+      "   (or set the Team in Xcode → Signing & Capabilities)\n" +
+      "3. Re-run: npm run ios:testflight\n" +
+      "Owner authorization is required before using the organization Team.",
+  );
+}
+
 const developerDir = resolveXcodeDeveloperDir();
 if (!developerDir) {
   fail(
