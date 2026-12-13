@@ -38,8 +38,10 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        # Pin Node 22.14 — current engine floor for dependencies; keep lockfile-driven installs.
-        run: npm ci --no-audit --no-fund
+        # Pin Node 22.14 + npm 11 to match the lockfile format verified in a clean install.
+        run: |
+          npm install -g npm@11.21.3
+          npm ci --no-audit --no-fund
 
       - name: Hera companion protected hashes
         run: node scripts/verify-hera-companion-protected.mjs
