@@ -11,6 +11,13 @@ import { noteProviderHealth } from "../lib/synexus/eventBus";
 import { isSolanaMint, resolveTokens } from "../lib/token/resolveTokens";
 import { universalToToken } from "../lib/token/universalToken";
 
+/** Client dashboard uses the public Dex Screener base (same default as server DEXSCREENER_API_URL). */
+const DEXSCREENER_API_URL = (
+  (typeof import.meta !== "undefined" &&
+    (import.meta as { env?: { VITE_DEXSCREENER_API_URL?: string } }).env?.VITE_DEXSCREENER_API_URL) ||
+  "https://api.dexscreener.com"
+).replace(/\/$/, "");
+
 type TokenPatch = {
   priceUsd?: number;
   change24hPct?: number;
@@ -262,7 +269,7 @@ async function fetchDexPairByAddress(address: string): Promise<DexPair | null> {
   try {
     response = await fetchProvider(
       "dexscreener",
-      `https://api.dexscreener.com/tokens/v1/solana/${encodeURIComponent(address)}`,
+      `${DEXSCREENER_API_URL}/tokens/v1/solana/${encodeURIComponent(address)}`,
     );
   } catch {
     return null;
@@ -280,7 +287,7 @@ async function fetchDexPairBySearch(symbol: string, name: string): Promise<DexPa
   try {
     response = await fetchProvider(
       "dexscreener",
-      `https://api.dexscreener.com/latest/dex/search/?q=${encodeURIComponent(query)}`,
+      `${DEXSCREENER_API_URL}/latest/dex/search/?q=${encodeURIComponent(query)}`,
     );
   } catch {
     return null;
@@ -325,22 +332,22 @@ async function fetchBirdeyePatches(): Promise<Record<string, TokenPatch>> {
   if (!apiKey) return {};
 
   try {
+    // Prefer low-CU /defi/price over token_overview to conserve Birdeye compute units.
     const response = await fetchProvider(
       "birdeye",
-      `https://public-api.birdeye.so/defi/token_overview?address=${SYN_MINT}`,
-      { headers: { "X-API-KEY": apiKey } },
+      `https://public-api.birdeye.so/defi/price?address=${SYN_MINT}`,
+      { headers: { "X-API-KEY": apiKey, "x-chain": "solana" } },
     );
     if (!response.ok) throw new Error("Birdeye request failed");
     const data = (await response.json()) as {
-      data?: { symbol?: string; liquidity?: number; marketCap?: number; price?: number };
+      data?: { value?: number; price?: number };
     };
-    const symbol = data.data?.symbol?.toUpperCase();
-    if (!symbol) return {};
+    const price = data.data?.value ?? data.data?.price;
+    if (typeof price !== "number" || !Number.isFinite(price)) return {};
     return {
-      [symbol]: {
-        priceUsd: data.data?.price,
-        liquidityUsd: data.data?.liquidity,
-        marketCapUsd: data.data?.marketCap,
+      SYN: {
+        priceUsd: price,
+        mintAddress: SYN_MINT,
       },
     };
   } catch {
@@ -800,8 +807,8 @@ function toMover5m(mover: TokenMover): TokenMover5m {
 
 async function fetchDexBoostAddresses(): Promise<string[]> {
   const [topRes, latestRes] = await Promise.all([
-    fetchProvider("dexscreener", "https://api.dexscreener.com/token-boosts/top/v1").catch(() => null),
-    fetchProvider("dexscreener", "https://api.dexscreener.com/token-boosts/latest/v1").catch(() => null),
+    fetchProvider("dexscreener", `${DEXSCREENER_API_URL}/token-boosts/top/v1`).catch(() => null),
+    fetchProvider("dexscreener", `${DEXSCREENER_API_URL}/token-boosts/latest/v1`).catch(() => null),
   ]);
   const top = topRes?.ok ? ((await topRes.json()) as DexBoostEntry[]) : [];
   const latest = latestRes?.ok ? ((await latestRes.json()) as DexBoostEntry[]) : [];
@@ -825,7 +832,7 @@ async function fetchDexPairsBatch(addresses: string[]): Promise<DexPair[]> {
   try {
     response = await fetchProvider(
       "dexscreener",
-      `https://api.dexscreener.com/tokens/v1/solana/${addresses.join(",")}`,
+      `${DEXSCREENER_API_URL}/tokens/v1/solana/${addresses.join(",")}`,
     );
   } catch {
     return [];

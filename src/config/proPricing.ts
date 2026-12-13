@@ -22,11 +22,12 @@ export const SYNEXUS_PRO_OFFER_TAGLINE =
 export const SYNEXUS_PRO_OFFER_SHORT =
   `30-day Next Level grant · no card · not a payment-provider trial · ${SYNEXUS_PRO_PRICE_SHORT} after`;
 
+/** Next Level–scoped bullets. Pantheon extras (social, Alexis) are not included here. */
 export const SYNEXUS_PRO_FEATURES = [
-  "Hera conversation, market discovery, and token security checks",
+  "Hera conversation, market discovery, and token security checks (SyNScan)",
   "Connect any Solana wallet via WalletConnect",
   "Read-only holdings and advisory token-risk analysis",
-  "Pantheon: members-only social + future $0 SyNexus swap fee when trading is enabled",
+  "Does not include Pantheon social network or Alexis (those require Pantheon)",
   "Blockchain and third-party venue fees still apply",
 ] as const;
 

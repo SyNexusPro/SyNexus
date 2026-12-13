@@ -3,6 +3,7 @@
  * recovery phrases, or service-role keys.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { supabaseAdminKey } from "../supabaseKeys.js";
 import { ensureCursorBootEvent, listCursorEvents, type CursorEvent } from "./events.js";
 import type { CursorEnv } from "./auth.js";
 
@@ -45,7 +46,7 @@ export type CursorErrorsSnapshot = {
 
 function adminClient(env: CursorEnv): SupabaseClient | null {
   const url = (env.VITE_SUPABASE_URL || env.SUPABASE_URL || "").trim();
-  const key = (env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  const key = supabaseAdminKey(env);
   if (!url || !key) return null;
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }

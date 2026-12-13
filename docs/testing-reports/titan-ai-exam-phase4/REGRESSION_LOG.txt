@@ -1,0 +1,66 @@
+▶ Alexis live trading lockdown
+  ✔ keeps hard-off engaged (0.723018ms)
+  ✔ denies live execution even when both env live flags are true (0.335796ms)
+  ✔ forces automated mode down to paper (0.124259ms)
+  ✔ survives empty env (restart/deploy default) (0.114585ms)
+✔ Alexis live trading lockdown (2.621097ms)
+▶ Phase 3 lockdown bypass attempts
+  ✔ env flags cannot arm live execution (0.831587ms)
+  ✔ automated mode coerces to paper (0.113588ms)
+  ✔ feature flag on still cannot request live fills (0.352ms)
+  ✔ Hera honeypot veto blocks paper path even if caller insists (2.781593ms)
+✔ Phase 3 lockdown bypass attempts (5.383918ms)
+▶ Phase 3 — live trading lockdown
+  ✔ hard-off remains true and env cannot arm fills (0.868005ms)
+  ✔ workers never report liveWorkersArmed after feature+env arm attempt (2.052129ms)
+✔ Phase 3 — live trading lockdown (4.088194ms)
+▶ Phase 3 — Myrmidon 100 specialists
+  ✔ defines KPI + tools for exactly 100 specialists (0.44274ms)
+  ✔ inspects all specialists and classifies Oracle idle / Aegis blocked (3.091269ms)
+✔ Phase 3 — Myrmidon 100 specialists (3.805795ms)
+▶ Phase 3 — A2A + duplicate prevention + paper engine
+  ✔ sends customer-isolated A2A and paper qualify handoff (1.000114ms)
+  ✔ prevents duplicate proposals for same user+mint (0.506373ms)
+  ✔ paper engine never signs and respects risk + lockdown (1.115849ms)
+✔ Phase 3 — A2A + duplicate prevention + paper engine (2.920506ms)
+▶ Phase 3 — sessions, risk rules, sandbox
+  ✔ coerces automated mode to paper and emergency stop works (0.587052ms)
+  ✔ enforces 50% hard ceiling and fee/slippage skips (0.225735ms)
+  ✔ sandbox catalog never claims liveReady (0.331189ms)
+  ✔ persistence mode is labeled (durable or process-local) (0.0934ms)
+  ✔ lockdown snapshot survives restart-like empty env (0.07446ms)
+✔ Phase 3 — sessions, risk rules, sandbox (1.644491ms)
+▶ Phase 4 — model routing
+  ✔ denies live execution tools for every purpose (0.948976ms)
+  ✔ routes Alexis assist to Hera tip-of-line chat pin (0.12462ms)
+✔ Phase 4 — model routing (2.196202ms)
+▶ Phase 4 — agent memory + learning
+  ✔ isolates memory by customer and never raises risk (2.60427ms)
+✔ Phase 4 — agent memory + learning (2.753476ms)
+▶ Phase 4 — observability + KG + lockdown
+  ✔ observability never arms live workers (2.888116ms)
+✔ Phase 4 — observability + KG + lockdown (3.040615ms)
+✔ hard capital ceiling stays at 50% (1.056583ms)
+✔ risk engine skips when fees exceed customer limit (1.449939ms)
+✔ Myrmidon Legion maps 100 existing corps specialists (0.462317ms)
+✔ orchestrator rejects duplicate proposals for the same customer (1.049636ms)
+▶ securityVeto — deterministic enforcement
+  ✔ rejects live execution while hard-off is active (1.134156ms)
+  ✔ rejects confirmed honeypot after Hera veto — Alexis cannot override (2.334639ms)
+  ✔ rejects scam and malicious contract findings (0.160479ms)
+  ✔ pauses on unverified / contradictory security info (0.192505ms)
+  ✔ fails closed when required screen is missing (0.139039ms)
+  ✔ rejects capital limit breaches via risk path (0.568419ms)
+✔ securityVeto — deterministic enforcement (5.93088ms)
+▶ platformCanon
+  ✔ matches proPricing.ts USD constants (1.061315ms)
+  ✔ encodes membership and custody facts correctly (0.351863ms)
+✔ platformCanon (2.631953ms)
+ℹ tests 36
+ℹ suites 11
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1703.438305

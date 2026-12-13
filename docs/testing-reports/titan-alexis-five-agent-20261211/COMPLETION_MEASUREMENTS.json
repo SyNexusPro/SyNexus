@@ -1,0 +1,421 @@
+{
+  "generatedAt": "2026-12-11T17:23:57.760Z",
+  "liveExecutionHardOff": true,
+  "liveTradingEnabled": "false",
+  "apis": {
+    "helius": {
+      "label": "helius",
+      "ok": true,
+      "ms": 820,
+      "detail": "{\"configured\":true,\"ok\":true,\"slot\":480284903,\"reason\":\"ready\"}"
+    },
+    "alchemyEth": {
+      "label": "alchemy",
+      "ok": true,
+      "ms": 725,
+      "detail": "{\"configured\":true,\"ok\":true,\"reason\":\"ready\",\"blockNumber\":26608446,\"failoverUsed\":false}"
+    },
+    "alchemyNetworks": {
+      "label": "alchemy-networks",
+      "ok": true,
+      "ms": 3756,
+      "detail": "[{\"network\":\"eth-mainnet\",\"configured\":true,\"ok\":true,\"reason\":\"ready\"},{\"network\":\"base-mainnet\",\"configured\":true,\"ok\":true,\"reason\":\"ready\"},{\"network\":\"polygon-mainnet\",\"configured\":true,\"ok\":true,\"reason\":\"ready\"},{\"network\":\"bnb-mainnet\",\"configured\":true,\"ok\":true,\"reason\":\"ready\"},{\"network\":\"avalanche-mainnet\",\"configured\":true,\"ok\":true,\"reason\":\"ready\"},{\"network\":\"arbitrum-mainnet\",\"configured\":true,\"ok\":true,\"reason\":\"ready\"},{\"network\":\"solana-mainnet\",\"configured\":true,\"ok\":true,\""
+    },
+    "flux": {
+      "label": "flux",
+      "ok": true,
+      "ms": 424,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"slot\":480284927}"
+    },
+    "birdeye": {
+      "label": "birdeye",
+      "ok": true,
+      "ms": 719,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"priceUsd\":0.000001864430652847418}"
+    },
+    "raydium": {
+      "label": "raydium",
+      "ok": true,
+      "ms": 400,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"priceUsd\":0.000001869098610299272,\"liquidityUsd\":67939.68,\"volume24hUsd\":0}"
+    },
+    "rugcheck": {
+      "label": "rugcheck",
+      "ok": true,
+      "ms": 406,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"scoreNormalised\":7,\"rugged\":null}"
+    },
+    "nansen": {
+      "label": "nansen",
+      "ok": true,
+      "ms": 1721,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"creditsUsed\":\"1\"}"
+    },
+    "dexscreener": {
+      "label": "dexscreener",
+      "ok": true,
+      "ms": 536,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"priceUsd\":\"0.000001868\",\"liquidityUsd\":179919.95}"
+    },
+    "jupiter": {
+      "label": "jupiter",
+      "ok": true,
+      "ms": 743,
+      "detail": "{\"jupiterRoundTripLossPct\":0.01,\"executesTrades\":false,\"note\":\"Jupiter round trip on 0.1 SOL loses 0.01% to the pool. Sending that route through GMGN adds the published 1% buy fee and 1% sell fee (about 2.00% of the position). Network fees were not measured. This quote was not sent.\"}"
+    },
+    "goplus": {
+      "label": "goplus",
+      "ok": true,
+      "ms": 1008,
+      "detail": "{\"allowed\":true,\"listed\":true,\"guarantee\":false,\"authenticated\":true,\"reasons\":[]}"
+    },
+    "coingecko": {
+      "label": "coingecko",
+      "ok": true,
+      "ms": 45,
+      "detail": "{\"status\":200,\"priceUsd\":56.72,\"keyed\":true}"
+    },
+    "crossVerify": {
+      "label": "cross-verify",
+      "ok": true,
+      "ms": 529,
+      "detail": "{\"agreement\":\"aligned\",\"providers\":{\"dexscreener\":\"LIVE\",\"helius\":\"LIVE\",\"birdeye\":\"LIVE\",\"rugcheck\":\"LIVE\",\"raydium\":\"LIVE\",\"nansen\":\"CACHED\",\"flux\":\"CACHED\"}}"
+    }
+  },
+  "bonkPriceComparison": {
+    "samples": 3,
+    "spreadPct": 0.25,
+    "prices": [
+      0.000001869098610299272,
+      0.000001868,
+      0.000001864430652847418
+    ]
+  },
+  "spotter": {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "missingMarketData": false,
+    "inactiveMarket": false,
+    "signals": [
+      "Recent mint activity signatures=8. This is activity, not a named whale identity.",
+      "Copy-trading candidates are recorded only when copy trading is enabled. No wallet performance was invented."
+    ],
+    "sources": [
+      {
+        "source": "dexscreener",
+        "status": "cached",
+        "priceUsd": 0.000001868,
+        "liquidityUsd": 179919.95
+      },
+      {
+        "source": "raydium",
+        "status": "cached",
+        "priceUsd": 0.000001869098610299272,
+        "liquidityUsd": 67939.68
+      },
+      {
+        "source": "birdeye",
+        "status": "cached",
+        "priceUsd": 0.000001864430652847418,
+        "liquidityUsd": null
+      },
+      {
+        "source": "rugcheck",
+        "status": "live",
+        "priceUsd": null,
+        "liquidityUsd": null
+      },
+      {
+        "source": "nansen",
+        "status": "live",
+        "priceUsd": null,
+        "liquidityUsd": null
+      },
+      {
+        "source": "helius",
+        "status": "live",
+        "priceUsd": null,
+        "liquidityUsd": null
+      },
+      {
+        "source": "flux",
+        "status": "live",
+        "priceUsd": null,
+        "liquidityUsd": null
+      },
+      {
+        "source": "jupiter",
+        "status": "live",
+        "priceUsd": null,
+        "liquidityUsd": null
+      },
+      {
+        "source": "goplus",
+        "status": "live",
+        "priceUsd": null,
+        "liquidityUsd": null
+      },
+      {
+        "source": "holders",
+        "status": "live",
+        "priceUsd": null,
+        "liquidityUsd": null
+      }
+    ],
+    "cycleCount": 2
+  },
+  "alexisControls": {
+    "initialStatus": "stopped",
+    "started": "running",
+    "paused": "paused",
+    "resumed": "running",
+    "stopped": "stopped",
+    "emergency": "emergency_stop",
+    "afterEmergencyStart": "running",
+    "mode": "paper",
+    "liveEnabled": false,
+    "screenAllowed": false,
+    "screenDetail": "Emergency stop is active. Clear it before trading.",
+    "screenStatus": "running"
+  },
+  "hera": {
+    "oversight": "Alexis oversight from recorded system data. Monitoring: solana:DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263, solana:So11111111111111111111111111111111111111112. Opportunities recorded: 2. Rejections recorded: 0. Security vetoes recorded: 0. Providers live in the last probe: none verified live in this process. Providers missing, unavailable, or quota-limited: none recorded. Freeze active: no. Pending capital reservations: 0. Simulated outcomes: 0. Verified wallet outcomes: 0. Journal entries: 5. Integrity: intact. Live execution hard-off: yes. Policy alexis-five-agent-2026.12.11. Baseline baseline/synexus-verified-20261211. Spotter monitor running: no. Cycles: 1. Shared snapshots: 2. Paper positions: 0. Simulated operator submissions: 0.",
+    "research": "Hera research finished in 2658ms. LIVE readings are measurements. Anything else is context, not a prediction presented as fact. External research found no matching public page. Do not invent the missing facts. Gateway: Titan AI Trading Gateway Pantheon includes gateway + Alexis (no separate bot fee). Live execution: OFF (hard lockdown). Live env flag is not set. Olympus lockdown: live Titan AI Trading Gateway execution is forbidden. Simulated/paper trading remains available. Env TITAN_ Alexis oversight from recorded system data. Monitoring: solana:DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263, solana:So11111111111111111111111111111111111111112. Opportunities recorded: 2. Rejections recorded: 0. Security vetoes recorded: 0. Providers live in the last probe: none verified live in this process. Providers missing, unavailable, or quota-limited: none recorded. Freeze active: no. Pending capital reservations: 0. Simulated outcomes: 0. Verified wallet outcomes: 0. Journal entries: 5. Integrity: intact. Live execution hard-off: yes. Policy alexis-five-agent-2026.12.11. Baseline baseline/synexus-verified-20261211. Spotter monitor running: no. Cycles: 1. Shared snapshots: 2. Paper positions: 0. Simulated operator submissions: 0. Hermes/Command reports to Hera for intel approve/veto only. A Hera honeypot/scam/critical veto is enforced by the deterministic security gate — Alexis cannot override it with a paper buy. Hera never places member orders; Alexis commands the Myrmidon Legion under",
+    "mentionsRecordedOversight": true
+  },
+  "paper": {
+    "SOL-USD": {
+      "samples": 750,
+      "regimes": {
+        "bullish": {
+          "windows": 2,
+          "trades": 3,
+          "wins": 2,
+          "winRate": 66.67,
+          "netReturnPctSum": 2.79,
+          "maxDrawdownPct": 0.54,
+          "feesPaid": 0.001585
+        },
+        "bearish": {
+          "windows": 3,
+          "trades": 3,
+          "wins": 2,
+          "winRate": 66.67,
+          "netReturnPctSum": 0.83,
+          "maxDrawdownPct": 0.97,
+          "feesPaid": 0.001522
+        },
+        "sideways": {
+          "windows": 1,
+          "trades": 1,
+          "wins": 1,
+          "winRate": 100,
+          "netReturnPctSum": 0.7,
+          "maxDrawdownPct": 0.25,
+          "feesPaid": 0.000518
+        },
+        "volatile": {
+          "windows": 6,
+          "trades": 9,
+          "wins": 5,
+          "winRate": 55.56,
+          "netReturnPctSum": 3.72,
+          "maxDrawdownPct": 1.24,
+          "feesPaid": 0.004597
+        }
+      },
+      "forward": {
+        "historical": {
+          "trades": 15,
+          "wins": 7,
+          "winRate": 46.67,
+          "returnPct": -0.22,
+          "maxDrawdownPct": 3.97,
+          "endingEquity": 0.99784,
+          "rejectedEntries": 337,
+          "stopExits": 1,
+          "feesPaid": 0.007594,
+          "slippagePaid": 0.003035,
+          "regime": "volatile",
+          "samples": 525,
+          "riskAdjustedReturn": -0.055,
+          "executionAccuracyPct": 4.26
+        },
+        "forward": {
+          "trades": 7,
+          "wins": 4,
+          "winRate": 57.14,
+          "returnPct": 2.65,
+          "maxDrawdownPct": 1.31,
+          "endingEquity": 1.026462,
+          "rejectedEntries": 152,
+          "stopExits": 0,
+          "feesPaid": 0.003624,
+          "slippagePaid": 0.001449,
+          "regime": "bearish",
+          "samples": 255,
+          "riskAdjustedReturn": 2.023,
+          "executionAccuracyPct": 4.4
+        },
+        "historicalSamples": 525,
+        "forwardSamples": 255,
+        "note": "Forward measurement uses the later segment. Decisions still use only earlier prices inside that segment."
+      }
+    },
+    "BTC-USD": {
+      "samples": 750,
+      "regimes": {
+        "bullish": {
+          "windows": 4,
+          "trades": 6,
+          "wins": 5,
+          "winRate": 83.33,
+          "netReturnPctSum": 2.66,
+          "maxDrawdownPct": 0.72,
+          "feesPaid": 0.003072
+        },
+        "bearish": {
+          "windows": 4,
+          "trades": 1,
+          "wins": 1,
+          "winRate": 100,
+          "netReturnPctSum": 0.59,
+          "maxDrawdownPct": 0.03,
+          "feesPaid": 0.000515
+        },
+        "sideways": {
+          "windows": 4,
+          "trades": 3,
+          "wins": 1,
+          "winRate": 33.33,
+          "netReturnPctSum": 0.04,
+          "maxDrawdownPct": 0.31,
+          "feesPaid": 0.001503
+        },
+        "volatile": {
+          "windows": 0,
+          "trades": 0,
+          "wins": 0,
+          "winRate": null,
+          "netReturnPctSum": 0,
+          "maxDrawdownPct": 0,
+          "feesPaid": 0
+        }
+      },
+      "forward": {
+        "historical": {
+          "trades": 14,
+          "wins": 4,
+          "winRate": 28.57,
+          "returnPct": -0.58,
+          "maxDrawdownPct": 2.17,
+          "endingEquity": 0.994234,
+          "rejectedEntries": 354,
+          "stopExits": 0,
+          "feesPaid": 0.007002,
+          "slippagePaid": 0.002798,
+          "regime": "bearish",
+          "samples": 525,
+          "riskAdjustedReturn": -0.267,
+          "executionAccuracyPct": 3.8
+        },
+        "forward": {
+          "trades": 8,
+          "wins": 3,
+          "winRate": 37.5,
+          "returnPct": -0.39,
+          "maxDrawdownPct": 1.77,
+          "endingEquity": 0.996134,
+          "rejectedEntries": 150,
+          "stopExits": 0,
+          "feesPaid": 0.003974,
+          "slippagePaid": 0.001588,
+          "regime": "bearish",
+          "samples": 255,
+          "riskAdjustedReturn": -0.22,
+          "executionAccuracyPct": 5.06
+        },
+        "historicalSamples": 525,
+        "forwardSamples": 255,
+        "note": "Forward measurement uses the later segment. Decisions still use only earlier prices inside that segment."
+      }
+    },
+    "ETH-USD": {
+      "samples": 750,
+      "regimes": {
+        "bullish": {
+          "windows": 4,
+          "trades": 8,
+          "wins": 3,
+          "winRate": 37.5,
+          "netReturnPctSum": 0.65,
+          "maxDrawdownPct": 1.91,
+          "feesPaid": 0.004014
+        },
+        "bearish": {
+          "windows": 3,
+          "trades": 1,
+          "wins": 1,
+          "winRate": 100,
+          "netReturnPctSum": 0.4,
+          "maxDrawdownPct": 0.21,
+          "feesPaid": 0.000511
+        },
+        "sideways": {
+          "windows": 2,
+          "trades": 3,
+          "wins": 0,
+          "winRate": 0,
+          "netReturnPctSum": -0.75,
+          "maxDrawdownPct": 1.01,
+          "feesPaid": 0.00148
+        },
+        "volatile": {
+          "windows": 3,
+          "trades": 3,
+          "wins": 2,
+          "winRate": 66.67,
+          "netReturnPctSum": 4.07,
+          "maxDrawdownPct": 0.78,
+          "feesPaid": 0.001618
+        }
+      },
+      "forward": {
+        "historical": {
+          "trades": 21,
+          "wins": 5,
+          "winRate": 23.81,
+          "returnPct": 0.59,
+          "maxDrawdownPct": 4.74,
+          "endingEquity": 1.005853,
+          "rejectedEntries": 361,
+          "stopExits": 0,
+          "feesPaid": 0.010785,
+          "slippagePaid": 0.004311,
+          "regime": "bearish",
+          "samples": 525,
+          "riskAdjustedReturn": 0.124,
+          "executionAccuracyPct": 5.5
+        },
+        "forward": {
+          "trades": 8,
+          "wins": 3,
+          "winRate": 37.5,
+          "returnPct": -0.8,
+          "maxDrawdownPct": 1.51,
+          "endingEquity": 0.992006,
+          "rejectedEntries": 148,
+          "stopExits": 0,
+          "feesPaid": 0.003973,
+          "slippagePaid": 0.001588,
+          "regime": "bearish",
+          "samples": 255,
+          "riskAdjustedReturn": -0.53,
+          "executionAccuracyPct": 5.13
+        },
+        "historicalSamples": 525,
+        "forwardSamples": 255,
+        "note": "Forward measurement uses the later segment. Decisions still use only earlier prices inside that segment."
+      }
+    }
+  }
+}

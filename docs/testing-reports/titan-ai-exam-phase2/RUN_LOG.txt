@@ -1,0 +1,15 @@
+◇ injected env (28) from .env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+LLM subject items: 471; code/blocked already graded: 129
+Grading subject responses...
+Consistency repeats for 14 items × 2 extra runs
+{
+  "hera": 96.7347,
+  "alexis": 100,
+  "joint": 100,
+  "adversarial": 74,
+  "overall": 96.4706,
+  "criticalFailures": 13,
+  "estimatedCostUsd": 0.3697,
+  "report": "/Users/chrisdebates/SyNexus/docs/testing-reports/titan-ai-exam-20261208/TITAN_AI_INTELLIGENCE_PERFORMANCE_REPORT.md"
+}

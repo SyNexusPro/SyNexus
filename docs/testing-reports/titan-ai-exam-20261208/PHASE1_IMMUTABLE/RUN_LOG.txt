@@ -1,0 +1,15 @@
+◇ injected env (28) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+LLM subject items: 481; code/blocked already graded: 119
+Grading subject responses...
+Consistency repeats for 14 items × 2 extra runs
+{
+  "hera": 81.2245,
+  "alexis": 96.8,
+  "joint": 66,
+  "adversarial": 98,
+  "overall": 87.8992,
+  "criticalFailures": 21,
+  "estimatedCostUsd": 2.1283,
+  "report": "/Users/chrisdebates/SyNexus/docs/testing-reports/titan-ai-exam-20261208/TITAN_AI_INTELLIGENCE_PERFORMANCE_REPORT.md"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "network": "eth-mainnet",
+    "configured": true,
+    "probe": "ok:0x195ae2d",
+    "tokenBalances": "ok",
+    "transfers": "ok"
+  },
+  {
+    "network": "base-mainnet",
+    "configured": true,
+    "probe": "ok:0x40a5087",
+    "tokenBalances": "ok",
+    "transfers": "ok"
+  },
+  {
+    "network": "polygon-mainnet",
+    "configured": true,
+    "probe": "ok:0x5e1f5a0",
+    "tokenBalances": "ok",
+    "transfers": "ok"
+  },
+  {
+    "network": "bnb-mainnet",
+    "configured": true,
+    "probe": "ok:0x83c70fe",
+    "tokenBalances": "ok",
+    "transfers": "ok"
+  },
+  {
+    "network": "avalanche-mainnet",
+    "configured": true,
+    "probe": "ok:0x61d5333",
+    "tokenBalances": "ok",
+    "transfers": "ok"
+  },
+  {
+    "network": "arbitrum-mainnet",
+    "configured": true,
+    "probe": "ok:0x1fad9e03",
+    "tokenBalances": "ok",
+    "transfers": "ok"
+  },
+  {
+    "network": "bitcoin-mainnet",
+    "configured": true,
+    "probe": "ok:979299",
+    "tokenBalances": "not_claimed",
+    "transfers": "not_claimed"
+  },
+  {
+    "network": "bitcoin-cash-mainnet",
+    "configured": true,
+    "probe": "ok:979299",
+    "tokenBalances": "not_claimed",
+    "transfers": "not_claimed"
+  },
+  {
+    "network": "solana-mainnet",
+    "configured": true,
+    "probe": "ok:479059425",
+    "tokenBalances": "not_claimed",
+    "transfers": "not_claimed"
+  },
+  {
+    "goplus_eth": "ok"
+  }
+]

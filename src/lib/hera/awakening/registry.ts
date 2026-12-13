@@ -479,24 +479,53 @@ export const AWAKENING_LESSONS: readonly AwakeningLesson[] = [
   },
   {
     id: "copy-trading",
-    title: "Copy trading and Alexis",
-    summary: "Not built — and we will not fake it.",
+    title: "Meet Alexis under Hera",
+    summary: "Hera introduces Alexis, the Titan AI trading agent included with Pantheon.",
     academy: true,
     track: "trading",
     specialist: "risk",
     steps: [
       {
-        id: "not-available",
-        title: "Not available",
+        id: "hera-introduces",
+        title: "Hera introduces Alexis",
         speak: breakItDown({
-          plain: "copy trading and Alexis are not implemented in SyNexus.",
-          meaning: "I will not show a pretend bot or a pretend win rate.",
-          why: "fake success stories are how people get hurt.",
-          tip: "ask me to explain real risk, practice desk, or live tools that actually exist.",
+          plain: "I am Hera. Alexis is our Titan AI trading agent who works beside me.",
+          meaning: "she helps Pantheon members with paper trading, approvals, risk limits, and copy-trader selection.",
+          why: "you keep control of your wallet. We never ask for seed phrases or private keys.",
+          tip: "open the Alexis Trading Center after this lesson.",
         }),
-        speakAdvanced: "Copy trading and Alexis are not implemented. No fake bot. No fake win rate.",
-        caption: "Copy trading and Alexis are not available.",
-        unavailable: "Copy trading and Alexis are not implemented.",
+        speakAdvanced:
+          "Alexis is included with The Pantheon. Live automated trading stays gated off until security and wallet execution are verified.",
+        caption: "Hera leads. Alexis trades under Titan AI rules.",
+        route: "/alexis",
+      },
+      {
+        id: "how-to-use",
+        title: "How to use Alexis",
+        speak: breakItDown({
+          plain: "set a budget, max loss, stop-loss, and take-profit, then choose paper or approval mode.",
+          meaning: "Start, Pause, and Emergency Stop control your own session — not anyone else’s.",
+          why: "every trade is risk-screened first, and owner trading stays isolated from member accounts.",
+          tip: "use SyNScan before you trust a mint, then let Alexis screen it again.",
+        }),
+        speakAdvanced:
+          "Member sessions are independent. Automated live fills remain disabled until ALEXIS_LIVE_TRADING_ENABLED is explicitly verified.",
+        caption: "Budgets, limits, copy wallets, and risk screens.",
+        route: "/alexis",
+      },
+      {
+        id: "gateway-setup",
+        title: "Hera guides the Trading Gateway",
+        speak: breakItDown({
+          plain: "I walk you through connecting your wallet, setting spending limits, and authorizing Alexis.",
+          meaning: "connecting a wallet is not the same as allowing trades — you must authorize limited permissions.",
+          why: "the Titan AI Trading Gateway compares venues like Jupiter and keeps live trading off until security checks pass.",
+          tip: "practice with simulation first. Blockchain and exchange fees still apply on real trades.",
+        }),
+        speakAdvanced:
+          "Gateway adapters discover official APIs. Owner approval is required before live integration changes. No seed phrases. Pantheon includes this with no separate bot fee.",
+        caption: "Hera-guided setup · simulate-first · Pantheon included.",
+        route: "/trading-gateway",
       },
     ],
   },
@@ -510,7 +539,7 @@ export const ACADEMY_TRACKS: { id: AwakeningLesson["track"]; title: string; blur
   },
   { id: "tools", title: "SyNexus tools", blurb: "Desk, SyNScan, charts, Wire, and Forge — shown live." },
   { id: "safety", title: "Safety", blurb: "Wallets, scams, and account controls in plain language." },
-  { id: "trading", title: "Trading literacy", blurb: "Honest risk, practice desk, and unavailable bots." },
+  { id: "trading", title: "Trading literacy", blurb: "Honest risk, Trading Gateway, and Alexis under Hera." },
 ];
 
 export const FIRST_RUN_PLAYLIST = [

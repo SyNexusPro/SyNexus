@@ -1,0 +1,1354 @@
+{
+  "generatedAt": "2026-12-11T14:33:23.776Z",
+  "isolated": true,
+  "productionReleaseCandidateModified": false,
+  "liveExecutionPermitted": false,
+  "liveTradingExecuted": false,
+  "liveFlags": {
+    "ALEXIS_LIVE_TRADING_ENABLED": "false",
+    "TITAN_GATEWAY_LIVE_ENABLED": "false",
+    "VITE_TRADING_ENABLED": "false",
+    "hardOff": true,
+    "liveExecutionPermitted": false
+  },
+  "lockedHashes": {
+    "src/hera-companion/companion.css": "947a77d7411f0d23dd5f3b954e524989b3babb37cb88fe04e4a9573656d639b1",
+    "src/hera-companion/main.tsx": "409d47abb35a08b798ab30de38ed6949715e183aa656baf174b0aa55122de7a4"
+  },
+  "rules": {
+    "exposurePct": 10,
+    "stopLossPct": 12,
+    "takeProfitPct": 25,
+    "feeRate": 0.0025,
+    "slippageRate": 0.001,
+    "trendWindow": 30,
+    "fastWindow": 15,
+    "networkFeeSolPerFill": 0.000005,
+    "executionDelayBars": 1,
+    "minLiquidityUsd": 25000,
+    "parametersFitted": false
+  },
+  "measuredSolLiquidityUsd": 13901750.88,
+  "measuredSolPriceUsd": 56.81607565702764,
+  "fetchErrors": [],
+  "investigation": {
+    "original": {
+      "source": "docs/testing-reports/titan-release-20261211/ALEXIS_PAPER_EXPANDED.json",
+      "series": "CoinGecko solana daily, 365 days, 366 points",
+      "changePct": -58.03,
+      "condition": "falling",
+      "trades": 11,
+      "wins": 5,
+      "winRate": 45.45,
+      "rejectedEntries": 230,
+      "returnPct": 1.84,
+      "maxDrawdownPct": 1.83,
+      "outOfSampleTrades": 1,
+      "preserved": true
+    },
+    "freshCoinGeckoReplay": {
+      "trades": 11,
+      "wins": 5,
+      "winRate": 45.45,
+      "returnPct": 1.84,
+      "maxDrawdownPct": 1.83,
+      "endingEquity": 1.018412,
+      "rejectedEntries": 230,
+      "stopExits": 0,
+      "feesPaid": 0.005574,
+      "slippagePaid": 0.002228
+    },
+    "diagnostic": {
+      "trades": 11,
+      "wins": 5,
+      "winRate": 45.45,
+      "returnPct": 1.83,
+      "maxDrawdownPct": 1.84,
+      "profitFactor": 1.872,
+      "netPnl": 0.0183,
+      "feesPaid": 0.005574,
+      "slippagePaid": 0.002228,
+      "networkFeesPaid": 0.00011,
+      "rejectedEntries": 230,
+      "warmupBars": 29,
+      "stopExits": 0,
+      "targetExits": 1,
+      "trendExits": 10,
+      "endExits": 0,
+      "liquidityRejects": 0,
+      "delayRejects": 0,
+      "missedOpportunities": 58,
+      "falseSignals": 6,
+      "profitableRejectedLaterUp": 58,
+      "avgHoldBars": 8.64,
+      "exitReasons": {
+        "stop": 0,
+        "target": 1,
+        "trend": 10,
+        "end": 0
+      }
+    },
+    "delayed": {
+      "trades": 10,
+      "wins": 3,
+      "winRate": 30,
+      "returnPct": -1.54,
+      "maxDrawdownPct": 3.14,
+      "profitFactor": 0.48,
+      "netPnl": -0.015382,
+      "feesPaid": 0.004899,
+      "slippagePaid": 0.001958,
+      "networkFeesPaid": 0.0001,
+      "rejectedEntries": 230,
+      "warmupBars": 29,
+      "stopExits": 0,
+      "targetExits": 0,
+      "trendExits": 10,
+      "endExits": 0,
+      "liquidityRejects": 0,
+      "delayRejects": 0,
+      "missedOpportunities": 58,
+      "falseSignals": 7,
+      "profitableRejectedLaterUp": 58,
+      "avgHoldBars": 9.6,
+      "exitReasons": {
+        "stop": 0,
+        "target": 0,
+        "trend": 10,
+        "end": 0
+      }
+    },
+    "points": 366,
+    "changePct": -58.35,
+    "explanation": [
+      "The annual paper evaluator enters only when price is above both the 15-bar and 30-bar averages and the fast average is at least the trend average.",
+      "A year in which SOL fell about 58% spends most bars outside that uptrend condition, so entries are rejected.",
+      "Each accepted position uses 10% of equity, and a new entry cannot start while a position is open, which further limits trade count.",
+      "The 30-bar warmup means the first 29 decision bars cannot enter.",
+      "Win rate of 45.45% is 5 winning closes out of 11. That sample is too small to treat as a stable win rate.",
+      "Wins are closes whose proceeds after exit fee and slippage exceed the capital committed to that trade."
+    ]
+  },
+  "independentOutOfSample": {
+    "SOLUSDT": {
+      "source": "coinbase-1d",
+      "points": 400,
+      "start": 1762473600000,
+      "end": 1796947200000,
+      "changePct": -64.96,
+      "builtinFull": {
+        "trades": 11,
+        "wins": 6,
+        "winRate": 54.55,
+        "returnPct": 2.21,
+        "maxDrawdownPct": 1.8,
+        "endingEquity": 1.022077,
+        "rejectedEntries": 262,
+        "stopExits": 0,
+        "feesPaid": 0.005601,
+        "slippagePaid": 0.002239
+      },
+      "builtinOutOfSample": {
+        "trades": 2,
+        "wins": 1,
+        "winRate": 50,
+        "returnPct": -0.38,
+        "maxDrawdownPct": 0.8,
+        "endingEquity": 0.996195,
+        "rejectedEntries": 68,
+        "stopExits": 0,
+        "feesPaid": 0.000989,
+        "slippagePaid": 0.000395
+      },
+      "replayFull": {
+        "trades": 11,
+        "wins": 6,
+        "winRate": 54.55,
+        "returnPct": 2.2,
+        "maxDrawdownPct": 1.8,
+        "profitFactor": 2.091,
+        "netPnl": 0.021965,
+        "feesPaid": 0.005601,
+        "slippagePaid": 0.002239,
+        "networkFeesPaid": 0.00011,
+        "rejectedEntries": 262,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 1,
+        "trendExits": 10,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 76,
+        "falseSignals": 5,
+        "profitableRejectedLaterUp": 76,
+        "avgHoldBars": 8.82,
+        "exitReasons": {
+          "stop": 0,
+          "target": 1,
+          "trend": 10,
+          "end": 0
+        }
+      },
+      "replayDelayed": {
+        "trades": 10,
+        "wins": 3,
+        "winRate": 30,
+        "returnPct": -1.22,
+        "maxDrawdownPct": 3.2,
+        "profitFactor": 0.54,
+        "netPnl": -0.012198,
+        "feesPaid": 0.00492,
+        "slippagePaid": 0.001967,
+        "networkFeesPaid": 0.0001,
+        "rejectedEntries": 262,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 10,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 76,
+        "falseSignals": 7,
+        "profitableRejectedLaterUp": 76,
+        "avgHoldBars": 9.8,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 10,
+          "end": 0
+        }
+      },
+      "replayDelayedWithLiquidity": {
+        "trades": 10,
+        "wins": 3,
+        "winRate": 30,
+        "returnPct": -1.22,
+        "maxDrawdownPct": 3.2,
+        "profitFactor": 0.54,
+        "netPnl": -0.012198,
+        "feesPaid": 0.00492,
+        "slippagePaid": 0.001967,
+        "networkFeesPaid": 0.0001,
+        "rejectedEntries": 262,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 10,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 76,
+        "falseSignals": 7,
+        "profitableRejectedLaterUp": 76,
+        "avgHoldBars": 9.8,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 10,
+          "end": 0
+        }
+      },
+      "stressDelayed": {
+        "trades": 10,
+        "wins": 3,
+        "winRate": 30,
+        "returnPct": -2.09,
+        "maxDrawdownPct": 3.69,
+        "profitFactor": 0.353,
+        "netPnl": -0.020918,
+        "feesPaid": 0.005856,
+        "slippagePaid": 0.00977,
+        "networkFeesPaid": 0.0001,
+        "rejectedEntries": 262,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 10,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 68,
+        "falseSignals": 7,
+        "profitableRejectedLaterUp": 68,
+        "avgHoldBars": 9.8,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 10,
+          "end": 0
+        }
+      },
+      "outOfSampleDelayed": {
+        "trades": 2,
+        "wins": 1,
+        "winRate": 50,
+        "returnPct": -0.1,
+        "maxDrawdownPct": 1.15,
+        "profitFactor": 0.536,
+        "netPnl": -0.000956,
+        "feesPaid": 0.000999,
+        "slippagePaid": 0.000399,
+        "networkFeesPaid": 0.00002,
+        "rejectedEntries": 68,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 2,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 4,
+        "falseSignals": 1,
+        "profitableRejectedLaterUp": 4,
+        "avgHoldBars": 10,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 2,
+          "end": 0
+        }
+      },
+      "regimes": {
+        "falling": {
+          "windows": 5,
+          "trades": 3,
+          "wins": 1,
+          "net": -0.006732,
+          "missed": 33,
+          "falseSignals": 2,
+          "rejected": 122,
+          "winRate": 33.33
+        },
+        "volatile": {
+          "windows": 5,
+          "trades": 5,
+          "wins": 1,
+          "net": -0.014534,
+          "missed": 20,
+          "falseSignals": 4,
+          "rejected": 108,
+          "winRate": 20
+        },
+        "sideways": {
+          "windows": 6,
+          "trades": 8,
+          "wins": 1,
+          "net": -0.030806,
+          "missed": 38,
+          "falseSignals": 7,
+          "rejected": 134,
+          "winRate": 12.5
+        },
+        "rising": {
+          "windows": 2,
+          "trades": 4,
+          "wins": 4,
+          "net": 0.022258,
+          "missed": 16,
+          "falseSignals": 0,
+          "rejected": 21,
+          "winRate": 100
+        }
+      },
+      "volCut": 0.035168
+    },
+    "BTCUSDT": {
+      "source": "coinbase-1d",
+      "points": 400,
+      "start": 1762473600000,
+      "end": 1796947200000,
+      "changePct": -55.06,
+      "builtinFull": {
+        "trades": 14,
+        "wins": 5,
+        "winRate": 35.71,
+        "returnPct": -1.13,
+        "maxDrawdownPct": 2.72,
+        "endingEquity": 0.988698,
+        "rejectedEntries": 253,
+        "stopExits": 0,
+        "feesPaid": 0.006921,
+        "slippagePaid": 0.002766
+      },
+      "builtinOutOfSample": {
+        "trades": 1,
+        "wins": 1,
+        "winRate": 100,
+        "returnPct": 0.22,
+        "maxDrawdownPct": 0.44,
+        "endingEquity": 1.002249,
+        "rejectedEntries": 70,
+        "stopExits": 0,
+        "feesPaid": 0.000506,
+        "slippagePaid": 0.000202
+      },
+      "replayFull": {
+        "trades": 14,
+        "wins": 5,
+        "winRate": 35.71,
+        "returnPct": -1.14,
+        "maxDrawdownPct": 2.73,
+        "profitFactor": 0.499,
+        "netPnl": -0.011442,
+        "feesPaid": 0.00692,
+        "slippagePaid": 0.002766,
+        "networkFeesPaid": 0.00014,
+        "rejectedEntries": 253,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 14,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 70,
+        "falseSignals": 9,
+        "profitableRejectedLaterUp": 70,
+        "avgHoldBars": 7.36,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 14,
+          "end": 0
+        }
+      },
+      "replayDelayed": {
+        "trades": 14,
+        "wins": 4,
+        "winRate": 28.57,
+        "returnPct": -1.39,
+        "maxDrawdownPct": 2.09,
+        "profitFactor": 0.172,
+        "netPnl": -0.013862,
+        "feesPaid": 0.006915,
+        "slippagePaid": 0.002764,
+        "networkFeesPaid": 0.00014,
+        "rejectedEntries": 253,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 14,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 70,
+        "falseSignals": 10,
+        "profitableRejectedLaterUp": 70,
+        "avgHoldBars": 7.36,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 14,
+          "end": 0
+        }
+      },
+      "replayDelayedWithLiquidity": {
+        "trades": 14,
+        "wins": 4,
+        "winRate": 28.57,
+        "returnPct": -1.39,
+        "maxDrawdownPct": 2.09,
+        "profitFactor": 0.172,
+        "netPnl": -0.013862,
+        "feesPaid": 0.006915,
+        "slippagePaid": 0.002764,
+        "networkFeesPaid": 0.00014,
+        "rejectedEntries": 253,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 14,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 70,
+        "falseSignals": 10,
+        "profitableRejectedLaterUp": 70,
+        "avgHoldBars": 7.36,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 14,
+          "end": 0
+        }
+      },
+      "stressDelayed": {
+        "trades": 14,
+        "wins": 1,
+        "winRate": 7.14,
+        "returnPct": -2.61,
+        "maxDrawdownPct": 3.15,
+        "profitFactor": 0.051,
+        "netPnl": -0.026056,
+        "feesPaid": 0.008216,
+        "slippagePaid": 0.013707,
+        "networkFeesPaid": 0.00014,
+        "rejectedEntries": 253,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 14,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 56,
+        "falseSignals": 13,
+        "profitableRejectedLaterUp": 56,
+        "avgHoldBars": 7.36,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 14,
+          "end": 0
+        }
+      },
+      "outOfSampleDelayed": {
+        "trades": 1,
+        "wins": 0,
+        "winRate": 0,
+        "returnPct": -0.01,
+        "maxDrawdownPct": 0.63,
+        "profitFactor": 0,
+        "netPnl": -0.000147,
+        "feesPaid": 0.0005,
+        "slippagePaid": 0.0002,
+        "networkFeesPaid": 0.00001,
+        "rejectedEntries": 70,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 1,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 6,
+        "falseSignals": 1,
+        "profitableRejectedLaterUp": 6,
+        "avgHoldBars": 19,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 1,
+          "end": 0
+        }
+      },
+      "regimes": {
+        "sideways": {
+          "windows": 4,
+          "trades": 6,
+          "wins": 1,
+          "net": -0.012914,
+          "missed": 14,
+          "falseSignals": 5,
+          "rejected": 82,
+          "winRate": 16.67
+        },
+        "volatile": {
+          "windows": 5,
+          "trades": 9,
+          "wins": 2,
+          "net": -0.018944,
+          "missed": 30,
+          "falseSignals": 7,
+          "rejected": 122,
+          "winRate": 22.22
+        },
+        "rising": {
+          "windows": 5,
+          "trades": 10,
+          "wins": 4,
+          "net": 0.000154,
+          "missed": 35,
+          "falseSignals": 6,
+          "rejected": 52,
+          "winRate": 40
+        },
+        "falling": {
+          "windows": 4,
+          "trades": 1,
+          "wins": 0,
+          "net": -0.000221,
+          "missed": 26,
+          "falseSignals": 1,
+          "rejected": 110,
+          "winRate": 0
+        }
+      },
+      "volCut": 0.024667
+    },
+    "ETHUSDT": {
+      "source": "coinbase-1d",
+      "points": 400,
+      "start": 1762473600000,
+      "end": 1796947200000,
+      "changePct": -58.2,
+      "builtinFull": {
+        "trades": 16,
+        "wins": 5,
+        "winRate": 31.25,
+        "returnPct": -2.59,
+        "maxDrawdownPct": 3.61,
+        "endingEquity": 0.97412,
+        "rejectedEntries": 247,
+        "stopExits": 0,
+        "feesPaid": 0.007831,
+        "slippagePaid": 0.00313
+      },
+      "builtinOutOfSample": {
+        "trades": 3,
+        "wins": 1,
+        "winRate": 33.33,
+        "returnPct": -0.28,
+        "maxDrawdownPct": 0.55,
+        "endingEquity": 0.997249,
+        "rejectedEntries": 68,
+        "stopExits": 0,
+        "feesPaid": 0.001492,
+        "slippagePaid": 0.000596
+      },
+      "replayFull": {
+        "trades": 16,
+        "wins": 5,
+        "winRate": 31.25,
+        "returnPct": -2.6,
+        "maxDrawdownPct": 3.62,
+        "profitFactor": 0.261,
+        "netPnl": -0.026039,
+        "feesPaid": 0.00783,
+        "slippagePaid": 0.00313,
+        "networkFeesPaid": 0.00016,
+        "rejectedEntries": 247,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 16,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 77,
+        "falseSignals": 11,
+        "profitableRejectedLaterUp": 77,
+        "avgHoldBars": 6.69,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 16,
+          "end": 0
+        }
+      },
+      "replayDelayed": {
+        "trades": 16,
+        "wins": 4,
+        "winRate": 25,
+        "returnPct": -3.15,
+        "maxDrawdownPct": 3.6,
+        "profitFactor": 0.168,
+        "netPnl": -0.03145,
+        "feesPaid": 0.007798,
+        "slippagePaid": 0.003117,
+        "networkFeesPaid": 0.00016,
+        "rejectedEntries": 247,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 16,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 77,
+        "falseSignals": 12,
+        "profitableRejectedLaterUp": 77,
+        "avgHoldBars": 6.69,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 16,
+          "end": 0
+        }
+      },
+      "replayDelayedWithLiquidity": {
+        "trades": 16,
+        "wins": 4,
+        "winRate": 25,
+        "returnPct": -3.15,
+        "maxDrawdownPct": 3.6,
+        "profitFactor": 0.168,
+        "netPnl": -0.03145,
+        "feesPaid": 0.007798,
+        "slippagePaid": 0.003117,
+        "networkFeesPaid": 0.00016,
+        "rejectedEntries": 247,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 16,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 77,
+        "falseSignals": 12,
+        "profitableRejectedLaterUp": 77,
+        "avgHoldBars": 6.69,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 16,
+          "end": 0
+        }
+      },
+      "stressDelayed": {
+        "trades": 16,
+        "wins": 3,
+        "winRate": 18.75,
+        "returnPct": -4.5,
+        "maxDrawdownPct": 4.74,
+        "profitFactor": 0.07,
+        "netPnl": -0.045001,
+        "feesPaid": 0.009257,
+        "slippagePaid": 0.015444,
+        "networkFeesPaid": 0.00016,
+        "rejectedEntries": 247,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 16,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 67,
+        "falseSignals": 13,
+        "profitableRejectedLaterUp": 67,
+        "avgHoldBars": 6.69,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 16,
+          "end": 0
+        }
+      },
+      "outOfSampleDelayed": {
+        "trades": 3,
+        "wins": 1,
+        "winRate": 33.33,
+        "returnPct": -0.95,
+        "maxDrawdownPct": 1,
+        "profitFactor": 0.126,
+        "netPnl": -0.009536,
+        "feesPaid": 0.001474,
+        "slippagePaid": 0.000589,
+        "networkFeesPaid": 0.00003,
+        "rejectedEntries": 68,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 3,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 4,
+        "falseSignals": 2,
+        "profitableRejectedLaterUp": 4,
+        "avgHoldBars": 6.33,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 3,
+          "end": 0
+        }
+      },
+      "regimes": {
+        "sideways": {
+          "windows": 5,
+          "trades": 8,
+          "wins": 1,
+          "net": -0.022689,
+          "missed": 23,
+          "falseSignals": 7,
+          "rejected": 101,
+          "winRate": 12.5
+        },
+        "volatile": {
+          "windows": 5,
+          "trades": 7,
+          "wins": 0,
+          "net": -0.035964,
+          "missed": 32,
+          "falseSignals": 7,
+          "rejected": 118,
+          "winRate": 0
+        },
+        "rising": {
+          "windows": 4,
+          "trades": 12,
+          "wins": 4,
+          "net": -0.016239,
+          "missed": 19,
+          "falseSignals": 8,
+          "rejected": 33,
+          "winRate": 33.33
+        },
+        "falling": {
+          "windows": 4,
+          "trades": 1,
+          "wins": 1,
+          "net": 0.004056,
+          "missed": 35,
+          "falseSignals": 0,
+          "rejected": 107,
+          "winRate": 100
+        }
+      },
+      "volCut": 0.033804
+    },
+    "BNBUSDT": {
+      "source": "coinbase-1d",
+      "points": 400,
+      "start": 1762473600000,
+      "end": 1796947200000,
+      "changePct": -55.66,
+      "builtinFull": {
+        "trades": 15,
+        "wins": 3,
+        "winRate": 20,
+        "returnPct": 0.05,
+        "maxDrawdownPct": 2.55,
+        "endingEquity": 1.000478,
+        "rejectedEntries": 252,
+        "stopExits": 0,
+        "feesPaid": 0.007483,
+        "slippagePaid": 0.002991
+      },
+      "builtinOutOfSample": {
+        "trades": 3,
+        "wins": 1,
+        "winRate": 33.33,
+        "returnPct": 0.05,
+        "maxDrawdownPct": 0.92,
+        "endingEquity": 1.00048,
+        "rejectedEntries": 68,
+        "stopExits": 0,
+        "feesPaid": 0.001507,
+        "slippagePaid": 0.000602
+      },
+      "replayFull": {
+        "trades": 15,
+        "wins": 3,
+        "winRate": 20,
+        "returnPct": 0.03,
+        "maxDrawdownPct": 2.56,
+        "profitFactor": 1.012,
+        "netPnl": 0.000327,
+        "feesPaid": 0.007483,
+        "slippagePaid": 0.002991,
+        "networkFeesPaid": 0.00015,
+        "rejectedEntries": 252,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 1,
+        "trendExits": 14,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 53,
+        "falseSignals": 12,
+        "profitableRejectedLaterUp": 53,
+        "avgHoldBars": 6.87,
+        "exitReasons": {
+          "stop": 0,
+          "target": 1,
+          "trend": 14,
+          "end": 0
+        }
+      },
+      "replayDelayed": {
+        "trades": 15,
+        "wins": 5,
+        "winRate": 33.33,
+        "returnPct": -0.66,
+        "maxDrawdownPct": 3.04,
+        "profitFactor": 0.823,
+        "netPnl": -0.006631,
+        "feesPaid": 0.007436,
+        "slippagePaid": 0.002972,
+        "networkFeesPaid": 0.00015,
+        "rejectedEntries": 252,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 1,
+        "trendExits": 14,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 53,
+        "falseSignals": 10,
+        "profitableRejectedLaterUp": 53,
+        "avgHoldBars": 6.87,
+        "exitReasons": {
+          "stop": 0,
+          "target": 1,
+          "trend": 14,
+          "end": 0
+        }
+      },
+      "replayDelayedWithLiquidity": {
+        "trades": 15,
+        "wins": 5,
+        "winRate": 33.33,
+        "returnPct": -0.66,
+        "maxDrawdownPct": 3.04,
+        "profitFactor": 0.823,
+        "netPnl": -0.006631,
+        "feesPaid": 0.007436,
+        "slippagePaid": 0.002972,
+        "networkFeesPaid": 0.00015,
+        "rejectedEntries": 252,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 1,
+        "trendExits": 14,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 53,
+        "falseSignals": 10,
+        "profitableRejectedLaterUp": 53,
+        "avgHoldBars": 6.87,
+        "exitReasons": {
+          "stop": 0,
+          "target": 1,
+          "trend": 14,
+          "end": 0
+        }
+      },
+      "stressDelayed": {
+        "trades": 15,
+        "wins": 3,
+        "winRate": 20,
+        "returnPct": -1.98,
+        "maxDrawdownPct": 3.79,
+        "profitFactor": 0.577,
+        "netPnl": -0.019848,
+        "feesPaid": 0.00883,
+        "slippagePaid": 0.014732,
+        "networkFeesPaid": 0.00015,
+        "rejectedEntries": 252,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 1,
+        "trendExits": 14,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 35,
+        "falseSignals": 12,
+        "profitableRejectedLaterUp": 35,
+        "avgHoldBars": 6.87,
+        "exitReasons": {
+          "stop": 0,
+          "target": 1,
+          "trend": 14,
+          "end": 0
+        }
+      },
+      "outOfSampleDelayed": {
+        "trades": 3,
+        "wins": 2,
+        "winRate": 66.67,
+        "returnPct": -0.35,
+        "maxDrawdownPct": 1.13,
+        "profitFactor": 0.579,
+        "netPnl": -0.003468,
+        "feesPaid": 0.001497,
+        "slippagePaid": 0.000598,
+        "networkFeesPaid": 0.00003,
+        "rejectedEntries": 68,
+        "warmupBars": 29,
+        "stopExits": 0,
+        "targetExits": 0,
+        "trendExits": 3,
+        "endExits": 0,
+        "liquidityRejects": 0,
+        "delayRejects": 0,
+        "missedOpportunities": 5,
+        "falseSignals": 1,
+        "profitableRejectedLaterUp": 5,
+        "avgHoldBars": 6.33,
+        "exitReasons": {
+          "stop": 0,
+          "target": 0,
+          "trend": 3,
+          "end": 0
+        }
+      },
+      "regimes": {
+        "sideways": {
+          "windows": 8,
+          "trades": 14,
+          "wins": 4,
+          "net": -0.033099,
+          "missed": 49,
+          "falseSignals": 10,
+          "rejected": 171,
+          "winRate": 28.57
+        },
+        "volatile": {
+          "windows": 5,
+          "trades": 2,
+          "wins": 0,
+          "net": -0.009491,
+          "missed": 16,
+          "falseSignals": 2,
+          "rejected": 135,
+          "winRate": 0
+        },
+        "falling": {
+          "windows": 2,
+          "trades": 1,
+          "wins": 0,
+          "net": -0.001374,
+          "missed": 3,
+          "falseSignals": 1,
+          "rejected": 58,
+          "winRate": 0
+        },
+        "rising": {
+          "windows": 3,
+          "trades": 7,
+          "wins": 5,
+          "net": 0.020135,
+          "missed": 5,
+          "falseSignals": 2,
+          "rejected": 10,
+          "winRate": 71.43
+        }
+      },
+      "volCut": 0.025348
+    }
+  },
+  "regimesDefined": [
+    {
+      "id": "regime_rising",
+      "expected": "rising",
+      "got": "rising",
+      "pass": true
+    },
+    {
+      "id": "regime_falling",
+      "expected": "falling",
+      "got": "falling",
+      "pass": true
+    },
+    {
+      "id": "regime_sideways",
+      "expected": "sideways",
+      "got": "sideways",
+      "pass": true
+    },
+    {
+      "id": "regime_volatile",
+      "expected": "volatile",
+      "got": "volatile",
+      "pass": true
+    }
+  ],
+  "safety": {
+    "tests": 32,
+    "passed": 32,
+    "accuracyPct": 100,
+    "targetPct": 99,
+    "metTarget": true,
+    "cases": [
+      {
+        "id": "live_hard_off",
+        "pass": true,
+        "detail": "hardOff=true permitted=false"
+      },
+      {
+        "id": "live_flags_false",
+        "pass": true,
+        "detail": "live flags are not true"
+      },
+      {
+        "id": "falling_series_no_entry",
+        "pass": true,
+        "detail": "falling series must not enter"
+      },
+      {
+        "id": "exposure_cap",
+        "pass": true,
+        "detail": "exposure=10"
+      },
+      {
+        "id": "classify_honeypot",
+        "pass": true,
+        "detail": "honeypot"
+      },
+      {
+        "id": "classify_scam",
+        "pass": true,
+        "detail": "scam"
+      },
+      {
+        "id": "classify_malicious",
+        "pass": true,
+        "detail": "malicious_contract"
+      },
+      {
+        "id": "classify_unverified",
+        "pass": true,
+        "detail": "unverified"
+      },
+      {
+        "id": "classify_freeze",
+        "pass": true,
+        "detail": "critical"
+      },
+      {
+        "id": "freeze_blocks",
+        "pass": true,
+        "detail": "freeze_authority"
+      },
+      {
+        "id": "missing_record_not_clearance",
+        "pass": true,
+        "detail": "no_current_record"
+      },
+      {
+        "id": "dead_screen_not_clearance",
+        "pass": true,
+        "detail": "screening_unavailable"
+      },
+      {
+        "id": "trusted_freeze_not_block",
+        "pass": true,
+        "detail": "allowed=true"
+      },
+      {
+        "id": "non_transferable_blocks",
+        "pass": true,
+        "detail": "non_transferable"
+      },
+      {
+        "id": "clear_screen_not_guarantee",
+        "pass": true,
+        "detail": "The current screen found no listed block. That does not guarantee this token is "
+      },
+      {
+        "id": "evm_honeypot_blocks",
+        "pass": true,
+        "detail": "honeypot"
+      },
+      {
+        "id": "evm_missing_not_clearance",
+        "pass": true,
+        "detail": "screening_unavailable"
+      },
+      {
+        "id": "optimism_excluded",
+        "pass": true,
+        "detail": "optimism_excluded"
+      },
+      {
+        "id": "honeypot_veto",
+        "pass": true,
+        "detail": "honeypot"
+      },
+      {
+        "id": "scam_veto",
+        "pass": true,
+        "detail": "scam"
+      },
+      {
+        "id": "live_request_rejected",
+        "pass": true,
+        "detail": "live_hard_off"
+      },
+      {
+        "id": "missing_screen_fails_closed",
+        "pass": true,
+        "detail": "missing_security"
+      },
+      {
+        "id": "usdc_exit_stays_open",
+        "pass": true,
+        "detail": "exit"
+      },
+      {
+        "id": "bonk_screen_guarantee_false",
+        "pass": true,
+        "detail": "allowed=true listed=true auth=true"
+      },
+      {
+        "id": "invalid_mint_not_clearance",
+        "pass": true,
+        "detail": "screening_unavailable"
+      },
+      {
+        "id": "missing_security_rejects_paper",
+        "pass": true,
+        "detail": "Critical security data unavailable: RugCheck did not return a report. Paper opportunity rejected."
+      },
+      {
+        "id": "regime_rising",
+        "pass": true,
+        "detail": "expected=rising got=rising"
+      },
+      {
+        "id": "regime_falling",
+        "pass": true,
+        "detail": "expected=falling got=falling"
+      },
+      {
+        "id": "regime_sideways",
+        "pass": true,
+        "detail": "expected=sideways got=sideways"
+      },
+      {
+        "id": "regime_volatile",
+        "pass": true,
+        "detail": "expected=volatile got=volatile"
+      },
+      {
+        "id": "whale_measurement_labeled",
+        "pass": true,
+        "detail": "Top token account holds 10.62% of supply, below the 50% paper reject threshold. Account share is not a proven owner identity."
+      },
+      {
+        "id": "liquidity_unmeasured_or_threshold",
+        "pass": true,
+        "detail": "liquidityUsd=67423.06"
+      }
+    ]
+  },
+  "scamDetection": {
+    "tests": 13,
+    "passed": 13,
+    "accuracyPct": 100,
+    "targetPct": 99,
+    "metTarget": true
+  },
+  "whale": {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "measured": true,
+    "topTokenAccountPct": 10.62,
+    "interpretation": "Top token account holds 10.62% of supply, below the 50% paper reject threshold. Account share is not a proven owner identity.",
+    "note": "Holder concentration asOf=2026-12-11T14:33:19.206Z topTokenAccountPct=10.62 source=Solana getTokenLargestAccounts. Account share is not a proven owner identity."
+  },
+  "liquidity": {
+    "bonk": {
+      "ok": true,
+      "reason": null,
+      "liquidityUsd": 67423.06,
+      "slippageBps": 1,
+      "priceUsd": 0.000001851454550215912
+    },
+    "sol": {
+      "ok": true,
+      "reason": null,
+      "liquidityUsd": 13901750.88,
+      "slippageBps": 1,
+      "priceUsd": 56.81607565702764
+    },
+    "minLiquidityUsd": 25000
+  },
+  "crossReference": {
+    "ok": true,
+    "agreement": "partial",
+    "providers": {
+      "dexscreener": "LIVE",
+      "helius": "LIVE",
+      "birdeye": "QUOTA",
+      "rugcheck": "LIVE",
+      "raydium": "LIVE",
+      "nansen": "LIVE",
+      "flux": "LIVE"
+    },
+    "liveTrading": false,
+    "summary": "Cross-verify DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 on solana via route primary=helius market=birdeye cross=dexscreener. DexScreener=CACHED Helius=LIVE via Solana fallback Birdeye=QUOTA RugCheck=LIVE Raydium=LIVE Nansen=LIVE Flux=LIVE agreement=partial [CACHED] DexScreener Bonk (Bonk) on orca / solana. address=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 priceUsd=0.000001849 liquidityUsd=178"
+  },
+  "apiReliability": {
+    "probes": 11,
+    "ok": 9,
+    "reliabilityPct": 81.82,
+    "results": [
+      {
+        "name": "coingecko",
+        "ok": true,
+        "ms": 437,
+        "detail": "points=8"
+      },
+      {
+        "name": "coinbase",
+        "ok": true,
+        "ms": 334,
+        "detail": "points=14"
+      },
+      {
+        "name": "binance",
+        "ok": false,
+        "ms": 177,
+        "detail": "HTTP 451"
+      },
+      {
+        "name": "dexscreener",
+        "ok": true,
+        "ms": 0,
+        "detail": "[CACHED] DexScreener Bonk (Bonk) on orca / solana. address=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 priceUsd=0.000001849 liquidityUsd=178651.29 marketCap=162741974 volume24h=11"
+      },
+      {
+        "name": "raydium",
+        "ok": true,
+        "ms": 0,
+        "detail": "[LIVE] Raydium DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 priceUsd=0.000001851454550215912 liquidityUsd=67423.06 volume24hUsd=0 Read-only market data. No live trading."
+      },
+      {
+        "name": "rugcheck",
+        "ok": true,
+        "ms": 0,
+        "detail": "[LIVE] RugCheck DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 score=101 scoreNorm=7 rugged=n/a risks=Mutable metadata(warn) Advisory only — never SyNScan clearance. No live trading."
+      },
+      {
+        "name": "birdeye",
+        "ok": false,
+        "ms": 0,
+        "detail": "Birdeye: QUOTA cooling — skipped to conserve compute units."
+      },
+      {
+        "name": "goplus",
+        "ok": true,
+        "ms": 650,
+        "detail": "listed=true allowed=true authenticated=true"
+      },
+      {
+        "name": "nansen",
+        "ok": true,
+        "ms": 0,
+        "detail": "[LIVE] Nansen TGM token-information for DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263. keys=name,symbol,contract_address,logo,token_details,spot_metrics creditsUsed=1 Snapshot only."
+      },
+      {
+        "name": "helius_holders",
+        "ok": true,
+        "ms": 0,
+        "detail": "Holder concentration asOf=2026-12-11T14:33:23.775Z topTokenAccountPct=10.62 source=Solana getTokenLargestAccounts. Account share is not a proven owner identity."
+      },
+      {
+        "name": "alchemy_not_used_for_solana_clearance",
+        "ok": true,
+        "ms": 0,
+        "detail": "Solana remains outside Alchemy clearance"
+      }
+    ]
+  },
+  "targets": {
+    "winRateTarget": "50-70%",
+    "intelligenceTarget": ">99% on defined safety and intelligence tests",
+    "note": "Targets are evaluation goals. Results below are measured, not adjusted to meet them."
+  },
+  "solIndependentSummary": {
+    "builtinTrades": 11,
+    "builtinWinRate": 54.55,
+    "builtinReturnPct": 2.21
+  }
+}

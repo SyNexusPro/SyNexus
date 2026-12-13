@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useConnectedWallet } from "../context/ConnectedWalletContext";
 import { SYN_WALLET_PRODUCT_NAME, SYN_WALLET_TAGLINE } from "../config/synWallet";
@@ -13,6 +13,9 @@ import {
   type SynTokenBalance,
 } from "../lib/synWallet/chain";
 import { JUPITER_SOL_MINT } from "../lib/solanaTradeLinks";
+import { MultiChainAlchemyPanel } from "../components/MultiChainAlchemyPanel";
+import { getAccessToken } from "../lib/authSession";
+import { syncMemberWalletMonitor } from "../lib/alchemyWalletClient";
 
 type Panel = "home" | "receive" | "send";
 
@@ -36,13 +39,55 @@ export function ConnectWallet() {
   const [sendBusy, setSendBusy] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [sendSig, setSendSig] = useState<string | null>(null);
+  const monitoredAddressRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const token = await getAccessToken();
+      if (cancelled) return;
+      const prev = monitoredAddressRef.current;
+      if (!wallet.address) {
+        setSol(null);
+        setTokens([]);
+        setActivity([]);
+        setPanel("home");
+        if (prev && token) {
+          await syncMemberWalletMonitor({
+            action: "disconnect",
+            address: prev,
+            accessToken: token,
+            network: "solana-mainnet",
+          }).catch(() => null);
+        }
+        monitoredAddressRef.current = null;
+        return;
+      }
+      if (prev && prev !== wallet.address && token) {
+        await syncMemberWalletMonitor({
+          action: "disconnect",
+          address: prev,
+          accessToken: token,
+          network: "solana-mainnet",
+        }).catch(() => null);
+      }
+      if (token) {
+        await syncMemberWalletMonitor({
+          action: "connect",
+          address: wallet.address,
+          accessToken: token,
+          network: "solana-mainnet",
+        }).catch(() => null);
+      }
+      monitoredAddressRef.current = wallet.address;
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [wallet.address]);
 
   useEffect(() => {
     if (!wallet.address) {
-      setSol(null);
-      setTokens([]);
-      setActivity([]);
-      setPanel("home");
       return;
     }
     /** Prefer AppKit snapshot (Token program + Token-2022) when the context already loaded it. */
@@ -401,9 +446,12 @@ export function ConnectWallet() {
         </ul>
       </section>
 
+      <MultiChainAlchemyPanel />
+
       <p className="syn-wallet__fine">
         Ask Hera to analyze this portfolio and flag suspicious tokens — she never signs and never moves funds. Supabase
-        login and membership stay separate from wallet custody.
+        login and membership stay separate from wallet custody. Multi-chain EVM intel is Alchemy Token API via a
+        server proxy (key never in the browser).
       </p>
     </div>
   );

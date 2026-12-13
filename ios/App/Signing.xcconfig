@@ -1,0 +1,2 @@
+// Shared signing include for Debug builds.
+#include? "Team.xcconfig"

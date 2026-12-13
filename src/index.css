@@ -11812,6 +11812,37 @@ html.native-android *::after {
   scroll-behavior: auto !important;
 }
 
+/*
+ * Standalone Hera companion: keep her face alive.
+ * The global native-android animation kill left the wake pulse ::after stuck
+ * as a circle over her portrait and froze facial motion chrome.
+ */
+html.native-android.hera-companion .hera-hologram,
+html.native-android.hera-companion .hera-hologram *,
+html.native-android.hera-companion .hera-hologram *::before,
+html.native-android.hera-companion .hera-hologram *::after {
+  animation: revert !important;
+  transition: revert !important;
+}
+
+html.hera-companion .hera-hologram--wake-forward::after,
+html.hera-companion .hera-hologram-stage__fallback-ring,
+html.hera-companion .hera-hologram__ring,
+html.hera-companion .hera-hologram__beams {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+  animation: none !important;
+}
+
+html.hera-companion .hera-hologram__opening {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
 html.native-android {
   --shadow-glow: none;
 }
@@ -12973,7 +13004,7 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #00ff38;
+  color: var(--syn-ultraviolet, #8b00ff);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -12983,10 +13014,10 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #00ff38;
+  background: var(--syn-ultraviolet, #8b00ff);
   box-shadow:
-    0 0 6px #00ff38,
-    0 0 12px rgba(0, 255, 56, 0.65);
+    0 0 6px rgba(139, 0, 255, 0.75),
+    0 0 12px rgba(139, 0, 255, 0.45);
 }
 
 .titan-chart-container {
@@ -13648,7 +13679,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   height: 100dvh;
   z-index: 100001;
   background: #000;
-  overflow: hidden;
+  overflow: auto;
   display: flex;
   flex-direction: column;
 }
@@ -16460,4 +16491,391 @@ canvas {
   .syn-dashboard-grid {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Alexis Trading Center — ultraviolet Titan agent desk */
+.alexis-page {
+  --alexis-purple: #8b00ff;
+  color: #ffffff;
+  padding: 24px 18px 48px;
+  background:
+    radial-gradient(ellipse at top, rgba(139, 0, 255, 0.18), transparent 55%),
+    linear-gradient(180deg, #050508 0%, #000000 100%);
+  min-height: 100%;
+}
+
+.alexis-sim-banner {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid rgba(139, 0, 255, 0.55);
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(139, 0, 255, 0.22), rgba(0, 0, 0, 0.55));
+  color: #f5e9ff;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.alexis-sim-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid rgba(139, 0, 255, 0.7);
+  border-radius: 4px;
+  color: #d9b3ff;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.alexis-hero h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.02em;
+}
+
+.alexis-eyebrow {
+  color: var(--alexis-purple);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  margin: 0;
+}
+
+.alexis-lede,
+.alexis-status,
+.alexis-muted,
+.alexis-live-gate,
+.alexis-screen-note {
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+}
+
+.alexis-live-gate,
+.alexis-error {
+  color: #ffb4b4;
+  border: 1px solid rgba(255, 120, 120, 0.35);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(40, 0, 0, 0.35);
+}
+
+.alexis-controls,
+.alexis-actions,
+.alexis-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.alexis-emergency {
+  border-color: rgba(255, 60, 90, 0.7) !important;
+  color: #ff7a90 !important;
+  box-shadow: 0 0 18px rgba(255, 40, 80, 0.25);
+}
+
+.alexis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.alexis-panel {
+  border: 1px solid rgba(139, 0, 255, 0.45);
+  border-radius: 14px;
+  padding: 16px;
+  background: linear-gradient(165deg, rgba(18, 0, 32, 0.92), rgba(0, 0, 0, 0.94));
+  box-shadow: 0 0 24px rgba(139, 0, 255, 0.12);
+}
+
+.alexis-panel--wide {
+  grid-column: 1 / -1;
+}
+
+.alexis-panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.alexis-form {
+  display: grid;
+  gap: 10px;
+}
+
+.alexis-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.alexis-form input,
+.alexis-form select,
+.alexis-form textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 0, 255, 0.4);
+  background: #000;
+  color: #fff;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.alexis-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.alexis-history li {
+  border-top: 1px solid rgba(139, 0, 255, 0.25);
+  padding-top: 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.alexis-history span {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.82rem;
+}
+
+.syn-button--ghost {
+  background: transparent;
+  border: 1px solid rgba(139, 0, 255, 0.55);
+  color: #fff;
+}
+
+.titan-gateway-page .titan-gateway-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 0, 255, 0.35);
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.alexis-setup-steps {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.alexis-setup-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.9rem;
+}
+
+.alexis-setup-steps li span {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(139, 0, 255, 0.45);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.alexis-setup-steps li.is-active {
+  color: #fff;
+}
+
+.alexis-setup-steps li.is-active span,
+.alexis-setup-steps li.is-done span {
+  background: rgba(139, 0, 255, 0.35);
+  border-color: #8b00ff;
+}
+
+.alexis-setup-steps li.is-done {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hera-owner-command {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 80;
+  width: min(360px, calc(100vw - 24px));
+  color: #f5f5f5;
+  pointer-events: none;
+}
+
+.hera-owner-command-toggle,
+.hera-owner-command-panel {
+  pointer-events: auto;
+}
+
+.hera-owner-command-toggle,
+.hera-owner-command button {
+  border: 1px solid #8b00ff;
+  background: #000;
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.hera-owner-command-panel {
+  margin-top: 8px;
+  max-height: min(52vh, 520px);
+  overflow: auto;
+  background: #000;
+  border: 1px solid #8b00ff;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 0 24px rgba(139, 0, 255, 0.28);
+}
+
+.hera-owner-command-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.hera-owner-command-head h2,
+.hera-owner-command h3 {
+  margin: 8px 0;
+  color: #fff;
+  font-size: 14px;
+}
+
+.hera-owner-command-note,
+.hera-owner-command li span {
+  display: block;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+}
+
+.hera-owner-command form {
+  display: flex;
+  gap: 6px;
+}
+
+.hera-owner-command input {
+  flex: 1;
+  background: #050505;
+  color: #fff;
+  border: 1px solid rgba(139, 0, 255, 0.55);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.hera-owner-command ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hera-owner-command li {
+  border-top: 1px solid rgba(139, 0, 255, 0.25);
+  padding: 8px 0;
+}
+
+.hera-owner-command-error {
+  color: #ff8ad8;
+}
+
+.hera-owner-command-stop {
+  background: #1a0010 !important;
+}
+
+.hera-command {
+  position: fixed;
+  right: 12px;
+  bottom: 16px;
+  z-index: 100010;
+  width: min(360px, calc(100vw - 24px));
+  color: #fff;
+}
+
+.hera-command__toggle,
+.hera-command button {
+  border: 1px solid #8b00ff;
+  background: #000;
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.hera-command__panel {
+  margin-top: 8px;
+  max-height: min(56vh, 540px);
+  overflow: auto;
+  background: #000;
+  border: 1px solid #8b00ff;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 0 24px rgba(139, 0, 255, 0.28);
+}
+
+.hera-command__eyebrow {
+  margin: 0;
+  color: #8b00ff;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.hera-command h2 {
+  margin: 12px 0 6px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.hera-command__label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hera-command form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hera-command input {
+  background: #050505;
+  color: #fff;
+  border: 1px solid rgba(139, 0, 255, 0.55);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.hera-command__job {
+  border-top: 1px solid rgba(139, 0, 255, 0.25);
+  padding: 8px 0;
+}
+
+.hera-command__job p {
+  margin: 4px 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hera-command__actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hera-command__stop {
+  margin-top: 12px;
+  width: 100%;
+  background: #14000c !important;
 }

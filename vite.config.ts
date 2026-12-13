@@ -3,10 +3,17 @@ import { defineConfig, loadEnv } from "vite";
 import { configureOwnerUnlockApi } from "./api/_routes/ownerUnlock";
 import { configureOwnerBriefApi } from "./api/_routes/owner/brief";
 import { configureOwnerHeliusApi } from "./api/_routes/owner/helius";
+import { configureOwnerAlchemyApi } from "./api/_routes/owner/alchemy";
+import { configureAlchemyWebhookApi } from "./api/_routes/alchemy/webhook";
+import { configureAlchemyWatchlistApi } from "./api/_routes/alchemy/watchlist";
+import { configureAlchemyWalletApi } from "./api/_routes/alchemy/wallet";
+import { configureAlchemyMemberMonitorApi } from "./api/_routes/alchemy/member-monitor";
 import { configureOwnerIntegrationsApi } from "./api/_routes/owner/integrations";
+import { configureOwnerIntelligenceApi } from "./api/_routes/owner/intelligence";
 import { configureOwnerHeraApi } from "./api/_routes/owner/hera";
 import { configureOwnerOlympusApi } from "./api/_routes/owner/olympus";
 import { configureOwnerDeveloperApi } from "./api/_routes/owner/developer";
+import { configureOwnerHeraJobsApi } from "./api/_routes/owner/heraJobs";
 import { configureHeraDeveloperCron } from "./api/_routes/cron/hera-developer";
 import { configureHeraAccuracyCron } from "./api/_routes/cron/hera-accuracy";
 import { configureAnalyticsApi } from "./api/_routes/analytics";
@@ -39,7 +46,12 @@ import { configureRealtimeBridge } from "./api/_routes/realtime/bridge";
 import { configureCursorApi } from "./api/_routes/cursor/index";
 import { configureCommunityAccessApi } from "./api/_routes/community/access";
 import { configureCommunityShieldApi } from "./api/_routes/community/shield";
+import { configureAlexisApi } from "./api/_routes/alexis/index";
+import { configureTradingGatewayApi } from "./api/_routes/trading-gateway/index";
 import { configureMembershipApi } from "./api/_routes/membership/index";
+import { configureAppleMembershipWebhook } from "./api/_routes/membership/apple-webhook";
+import { configureAccountDeleteApi } from "./api/_routes/account/delete";
+import { configureHeraSentinelsApi } from "./api/_routes/hera/sentinels";
 import { configureTradeApi } from "./api/_routes/trade/quote";
 
 /** Client bundle reads only VITE_* from import.meta.env; Vercel often sets SUPABASE_* without the prefix. */
@@ -47,7 +59,17 @@ function resolveSupabaseForClientBuild(mode: string) {
   const viteEnv = loadEnv(mode, process.cwd(), "VITE");
   const merged = { ...process.env, ...viteEnv } as Record<string, string | undefined>;
   const rawUrl = merged.VITE_SUPABASE_URL || merged.SUPABASE_URL || "";
-  const rawAnon = merged.VITE_SUPABASE_ANON_KEY || merged.SUPABASE_ANON_KEY || "";
+  const candidates = [
+    merged.VITE_SUPABASE_ANON_KEY,
+    merged.VITE_SUPABASE_PUBLISHABLE_KEY,
+    merged.SUPABASE_PUBLISHABLE_KEY,
+    merged.SUPABASE_ANON_KEY,
+  ];
+  const rawAnon =
+    candidates.find((value) => {
+      const key = typeof value === "string" ? value.trim() : "";
+      return key.startsWith("sb_publishable_") || key.startsWith("eyJ");
+    }) || "";
   const url = typeof rawUrl === "string" ? rawUrl.trim() : "";
   const anon = typeof rawAnon === "string" ? rawAnon.trim() : "";
   return { url, anon };
@@ -131,14 +153,26 @@ export default defineConfig(({ mode }) => {
           configureCommunityAccessApi(server, env);
           configureCommunityShieldApi(server, env);
           configureMembershipApi(server, env);
+          configureAppleMembershipWebhook(server, env);
+          configureAccountDeleteApi(server, env);
+          configureHeraSentinelsApi(server, env);
+          configureAlexisApi(server, env);
+          configureTradingGatewayApi(server, env);
           configureTradeApi(server, env);
           configureOwnerUnlockApi(server, env);
           configureOwnerBriefApi(server, env);
           configureOwnerHeliusApi(server, env);
+          configureOwnerAlchemyApi(server, env);
+          configureAlchemyWebhookApi(server, env);
+          configureAlchemyWatchlistApi(server, env);
+          configureAlchemyWalletApi(server, env);
+          configureAlchemyMemberMonitorApi(server, env);
           configureOwnerIntegrationsApi(server, env);
+          configureOwnerIntelligenceApi(server, env);
           configureOwnerHeraApi(server, env);
           configureOwnerOlympusApi(server, env);
           configureOwnerDeveloperApi(server, env);
+          configureOwnerHeraJobsApi(server, env);
           configureHeraDeveloperCron(server, env);
           configureHeraAccuracyCron(server, env);
           configureAnalyticsApi(server);

@@ -21,6 +21,7 @@ import {
 } from "./intelSources.js";
 import { authorizeHeraIntel, bearerMatchesKey } from "./partnerAuth.js";
 import { parseSolanaMint } from "./solanaMint.js";
+import { resetDexScreenerClientState } from "../market/dexscreener.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const WSOL = "So11111111111111111111111111111111111111112";
@@ -174,6 +175,10 @@ describe("request validation", () => {
 });
 
 describe("market readings", () => {
+  beforeEach(() => {
+    resetDexScreenerClientState();
+  });
+
   test("keeps omitted dex fields null and ignores a different mint", () => {
     const reading = marketFromDexPayload(WSOL, [
       {

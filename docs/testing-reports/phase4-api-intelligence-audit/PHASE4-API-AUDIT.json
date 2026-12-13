@@ -1,0 +1,417 @@
+{
+  "at": "2026-12-09T20:49:31.278Z",
+  "scope": "SyNexus Phase 4 Full API Integration and Intelligence Audit",
+  "branch": "feature/alexis-titan-myrmidon-integration",
+  "liveTrading": false,
+  "deployed": false,
+  "limitation": "Vercel environment variable VALUES were not decrypted (MCP returns encrypted/sensitive placeholders). Presence is by key name only. Live connectivity tests used local .env.local.",
+  "counts": {
+    "INFO": 3,
+    "FAIL": 11,
+    "PASS": 16,
+    "PARTIAL": 4,
+    "NOT CONFIGURED": 1
+  },
+  "providerMatrix": [
+    {
+      "id": "DexScreener",
+      "vercel": "PASS",
+      "local": "PASS",
+      "integrated": "PASS",
+      "auth": "PASS",
+      "connectivity": "FAIL",
+      "note": "Public API; DEXSCREENER_API_URL optional override on Vercel"
+    },
+    {
+      "id": "Helius",
+      "vercel": "PASS",
+      "local": "PASS",
+      "integrated": "PASS",
+      "auth": "PASS",
+      "connectivity": "PASS",
+      "note": "Solana primary via lib/server/helius + intelSources"
+    },
+    {
+      "id": "Alchemy",
+      "vercel": "PARTIAL",
+      "local": "PASS",
+      "integrated": "PASS",
+      "auth": "PASS",
+      "connectivity": "PASS",
+      "note": "Token API + portfolio + watchlist code present; Notify webhook IDs still owner-blocked historically"
+    },
+    {
+      "id": "Birdeye",
+      "vercel": "PASS",
+      "local": "FAIL",
+      "integrated": "PARTIAL",
+      "auth": "FAIL",
+      "connectivity": "FAIL",
+      "note": "Integrated for overlays; BIRDEYE_API_URL on Vercel unused by code (hardcoded public-api host)"
+    },
+    {
+      "id": "CoinGecko",
+      "vercel": "PASS",
+      "local": "PARTIAL",
+      "integrated": "PASS",
+      "auth": "PASS",
+      "connectivity": "PASS",
+      "note": "Public endpoint used by buyGate/Pulse; COINGECKO_API_URL on Vercel unused"
+    },
+    {
+      "id": "GoPlus Security",
+      "vercel": "NOT CONFIGURED",
+      "local": "PARTIAL",
+      "integrated": "PASS",
+      "auth": "PASS",
+      "connectivity": "PASS",
+      "note": "SyNScan/buyGate use public GoPlus; GOPLUS_APP_KEY optional and absent on Vercel inventory"
+    },
+    {
+      "id": "Jupiter",
+      "vercel": "PASS",
+      "local": "NOT CONFIGURED",
+      "integrated": "PASS",
+      "auth": "PASS",
+      "connectivity": "PASS",
+      "note": "Quotes/routes in Trade + routeCompare; no live execution from Alexis"
+    },
+    {
+      "id": "OpenAI",
+      "vercel": "PASS",
+      "local": "PASS",
+      "integrated": "PASS",
+      "auth": "PASS",
+      "connectivity": "PASS",
+      "note": "Hera chat/voice + Alexis assist"
+    },
+    {
+      "id": "Supabase",
+      "vercel": "PASS",
+      "local": "PARTIAL",
+      "integrated": "PASS",
+      "auth": "PARTIAL",
+      "connectivity": "PASS",
+      "note": "Local SUPABASE_SERVICE_ROLE_KEY quarantined as invalid; Vercel has secret/service role"
+    },
+    {
+      "id": "WalletConnect",
+      "vercel": "PASS",
+      "local": "NOT CONFIGURED",
+      "integrated": "PASS",
+      "auth": "PARTIAL",
+      "connectivity": "PARTIAL",
+      "note": "Reown AppKit / Trade page; no server-side live probe without browser"
+    },
+    {
+      "id": "Nansen",
+      "vercel": "PASS",
+      "local": "NOT CONFIGURED",
+      "integrated": "FAIL",
+      "auth": "NOT TESTED",
+      "connectivity": "NOT TESTED",
+      "note": "Env present on Vercel; values not decrypted; no SyNexus client consumes these keys"
+    },
+    {
+      "id": "RugCheck",
+      "vercel": "PASS",
+      "local": "NOT CONFIGURED",
+      "integrated": "FAIL",
+      "auth": "NOT TESTED",
+      "connectivity": "NOT TESTED",
+      "note": "Env present on Vercel; values not decrypted; no SyNexus client consumes these keys"
+    },
+    {
+      "id": "Flux",
+      "vercel": "PASS",
+      "local": "NOT CONFIGURED",
+      "integrated": "FAIL",
+      "auth": "NOT TESTED",
+      "connectivity": "NOT TESTED",
+      "note": "Env present on Vercel; values not decrypted; no SyNexus client consumes these keys"
+    },
+    {
+      "id": "Gemini",
+      "vercel": "PASS",
+      "local": "NOT CONFIGURED",
+      "integrated": "FAIL",
+      "auth": "NOT TESTED",
+      "connectivity": "NOT TESTED",
+      "note": "Env present on Vercel; values not decrypted; no SyNexus client consumes these keys"
+    },
+    {
+      "id": "Raydium API URL env",
+      "vercel": "PASS",
+      "local": "NOT CONFIGURED",
+      "integrated": "FAIL",
+      "auth": "NOT TESTED",
+      "connectivity": "NOT TESTED",
+      "note": "Env present on Vercel; values not decrypted; no SyNexus client consumes these keys"
+    },
+    {
+      "id": "GMGN",
+      "vercel": "NOT CONFIGURED",
+      "local": "NOT CONFIGURED",
+      "integrated": "PARTIAL",
+      "auth": "NOT CONFIGURED",
+      "connectivity": "NOT TESTED",
+      "note": "Knowledge-only Cursor rule + fee-schedule compare; no gmgn-cli / API key in Vercel inventory; financial skills not executed"
+    }
+  ],
+  "results": [
+    {
+      "section": "inventory",
+      "name": "vercel_env_names_known",
+      "status": "INFO",
+      "detail": "35 production keys inventoried by name via Vercel MCP (values not decrypted)",
+      "at": "2026-12-09T20:48:11.339Z"
+    },
+    {
+      "section": "inventory",
+      "name": "local_env_keys",
+      "status": "INFO",
+      "detail": "42 non-empty keys in .env.local",
+      "at": "2026-12-09T20:48:11.350Z"
+    },
+    {
+      "section": "inventory",
+      "name": "vite_solona_typo",
+      "status": "FAIL",
+      "detail": "Vercel has VITE_SOLONA_RPC_URL (typo). Code expects VITE_SOLANA_RPC_URL — misnamed env is unused.",
+      "at": "2026-12-09T20:48:11.350Z"
+    },
+    {
+      "section": "inventory",
+      "name": "orphan_sba_key",
+      "status": "FAIL",
+      "detail": "Vercel contains orphan key name starting with sba_… — not referenced by SyNexus code.",
+      "at": "2026-12-09T20:48:11.350Z"
+    },
+    {
+      "section": "live",
+      "name": "dexscreener",
+      "status": "FAIL",
+      "detail": "The operation was aborted due to timeout",
+      "ms": 12007,
+      "at": "2026-12-09T20:48:23.358Z"
+    },
+    {
+      "section": "live",
+      "name": "helius",
+      "status": "PASS",
+      "detail": "326ms health=ok",
+      "ms": 326,
+      "at": "2026-12-09T20:48:23.684Z"
+    },
+    {
+      "section": "live",
+      "name": "alchemy_eth",
+      "status": "PASS",
+      "detail": "249ms block=0x195cf29",
+      "ms": 249,
+      "at": "2026-12-09T20:48:23.933Z"
+    },
+    {
+      "section": "live",
+      "name": "birdeye",
+      "status": "FAIL",
+      "detail": "HTTP 400",
+      "ms": 999,
+      "at": "2026-12-09T20:48:24.932Z"
+    },
+    {
+      "section": "live",
+      "name": "coingecko",
+      "status": "PASS",
+      "detail": "254ms ok",
+      "ms": 254,
+      "at": "2026-12-09T20:48:25.186Z"
+    },
+    {
+      "section": "live",
+      "name": "goplus",
+      "status": "PASS",
+      "detail": "475ms",
+      "ms": 475,
+      "at": "2026-12-09T20:48:25.661Z"
+    },
+    {
+      "section": "live",
+      "name": "jupiter",
+      "status": "PASS",
+      "detail": "322ms outAmount present",
+      "ms": 322,
+      "at": "2026-12-09T20:48:25.983Z"
+    },
+    {
+      "section": "live",
+      "name": "openai",
+      "status": "PASS",
+      "detail": "1137ms models=100",
+      "ms": 1137,
+      "at": "2026-12-09T20:48:27.120Z"
+    },
+    {
+      "section": "live",
+      "name": "supabase",
+      "status": "PARTIAL",
+      "detail": "726ms anon ok; service_role=MISSING/quarantined locally",
+      "ms": 726,
+      "at": "2026-12-09T20:48:27.847Z"
+    },
+    {
+      "section": "live",
+      "name": "walletconnect",
+      "status": "PARTIAL",
+      "detail": "Not in .env.local; present on Vercel production by name",
+      "at": "2026-12-09T20:48:27.847Z"
+    },
+    {
+      "section": "integration",
+      "name": "Nansen",
+      "status": "FAIL",
+      "detail": "Vercel has NANSEN_API_KEY, NANSEN_API_URL but no meaningful server client wiring (code file hits≈2). Configured but not integrated.",
+      "at": "2026-12-09T20:48:28.044Z"
+    },
+    {
+      "section": "integration",
+      "name": "RugCheck",
+      "status": "FAIL",
+      "detail": "Vercel has RUGCHECK_API_KEY but no meaningful server client wiring (code file hits≈6). Configured but not integrated.",
+      "at": "2026-12-09T20:48:28.226Z"
+    },
+    {
+      "section": "integration",
+      "name": "Flux",
+      "status": "FAIL",
+      "detail": "Vercel has FLUX_RPC_URL, FLUX_SHIELD_KEY, FLUX_WEBSOCKET_URL but no meaningful server client wiring (code file hits≈3). Configured but not integrated.",
+      "at": "2026-12-09T20:48:28.504Z"
+    },
+    {
+      "section": "integration",
+      "name": "Gemini",
+      "status": "FAIL",
+      "detail": "Vercel has Gemini_API_Key but no meaningful server client wiring (code file hits≈1). Configured but not integrated.",
+      "at": "2026-12-09T20:48:28.700Z"
+    },
+    {
+      "section": "integration",
+      "name": "Raydium API URL env",
+      "status": "FAIL",
+      "detail": "Vercel has RAYDIUM_API_URL but no meaningful server client wiring (code file hits≈1). Configured but not integrated.",
+      "at": "2026-12-09T20:48:28.800Z"
+    },
+    {
+      "section": "integration",
+      "name": "GMGN",
+      "status": "PARTIAL",
+      "detail": "Knowledge rule only; no GMGN API key on Vercel; swap/cooking skills not wired into product",
+      "at": "2026-12-09T20:48:28.800Z"
+    },
+    {
+      "section": "integration",
+      "name": "helius_rpc_url_env",
+      "status": "PARTIAL",
+      "detail": "Vercel HELIUS_RPC_URL present by name; code primarily builds endpoint from HELIUS_API_KEY — possible duplicate config",
+      "at": "2026-12-09T20:48:28.800Z"
+    },
+    {
+      "section": "hera",
+      "name": "intelligence_live",
+      "status": "FAIL",
+      "detail": "npm warn Unknown env config \"devdir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnode:internal/process/promises:324\n    triggerUncaughtException(err, true /* fromPromise */);\n    ^\n\nError: Transform failed with 5 errors:\n/eval.ts:12:15: ERROR: Top-level await is currently not supported with the \"cjs\" output format\n/eval.ts:24:14: ERR",
+      "at": "2026-12-09T20:48:31.295Z"
+    },
+    {
+      "section": "alexis",
+      "name": "paper_briefing",
+      "status": "FAIL",
+      "detail": "Hera/Alexis combined probe failed",
+      "at": "2026-12-09T20:48:31.295Z"
+    },
+    {
+      "section": "regression",
+      "name": "test:dexscreener",
+      "status": "PASS",
+      "detail": "exit 0",
+      "at": "2026-12-09T20:48:33.459Z"
+    },
+    {
+      "section": "regression",
+      "name": "test:research-agents",
+      "status": "PASS",
+      "detail": "exit 0",
+      "at": "2026-12-09T20:48:36.519Z"
+    },
+    {
+      "section": "regression",
+      "name": "test:hera-upgrades",
+      "status": "PASS",
+      "detail": "exit 0",
+      "at": "2026-12-09T20:48:39.764Z"
+    },
+    {
+      "section": "regression",
+      "name": "test:alexis-lockdown",
+      "status": "PASS",
+      "detail": "exit 0",
+      "at": "2026-12-09T20:48:41.794Z"
+    },
+    {
+      "section": "regression",
+      "name": "test:alchemy",
+      "status": "PASS",
+      "detail": "exit 0",
+      "at": "2026-12-09T20:48:46.566Z"
+    },
+    {
+      "section": "regression",
+      "name": "test:olympus-phase4",
+      "status": "PASS",
+      "detail": "exit 0",
+      "at": "2026-12-09T20:48:53.930Z"
+    },
+    {
+      "section": "build",
+      "name": "typescript",
+      "status": "PASS",
+      "detail": "tsc -b ok",
+      "at": "2026-12-09T20:49:22.650Z"
+    },
+    {
+      "section": "build",
+      "name": "vite_production",
+      "status": "PASS",
+      "detail": "vite build ok",
+      "at": "2026-12-09T20:49:31.070Z"
+    },
+    {
+      "section": "build",
+      "name": "lint",
+      "status": "NOT CONFIGURED",
+      "detail": "No npm lint script in package.json",
+      "at": "2026-12-09T20:49:31.070Z"
+    },
+    {
+      "section": "security",
+      "name": "frontend_secret_env",
+      "status": "PASS",
+      "detail": "No server secret keys referenced via import.meta/process in src probe",
+      "at": "2026-12-09T20:49:31.278Z"
+    },
+    {
+      "section": "security",
+      "name": "live_trading_hard_off",
+      "status": "PASS",
+      "detail": "ALEXIS_LIVE_EXECUTION_HARD_OFF verified in paper probe",
+      "at": "2026-12-09T20:49:31.278Z"
+    },
+    {
+      "section": "security",
+      "name": "vercel_secret_decrypt",
+      "status": "INFO",
+      "detail": "Vercel MCP decrypt unavailable/denied for sensitive values — production auth cannot be fully verified from this workstation without owner UI pull",
+      "at": "2026-12-09T20:49:31.278Z"
+    }
+  ]
+}

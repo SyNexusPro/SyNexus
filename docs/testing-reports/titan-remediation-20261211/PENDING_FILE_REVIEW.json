@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-11T09:20:00.000Z",
+  "requestedPendingCount": 249,
+  "exact249SetFound": false,
+  "measured": {
+    "porcelainIncludingUntracked": 45,
+    "workingTreeVsHead": 20,
+    "diffVsC9171dd": 86,
+    "diffVsB3089c8": 130,
+    "diffVsMain": 543
+  },
+  "reviewed": "Current working-tree modifications and untracked files on release/blocker-remediation-20261211.",
+  "artworkUnchanged": true,
+  "liveTradingFlagsRemainFalse": true,
+  "secretScanHitsInCommitCandidates": 0,
+  "excludedFromCommit": [
+    "docs/testing-reports/titan-ai-exam-20261208/ENV_LOCAL_BACKUP_KEYS_REDACTED.txt",
+    "tsconfig.tsbuildinfo",
+    ".env.local",
+    "releases/hera-companion-1.8-debug.apk"
+  ],
+  "exclusionReason": "The redacted-name file contains credential values. Generated typecheck output, local environment files, and APK output are not part of the source commit."
+}

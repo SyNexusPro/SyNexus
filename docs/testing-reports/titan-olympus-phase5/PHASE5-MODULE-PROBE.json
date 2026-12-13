@@ -1,0 +1,225 @@
+{
+  "rugPing": {
+    "ok": true,
+    "ms": 619,
+    "detail": "pong"
+  },
+  "rug": {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "liveTrading": false,
+    "ok": true,
+    "freshness": "LIVE",
+    "score": 101,
+    "scoreNormalised": 7,
+    "risks": [
+      {
+        "name": "Mutable metadata",
+        "value": "",
+        "description": "Token metadata can be changed by the owner",
+        "score": 100,
+        "level": "warn"
+      }
+    ],
+    "rugged": null,
+    "summary": "[LIVE] RugCheck DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 score=101 scoreNorm=7 rugged=n/a risks=Mutable metadata(warn) Advisory only — never SyNScan clearance. No live trading."
+  },
+  "bird": {
+    "ok": true,
+    "freshness": "LIVE",
+    "priceUsd": 0.0000019012199716936988,
+    "summary": "[LIVE] Birdeye priceUsd=0.0000019012199716936988"
+  },
+  "dex": {
+    "provider": "dexscreener",
+    "chainId": "solana",
+    "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "solanaPrimary": true,
+    "liveTrading": false,
+    "ok": false,
+    "freshness": "UNAVAILABLE",
+    "summary": "DexScreener: UNAVAILABLE — dexscreener_rate_limited:60. Do not invent prices.",
+    "pair": null,
+    "boostActive": null,
+    "paidOrders": []
+  },
+  "cross": {
+    "ok": true,
+    "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "chainId": "solana",
+    "providers": {
+      "dexscreener": "LIVE",
+      "helius": "UNAVAILABLE",
+      "birdeye": "LIVE",
+      "rugcheck": "LIVE",
+      "nansen": "NOT_CONFIGURED",
+      "flux": "NOT_CONFIGURED"
+    },
+    "dex": {
+      "provider": "dexscreener",
+      "chainId": "solana",
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "solanaPrimary": true,
+      "liveTrading": false,
+      "ok": true,
+      "freshness": "LIVE",
+      "pair": {
+        "chainId": "solana",
+        "dexId": "meteora",
+        "url": "https://dexscreener.com/solana/31p1hptjhfo6zd8obqkfutnxqkggpyi7yceafsykw777",
+        "pairAddress": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+        "labels": [
+          "DLMM"
+        ],
+        "baseToken": {
+          "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "name": "Bonk",
+          "symbol": "Bonk"
+        },
+        "quoteToken": {
+          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "name": "USD Coin",
+          "symbol": "USDC"
+        },
+        "priceNative": "0.000001900",
+        "priceUsd": "0.000001900",
+        "txns": {
+          "m5": {
+            "buys": 0,
+            "sells": 0
+          },
+          "h1": {
+            "buys": 7,
+            "sells": 8
+          },
+          "h6": {
+            "buys": 68,
+            "sells": 134
+          },
+          "h24": {
+            "buys": 646,
+            "sells": 1285
+          }
+        },
+        "volume": {
+          "h24": 156614.69,
+          "h6": 7515.04,
+          "h1": 135.2
+        },
+        "priceChange": {
+          "h1": 0.07,
+          "h6": 1.2,
+          "h24": 0.39
+        },
+        "liquidity": {
+          "base": 67763658629,
+          "quote": 61865,
+          "usd": 190679
+        },
+        "fdv": 168921037,
+        "marketCap": 168921037,
+        "pairCreatedAt": 1752767469000,
+        "info": {
+          "imageUrl": "https://cdn.dexscreener.com/cms/images/ba03c0370670d176dc33bbd212eb023337a460ad7edfa053ca96ae22f31c3dcf?width=800&height=800&quality=95&format=auto",
+          "header": "https://cdn.dexscreener.com/cms/images/e2667fc59737e727f0fd18e7e534c67e371ee40689068e72d30b5bc12bf63c2d?width=1500&height=500&quality=95&format=auto",
+          "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?timestamp=1796891100000",
+          "websites": [
+            {
+              "url": "https://www.bonkcoin.com",
+              "label": "Website"
+            }
+          ],
+          "socials": [
+            {
+              "url": "https://twitter.com/bonk_inu",
+              "type": "twitter"
+            },
+            {
+              "url": "https://t.me/Official_Bonk_Inu",
+              "type": "telegram"
+            },
+            {
+              "url": "https://discord.gg/qaQa6M6mN2",
+              "type": "discord"
+            }
+          ]
+        }
+      },
+      "boostActive": null,
+      "paidOrders": [],
+      "summary": "[LIVE] DexScreener Bonk (Bonk) on meteora / solana. address=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 priceUsd=0.000001900 liquidityUsd=190679 marketCap=168921037 volume24h=156614.69 change24h=0.39 txns24h buys=646 sells=1285 boostActive=none paidBoostOrProfile=none Snapshot only — not advice. Cross-check Helius/Birdeye/SyNScan when available. No live trading."
+    },
+    "rugcheck": {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "liveTrading": false,
+      "ok": true,
+      "freshness": "CACHED",
+      "score": 101,
+      "scoreNormalised": 7,
+      "risks": [
+        {
+          "name": "Mutable metadata",
+          "value": "",
+          "description": "Token metadata can be changed by the owner",
+          "score": 100,
+          "level": "warn"
+        }
+      ],
+      "rugged": null,
+      "summary": "[LIVE] RugCheck DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 score=101 scoreNorm=7 rugged=n/a risks=Mutable metadata(warn) Advisory only — never SyNScan clearance. No live trading."
+    },
+    "nansen": {
+      "ok": false,
+      "freshness": "NOT_CONFIGURED",
+      "provider": "nansen",
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "summary": "Nansen: NOT_CONFIGURED — NANSEN_API_KEY absent. Do not invent token intelligence.",
+      "creditsUsed": null,
+      "liveTrading": false
+    },
+    "flux": {
+      "ok": false,
+      "freshness": "NOT_CONFIGURED",
+      "slot": null,
+      "summary": "FluxRPC: NOT_CONFIGURED — FLUX_RPC_URL absent or still a Vercel placeholder locally.",
+      "liveTrading": false
+    },
+    "heliusNote": "Helius HTTP 429.",
+    "birdeyeNote": "[LIVE] Birdeye priceUsd=0.0000019012199716936988",
+    "agreement": "aligned",
+    "summary": "Cross-verify DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 on solana via route primary=helius market=birdeye cross=dexscreener. DexScreener=LIVE Helius=UNAVAILABLE Birdeye=LIVE RugCheck=LIVE Nansen=NOT_CONFIGURED Flux=NOT_CONFIGURED agreement=aligned [LIVE] DexScreener Bonk (Bonk) on meteora / solana. address=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 priceUsd=0.000001900 liquidityUsd=190679 marketCap=168921037 volume24h=156614.69 change24h=0.39 txns24h buys=646 sells=1285 boostActive=none paidBoostOrProfile=none Snapshot only — not advice. Cross-check Helius/Birdeye/SyNScan when available. No live trading. Helius HTTP 429. [LIVE] Birdeye priceUsd=0.0000019012199716936988 [LIVE] RugCheck DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 score=101 scoreNorm=7 rugged=n/a risks=Mutable metadata(warn) Advisory only — never SyNScan clearance. No live trading. Nansen: NOT_CONFIGURED — NANSEN_API_KEY absent. Do not invent token intelligence. FluxRPC: NOT_CONFIGURED — FLUX_RPC_URL absent or still a Vercel placeholder locally. Advisory only — never clearance. No live trading. Missing fields stay UNAVAILABLE.",
+    "liveTrading": false
+  },
+  "nansen": {
+    "ok": false,
+    "freshness": "NOT_CONFIGURED",
+    "provider": "nansen",
+    "summary": "Nansen: NOT_CONFIGURED — NANSEN_API_KEY absent locally. Do not invent smart-money data.",
+    "creditsUsed": null,
+    "liveTrading": false
+  },
+  "flux": {
+    "ok": false,
+    "freshness": "NOT_CONFIGURED",
+    "slot": null,
+    "summary": "FluxRPC: NOT_CONFIGURED — FLUX_RPC_URL absent or still a Vercel placeholder locally.",
+    "liveTrading": false
+  },
+  "gemini": {
+    "ok": false,
+    "freshness": "NOT_CONFIGURED",
+    "modelCount": null,
+    "summary": "Gemini: NOT_CONFIGURED — Gemini_API_Key / GEMINI_API_KEY absent locally (Vercel may still hold it).",
+    "liveTrading": false
+  },
+  "lockdown": {
+    "hardOff": true,
+    "envAlexisLive": false,
+    "envGatewayLive": false,
+    "liveWorkersArmed": false,
+    "maySignOrBroadcast": false,
+    "mayExecuteRealFills": false,
+    "modeAllowed": "paper",
+    "automatedModeForcedToPaper": true,
+    "note": "Olympus hard lockdown: live trading is forbidden even if ALEXIS_LIVE_TRADING_ENABLED or TITAN_GATEWAY_LIVE_ENABLED is true. Paper/simulation only."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-11T09:20:00.000Z",
+  "before": { "critical": 0, "high": 21, "moderate": 17, "total": 38 },
+  "requestedBaseline": { "high": 21, "moderate": 13 },
+  "note": "The current audit reported 17 moderate findings, not 13. All current high and moderate findings were reviewed.",
+  "appliedCompatiblePatches": [
+    { "package": "mongoose", "from": "9.12.1", "to": "9.13.4", "scope": "development via promptfoo" },
+    { "package": "mongodb", "from": "7.8.0", "to": "7.9.1", "scope": "development via mongoose" },
+    { "package": "engine.io", "from": "6.6.11", "to": "6.6.13", "scope": "development via promptfoo" },
+    { "package": "@sentry/node", "from": "11.11.0", "to": "11.26.0", "scope": "development via lighthouse" },
+    { "package": "@sentry/bundler-plugins", "from": "11.11.0", "to": "11.26.0", "scope": "development via lighthouse" },
+    { "package": "@coinbase/cdp-sdk", "from": "1.62.0", "to": "1.64.1", "scope": "production wallet path via @base-org/account" },
+    { "package": "@hono/node-server", "to": "2.1.11", "scope": "development via promptfoo" }
+  ],
+  "after": { "critical": 0, "high": 17, "moderate": 16, "total": 33 },
+  "productionRelevantRemaining": [
+    "@reown/appkit",
+    "@reown/appkit-adapter-solana",
+    "@reown/appkit-controllers",
+    "@reown/appkit-pay",
+    "@reown/appkit-scaffold-ui",
+    "@reown/appkit-ui",
+    "@reown/appkit-utils",
+    "@reown/appkit-wallet",
+    "@solana/buffer-layout-utils",
+    "@solana/spl-token",
+    "@walletconnect/solana-adapter",
+    "@x402/core",
+    "@x402/evm",
+    "@x402/extensions",
+    "@x402/svm",
+    "bigint-buffer",
+    "zod",
+    "@solana/spl-token-group",
+    "@solana/spl-token-metadata",
+    "@solana/wallet-adapter-base",
+    "@solana/web3.js",
+    "jayson",
+    "stream-json",
+    "uuid"
+  ],
+  "developmentOnlyRemaining": [
+    "@capacitor/cli",
+    "@modelcontextprotocol/server-filesystem",
+    "@sentry/bundler-plugins",
+    "@sentry/node",
+    "glob",
+    "lighthouse",
+    "minimatch",
+    "promptfoo",
+    "rimraf"
+  ],
+  "notApplied": [
+    "@walletconnect/solana-adapter 0.0.6 is a semver-major change and was not applied.",
+    "@capacitor/cli 4.8.2 is a major downgrade and was not applied.",
+    "promptfoo 0.127.0 is reported as a semver-major fix and was not applied.",
+    "bigint-buffer has no available fix.",
+    "Nested zod copies below 4.6.6 were not forced onto zod 4.",
+    "minimatch remains at the existing 10.2.6 override."
+  ],
+  "regressionGate": { "tests": 291, "passed": 291, "failed": 0 }
+}

@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-10T12:38:20.949Z",
+  "phase": "baseline-before-optimization",
+  "source": {
+    "researchSequential": true,
+    "researchIncludesBirdeye": false,
+    "researchIncludesTimestamp": false,
+    "researchIncludesConfidence": false,
+    "researchIncludesConflictCheck": false,
+    "paperHardcodedLiquidity": true,
+    "sessionHardcodedLiquidity": true,
+    "vetoHardcodedLiquidity": true,
+    "paperNotesFees": true,
+    "paperChecksRugcheck": false
+  },
+  "live": {
+    "heraMs": 4382,
+    "alexisMs": 1454,
+    "heraMarket": "LIVE",
+    "heraSecurity": "LIVE",
+    "heraHasDex": true,
+    "heraHasRaydium": true,
+    "heraHasBirdeye": true,
+    "heraHasRugcheck": true,
+    "heraHasTimestamp": false,
+    "heraHasConfidence": false,
+    "alexisHasHeraResearch": true,
+    "alexisHasRaydium": true,
+    "alexisHasRugcheck": true,
+    "alexisHasBirdeye": true,
+    "alexisPaper": true
+  }
+}

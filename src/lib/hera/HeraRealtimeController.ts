@@ -517,7 +517,9 @@ export class HeraRealtimeController {
   ): void {
     const text = content.trim();
     if (!text && !delegationId) return;
-    this.send({ type, event_id: newId(), delegation_id: delegationId, content: text.slice(0, 1800) });
+    const companion = typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
+    const limit = type === "session.commentary.append" ? 1500 : companion ? 900 : 1800;
+    this.send({ type, event_id: newId(), delegation_id: delegationId, content: text.slice(0, limit) });
   }
 
   private async primeConversation(): Promise<void> {
@@ -535,7 +537,7 @@ export class HeraRealtimeController {
           tool_choice: "auto",
           audio: {
             input: {
-              transcription: { model: "gpt-4o-mini-transcribe" },
+              transcription: { model: "gpt-4o-transcribe" },
               noise_reduction: { type: "near_field" },
               turn_detection: {
                 type: "semantic_vad",
@@ -584,7 +586,7 @@ export class HeraRealtimeController {
     if (ownerBrief) {
       context = `${context ? `${context} ` : ""}OWNER BRIEFING (do not read aloud unless asked; if a figure is unavailable, do not invent it): ${ownerBrief}`;
     }
-    const history = this.pendingHistory.filter((item) => item.text.trim()).slice(-10);
+    const history = this.pendingHistory.filter((item) => item.text.trim()).slice(-16);
     if (this.protocol === "live") {
       if (context) {
         this.liveAppend("session.thinking.append", `Session context (do not read aloud unless asked): ${context}`);
@@ -823,6 +825,15 @@ export class HeraRealtimeController {
    * assistant activity are inferred from transcript fragments going quiet.
    */
   private noteLiveUserSpeech(): void {
+    const companion = typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
+    const heard = this.userPartial.replace(/\s+/g, " ").trim();
+    const backchannel = /^(m+h*m*|h+m+|u+h+|o+h+|a+h+|mm+|hmm+)$/i.test(heard.replace(/[^a-z]/gi, ""));
+    if (companion && heard.length >= 3 && !backchannel && (this.state === "speaking" || this.outputLive)) {
+      this.interrupt();
+    }
+    if (companion && heard.length >= 3 && typeof window !== "undefined") {
+      window.speechSynthesis?.cancel();
+    }
     if (!this.userSpeaking) {
       this.userSpeaking = true;
       this.emit("onUserSpeaking", true);
@@ -1070,10 +1081,15 @@ export class HeraRealtimeController {
     let output = "Tool unavailable. Do not invent a result.";
     try {
       const headers = await authHeaders({ "Content-Type": "application/json" });
+      const research = lookup.tool === "research";
       const response = await fetch("/api/hera/assist", {
         method: "POST",
         headers,
-        body: JSON.stringify({ action: "tool", name: lookup.tool, arguments: lookup.arguments }),
+        body: JSON.stringify(
+          research
+            ? { action: "research", query: lookup.arguments.query }
+            : { action: "tool", name: lookup.tool, arguments: lookup.arguments },
+        ),
       });
       const body = (await response.json().catch(() => null)) as { text?: unknown } | null;
       if (typeof body?.text === "string" && body.text.trim()) output = body.text.slice(0, 1500);

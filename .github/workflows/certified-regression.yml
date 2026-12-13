@@ -1,0 +1,67 @@
+# Required status check name for branch protection: "regression"
+name: regression
+
+on:
+  pull_request:
+    branches:
+      - main
+      - baseline/SYNEXUS-LOCKED-V1
+  push:
+    branches:
+      - main
+      - baseline/SYNEXUS-LOCKED-V1
+      - chore/hivemind-decommission
+  workflow_dispatch:
+
+concurrency:
+  group: regression-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+          cache: npm
+
+      - name: Install dependencies
+        # Pin Node 22.14 + npm 11 to match the lockfile format verified in a clean install.
+        run: |
+          npm install -g npm@11.21.3
+          npm ci --no-audit --no-fund
+
+      - name: Hera companion protected hashes
+        run: node scripts/verify-hera-companion-protected.mjs
+
+      - name: Forward-only gate
+        run: node scripts/certification/forward-only-gate.mjs
+
+      - name: Alexis live-trading hard-off
+        run: npx tsx --test --test-concurrency=1 lib/server/alexis/liveLockdown.test.ts
+
+      - name: Hera companion restore and shell guards
+        run: >
+          npx tsx --test --test-concurrency=1
+          tests/hera-voice/companionRestoreGuards.test.ts
+          tests/hera-voice/androidCompanionShell.test.ts
+          tests/hera-voice/companionFaceVoiceRegression.test.ts
+          tests/hera-voice/standaloneRegression.test.ts
+
+      - name: Preserve locks (SyNexus / community / no HiveMind)
+        run: npx tsx --test --test-concurrency=1 lib/server/community/preserve.test.ts
+
+      - name: Full unit regression gate
+        run: node scripts/certification/regression-gate.mjs

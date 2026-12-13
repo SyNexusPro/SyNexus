@@ -1,0 +1,6 @@
+{
+  "generatedAt": "2026-12-11T09:55:33.646Z",
+  "status": "NOT_RUN",
+  "reason": "Two signed-in test accounts were not supplied. Set ISOLATION_EMAIL_A, ISOLATION_PASSWORD_A, ISOLATION_EMAIL_B, and ISOLATION_PASSWORD_B for the owner test accounts.",
+  "passed": false
+}

@@ -135,6 +135,12 @@ export function HomeFeed() {
         <Link className="syn-button" to="/get-burnt">
           Get Burnt
         </Link>
+        <Link className="syn-button" to="/alexis">
+          Alexis
+        </Link>
+        <Link className="syn-button" to="/trading-gateway">
+          Trading Gateway
+        </Link>
         <Link className="syn-button" to={SYNEXUS_PRICING_PATH}>
           Pantheon
         </Link>

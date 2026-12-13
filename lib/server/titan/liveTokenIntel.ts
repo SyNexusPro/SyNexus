@@ -301,9 +301,7 @@ export async function fetchVerifiedTokenSnapshot(opts: {
     }
     // Never fuzzy-search "SYN" — DexScreener collides with Synapse and others.
     if (!pairs.length && symbol && !isSynSymbol(symbol)) {
-      const json = await fetchDexJson(
-        `https://api.dexscreener.com/latest/dex/search?q=${encodeURIComponent(symbol)}`,
-      );
+      const json = await fetchDexJson(`/latest/dex/search?q=${encodeURIComponent(symbol)}`);
       pairs = pairsFromDexPayload(json);
     }
     const pair = pickPair(pairs, mint, symbol);

@@ -109,14 +109,14 @@ export function Terms() {
       <section className="legal-section marketing-panel">
         <h2>Subscriptions and billing</h2>
         <p>
-          Paid membership plans are offered as <strong>Starter</strong>, <strong>Pro</strong>, and{" "}
-          <strong>Advanced</strong> (also described in-product as Next Level / Pantheon entitlements). List prices
-          start at approximately {SYNEXUS_PRO_PRICE_LABEL} for Starter-class access and $20/month for Advanced /
-          Pantheon-class access; localized amounts, taxes, and yearly options shown at{" "}
+          Paid membership plans are offered as <strong>Next Level</strong> ({SYNEXUS_PRO_PRICE_LABEL}), optional{" "}
+          <strong>Next Level Priority</strong>, and <strong>Pantheon</strong> ($20/month). Store product identifiers
+          may still use legacy Starter / Pro / Advanced SKUs — entitlements map to Next Level or Pantheon without
+          changing those identifiers. Localized amounts, taxes, and yearly options shown at{" "}
           <Link to="/pricing">Pricing</Link> and in checkout control what you pay. Eligible accounts may receive a
-          one-time <strong>{SYNEXUS_PRO_TRIAL_DAYS}-day complimentary Starter / Next Level grant</strong> with no
+          one-time <strong>{SYNEXUS_PRO_TRIAL_DAYS}-day complimentary Next Level grant</strong> with no
           payment method required. That promotional grant is not a payment-provider subscription trial, does not
-          renew, and does not include Advanced / Pantheon social access.
+          renew, and does not include Pantheon social access or Alexis.
         </p>
         <p>
           Recurring billing begins only when you subscribe through our web checkout or an approved store. The

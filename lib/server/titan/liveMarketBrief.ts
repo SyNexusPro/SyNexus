@@ -102,7 +102,7 @@ export async function fetchLiveSolanaWatchlist(
 
   if (byMint.size < 5) {
     try {
-      const search = await fetchDexJson("https://api.dexscreener.com/latest/dex/search?q=SOL");
+      const search = await fetchDexJson("/latest/dex/search?q=SOL");
       byMint = bestPairByMint([...byMint.values(), ...pairsFromDexPayload(search)]);
     } catch {
       /* empty */

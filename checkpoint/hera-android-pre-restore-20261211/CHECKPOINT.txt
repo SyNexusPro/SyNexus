@@ -1,0 +1,4 @@
+createdAt=2026-12-12T01:58:52Z
+note=pre restore original working mobile Hera
+head=636679bebd737098d368de911e50c66d2ab8217e
+version=1.13-hera

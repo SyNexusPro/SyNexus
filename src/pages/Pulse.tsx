@@ -26,6 +26,7 @@ import { loadRememberedEmail, saveRememberedEmail } from "../lib/authRemember";
 import { AUTH_USER_FRIENDLY_ERROR, consumeAuthRedirectError, describeAuthError } from "../lib/authErrors";
 import {
   buildOracleSupremeDailyReport,
+  applySentinelOperationalOverlay,
   buildSyntheticSentinels,
 } from "../data/syntheticWatchers";
 import { enforceStoredPlan } from "../lib/securityBot";
@@ -184,6 +185,9 @@ export function Pulse() {
   const [alerts, setAlerts] = useState<GuardianAlertItem[]>([]);
   const [tracked, setTracked] = useState<TrackedTokenItem[]>([]);
   const [sentinelAlerts, setSentinelAlerts] = useState<SentinelAlertItem[]>([]);
+  const [operationalSentinelLanes, setOperationalSentinelLanes] = useState<
+    Array<{ id: string; status: "LIVE" | "DEGRADED" | "UNAVAILABLE" | "IDLE"; detail?: string }>
+  >([]);
   const [marketTokens, setMarketTokens] = useState<Token[]>([]);
   const [plan, setPlan] = useState<AppPlan>(() =>
     normalizeStoredPlan(localStorage.getItem(PLAN_STORAGE_KEY)),
@@ -1085,9 +1089,35 @@ export function Pulse() {
     };
   }, [alerts.length, plan, tracked.length, sentinelAlerts.length, watchlist.length]);
 
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/hera/sentinels", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body) => {
+        if (cancelled || !body?.lanes) return;
+        setOperationalSentinelLanes(
+          body.lanes.map((lane: { id: string; status: string; detail?: string }) => ({
+            id: lane.id,
+            status: lane.status,
+            detail: lane.detail,
+          })),
+        );
+      })
+      .catch(() => {
+        /* keep cosmetics */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const syntheticSentinels = useMemo(
-    () => buildSyntheticSentinels(sentinelSignals, titanBotName),
-    [sentinelSignals, titanBotName],
+    () =>
+      applySentinelOperationalOverlay(
+        buildSyntheticSentinels(sentinelSignals, titanBotName),
+        operationalSentinelLanes,
+      ),
+    [sentinelSignals, titanBotName, operationalSentinelLanes],
   );
 
   const sentinelLiveIntel = useMemo(

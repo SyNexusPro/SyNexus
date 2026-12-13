@@ -4,7 +4,12 @@
  */
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { useApiRoute, type ViteDevServer } from "./viteDevServer.js";
-import { collectSolanaMints, fetchPairsForMints, type DexPair } from "../../lib/server/market/dexscreener.js";
+import {
+  collectSolanaMints,
+  fetchPairsForMints,
+  searchDexPairs,
+  type DexPair,
+} from "../../lib/server/market/dexscreener.js";
 
 type Pair = DexPair;
 
@@ -77,11 +82,7 @@ export async function loadDashboardTokens(): Promise<{ tokens: DashboardToken[];
   if (memory && now - memory.at < TTL_MS) return { tokens: memory.tokens, updatedAt: memory.at };
   let pairs = await fetchPairsForMints(await collectSolanaMints(30));
   if (pairs.length < 8) {
-    const response = await fetch("https://api.dexscreener.com/latest/dex/search?q=sol");
-    if (response.ok) {
-      const data = (await response.json()) as { pairs?: Pair[] };
-      pairs = pairs.concat(data.pairs ?? []);
-    }
+    pairs = pairs.concat(await searchDexPairs("sol"));
   }
   const seenMint = new Set<string>();
   const seenSymbol = new Set<string>();

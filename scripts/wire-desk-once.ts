@@ -30,7 +30,9 @@ loadEnvFile(resolve(process.cwd(), ".env.local"));
 loadEnvFile(resolve(process.cwd(), ".env"));
 
 const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+const key = [process.env.SUPABASE_SECRET_KEY, process.env.SUPABASE_SERVICE_ROLE_KEY]
+  .map((value) => String(value || "").trim())
+  .find((value) => value.startsWith("sb_secret_") || value.startsWith("eyJ"));
 if (!url || !key) {
   console.error("Missing SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.");
   process.exit(1);

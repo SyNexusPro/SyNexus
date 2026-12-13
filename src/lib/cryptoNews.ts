@@ -69,24 +69,73 @@ function normalizeArticle(raw: CryptoCompareArticle): CryptoNewsItem | null {
   };
 }
 
-/** Live world crypto news via CryptoCompare public endpoint. */
-export async function fetchCryptoNewsIntel(limit = 36): Promise<CryptoNewsItem[]> {
-  const response = await fetch(
-    `https://min-api.cryptocompare.com/data/v2/news/?lang=EN&extraParams=synexus`,
-  );
-  if (!response.ok) {
-    throw new Error("News feed unavailable right now.");
-  }
-  const json = (await response.json()) as { Data?: CryptoCompareArticle[] };
-  const items = (json.Data ?? [])
-    .map(normalizeArticle)
-    .filter((item): item is CryptoNewsItem => Boolean(item))
-    .slice(0, limit);
-
-  if (!items.length) {
-    throw new Error("No news articles returned.");
+function rssItems(xml: string, source: string, limit: number): CryptoNewsItem[] {
+  const items: CryptoNewsItem[] = [];
+  for (const match of xml.matchAll(/<item[\s\S]*?<\/item>/gi)) {
+    const block = match[0];
+    const title = (block.match(/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i)?.[1] || "")
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (title.length < 12) continue;
+    const url = (block.match(/<link[^>]*>([\s\S]*?)<\/link>/i)?.[1] || "").replace(/<[^>]+>/g, "").trim();
+    const published = (block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] || "").trim();
+    const publishedAt = published ? Date.parse(published) : Number.NaN;
+    items.push({
+      id: `${source}-${items.length}-${title.slice(0, 24)}`,
+      title,
+      url,
+      source,
+      publishedAt: Number.isFinite(publishedAt) ? publishedAt : 0,
+      body: "",
+      categories: [],
+      impact: "watch",
+      insight: source,
+    });
+    if (items.length >= limit) break;
   }
   return items;
+}
+
+async function fetchRssFallback(limit: number): Promise<CryptoNewsItem[]> {
+  const feeds = [
+    ["CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"],
+    ["Cointelegraph", "https://cointelegraph.com/rss"],
+  ] as const;
+  const items: CryptoNewsItem[] = [];
+  for (const [source, url] of feeds) {
+    try {
+      const response = await fetch(url, { headers: { accept: "application/rss+xml, text/xml" } });
+      if (!response.ok) continue;
+      items.push(...rssItems(await response.text(), source, limit));
+    } catch {
+      /* try the next public feed */
+    }
+    if (items.length >= limit) break;
+  }
+  return items.slice(0, limit);
+}
+
+/** Live world crypto news via CryptoCompare, with public RSS fallback. */
+export async function fetchCryptoNewsIntel(limit = 36): Promise<CryptoNewsItem[]> {
+  try {
+    const response = await fetch(
+      `https://min-api.cryptocompare.com/data/v2/news/?lang=EN&extraParams=synexus`,
+    );
+    if (response.ok) {
+      const json = (await response.json()) as { Data?: CryptoCompareArticle[] };
+      const items = (json.Data ?? [])
+        .map(normalizeArticle)
+        .filter((item): item is CryptoNewsItem => Boolean(item))
+        .slice(0, limit);
+      if (items.length) return items;
+    }
+  } catch {
+    /* use the public Wire feeds */
+  }
+  const fallback = await fetchRssFallback(limit);
+  if (!fallback.length) throw new Error("News feed unavailable right now.");
+  return fallback;
 }
 
 export function formatNewsTime(ms: number): string {

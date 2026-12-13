@@ -12,6 +12,11 @@ const listeners = new Set<(voice: string | null) => void>();
 
 export function getHeraVoicePreference(): string | null {
   try {
+    // Companion / approved shell pin — never silently swap away from Marin.
+    const approved = (window as Window & { __HERA_APPROVED_VOICE__?: string }).__HERA_APPROVED_VOICE__;
+    if (typeof approved === "string" && approved.trim()) {
+      return normalizeHeraVoice(approved) ?? "marin";
+    }
     if (localStorage.getItem(VOICE_REV_KEY) !== VOICE_REV) {
       localStorage.removeItem(VOICE_KEY);
       localStorage.setItem(VOICE_REV_KEY, VOICE_REV);

@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/gateway.ts": {
-      "includeFiles": "{lib/server/**,src/lib/hera/**,api/_routes/**}"
+      "includeFiles": "{lib/server/**,src/lib/hera/**,src/lib/titan/**,api/_routes/**}"
     }
   },
   "crons": [
@@ -12,6 +12,10 @@
     {
       "path": "/api/cron/hera-developer",
       "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/cron/hera-jobs",
+      "schedule": "40 14 * * *"
     },
     {
       "path": "/api/cron/hera-accuracy",
@@ -44,7 +48,7 @@
       "destination": "/api/gateway?__route=/api/:path*"
     },
     {
-      "source": "/((?!api/.*).*)",
+      "source": "/((?!api/.*|hera-companion/.*).*)",
       "destination": "/index.html"
     }
   ]

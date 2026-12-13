@@ -9,12 +9,22 @@ describe("voiceLookupForTranscript", () => {
   });
 
   it("uses a tool only when the question needs one", () => {
-    assert.equal(voiceLookupForTranscript("what is the price of SOL")?.tool, "venue_desk");
+    assert.equal(voiceLookupForTranscript("what is the price of SOL")?.tool, "research");
+    assert.equal(voiceLookupForTranscript("is BONK safe to hold")?.tool, "research");
+    assert.equal(voiceLookupForTranscript("what are the latest crypto headlines")?.tool, "research");
     assert.equal(voiceLookupForTranscript("what did you tell me last time we talked")?.tool, "memory_search");
     assert.equal(voiceLookupForTranscript("any Alexus paper lessons")?.tool, "alexus_learning");
     assert.equal(voiceLookupForTranscript("what did you learn from that youtube crypto video")?.tool, "memory_search");
-    assert.equal(voiceLookupForTranscript("what's going on with solana")?.tool, "venue_desk");
+    assert.equal(voiceLookupForTranscript("what's going on with solana")?.tool, "research");
+    assert.equal(voiceLookupForTranscript("what is the liquidity of BONK")?.tool, "research");
+    assert.equal(voiceLookupForTranscript("investigate the SyNexus branch and configured integrations")?.tool, "research");
+    assert.equal(voiceLookupForTranscript("what should I know about missing integrations")?.tool, "research");
     const mint = "So11111111111111111111111111111111111111112";
     assert.equal(voiceLookupForTranscript(`compare the jupiter route for ${mint}`)?.tool, "route_compare");
+    assert.equal(voiceLookupForTranscript("what is the gateway status")?.tool, "gateway_status");
+    assert.equal(voiceLookupForTranscript("is live trading locked")?.tool, "gateway_status");
+    assert.equal(voiceLookupForTranscript("what is 47 multiplied by 8")?.tool, "research");
+    assert.equal(voiceLookupForTranscript("check sentinel status")?.tool, "sentinel_status");
+    assert.equal(voiceLookupForTranscript("how is aegis doing")?.tool, "sentinel_status");
   });
 });

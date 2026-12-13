@@ -13,7 +13,7 @@ export function RefundPolicy() {
       <h1 className="legal-page__title">Refund Policy</h1>
       <p className="legal-page__summary">
         This Refund Policy explains how refunds, cancellations, and billing disputes work for SyNexus membership
-        (Starter, Pro, and Advanced — also described as Next Level / Pantheon entitlements) and other paid features
+        (Next Level, Next Level Priority, and Pantheon — store SKUs may still say Starter / Pro / Advanced) and other paid features
         offered by {OPERATOR_LABEL} (&quot;we,&quot; &quot;us&quot;). It supplements our{" "}
         <Link to="/terms">Terms of Service</Link> and should be read with our{" "}
         <Link to="/privacy">Privacy Policy</Link>.
@@ -22,21 +22,21 @@ export function RefundPolicy() {
       <section className="legal-section marketing-panel">
         <h2>Overview</h2>
         <p>
-          Membership is sold as recurring subscriptions. Starter-class access is listed around{" "}
-          <strong>{SYNEXUS_PRO_PRICE_LABEL}</strong>; Advanced / Pantheon-class access around{" "}
-          <strong>$20/month</strong>. Pro sits between those offers. The amount charged is the localized price
-          (and any tax) shown at checkout, including monthly or yearly options. The payment processor shown at
-          checkout, or its payment partners, may appear on your card or bank statement.
+          Membership is sold as recurring subscriptions. Next Level is listed around{" "}
+          <strong>{SYNEXUS_PRO_PRICE_LABEL}</strong>; Pantheon around{" "}
+          <strong>$20/month</strong>. Next Level Priority is a Next Level entitlement without a single published mid-price.
+          The amount charged is the localized price (and any tax) shown at checkout, including monthly or yearly options.
+          The payment processor shown at checkout, or its payment partners, may appear on your card or bank statement.
         </p>
       </section>
 
       <section className="legal-section marketing-panel">
-        <h2>Complimentary Starter / Next Level grant</h2>
+        <h2>Complimentary Next Level grant</h2>
         <p>
           Where offered, eligible verified accounts may receive a one-time{" "}
-          <strong>{SYNEXUS_PRO_TRIAL_DAYS}-day complimentary Starter / Next Level grant</strong> with no payment
+          <strong>{SYNEXUS_PRO_TRIAL_DAYS}-day complimentary Next Level grant</strong> with no payment
           method required. This is a promotional in-app grant, not a payment-provider subscription trial, and it can be used
-          only once per account. You will not be charged until you subscribe. If you subscribe after the grant ends,
+          only once per account. It does not include Pantheon social access or Alexis. You will not be charged until you subscribe. If you subscribe after the grant ends,
           your payment method will be charged the plan price shown at checkout and billing will continue on a
           recurring basis until you cancel.
         </p>
@@ -45,7 +45,7 @@ export function RefundPolicy() {
       <section className="legal-section marketing-panel">
         <h2>Cancellation</h2>
         <p>
-          You may cancel Starter, Pro, or Advanced at any time through the subscription
+          You may cancel Next Level, Next Level Priority, or Pantheon at any time through the subscription
           tools linked from Pricing, Pulse, and your account settings. Cancellation stops future renewals; it does
           not automatically refund charges already processed. Paid access typically continues until the end of the
           current billing period unless otherwise stated at checkout or required by law.

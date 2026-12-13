@@ -1,0 +1,15 @@
+{
+  "approvalRequired": true,
+  "files": {
+    "src/hera-companion/companion.css": "947a77d7411f0d23dd5f3b954e524989b3babb37cb88fe04e4a9573656d639b1",
+    "src/hera-companion/main.tsx": "409d47abb35a08b798ab30de38ed6949715e183aa656baf174b0aa55122de7a4",
+    "src/components/hera/HeraHologramPortrait.tsx": "affe3a01ae6906cc8d295b494519dab09236f0cb77a9de61714b3d19c9db7cbd",
+    "src/lib/hera/HeraRealtimeController.ts": "776c85db4fd8c523c48146876bbb95c286c18c5e2047e218d8156ee2f16e9039",
+    "src/lib/hera/heraPrompt.ts": "0c3a420e870cb33a94e06af2cb5278008f22f1d2c2c1938c52a73e6790220e93",
+    "src/lib/hera/heraVoicePreference.ts": "0248d88cc0342f685913688d72e908a6f140d7b5b444f4bd4a2f865c5be33731",
+    "src/lib/hera/endpointing.ts": "821d116b011920670f8ad74e45d1235306005e7266f57e5f7b7d253a695aef79",
+    "src/components/OracleSupremeChat.tsx": "418c7acbbf963dcac1a899fa9f3d5e4ce8b2b1d7ff83b8ab3cb4636b2859148d",
+    "public/hera/hera-face.jpg": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",
+    "public/hera/hera-lids.png": "418af39be6e42394c92e5d7c7ba185df7b5ba1e4bc579680e8df4a8162a33818"
+  }
+}

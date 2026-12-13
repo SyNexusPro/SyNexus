@@ -53,6 +53,10 @@ dependencies {
 
 // PLUGIN GRADLE EXTENSIONS END
 
+if (!project.ext.has("cdvPluginPostBuildExtras")) {
+    ext.cdvPluginPostBuildExtras = []
+}
+
 for (def func : cdvPluginPostBuildExtras) {
     func()
 }

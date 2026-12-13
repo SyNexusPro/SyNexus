@@ -1,0 +1,15 @@
+{
+  "environment": "pglite-memory",
+  "productionApplied": false,
+  "applied": true,
+  "tables": [
+    "alexis_capital_reservations",
+    "alexis_intelligence_journal",
+    "alexis_trade_tickets"
+  ],
+  "insertOk": true,
+  "updateBlocked": true,
+  "deleteBlocked": true,
+  "error": null,
+  "rowUnchanged": true
+}

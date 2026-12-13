@@ -75,6 +75,26 @@ describe("helius client", () => {
     assert.equal(JSON.stringify(wallet).includes("account"), false);
   });
 
+  test("a Helius quota response falls back to a compatible Solana RPC", async () => {
+    const hosts: string[] = [];
+    const { solanaJsonRpc } = await import("./client.js");
+    const result = await solanaJsonRpc(
+      { ...env, FLUX_RPC_URL: "https://eu.fluxrpc.com?key=fixture-flux-key" },
+      "getSlot",
+      [],
+      async (input) => {
+        const host = new URL(String(input)).hostname;
+        hosts.push(host);
+        if (host === "mainnet.helius-rpc.com") return json({ error: { message: "max usage reached" } }, 429);
+        if (host === "eu.fluxrpc.com") return json({ result: 444 });
+        return json({ error: { message: "unexpected" } }, 500);
+      },
+    );
+    assert.equal(result, 444);
+    assert.deepEqual(hosts, ["mainnet.helius-rpc.com", "eu.fluxrpc.com"]);
+    assert.equal(JSON.stringify(result).includes(KEY), false);
+  });
+
   test("new-token discovery reads mints and ignores a failed search", async () => {
     const found = await discoverNewTokens(env, 4, async () => json({
       result: { items: [{ id: OWNER, content: { metadata: { symbol: "SOL", name: "Wrapped SOL" } } }, { id: "nope" }] },

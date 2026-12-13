@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  SyNexus entitlements. Expand when enabling Push, Associated Domains, or App Groups.
+  In-App Purchase capability is managed in Xcode Signing & Capabilities once the Team is set.
+-->
+<plist version="1.0">
+<dict>
+</dict>
+</plist>

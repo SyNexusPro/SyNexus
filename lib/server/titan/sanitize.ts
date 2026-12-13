@@ -62,10 +62,12 @@ export function guardTitanServerMessage(message: string): { ok: true } | { ok: f
       return { ok: false, reason: "blocked_content" };
     }
   }
+  const educationalQuestion = EDUCATIONAL_SECURITY.test(text) && /\?/.test(text) && text.length < 280;
+  const assignsSecret = /\b(seed|recovery|secret)\s*phrase\s*(is|:|=)\s*\S+/i.test(text) || /\bprivate\s*key\s*(is|:|=)\s*\S+/i.test(text);
   for (const re of SECRET_DUMP) {
-    if (re.test(text)) {
-      return { ok: false, reason: "blocked_content" };
-    }
+    if (!re.test(text)) continue;
+    if (educationalQuestion && !assignsSecret && !/\b[0-9a-fA-F]{64}\b/.test(text)) continue;
+    return { ok: false, reason: "blocked_content" };
   }
   if (looksLikeMnemonicDump(text)) {
     return { ok: false, reason: "blocked_content" };

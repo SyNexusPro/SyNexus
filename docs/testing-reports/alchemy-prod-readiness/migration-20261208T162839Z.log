@@ -1,0 +1,5 @@
+BACKUP_SKIP: pg_dump not installed; proceeding with IF NOT EXISTS migration only
+psql missing; trying supabase db query via node pg?
+MIGRATION_BLOCKED: No module named 'psycopg2'
+TABLE_CHECK alchemy_webhook_events: HTTP Error 401: Unauthorized
+TABLE_CHECK alchemy_watchlist_addresses: HTTP Error 401: Unauthorized

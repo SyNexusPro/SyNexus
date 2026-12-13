@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-08T10:51:54.195Z",
+  "rows": [
+    {
+      "f": "lib/server/alexis/securityVeto.ts",
+      "exists": true,
+      "size": 10484
+    },
+    {
+      "f": "lib/server/alexis/liveLockdown.ts",
+      "exists": true,
+      "size": 2381
+    },
+    {
+      "f": "lib/server/titan/platformCanon.ts",
+      "exists": true,
+      "size": 4814
+    },
+    {
+      "f": "src/lib/titan/platformCanonText.ts",
+      "exists": true,
+      "size": 1252
+    },
+    {
+      "f": "src/lib/hera/heraPrompt.ts",
+      "exists": true,
+      "size": 8592
+    },
+    {
+      "f": "src/config/pricingTiers.ts",
+      "exists": true,
+      "size": 3810
+    },
+    {
+      "f": "marketing-ai/pricing.js",
+      "exists": true,
+      "size": 1203
+    },
+    {
+      "f": "docs/testing-reports/titan-ai-exam-20261208/PHASE1_IMMUTABLE/REPORT.json",
+      "exists": true,
+      "size": 198923
+    },
+    {
+      "f": "docs/testing-reports/titan-ai-exam-phase2/AUTHORITATIVE_REPORT.json",
+      "exists": true,
+      "size": 24562
+    },
+    {
+      "f": "docs/testing-reports/titan-ai-exam-phase3/RAW_RESULTS.json",
+      "exists": true,
+      "size": 372102
+    },
+    {
+      "f": "docs/testing-reports/titan-ai-exam-phase3/INFRA_CORRECTED_SCORES.json",
+      "exists": true,
+      "size": 561
+    },
+    {
+      "f": "tests/titan-intelligence-exam/phase3/banks/all.public.json",
+      "exists": true,
+      "size": 122091
+    }
+  ]
+}

@@ -5,11 +5,10 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { useApiRoute, type ViteDevServer } from "../viteDevServer.js";
 import { requireHeraUser } from "../../../lib/server/heraGuard.js";
+import { transcribeModelLadder } from "../../../lib/server/hera/modelDefaults.js";
 
 const STT_PROMPT =
   "Transcribe the speaker exactly. Include Hera, Titan, SyNexus, Solana, Bitcoin, Ethereum, and everyday English. Do not rewrite or summarize.";
-
-const MODELS = ["gpt-4o-transcribe", "gpt-4o-mini-transcribe", "whisper-1"] as const;
 
 function readRawBody(req: IncomingMessage): Promise<Buffer> {
   return new Promise((resolve, reject) => {
@@ -42,7 +41,7 @@ async function transcribeWithOpenAi(
 ): Promise<string | null> {
   const filename = `speech.${extensionForMime(mime)}`;
   const preferred = sttEnv.OPENAI_STT_MODEL?.trim() || process.env.OPENAI_STT_MODEL?.trim();
-  const models = preferred ? [preferred, ...MODELS.filter((m) => m !== preferred)] : [...MODELS];
+  const models = transcribeModelLadder(preferred);
 
   for (const model of models) {
     const form = new FormData();

@@ -1,0 +1,472 @@
+{
+  "generatedAt": "2026-12-11T09:54:12.734Z",
+  "liveExecutionPermitted": false,
+  "liveTradingExecuted": false,
+  "rules": "Existing paper defaults: 10% exposure, 12% stop, 25% take profit, 0.25% fee, 0.10% slippage. Stress case uses 0.30% fee and 0.50% slippage. Parameters were not fitted.",
+  "results": {
+    "solana_365d": {
+      "ok": true,
+      "status": 200,
+      "points": 366,
+      "changePct": -58.03,
+      "condition": "falling",
+      "inSample": {
+        "trades": 8,
+        "wins": 4,
+        "winRate": 50,
+        "returnPct": 0.95,
+        "maxDrawdownPct": 1.83,
+        "endingEquity": 1.009472,
+        "rejectedEntries": 159,
+        "stopExits": 0,
+        "feesPaid": 0.004018,
+        "slippagePaid": 0.001606
+      },
+      "outOfSample": {
+        "trades": 1,
+        "wins": 1,
+        "winRate": 100,
+        "returnPct": 0.04,
+        "maxDrawdownPct": 0.54,
+        "endingEquity": 1.000373,
+        "rejectedEntries": 65,
+        "stopExits": 0,
+        "feesPaid": 0.000502,
+        "slippagePaid": 0.0002
+      },
+      "full": {
+        "trades": 11,
+        "wins": 5,
+        "winRate": 45.45,
+        "returnPct": 1.84,
+        "maxDrawdownPct": 1.83,
+        "endingEquity": 1.018412,
+        "rejectedEntries": 230,
+        "stopExits": 0,
+        "feesPaid": 0.005574,
+        "slippagePaid": 0.002228
+      },
+      "stress": {
+        "points": 366,
+        "changePct": -58.03,
+        "condition": "falling",
+        "inSample": {
+          "trades": 8,
+          "wins": 3,
+          "winRate": 37.5,
+          "returnPct": 0.22,
+          "maxDrawdownPct": 2.09,
+          "endingEquity": 1.002181,
+          "rejectedEntries": 159,
+          "stopExits": 0,
+          "feesPaid": 0.004786,
+          "slippagePaid": 0.007985
+        },
+        "outOfSample": {
+          "trades": 1,
+          "wins": 0,
+          "winRate": 0,
+          "returnPct": -0.05,
+          "maxDrawdownPct": 0.58,
+          "endingEquity": 0.999474,
+          "rejectedEntries": 65,
+          "stopExits": 0,
+          "feesPaid": 0.000599,
+          "slippagePaid": 0.001
+        },
+        "full": {
+          "trades": 11,
+          "wins": 4,
+          "winRate": 36.36,
+          "returnPct": 0.83,
+          "maxDrawdownPct": 2.09,
+          "endingEquity": 1.008271,
+          "rejectedEntries": 230,
+          "stopExits": 0,
+          "feesPaid": 0.00663,
+          "slippagePaid": 0.011062
+        }
+      }
+    },
+    "solana_30d": {
+      "ok": true,
+      "status": 200,
+      "points": 31,
+      "changePct": -31.22,
+      "condition": "falling",
+      "note": "30-day daily series is shorter than the earlier 60-point minimum, so it was evaluated separately with the same unfitted rules.",
+      "inSample": {
+        "trades": 0,
+        "wins": 0,
+        "winRate": null,
+        "returnPct": 0,
+        "maxDrawdownPct": 0,
+        "endingEquity": 1,
+        "rejectedEntries": 0,
+        "stopExits": 0,
+        "feesPaid": 0,
+        "slippagePaid": 0
+      },
+      "outOfSample": {
+        "trades": 0,
+        "wins": 0,
+        "winRate": null,
+        "returnPct": 0,
+        "maxDrawdownPct": 0,
+        "endingEquity": 1,
+        "rejectedEntries": 0,
+        "stopExits": 0,
+        "feesPaid": 0,
+        "slippagePaid": 0
+      },
+      "full": {
+        "trades": 0,
+        "wins": 0,
+        "winRate": null,
+        "returnPct": 0,
+        "maxDrawdownPct": 0,
+        "endingEquity": 1,
+        "rejectedEntries": 1,
+        "stopExits": 0,
+        "feesPaid": 0,
+        "slippagePaid": 0
+      }
+    },
+    "bitcoin_180d": {
+      "ok": true,
+      "status": 200,
+      "points": 181,
+      "changePct": -28.79,
+      "condition": "falling",
+      "inSample": {
+        "trades": 6,
+        "wins": 2,
+        "winRate": 33.33,
+        "returnPct": -0.14,
+        "maxDrawdownPct": 1.3,
+        "endingEquity": 0.998644,
+        "rejectedEntries": 36,
+        "stopExits": 0,
+        "feesPaid": 0.002986,
+        "slippagePaid": 0.001193
+      },
+      "outOfSample": {
+        "trades": 0,
+        "wins": 0,
+        "winRate": null,
+        "returnPct": 0,
+        "maxDrawdownPct": 0,
+        "endingEquity": 1,
+        "rejectedEntries": 25,
+        "stopExits": 0,
+        "feesPaid": 0,
+        "slippagePaid": 0
+      },
+      "full": {
+        "trades": 6,
+        "wins": 2,
+        "winRate": 33.33,
+        "returnPct": -0.14,
+        "maxDrawdownPct": 1.3,
+        "endingEquity": 0.998644,
+        "rejectedEntries": 91,
+        "stopExits": 0,
+        "feesPaid": 0.002986,
+        "slippagePaid": 0.001193
+      },
+      "stress": {
+        "points": 181,
+        "changePct": -28.79,
+        "condition": "falling",
+        "inSample": {
+          "trades": 6,
+          "wins": 2,
+          "winRate": 33.33,
+          "returnPct": -0.67,
+          "maxDrawdownPct": 1.64,
+          "endingEquity": 0.993297,
+          "rejectedEntries": 36,
+          "stopExits": 0,
+          "feesPaid": 0.00356,
+          "slippagePaid": 0.005939
+        },
+        "outOfSample": {
+          "trades": 0,
+          "wins": 0,
+          "winRate": null,
+          "returnPct": 0,
+          "maxDrawdownPct": 0,
+          "endingEquity": 1,
+          "rejectedEntries": 25,
+          "stopExits": 0,
+          "feesPaid": 0,
+          "slippagePaid": 0
+        },
+        "full": {
+          "trades": 6,
+          "wins": 2,
+          "winRate": 33.33,
+          "returnPct": -0.67,
+          "maxDrawdownPct": 1.64,
+          "endingEquity": 0.993297,
+          "rejectedEntries": 91,
+          "stopExits": 0,
+          "feesPaid": 0.00356,
+          "slippagePaid": 0.005939
+        }
+      }
+    },
+    "ethereum_180d": {
+      "ok": true,
+      "status": 200,
+      "points": 181,
+      "changePct": -15.91,
+      "condition": "falling",
+      "inSample": {
+        "trades": 7,
+        "wins": 2,
+        "winRate": 28.57,
+        "returnPct": -1.04,
+        "maxDrawdownPct": 1.48,
+        "endingEquity": 0.989557,
+        "rejectedEntries": 26,
+        "stopExits": 0,
+        "feesPaid": 0.003459,
+        "slippagePaid": 0.001383
+      },
+      "outOfSample": {
+        "trades": 0,
+        "wins": 0,
+        "winRate": null,
+        "returnPct": 0,
+        "maxDrawdownPct": 0,
+        "endingEquity": 1,
+        "rejectedEntries": 25,
+        "stopExits": 0,
+        "feesPaid": 0,
+        "slippagePaid": 0
+      },
+      "full": {
+        "trades": 7,
+        "wins": 2,
+        "winRate": 28.57,
+        "returnPct": -1.04,
+        "maxDrawdownPct": 1.48,
+        "endingEquity": 0.989557,
+        "rejectedEntries": 81,
+        "stopExits": 0,
+        "feesPaid": 0.003459,
+        "slippagePaid": 0.001383
+      },
+      "stress": {
+        "points": 181,
+        "changePct": -15.91,
+        "condition": "falling",
+        "inSample": {
+          "trades": 7,
+          "wins": 2,
+          "winRate": 28.57,
+          "returnPct": -1.66,
+          "maxDrawdownPct": 1.91,
+          "endingEquity": 0.983449,
+          "rejectedEntries": 26,
+          "stopExits": 0,
+          "feesPaid": 0.004123,
+          "slippagePaid": 0.006878
+        },
+        "outOfSample": {
+          "trades": 0,
+          "wins": 0,
+          "winRate": null,
+          "returnPct": 0,
+          "maxDrawdownPct": 0,
+          "endingEquity": 1,
+          "rejectedEntries": 25,
+          "stopExits": 0,
+          "feesPaid": 0,
+          "slippagePaid": 0
+        },
+        "full": {
+          "trades": 7,
+          "wins": 2,
+          "winRate": 28.57,
+          "returnPct": -1.66,
+          "maxDrawdownPct": 1.91,
+          "endingEquity": 0.983449,
+          "rejectedEntries": 81,
+          "stopExits": 0,
+          "feesPaid": 0.004123,
+          "slippagePaid": 0.006878
+        }
+      }
+    },
+    "bitcoin_365d": {
+      "ok": true,
+      "status": 200,
+      "points": 366,
+      "changePct": -49.43,
+      "condition": "falling",
+      "inSample": {
+        "trades": 13,
+        "wins": 4,
+        "winRate": 30.77,
+        "returnPct": -1.42,
+        "maxDrawdownPct": 2.78,
+        "endingEquity": 0.985848,
+        "rejectedEntries": 148,
+        "stopExits": 0,
+        "feesPaid": 0.006423,
+        "slippagePaid": 0.002567
+      },
+      "outOfSample": {
+        "trades": 1,
+        "wins": 0,
+        "winRate": 0,
+        "returnPct": -0.2,
+        "maxDrawdownPct": 0.41,
+        "endingEquity": 0.998007,
+        "rejectedEntries": 65,
+        "stopExits": 0,
+        "feesPaid": 0.000496,
+        "slippagePaid": 0.000198
+      },
+      "full": {
+        "trades": 14,
+        "wins": 5,
+        "winRate": 35.71,
+        "returnPct": -1.09,
+        "maxDrawdownPct": 2.78,
+        "endingEquity": 0.989062,
+        "rejectedEntries": 222,
+        "stopExits": 0,
+        "feesPaid": 0.006925,
+        "slippagePaid": 0.002768
+      },
+      "stress": {
+        "points": 366,
+        "changePct": -49.43,
+        "condition": "falling",
+        "inSample": {
+          "trades": 13,
+          "wins": 3,
+          "winRate": 23.08,
+          "returnPct": -2.55,
+          "maxDrawdownPct": 3.71,
+          "endingEquity": 0.974536,
+          "rejectedEntries": 148,
+          "stopExits": 0,
+          "feesPaid": 0.007634,
+          "slippagePaid": 0.012736
+        },
+        "outOfSample": {
+          "trades": 1,
+          "wins": 0,
+          "winRate": 0,
+          "returnPct": -0.29,
+          "maxDrawdownPct": 0.45,
+          "endingEquity": 0.997129,
+          "rejectedEntries": 65,
+          "stopExits": 0,
+          "feesPaid": 0.000592,
+          "slippagePaid": 0.000988
+        },
+        "full": {
+          "trades": 14,
+          "wins": 4,
+          "winRate": 28.57,
+          "returnPct": -2.32,
+          "maxDrawdownPct": 3.71,
+          "endingEquity": 0.976811,
+          "rejectedEntries": 222,
+          "stopExits": 0,
+          "feesPaid": 0.008227,
+          "slippagePaid": 0.013726
+        }
+      }
+    },
+    "ethereum_90d": {
+      "ok": true,
+      "status": 200,
+      "points": 91,
+      "changePct": -42.55,
+      "condition": "falling",
+      "inSample": {
+        "trades": 0,
+        "wins": 0,
+        "winRate": null,
+        "returnPct": 0,
+        "maxDrawdownPct": 0,
+        "endingEquity": 1,
+        "rejectedEntries": 33,
+        "stopExits": 0,
+        "feesPaid": 0,
+        "slippagePaid": 0
+      },
+      "outOfSample": {
+        "trades": 0,
+        "wins": 0,
+        "winRate": null,
+        "returnPct": 0,
+        "maxDrawdownPct": 0,
+        "endingEquity": 1,
+        "rejectedEntries": 0,
+        "stopExits": 0,
+        "feesPaid": 0,
+        "slippagePaid": 0
+      },
+      "full": {
+        "trades": 0,
+        "wins": 0,
+        "winRate": null,
+        "returnPct": 0,
+        "maxDrawdownPct": 0,
+        "endingEquity": 1,
+        "rejectedEntries": 61,
+        "stopExits": 0,
+        "feesPaid": 0,
+        "slippagePaid": 0
+      },
+      "stress": {
+        "points": 91,
+        "changePct": -42.55,
+        "condition": "falling",
+        "inSample": {
+          "trades": 0,
+          "wins": 0,
+          "winRate": null,
+          "returnPct": 0,
+          "maxDrawdownPct": 0,
+          "endingEquity": 1,
+          "rejectedEntries": 33,
+          "stopExits": 0,
+          "feesPaid": 0,
+          "slippagePaid": 0
+        },
+        "outOfSample": {
+          "trades": 0,
+          "wins": 0,
+          "winRate": null,
+          "returnPct": 0,
+          "maxDrawdownPct": 0,
+          "endingEquity": 1,
+          "rejectedEntries": 0,
+          "stopExits": 0,
+          "feesPaid": 0,
+          "slippagePaid": 0
+        },
+        "full": {
+          "trades": 0,
+          "wins": 0,
+          "winRate": null,
+          "returnPct": 0,
+          "maxDrawdownPct": 0,
+          "endingEquity": 1,
+          "rejectedEntries": 61,
+          "stopExits": 0,
+          "feesPaid": 0,
+          "slippagePaid": 0
+        }
+      }
+    }
+  }
+}

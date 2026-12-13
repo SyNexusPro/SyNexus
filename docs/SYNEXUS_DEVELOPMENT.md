@@ -12,7 +12,7 @@ Hera is the only member-facing intelligence. Titan chat is her reasoning path. T
 
 Colors are ultraviolet `#8B00FF`, black `#000000`, white `#FFFFFF`, and silver `#C0C0C0`. Green and red are for price and risk. Hera's face stays the approved portrait.
 
-Missing market or security fields say Unavailable. A finished scan is not proof a token is safe. Tutorial flows never send a transaction and never ask for a recovery phrase. The trade screen stays off unless `VITE_TRADING_ENABLED` is set. Copy trading and Alexis are not implemented. Alexus learning status is a read-only note, not a bot that can be armed.
+Missing market or security fields say Unavailable. A finished scan is not proof a token is safe. Tutorial flows never send a transaction and never ask for a recovery phrase. The trade screen stays off unless `VITE_TRADING_ENABLED` is set. Alexis Trading Center (`/alexis`) is included for Pantheon members; live automated fills stay gated by `ALEXIS_LIVE_TRADING_ENABLED`. The preserved engine lives at `~/Alexus` / `vendor/alexus-engine` (gitignored). Alexus learning ingest remains a read-only Hera watch channel.
 
 Membership is the Supabase ledger. Tiers are free, Next Level, and Pantheon, with a 30-day complimentary trial. Do not restore card or store billing.
 

@@ -1,9 +1,12 @@
 import {
+  ALEXIS_ASSIST_MODEL_DEFAULT,
   HERA_CHAT_MODEL,
   HERA_CHAT_MODEL_FREE,
   HERA_LIVE_MODEL,
   HERA_REALTIME_MODEL,
   HERA_REASONING_MODEL,
+  HERA_TRANSCRIBE_MODEL,
+  HERA_TTS_MODEL,
 } from "../hera/modelDefaults.js";
 import type { DeveloperProposal } from "./store.js";
 
@@ -19,6 +22,9 @@ export function buildDailyReview(input: {
     `chat=${HERA_CHAT_MODEL}`,
     `reasoning=${HERA_REASONING_MODEL}`,
     `free=${HERA_CHAT_MODEL_FREE}`,
+    `alexis=${ALEXIS_ASSIST_MODEL_DEFAULT}`,
+    `stt=${HERA_TRANSCRIBE_MODEL}`,
+    `tts=${HERA_TTS_MODEL}`,
   ].join(" · ");
   return {
     title: `Daily development review ${input.day}`,

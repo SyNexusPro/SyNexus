@@ -1,0 +1,4134 @@
+{
+  "lockfile": "package-lock.json",
+  "packageCount": 1032,
+  "packages": [
+    {
+      "name": "@adraffy/ens-normalize",
+      "version": "1.11.1"
+    },
+    {
+      "name": "@ai-sdk/gateway",
+      "version": "3.0.232"
+    },
+    {
+      "name": "@ai-sdk/provider",
+      "version": "3.0.19"
+    },
+    {
+      "name": "@ai-sdk/provider-utils",
+      "version": "4.0.65"
+    },
+    {
+      "name": "@anthropic-ai/sdk",
+      "version": "0.133.0"
+    },
+    {
+      "name": "@aparajita/capacitor-biometric-auth",
+      "version": "10.0.0"
+    },
+    {
+      "name": "@apidevtools/json-schema-ref-parser",
+      "version": "16.0.6"
+    },
+    {
+      "name": "@aws-sdk/checksums",
+      "version": "3.1002.4"
+    },
+    {
+      "name": "@aws-sdk/client-bedrock-agent-runtime",
+      "version": "3.1165.0"
+    },
+    {
+      "name": "@aws-sdk/client-bedrock-runtime",
+      "version": "3.1165.0"
+    },
+    {
+      "name": "@aws-sdk/client-s3",
+      "version": "3.1165.0"
+    },
+    {
+      "name": "@aws-sdk/client-sagemaker-runtime",
+      "version": "3.1165.0"
+    },
+    {
+      "name": "@aws-sdk/core",
+      "version": "3.980.2"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-cognito-identity",
+      "version": "3.972.82"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-env",
+      "version": "3.972.83"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-http",
+      "version": "3.972.85"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-ini",
+      "version": "3.973.28"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-login",
+      "version": "3.972.90"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-node",
+      "version": "3.972.95"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-process",
+      "version": "3.972.83"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-sso",
+      "version": "3.973.27"
+    },
+    {
+      "name": "@aws-sdk/credential-provider-web-identity",
+      "version": "3.972.89"
+    },
+    {
+      "name": "@aws-sdk/credential-providers",
+      "version": "3.1165.0"
+    },
+    {
+      "name": "@aws-sdk/eventstream-handler-node",
+      "version": "3.972.41"
+    },
+    {
+      "name": "@aws-sdk/middleware-eventstream",
+      "version": "3.972.37"
+    },
+    {
+      "name": "@aws-sdk/middleware-sdk-s3",
+      "version": "3.972.88"
+    },
+    {
+      "name": "@aws-sdk/middleware-websocket",
+      "version": "3.972.65"
+    },
+    {
+      "name": "@aws-sdk/nested-clients",
+      "version": "3.998.2"
+    },
+    {
+      "name": "@aws-sdk/signature-v4-multi-region",
+      "version": "3.996.52"
+    },
+    {
+      "name": "@aws-sdk/token-providers",
+      "version": "3.1165.0"
+    },
+    {
+      "name": "@aws-sdk/types",
+      "version": "3.975.1"
+    },
+    {
+      "name": "@aws-sdk/util-format-url",
+      "version": "3.972.59"
+    },
+    {
+      "name": "@aws-sdk/xml-builder",
+      "version": "3.972.43"
+    },
+    {
+      "name": "@aws/bedrock-token-generator",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@aws/lambda-invoke-store",
+      "version": "0.3.0"
+    },
+    {
+      "name": "@azure-rest/core-client",
+      "version": "2.9.0"
+    },
+    {
+      "name": "@azure/abort-controller",
+      "version": "2.2.0"
+    },
+    {
+      "name": "@azure/ai-projects",
+      "version": "2.10.0"
+    },
+    {
+      "name": "@azure/core-auth",
+      "version": "1.11.0"
+    },
+    {
+      "name": "@azure/core-client",
+      "version": "1.11.2"
+    },
+    {
+      "name": "@azure/core-http-compat",
+      "version": "2.5.0"
+    },
+    {
+      "name": "@azure/core-lro",
+      "version": "3.4.2"
+    },
+    {
+      "name": "@azure/core-paging",
+      "version": "1.7.0"
+    },
+    {
+      "name": "@azure/core-process",
+      "version": "1.0.0"
+    },
+    {
+      "name": "@azure/core-rest-pipeline",
+      "version": "1.25.1"
+    },
+    {
+      "name": "@azure/core-sse",
+      "version": "2.4.0"
+    },
+    {
+      "name": "@azure/core-tracing",
+      "version": "1.4.0"
+    },
+    {
+      "name": "@azure/core-util",
+      "version": "1.14.0"
+    },
+    {
+      "name": "@azure/core-xml",
+      "version": "1.6.1"
+    },
+    {
+      "name": "@azure/identity",
+      "version": "4.14.1"
+    },
+    {
+      "name": "@azure/logger",
+      "version": "1.4.0"
+    },
+    {
+      "name": "@azure/msal-browser",
+      "version": "5.29.0"
+    },
+    {
+      "name": "@azure/msal-common",
+      "version": "16.16.1"
+    },
+    {
+      "name": "@azure/msal-node",
+      "version": "7.2.1"
+    },
+    {
+      "name": "@azure/storage-blob",
+      "version": "12.34.0"
+    },
+    {
+      "name": "@azure/storage-common",
+      "version": "12.5.0"
+    },
+    {
+      "name": "@babel/runtime",
+      "version": "7.29.13"
+    },
+    {
+      "name": "@base-org/account",
+      "version": "2.4.0"
+    },
+    {
+      "name": "@cacheable/utils",
+      "version": "2.5.0"
+    },
+    {
+      "name": "@capacitor/android",
+      "version": "9.0.0"
+    },
+    {
+      "name": "@capacitor/app",
+      "version": "9.0.2"
+    },
+    {
+      "name": "@capacitor/browser",
+      "version": "9.0.2"
+    },
+    {
+      "name": "@capacitor/cli",
+      "version": "9.0.0"
+    },
+    {
+      "name": "@capacitor/core",
+      "version": "9.0.0"
+    },
+    {
+      "name": "@capacitor/ios",
+      "version": "9.0.0"
+    },
+    {
+      "name": "@capacitor/preferences",
+      "version": "9.0.2"
+    },
+    {
+      "name": "@capacitor/push-notifications",
+      "version": "9.0.2"
+    },
+    {
+      "name": "@cfworker/json-schema",
+      "version": "4.1.6"
+    },
+    {
+      "name": "@coinbase/wallet-sdk",
+      "version": "4.3.6"
+    },
+    {
+      "name": "@colors/colors",
+      "version": "1.5.0"
+    },
+    {
+      "name": "@dabh/diagnostics",
+      "version": "2.0.9"
+    },
+    {
+      "name": "@emnapi/runtime",
+      "version": "1.11.3"
+    },
+    {
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/android-arm",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/android-x64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/darwin-x64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-arm",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-ia32",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-loong64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-s390x",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/sunos-x64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/win32-arm64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/win32-ia32",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2"
+    },
+    {
+      "name": "@fal-ai/client",
+      "version": "1.10.1"
+    },
+    {
+      "name": "@formatjs/ecma402-abstract",
+      "version": "2.3.6"
+    },
+    {
+      "name": "@formatjs/fast-memoize",
+      "version": "2.2.7"
+    },
+    {
+      "name": "@formatjs/icu-messageformat-parser",
+      "version": "2.11.4"
+    },
+    {
+      "name": "@formatjs/icu-skeleton-parser",
+      "version": "1.8.16"
+    },
+    {
+      "name": "@formatjs/intl-localematcher",
+      "version": "0.6.2"
+    },
+    {
+      "name": "@googleapis/sheets",
+      "version": "18.1.2"
+    },
+    {
+      "name": "@hono/node-server",
+      "version": "2.1.5"
+    },
+    {
+      "name": "@img/colour",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@img/sharp-darwin-arm64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-darwin-x64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-freebsd-wasm32",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-libvips-darwin-arm64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-libvips-darwin-x64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-arm",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-arm64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-ppc64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-riscv64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-s390x",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-libvips-linuxmusl-arm64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@img/sharp-linux-arm",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-linux-arm64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-linux-ppc64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-linux-riscv64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-linux-s390x",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-linux-x64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-linuxmusl-arm64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-linuxmusl-x64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-wasm32",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-webcontainers-wasm32",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-win32-arm64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-win32-ia32",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@img/sharp-win32-x64",
+      "version": "0.35.5"
+    },
+    {
+      "name": "@inquirer/ansi",
+      "version": "2.0.10"
+    },
+    {
+      "name": "@inquirer/checkbox",
+      "version": "5.2.8"
+    },
+    {
+      "name": "@inquirer/confirm",
+      "version": "6.3.5"
+    },
+    {
+      "name": "@inquirer/core",
+      "version": "12.0.6"
+    },
+    {
+      "name": "@inquirer/editor",
+      "version": "5.3.6"
+    },
+    {
+      "name": "@inquirer/external-editor",
+      "version": "3.0.7"
+    },
+    {
+      "name": "@inquirer/figures",
+      "version": "2.0.10"
+    },
+    {
+      "name": "@inquirer/input",
+      "version": "5.1.9"
+    },
+    {
+      "name": "@inquirer/search",
+      "version": "4.3.6"
+    },
+    {
+      "name": "@inquirer/select",
+      "version": "5.2.8"
+    },
+    {
+      "name": "@inquirer/type",
+      "version": "4.2.1"
+    },
+    {
+      "name": "@ionic/cli-framework-output",
+      "version": "2.2.8"
+    },
+    {
+      "name": "@ionic/utils-array",
+      "version": "2.1.6"
+    },
+    {
+      "name": "@ionic/utils-fs",
+      "version": "3.1.7"
+    },
+    {
+      "name": "@ionic/utils-object",
+      "version": "2.1.6"
+    },
+    {
+      "name": "@ionic/utils-process",
+      "version": "2.1.12"
+    },
+    {
+      "name": "@ionic/utils-stream",
+      "version": "3.1.7"
+    },
+    {
+      "name": "@ionic/utils-subprocess",
+      "version": "3.0.1"
+    },
+    {
+      "name": "@ionic/utils-terminal",
+      "version": "2.3.5"
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0"
+    },
+    {
+      "name": "@keyv/serialize",
+      "version": "1.1.1"
+    },
+    {
+      "name": "@kwsites/file-exists",
+      "version": "1.1.1"
+    },
+    {
+      "name": "@kwsites/promise-deferred",
+      "version": "1.1.1"
+    },
+    {
+      "name": "@langchain/core",
+      "version": "1.4.1"
+    },
+    {
+      "name": "@libsql/client",
+      "version": "0.18.0"
+    },
+    {
+      "name": "@libsql/core",
+      "version": "0.18.0"
+    },
+    {
+      "name": "@libsql/darwin-arm64",
+      "version": "0.5.29"
+    },
+    {
+      "name": "@libsql/darwin-x64",
+      "version": "0.5.29"
+    },
+    {
+      "name": "@libsql/hrana-client",
+      "version": "0.10.0"
+    },
+    {
+      "name": "@libsql/isomorphic-ws",
+      "version": "0.1.5"
+    },
+    {
+      "name": "@libsql/linux-arm-gnueabihf",
+      "version": "0.5.29"
+    },
+    {
+      "name": "@libsql/linux-arm-musleabihf",
+      "version": "0.5.29"
+    },
+    {
+      "name": "@libsql/linux-arm64-gnu",
+      "version": "0.5.29"
+    },
+    {
+      "name": "@libsql/linux-arm64-musl",
+      "version": "0.5.29"
+    },
+    {
+      "name": "@libsql/linux-x64-gnu",
+      "version": "0.5.29"
+    },
+    {
+      "name": "@libsql/linux-x64-musl",
+      "version": "0.5.29"
+    },
+    {
+      "name": "@libsql/win32-x64-msvc",
+      "version": "0.5.29"
+    },
+    {
+      "name": "@lit-labs/ssr-dom-shim",
+      "version": "1.6.0"
+    },
+    {
+      "name": "@lit/react",
+      "version": "1.0.8"
+    },
+    {
+      "name": "@lit/reactive-element",
+      "version": "2.1.2"
+    },
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "version": "1.32.2"
+    },
+    {
+      "name": "@modelcontextprotocol/server-filesystem",
+      "version": "2026.8.31"
+    },
+    {
+      "name": "@mongodb-js/saslprep",
+      "version": "1.6.3"
+    },
+    {
+      "name": "@msgpack/msgpack",
+      "version": "3.1.3"
+    },
+    {
+      "name": "@napi-rs/canvas",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-android-arm64",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-darwin-arm64",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-darwin-x64",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-linux-arm-gnueabihf",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-linux-arm64-gnu",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-linux-arm64-musl",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-linux-riscv64-gnu",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-linux-x64-gnu",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-linux-x64-musl",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@napi-rs/canvas-win32-x64-msvc",
+      "version": "0.1.80"
+    },
+    {
+      "name": "@neon-rs/load",
+      "version": "0.0.4"
+    },
+    {
+      "name": "@noble/ciphers",
+      "version": "1.3.0"
+    },
+    {
+      "name": "@noble/curves",
+      "version": "1.9.7"
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.8.0"
+    },
+    {
+      "name": "@nodable/entities",
+      "version": "3.1.0"
+    },
+    {
+      "name": "@opencode-ai/sdk",
+      "version": "1.19.5"
+    },
+    {
+      "name": "@opentelemetry/api",
+      "version": "1.9.1"
+    },
+    {
+      "name": "@opentelemetry/api-logs",
+      "version": "0.223.1"
+    },
+    {
+      "name": "@opentelemetry/context-async-hooks",
+      "version": "2.12.1"
+    },
+    {
+      "name": "@opentelemetry/core",
+      "version": "2.12.0"
+    },
+    {
+      "name": "@opentelemetry/exporter-trace-otlp-http",
+      "version": "0.223.1"
+    },
+    {
+      "name": "@opentelemetry/otlp-exporter-base",
+      "version": "0.223.1"
+    },
+    {
+      "name": "@opentelemetry/otlp-transformer",
+      "version": "0.223.1"
+    },
+    {
+      "name": "@opentelemetry/resources",
+      "version": "2.12.1"
+    },
+    {
+      "name": "@opentelemetry/sdk-logs",
+      "version": "0.223.1"
+    },
+    {
+      "name": "@opentelemetry/sdk-metrics",
+      "version": "2.12.1"
+    },
+    {
+      "name": "@opentelemetry/sdk-trace",
+      "version": "2.12.1"
+    },
+    {
+      "name": "@opentelemetry/sdk-trace-base",
+      "version": "2.12.1"
+    },
+    {
+      "name": "@opentelemetry/sdk-trace-node",
+      "version": "2.12.1"
+    },
+    {
+      "name": "@opentelemetry/semantic-conventions",
+      "version": "1.45.0"
+    },
+    {
+      "name": "@oxc-parser/binding-android-arm-eabi",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-android-arm64",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-darwin-arm64",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-darwin-x64",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-freebsd-x64",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-arm-gnueabihf",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-arm-musleabihf",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-arm64-gnu",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-arm64-musl",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-ppc64-gnu",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-riscv64-gnu",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-riscv64-musl",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-s390x-gnu",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-x64-gnu",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-x64-musl",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-openharmony-arm64",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-win32-arm64-msvc",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-win32-ia32-msvc",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-parser/binding-win32-x64-msvc",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@oxc-project/types",
+      "version": "0.152.0"
+    },
+    {
+      "name": "@paulirish/trace_engine",
+      "version": "0.0.67"
+    },
+    {
+      "name": "@phosphor-icons/webcomponents",
+      "version": "2.1.5"
+    },
+    {
+      "name": "@posthog/core",
+      "version": "1.23.1"
+    },
+    {
+      "name": "@puppeteer/browsers",
+      "version": "3.2.6"
+    },
+    {
+      "name": "@redis/bloom",
+      "version": "5.12.1"
+    },
+    {
+      "name": "@redis/client",
+      "version": "5.12.1"
+    },
+    {
+      "name": "@redis/json",
+      "version": "5.12.1"
+    },
+    {
+      "name": "@redis/search",
+      "version": "5.12.1"
+    },
+    {
+      "name": "@redis/time-series",
+      "version": "5.12.1"
+    },
+    {
+      "name": "@reown/appkit",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@reown/appkit-adapter-solana",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@reown/appkit-common",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@reown/appkit-controllers",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@reown/appkit-pay",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@reown/appkit-polyfills",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@reown/appkit-scaffold-ui",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@reown/appkit-ui",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@reown/appkit-utils",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@reown/appkit-wallet",
+      "version": "2.0.0"
+    },
+    {
+      "name": "@rolldown/binding-android-arm-eabi",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-android-arm64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-darwin-x64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-freebsd-x64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-linux-x64-musl",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-openharmony-arm64",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-wasm32-wasi",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.3.4"
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@safe-global/safe-apps-provider",
+      "version": "0.18.6"
+    },
+    {
+      "name": "@safe-global/safe-apps-sdk",
+      "version": "9.1.0"
+    },
+    {
+      "name": "@safe-global/safe-gateway-typescript-sdk",
+      "version": "3.23.1"
+    },
+    {
+      "name": "@scure/base",
+      "version": "1.2.6"
+    },
+    {
+      "name": "@scure/bip32",
+      "version": "1.7.0"
+    },
+    {
+      "name": "@scure/bip39",
+      "version": "1.6.0"
+    },
+    {
+      "name": "@sentry/bundler-plugins",
+      "version": "11.11.0"
+    },
+    {
+      "name": "@sentry/conventions",
+      "version": "0.30.0"
+    },
+    {
+      "name": "@sentry/core",
+      "version": "11.11.0"
+    },
+    {
+      "name": "@sentry/node",
+      "version": "11.11.0"
+    },
+    {
+      "name": "@sentry/opentelemetry",
+      "version": "11.11.0"
+    },
+    {
+      "name": "@sentry/server-runtime-injection",
+      "version": "11.11.0"
+    },
+    {
+      "name": "@sentry/server-utils",
+      "version": "11.11.0"
+    },
+    {
+      "name": "@signinwithethereum/siwe",
+      "version": "4.2.1"
+    },
+    {
+      "name": "@signinwithethereum/siwe-parser",
+      "version": "4.2.1"
+    },
+    {
+      "name": "@simple-git/args-pathspec",
+      "version": "1.0.4"
+    },
+    {
+      "name": "@simple-git/argv-parser",
+      "version": "2.0.1"
+    },
+    {
+      "name": "@smithy/config-resolver",
+      "version": "4.7.2"
+    },
+    {
+      "name": "@smithy/core",
+      "version": "3.39.0"
+    },
+    {
+      "name": "@smithy/credential-provider-imds",
+      "version": "4.5.2"
+    },
+    {
+      "name": "@smithy/fetch-http-handler",
+      "version": "5.8.1"
+    },
+    {
+      "name": "@smithy/hash-node",
+      "version": "4.5.2"
+    },
+    {
+      "name": "@smithy/invalid-dependency",
+      "version": "4.5.2"
+    },
+    {
+      "name": "@smithy/node-config-provider",
+      "version": "4.6.2"
+    },
+    {
+      "name": "@smithy/node-http-handler",
+      "version": "4.14.2"
+    },
+    {
+      "name": "@smithy/protocol-http",
+      "version": "5.6.2"
+    },
+    {
+      "name": "@smithy/signature-v4",
+      "version": "5.7.5"
+    },
+    {
+      "name": "@smithy/types",
+      "version": "4.20.0"
+    },
+    {
+      "name": "@so-ric/colorspace",
+      "version": "1.1.6"
+    },
+    {
+      "name": "@socket.io/component-emitter",
+      "version": "3.1.2"
+    },
+    {
+      "name": "@solana-program/compute-budget",
+      "version": "0.19.0"
+    },
+    {
+      "name": "@solana-program/system",
+      "version": "0.15.0"
+    },
+    {
+      "name": "@solana-program/token",
+      "version": "0.17.0"
+    },
+    {
+      "name": "@solana/accounts",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/addresses",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/assertions",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/buffer-layout",
+      "version": "4.0.1"
+    },
+    {
+      "name": "@solana/buffer-layout-utils",
+      "version": "0.3.0"
+    },
+    {
+      "name": "@solana/codecs",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/codecs-core",
+      "version": "5.5.1"
+    },
+    {
+      "name": "@solana/codecs-data-structures",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/codecs-numbers",
+      "version": "5.5.1"
+    },
+    {
+      "name": "@solana/codecs-strings",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/compat",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/errors",
+      "version": "5.5.1"
+    },
+    {
+      "name": "@solana/fast-stable-stringify",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/fixed-points",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/functional",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/instruction-plans",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/instructions",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/keys",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/kit",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/nominal-types",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/offchain-messages",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/options",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/plugin-core",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/plugin-interfaces",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/program-client-core",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/programs",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/promises",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-api",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-parsed-types",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-spec",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-spec-types",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-subscriptions",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-subscriptions-api",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-subscriptions-channel-websocket",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-subscriptions-spec",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-transformers",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-transport-http",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/rpc-types",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/signers",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/spl-token",
+      "version": "0.4.15"
+    },
+    {
+      "name": "@solana/spl-token-group",
+      "version": "0.0.7"
+    },
+    {
+      "name": "@solana/spl-token-metadata",
+      "version": "0.1.6"
+    },
+    {
+      "name": "@solana/subscribable",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/sysvars",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/transaction-confirmation",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/transaction-introspection",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/transaction-messages",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/transactions",
+      "version": "8.3.0"
+    },
+    {
+      "name": "@solana/wallet-adapter-base",
+      "version": "0.9.28"
+    },
+    {
+      "name": "@solana/wallet-standard-chains",
+      "version": "1.1.2"
+    },
+    {
+      "name": "@solana/wallet-standard-features",
+      "version": "1.5.0"
+    },
+    {
+      "name": "@solana/wallet-standard-util",
+      "version": "1.1.2"
+    },
+    {
+      "name": "@solana/web3.js",
+      "version": "1.99.0"
+    },
+    {
+      "name": "@stablelib/base64",
+      "version": "1.0.1"
+    },
+    {
+      "name": "@standard-schema/spec",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@supabase/auth-js",
+      "version": "2.119.0"
+    },
+    {
+      "name": "@supabase/functions-js",
+      "version": "2.119.0"
+    },
+    {
+      "name": "@supabase/phoenix",
+      "version": "0.4.5"
+    },
+    {
+      "name": "@supabase/postgrest-js",
+      "version": "2.119.0"
+    },
+    {
+      "name": "@supabase/realtime-js",
+      "version": "2.119.0"
+    },
+    {
+      "name": "@supabase/storage-js",
+      "version": "2.119.0"
+    },
+    {
+      "name": "@supabase/supabase-js",
+      "version": "2.119.0"
+    },
+    {
+      "name": "@swc/helpers",
+      "version": "0.5.24"
+    },
+    {
+      "name": "@types/connect",
+      "version": "3.4.38"
+    },
+    {
+      "name": "@types/cors",
+      "version": "2.8.19"
+    },
+    {
+      "name": "@types/fs-extra",
+      "version": "8.1.5"
+    },
+    {
+      "name": "@types/json-schema",
+      "version": "7.0.15"
+    },
+    {
+      "name": "@types/node",
+      "version": "26.6.6"
+    },
+    {
+      "name": "@types/pegjs",
+      "version": "0.10.6"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.0"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.3.0"
+    },
+    {
+      "name": "@types/slice-ansi",
+      "version": "4.0.0"
+    },
+    {
+      "name": "@types/triple-beam",
+      "version": "1.3.5"
+    },
+    {
+      "name": "@types/trusted-types",
+      "version": "2.0.7"
+    },
+    {
+      "name": "@types/uuid",
+      "version": "10.0.0"
+    },
+    {
+      "name": "@types/web-push",
+      "version": "3.6.4"
+    },
+    {
+      "name": "@types/webidl-conversions",
+      "version": "7.0.3"
+    },
+    {
+      "name": "@types/whatwg-url",
+      "version": "13.0.0"
+    },
+    {
+      "name": "@types/ws",
+      "version": "7.4.7"
+    },
+    {
+      "name": "@typespec/ts-http-runtime",
+      "version": "0.3.10"
+    },
+    {
+      "name": "@vercel/analytics",
+      "version": "2.0.1"
+    },
+    {
+      "name": "@vercel/oidc",
+      "version": "3.2.0"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "6.3.0"
+    },
+    {
+      "name": "@wallet-standard/app",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@wallet-standard/base",
+      "version": "1.1.1"
+    },
+    {
+      "name": "@wallet-standard/features",
+      "version": "1.1.1"
+    },
+    {
+      "name": "@wallet-standard/wallet",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@walletconnect/core",
+      "version": "2.23.7"
+    },
+    {
+      "name": "@walletconnect/environment",
+      "version": "1.0.1"
+    },
+    {
+      "name": "@walletconnect/events",
+      "version": "1.0.1"
+    },
+    {
+      "name": "@walletconnect/heartbeat",
+      "version": "1.2.2"
+    },
+    {
+      "name": "@walletconnect/jsonrpc-http-connection",
+      "version": "1.0.8"
+    },
+    {
+      "name": "@walletconnect/jsonrpc-provider",
+      "version": "1.0.14"
+    },
+    {
+      "name": "@walletconnect/jsonrpc-types",
+      "version": "1.0.4"
+    },
+    {
+      "name": "@walletconnect/jsonrpc-utils",
+      "version": "1.0.8"
+    },
+    {
+      "name": "@walletconnect/jsonrpc-ws-connection",
+      "version": "1.0.16"
+    },
+    {
+      "name": "@walletconnect/keyvaluestorage",
+      "version": "1.1.1"
+    },
+    {
+      "name": "@walletconnect/logger",
+      "version": "3.0.2"
+    },
+    {
+      "name": "@walletconnect/relay-api",
+      "version": "1.0.11"
+    },
+    {
+      "name": "@walletconnect/relay-auth",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@walletconnect/safe-json",
+      "version": "1.0.2"
+    },
+    {
+      "name": "@walletconnect/sign-client",
+      "version": "2.23.7"
+    },
+    {
+      "name": "@walletconnect/solana-adapter",
+      "version": "0.0.9"
+    },
+    {
+      "name": "@walletconnect/time",
+      "version": "1.0.2"
+    },
+    {
+      "name": "@walletconnect/types",
+      "version": "2.23.7"
+    },
+    {
+      "name": "@walletconnect/universal-provider",
+      "version": "2.23.7"
+    },
+    {
+      "name": "@walletconnect/utils",
+      "version": "2.23.7"
+    },
+    {
+      "name": "@walletconnect/window-getters",
+      "version": "1.0.1"
+    },
+    {
+      "name": "@walletconnect/window-metadata",
+      "version": "1.0.1"
+    },
+    {
+      "name": "@x402/core",
+      "version": "2.27.0"
+    },
+    {
+      "name": "@x402/evm",
+      "version": "2.27.0"
+    },
+    {
+      "name": "@x402/extensions",
+      "version": "2.27.0"
+    },
+    {
+      "name": "@x402/svm",
+      "version": "2.27.0"
+    },
+    {
+      "name": "@xmldom/xmldom",
+      "version": "0.9.12"
+    },
+    {
+      "name": "a-sync-waterfall",
+      "version": "1.0.1"
+    },
+    {
+      "name": "abitype",
+      "version": "1.3.0"
+    },
+    {
+      "name": "accepts",
+      "version": "2.0.0"
+    },
+    {
+      "name": "acorn",
+      "version": "8.19.0"
+    },
+    {
+      "name": "afinn-165",
+      "version": "2.0.2"
+    },
+    {
+      "name": "afinn-165-financialmarketnews",
+      "version": "3.0.0"
+    },
+    {
+      "name": "agent-base",
+      "version": "6.0.2"
+    },
+    {
+      "name": "agent-cli-detector",
+      "version": "0.1.8"
+    },
+    {
+      "name": "agentkeepalive",
+      "version": "4.6.0"
+    },
+    {
+      "name": "ai",
+      "version": "6.0.326"
+    },
+    {
+      "name": "ajv",
+      "version": "8.20.0"
+    },
+    {
+      "name": "ajv-formats",
+      "version": "3.0.1"
+    },
+    {
+      "name": "ansi-colors",
+      "version": "4.1.3"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "5.0.1"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0"
+    },
+    {
+      "name": "anymatch",
+      "version": "3.1.3"
+    },
+    {
+      "name": "anynum",
+      "version": "1.0.1"
+    },
+    {
+      "name": "apache-arrow",
+      "version": "21.2.0"
+    },
+    {
+      "name": "apg-js",
+      "version": "4.4.0"
+    },
+    {
+      "name": "apparatus",
+      "version": "0.0.10"
+    },
+    {
+      "name": "argparse",
+      "version": "2.0.1"
+    },
+    {
+      "name": "asap",
+      "version": "2.0.6"
+    },
+    {
+      "name": "asn1.js",
+      "version": "5.4.1"
+    },
+    {
+      "name": "ast-types",
+      "version": "0.13.4"
+    },
+    {
+      "name": "astral-regex",
+      "version": "2.0.0"
+    },
+    {
+      "name": "async",
+      "version": "3.2.6"
+    },
+    {
+      "name": "asynckit",
+      "version": "0.4.0"
+    },
+    {
+      "name": "at-least-node",
+      "version": "1.0.0"
+    },
+    {
+      "name": "atomic-sleep",
+      "version": "1.0.0"
+    },
+    {
+      "name": "atomically",
+      "version": "2.1.1"
+    },
+    {
+      "name": "available-typed-arrays",
+      "version": "1.0.7"
+    },
+    {
+      "name": "axe-core",
+      "version": "4.14.0"
+    },
+    {
+      "name": "axios",
+      "version": "1.21.1"
+    },
+    {
+      "name": "axios-retry",
+      "version": "4.5.0"
+    },
+    {
+      "name": "balanced-match",
+      "version": "4.0.4"
+    },
+    {
+      "name": "base-x",
+      "version": "5.0.1"
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1"
+    },
+    {
+      "name": "basic-ftp",
+      "version": "6.2.6"
+    },
+    {
+      "name": "big-integer",
+      "version": "1.6.52"
+    },
+    {
+      "name": "big.js",
+      "version": "6.2.2"
+    },
+    {
+      "name": "bigint-buffer",
+      "version": "1.1.5"
+    },
+    {
+      "name": "bignumber.js",
+      "version": "9.3.1"
+    },
+    {
+      "name": "binary-extensions",
+      "version": "3.2.0"
+    },
+    {
+      "name": "binaryextensions",
+      "version": "6.11.0"
+    },
+    {
+      "name": "bindings",
+      "version": "1.5.0"
+    },
+    {
+      "name": "blakejs",
+      "version": "1.2.1"
+    },
+    {
+      "name": "bn.js",
+      "version": "5.2.5"
+    },
+    {
+      "name": "body-parser",
+      "version": "2.4.0"
+    },
+    {
+      "name": "borsh",
+      "version": "0.7.0"
+    },
+    {
+      "name": "bowser",
+      "version": "2.15.0"
+    },
+    {
+      "name": "bplist-creator",
+      "version": "0.1.0"
+    },
+    {
+      "name": "bplist-parser",
+      "version": "0.3.2"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.0.12"
+    },
+    {
+      "name": "bs58",
+      "version": "6.0.0"
+    },
+    {
+      "name": "bson",
+      "version": "7.3.4"
+    },
+    {
+      "name": "buffer",
+      "version": "6.0.3"
+    },
+    {
+      "name": "buffer-crc32",
+      "version": "0.2.13"
+    },
+    {
+      "name": "buffer-equal-constant-time",
+      "version": "1.0.1"
+    },
+    {
+      "name": "bufferutil",
+      "version": "4.2.0"
+    },
+    {
+      "name": "bundle-name",
+      "version": "4.1.1"
+    },
+    {
+      "name": "bytes",
+      "version": "3.1.2"
+    },
+    {
+      "name": "cache-manager",
+      "version": "7.2.9"
+    },
+    {
+      "name": "call-bind",
+      "version": "1.0.9"
+    },
+    {
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2"
+    },
+    {
+      "name": "call-bound",
+      "version": "1.0.4"
+    },
+    {
+      "name": "camelcase",
+      "version": "5.3.1"
+    },
+    {
+      "name": "capacitor-secure-storage-plugin",
+      "version": "0.13.0"
+    },
+    {
+      "name": "chalk",
+      "version": "5.6.2"
+    },
+    {
+      "name": "chardet",
+      "version": "2.2.0"
+    },
+    {
+      "name": "charenc",
+      "version": "0.0.2"
+    },
+    {
+      "name": "chrome-launcher",
+      "version": "1.2.3"
+    },
+    {
+      "name": "chromium-bidi",
+      "version": "157.0.8090-0"
+    },
+    {
+      "name": "cipher-base",
+      "version": "1.0.7"
+    },
+    {
+      "name": "cli-cursor",
+      "version": "5.0.0"
+    },
+    {
+      "name": "cli-progress",
+      "version": "3.12.0"
+    },
+    {
+      "name": "cli-spinners",
+      "version": "3.4.0"
+    },
+    {
+      "name": "cli-table3",
+      "version": "0.6.5"
+    },
+    {
+      "name": "cli-width",
+      "version": "4.1.0"
+    },
+    {
+      "name": "cliui",
+      "version": "9.0.1"
+    },
+    {
+      "name": "clsx",
+      "version": "1.2.1"
+    },
+    {
+      "name": "cluster-key-slot",
+      "version": "1.1.2"
+    },
+    {
+      "name": "color",
+      "version": "5.0.3"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4"
+    },
+    {
+      "name": "color-string",
+      "version": "2.1.4"
+    },
+    {
+      "name": "combined-stream",
+      "version": "1.0.8"
+    },
+    {
+      "name": "commander",
+      "version": "12.1.0"
+    },
+    {
+      "name": "complex.js",
+      "version": "2.4.3"
+    },
+    {
+      "name": "compressible",
+      "version": "2.0.18"
+    },
+    {
+      "name": "compression",
+      "version": "1.8.2"
+    },
+    {
+      "name": "configstore",
+      "version": "8.0.0"
+    },
+    {
+      "name": "content-disposition",
+      "version": "2.0.1"
+    },
+    {
+      "name": "content-type",
+      "version": "1.0.5"
+    },
+    {
+      "name": "cookie",
+      "version": "0.7.2"
+    },
+    {
+      "name": "cookie-es",
+      "version": "1.2.3"
+    },
+    {
+      "name": "cookie-signature",
+      "version": "1.2.2"
+    },
+    {
+      "name": "core-util-is",
+      "version": "1.0.3"
+    },
+    {
+      "name": "cors",
+      "version": "2.8.6"
+    },
+    {
+      "name": "create-hash",
+      "version": "1.2.0"
+    },
+    {
+      "name": "create-hmac",
+      "version": "1.1.7"
+    },
+    {
+      "name": "cross-fetch",
+      "version": "3.2.0"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.1"
+    },
+    {
+      "name": "crossws",
+      "version": "0.3.5"
+    },
+    {
+      "name": "crypt",
+      "version": "0.0.2"
+    },
+    {
+      "name": "csp_evaluator",
+      "version": "1.1.8"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.3"
+    },
+    {
+      "name": "csv-parse",
+      "version": "7.0.3"
+    },
+    {
+      "name": "csv-stringify",
+      "version": "6.9.0"
+    },
+    {
+      "name": "data-uri-to-buffer",
+      "version": "8.0.0"
+    },
+    {
+      "name": "dayjs",
+      "version": "1.11.13"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3"
+    },
+    {
+      "name": "decamelize",
+      "version": "1.2.0"
+    },
+    {
+      "name": "decimal.js",
+      "version": "10.6.0"
+    },
+    {
+      "name": "dedent",
+      "version": "1.7.2"
+    },
+    {
+      "name": "default-browser",
+      "version": "5.5.1"
+    },
+    {
+      "name": "default-browser-id",
+      "version": "5.0.1"
+    },
+    {
+      "name": "define-data-property",
+      "version": "1.1.4"
+    },
+    {
+      "name": "define-lazy-prop",
+      "version": "2.0.0"
+    },
+    {
+      "name": "defu",
+      "version": "6.1.7"
+    },
+    {
+      "name": "degenerator",
+      "version": "7.0.2"
+    },
+    {
+      "name": "delay",
+      "version": "5.0.0"
+    },
+    {
+      "name": "delayed-stream",
+      "version": "1.0.0"
+    },
+    {
+      "name": "depd",
+      "version": "2.0.0"
+    },
+    {
+      "name": "destr",
+      "version": "2.0.5"
+    },
+    {
+      "name": "destroy",
+      "version": "1.2.0"
+    },
+    {
+      "name": "detect-browser",
+      "version": "5.3.0"
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.0.2"
+    },
+    {
+      "name": "devtools-protocol",
+      "version": "0.0.1727723"
+    },
+    {
+      "name": "diff",
+      "version": "8.0.4"
+    },
+    {
+      "name": "dijkstrajs",
+      "version": "1.0.3"
+    },
+    {
+      "name": "dot-prop",
+      "version": "10.2.0"
+    },
+    {
+      "name": "dotenv",
+      "version": "17.4.2"
+    },
+    {
+      "name": "drizzle-orm",
+      "version": "0.45.4"
+    },
+    {
+      "name": "dunder-proto",
+      "version": "1.0.1"
+    },
+    {
+      "name": "ecdsa-sig-formatter",
+      "version": "1.0.11"
+    },
+    {
+      "name": "ed25519-hd-key",
+      "version": "1.3.0"
+    },
+    {
+      "name": "editions",
+      "version": "6.22.0"
+    },
+    {
+      "name": "ee-first",
+      "version": "1.1.1"
+    },
+    {
+      "name": "elementtree",
+      "version": "0.1.7"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0"
+    },
+    {
+      "name": "enabled",
+      "version": "2.0.0"
+    },
+    {
+      "name": "encode-utf8",
+      "version": "1.0.3"
+    },
+    {
+      "name": "encodeurl",
+      "version": "2.0.1"
+    },
+    {
+      "name": "engine.io",
+      "version": "6.6.11"
+    },
+    {
+      "name": "engine.io-client",
+      "version": "6.6.8"
+    },
+    {
+      "name": "engine.io-parser",
+      "version": "5.2.3"
+    },
+    {
+      "name": "enquirer",
+      "version": "2.4.1"
+    },
+    {
+      "name": "entities",
+      "version": "9.0.0"
+    },
+    {
+      "name": "env-paths",
+      "version": "2.2.1"
+    },
+    {
+      "name": "es-define-property",
+      "version": "1.0.1"
+    },
+    {
+      "name": "es-errors",
+      "version": "1.3.0"
+    },
+    {
+      "name": "es-object-atoms",
+      "version": "1.1.2"
+    },
+    {
+      "name": "es-set-tostringtag",
+      "version": "2.1.0"
+    },
+    {
+      "name": "es-toolkit",
+      "version": "1.44.0"
+    },
+    {
+      "name": "es6-promise",
+      "version": "4.2.8"
+    },
+    {
+      "name": "es6-promisify",
+      "version": "5.0.0"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2"
+    },
+    {
+      "name": "escalade",
+      "version": "3.2.0"
+    },
+    {
+      "name": "escape-html",
+      "version": "1.0.3"
+    },
+    {
+      "name": "escape-latex",
+      "version": "1.2.0"
+    },
+    {
+      "name": "escape-string-regexp",
+      "version": "4.0.0"
+    },
+    {
+      "name": "escodegen",
+      "version": "2.1.0"
+    },
+    {
+      "name": "esprima",
+      "version": "4.0.1"
+    },
+    {
+      "name": "estraverse",
+      "version": "5.3.0"
+    },
+    {
+      "name": "esutils",
+      "version": "2.0.3"
+    },
+    {
+      "name": "etag",
+      "version": "1.8.1"
+    },
+    {
+      "name": "eventemitter3",
+      "version": "5.0.4"
+    },
+    {
+      "name": "events",
+      "version": "3.3.0"
+    },
+    {
+      "name": "eventsource",
+      "version": "3.0.7"
+    },
+    {
+      "name": "eventsource-parser",
+      "version": "1.1.2"
+    },
+    {
+      "name": "express",
+      "version": "5.3.0"
+    },
+    {
+      "name": "express-rate-limit",
+      "version": "8.7.4"
+    },
+    {
+      "name": "exsolve",
+      "version": "1.2.0"
+    },
+    {
+      "name": "extend",
+      "version": "3.0.2"
+    },
+    {
+      "name": "eyes",
+      "version": "0.1.8"
+    },
+    {
+      "name": "fancy-canvas",
+      "version": "2.1.0"
+    },
+    {
+      "name": "fast-deep-equal",
+      "version": "3.1.3"
+    },
+    {
+      "name": "fast-safe-stringify",
+      "version": "2.1.1"
+    },
+    {
+      "name": "fast-sha256",
+      "version": "1.3.0"
+    },
+    {
+      "name": "fast-stable-stringify",
+      "version": "1.0.0"
+    },
+    {
+      "name": "fast-string-truncated-width",
+      "version": "3.0.3"
+    },
+    {
+      "name": "fast-string-width",
+      "version": "3.0.2"
+    },
+    {
+      "name": "fast-uri",
+      "version": "3.1.9"
+    },
+    {
+      "name": "fast-wrap-ansi",
+      "version": "0.2.2"
+    },
+    {
+      "name": "fast-xml-builder",
+      "version": "1.3.2"
+    },
+    {
+      "name": "fast-xml-parser",
+      "version": "5.12.1"
+    },
+    {
+      "name": "fastest-levenshtein",
+      "version": "1.0.16"
+    },
+    {
+      "name": "fastestsmallesttextencoderdecoder",
+      "version": "1.0.22"
+    },
+    {
+      "name": "fd-slicer",
+      "version": "1.1.0"
+    },
+    {
+      "name": "fecha",
+      "version": "4.2.3"
+    },
+    {
+      "name": "fetch-blob",
+      "version": "3.2.0"
+    },
+    {
+      "name": "fflate",
+      "version": "0.8.3"
+    },
+    {
+      "name": "file-uri-to-path",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finalhandler",
+      "version": "2.1.1"
+    },
+    {
+      "name": "find-up",
+      "version": "4.1.0"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.9.23"
+    },
+    {
+      "name": "fn.name",
+      "version": "1.1.0"
+    },
+    {
+      "name": "follow-redirects",
+      "version": "1.16.3"
+    },
+    {
+      "name": "for-each",
+      "version": "0.3.5"
+    },
+    {
+      "name": "form-data",
+      "version": "4.0.6"
+    },
+    {
+      "name": "formdata-polyfill",
+      "version": "4.0.10"
+    },
+    {
+      "name": "forwarded",
+      "version": "0.2.0"
+    },
+    {
+      "name": "fraction.js",
+      "version": "5.3.4"
+    },
+    {
+      "name": "fresh",
+      "version": "2.0.0"
+    },
+    {
+      "name": "fs-extra",
+      "version": "11.4.1"
+    },
+    {
+      "name": "fsevents",
+      "version": "2.3.3"
+    },
+    {
+      "name": "function-bind",
+      "version": "1.1.2"
+    },
+    {
+      "name": "gaxios",
+      "version": "8.3.2"
+    },
+    {
+      "name": "gcp-metadata",
+      "version": "9.2.3"
+    },
+    {
+      "name": "get-caller-file",
+      "version": "2.0.5"
+    },
+    {
+      "name": "get-east-asian-width",
+      "version": "1.7.0"
+    },
+    {
+      "name": "get-intrinsic",
+      "version": "1.3.0"
+    },
+    {
+      "name": "get-proto",
+      "version": "1.0.1"
+    },
+    {
+      "name": "get-uri",
+      "version": "8.0.2"
+    },
+    {
+      "name": "glob",
+      "version": "14.0.8"
+    },
+    {
+      "name": "google-auth-library",
+      "version": "11.3.4"
+    },
+    {
+      "name": "google-logging-utils",
+      "version": "2.2.0"
+    },
+    {
+      "name": "googleapis-common",
+      "version": "9.3.1"
+    },
+    {
+      "name": "gopd",
+      "version": "1.2.0"
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.11"
+    },
+    {
+      "name": "h3",
+      "version": "1.15.11"
+    },
+    {
+      "name": "has-flag",
+      "version": "4.0.0"
+    },
+    {
+      "name": "has-property-descriptors",
+      "version": "1.0.2"
+    },
+    {
+      "name": "has-symbols",
+      "version": "1.1.0"
+    },
+    {
+      "name": "has-tostringtag",
+      "version": "1.0.2"
+    },
+    {
+      "name": "hash-base",
+      "version": "3.1.2"
+    },
+    {
+      "name": "hashery",
+      "version": "1.5.1"
+    },
+    {
+      "name": "hasown",
+      "version": "2.0.4"
+    },
+    {
+      "name": "hono",
+      "version": "4.13.17"
+    },
+    {
+      "name": "hookified",
+      "version": "1.15.1"
+    },
+    {
+      "name": "html-parse-stringify",
+      "version": "4.0.1"
+    },
+    {
+      "name": "http_ece",
+      "version": "1.2.0"
+    },
+    {
+      "name": "http-errors",
+      "version": "2.0.1"
+    },
+    {
+      "name": "http-link-header",
+      "version": "1.1.4"
+    },
+    {
+      "name": "http-proxy-agent",
+      "version": "9.1.0"
+    },
+    {
+      "name": "http-z",
+      "version": "8.1.1"
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "5.0.1"
+    },
+    {
+      "name": "humanize-ms",
+      "version": "1.2.1"
+    },
+    {
+      "name": "i18next",
+      "version": "26.7.2"
+    },
+    {
+      "name": "i18next-browser-languagedetector",
+      "version": "8.3.0"
+    },
+    {
+      "name": "iceberg-js",
+      "version": "0.8.1"
+    },
+    {
+      "name": "iconv-lite",
+      "version": "0.7.3"
+    },
+    {
+      "name": "idb-keyval",
+      "version": "6.2.1"
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1"
+    },
+    {
+      "name": "image-ssim",
+      "version": "0.2.0"
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4"
+    },
+    {
+      "name": "ini",
+      "version": "4.1.3"
+    },
+    {
+      "name": "intl-messageformat",
+      "version": "10.7.18"
+    },
+    {
+      "name": "ip-address",
+      "version": "10.7.6"
+    },
+    {
+      "name": "ipaddr.js",
+      "version": "1.9.1"
+    },
+    {
+      "name": "iron-webcrypto",
+      "version": "1.2.1"
+    },
+    {
+      "name": "is-buffer",
+      "version": "1.1.6"
+    },
+    {
+      "name": "is-callable",
+      "version": "1.2.7"
+    },
+    {
+      "name": "is-docker",
+      "version": "2.2.1"
+    },
+    {
+      "name": "is-fullwidth-code-point",
+      "version": "3.0.0"
+    },
+    {
+      "name": "is-in-ssh",
+      "version": "1.0.0"
+    },
+    {
+      "name": "is-inside-container",
+      "version": "1.0.0"
+    },
+    {
+      "name": "is-interactive",
+      "version": "2.0.0"
+    },
+    {
+      "name": "is-promise",
+      "version": "4.0.0"
+    },
+    {
+      "name": "is-retry-allowed",
+      "version": "2.2.0"
+    },
+    {
+      "name": "is-safe-filename",
+      "version": "0.1.1"
+    },
+    {
+      "name": "is-stream",
+      "version": "2.0.1"
+    },
+    {
+      "name": "is-typed-array",
+      "version": "1.1.15"
+    },
+    {
+      "name": "is-unicode-supported",
+      "version": "2.1.0"
+    },
+    {
+      "name": "is-unsafe",
+      "version": "2.0.3"
+    },
+    {
+      "name": "is-wsl",
+      "version": "2.2.0"
+    },
+    {
+      "name": "isarray",
+      "version": "1.0.0"
+    },
+    {
+      "name": "isexe",
+      "version": "2.0.0"
+    },
+    {
+      "name": "isomorphic-ws",
+      "version": "4.0.1"
+    },
+    {
+      "name": "isows",
+      "version": "1.0.7"
+    },
+    {
+      "name": "istextorbinary",
+      "version": "9.5.0"
+    },
+    {
+      "name": "javascript-natural-sort",
+      "version": "0.7.1"
+    },
+    {
+      "name": "jayson",
+      "version": "4.3.0"
+    },
+    {
+      "name": "jose",
+      "version": "6.2.17"
+    },
+    {
+      "name": "jpeg-js",
+      "version": "0.4.4"
+    },
+    {
+      "name": "js-base64",
+      "version": "3.9.6"
+    },
+    {
+      "name": "js-library-detector",
+      "version": "6.7.0"
+    },
+    {
+      "name": "js-rouge",
+      "version": "3.2.3"
+    },
+    {
+      "name": "js-tiktoken",
+      "version": "1.0.21"
+    },
+    {
+      "name": "js-yaml",
+      "version": "5.4.3"
+    },
+    {
+      "name": "json-bigint",
+      "version": "1.0.0"
+    },
+    {
+      "name": "json-schema",
+      "version": "0.4.0"
+    },
+    {
+      "name": "json-schema-to-ts",
+      "version": "3.1.1"
+    },
+    {
+      "name": "json-schema-traverse",
+      "version": "1.0.0"
+    },
+    {
+      "name": "json-schema-typed",
+      "version": "8.0.2"
+    },
+    {
+      "name": "json-stringify-safe",
+      "version": "5.0.1"
+    },
+    {
+      "name": "json-with-bigint",
+      "version": "3.5.12"
+    },
+    {
+      "name": "json5",
+      "version": "2.2.3"
+    },
+    {
+      "name": "jsonfile",
+      "version": "6.2.1"
+    },
+    {
+      "name": "jsonwebtoken",
+      "version": "9.0.3"
+    },
+    {
+      "name": "jwa",
+      "version": "2.0.1"
+    },
+    {
+      "name": "jws",
+      "version": "4.0.1"
+    },
+    {
+      "name": "kareem",
+      "version": "3.4.1"
+    },
+    {
+      "name": "keyv",
+      "version": "6.1.0"
+    },
+    {
+      "name": "keyv-file",
+      "version": "5.3.5"
+    },
+    {
+      "name": "keyvaluestorage-interface",
+      "version": "1.0.0"
+    },
+    {
+      "name": "kleur",
+      "version": "4.1.5"
+    },
+    {
+      "name": "kuler",
+      "version": "2.0.0"
+    },
+    {
+      "name": "langsmith",
+      "version": "0.12.0"
+    },
+    {
+      "name": "libsql",
+      "version": "0.5.29"
+    },
+    {
+      "name": "lighthouse",
+      "version": "13.6.0"
+    },
+    {
+      "name": "lighthouse-logger",
+      "version": "2.0.2"
+    },
+    {
+      "name": "lighthouse-stack-packs",
+      "version": "1.12.3"
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0"
+    },
+    {
+      "name": "lightweight-charts",
+      "version": "5.3.0"
+    },
+    {
+      "name": "lit",
+      "version": "3.3.0"
+    },
+    {
+      "name": "lit-element",
+      "version": "4.2.2"
+    },
+    {
+      "name": "lit-html",
+      "version": "3.3.3"
+    },
+    {
+      "name": "locate-path",
+      "version": "5.0.0"
+    },
+    {
+      "name": "lodash.includes",
+      "version": "4.3.0"
+    },
+    {
+      "name": "lodash.isboolean",
+      "version": "3.0.3"
+    },
+    {
+      "name": "lodash.isinteger",
+      "version": "4.0.4"
+    },
+    {
+      "name": "lodash.isnumber",
+      "version": "3.0.3"
+    },
+    {
+      "name": "lodash.isplainobject",
+      "version": "4.0.6"
+    },
+    {
+      "name": "lodash.isstring",
+      "version": "4.0.1"
+    },
+    {
+      "name": "lodash.once",
+      "version": "4.1.1"
+    },
+    {
+      "name": "log-symbols",
+      "version": "7.0.1"
+    },
+    {
+      "name": "logform",
+      "version": "2.7.0"
+    },
+    {
+      "name": "long",
+      "version": "5.3.2"
+    },
+    {
+      "name": "lru-cache",
+      "version": "11.5.3"
+    },
+    {
+      "name": "magic-string",
+      "version": "1.4.5"
+    },
+    {
+      "name": "marky",
+      "version": "1.3.0"
+    },
+    {
+      "name": "math-intrinsics",
+      "version": "1.1.0"
+    },
+    {
+      "name": "mathjs",
+      "version": "15.2.0"
+    },
+    {
+      "name": "md5",
+      "version": "2.3.0"
+    },
+    {
+      "name": "md5.js",
+      "version": "1.3.5"
+    },
+    {
+      "name": "media-typer",
+      "version": "1.1.1"
+    },
+    {
+      "name": "memjs",
+      "version": "1.3.2"
+    },
+    {
+      "name": "memory-pager",
+      "version": "1.5.0"
+    },
+    {
+      "name": "merge-descriptors",
+      "version": "2.0.0"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.52.0"
+    },
+    {
+      "name": "mime-types",
+      "version": "2.1.35"
+    },
+    {
+      "name": "mimic-function",
+      "version": "5.0.1"
+    },
+    {
+      "name": "minimalistic-assert",
+      "version": "1.0.1"
+    },
+    {
+      "name": "minimatch",
+      "version": "10.2.6"
+    },
+    {
+      "name": "minimist",
+      "version": "1.2.8"
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3"
+    },
+    {
+      "name": "mitt",
+      "version": "3.0.1"
+    },
+    {
+      "name": "modern-tar",
+      "version": "0.8.6"
+    },
+    {
+      "name": "mongodb-connection-string-url",
+      "version": "7.0.2"
+    },
+    {
+      "name": "mongoose",
+      "version": "9.12.1"
+    },
+    {
+      "name": "mpath",
+      "version": "0.9.0"
+    },
+    {
+      "name": "mquery",
+      "version": "6.0.1"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3"
+    },
+    {
+      "name": "multiformats",
+      "version": "9.9.0"
+    },
+    {
+      "name": "mustache",
+      "version": "4.2.0"
+    },
+    {
+      "name": "mute-stream",
+      "version": "3.0.0"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.20"
+    },
+    {
+      "name": "napi-windows-process-start-time",
+      "version": "0.1.0"
+    },
+    {
+      "name": "native-run",
+      "version": "2.1.0"
+    },
+    {
+      "name": "natural",
+      "version": "8.2.6"
+    },
+    {
+      "name": "negotiator",
+      "version": "0.6.4"
+    },
+    {
+      "name": "netmask",
+      "version": "2.1.1"
+    },
+    {
+      "name": "node-domexception",
+      "version": "1.0.0"
+    },
+    {
+      "name": "node-fetch",
+      "version": "2.7.0"
+    },
+    {
+      "name": "node-fetch-native",
+      "version": "1.6.7"
+    },
+    {
+      "name": "node-gyp-build",
+      "version": "4.8.4"
+    },
+    {
+      "name": "node-int64",
+      "version": "0.4.0"
+    },
+    {
+      "name": "node-mock-http",
+      "version": "1.0.5"
+    },
+    {
+      "name": "node-sql-parser",
+      "version": "5.4.0"
+    },
+    {
+      "name": "normalize-path",
+      "version": "3.0.0"
+    },
+    {
+      "name": "nunjucks",
+      "version": "3.2.4"
+    },
+    {
+      "name": "object-assign",
+      "version": "4.1.1"
+    },
+    {
+      "name": "object-inspect",
+      "version": "1.13.4"
+    },
+    {
+      "name": "ofetch",
+      "version": "1.5.1"
+    },
+    {
+      "name": "on-exit-leak-free",
+      "version": "2.1.2"
+    },
+    {
+      "name": "on-finished",
+      "version": "2.4.2"
+    },
+    {
+      "name": "on-headers",
+      "version": "1.1.0"
+    },
+    {
+      "name": "once",
+      "version": "1.4.0"
+    },
+    {
+      "name": "one-time",
+      "version": "1.0.0"
+    },
+    {
+      "name": "onetime",
+      "version": "7.0.0"
+    },
+    {
+      "name": "open",
+      "version": "8.4.2"
+    },
+    {
+      "name": "openai",
+      "version": "7.55.0"
+    },
+    {
+      "name": "opener",
+      "version": "1.5.2"
+    },
+    {
+      "name": "ora",
+      "version": "9.4.1"
+    },
+    {
+      "name": "os-tmpdir",
+      "version": "1.0.2"
+    },
+    {
+      "name": "ox",
+      "version": "0.6.9"
+    },
+    {
+      "name": "oxc-parser",
+      "version": "0.152.0"
+    },
+    {
+      "name": "p-finally",
+      "version": "1.0.0"
+    },
+    {
+      "name": "p-limit",
+      "version": "2.3.0"
+    },
+    {
+      "name": "p-locate",
+      "version": "4.1.0"
+    },
+    {
+      "name": "p-queue",
+      "version": "6.6.2"
+    },
+    {
+      "name": "p-timeout",
+      "version": "3.2.0"
+    },
+    {
+      "name": "p-try",
+      "version": "2.2.0"
+    },
+    {
+      "name": "pac-proxy-agent",
+      "version": "9.1.1"
+    },
+    {
+      "name": "pac-resolver",
+      "version": "9.0.2"
+    },
+    {
+      "name": "package-json-from-dist",
+      "version": "1.0.1"
+    },
+    {
+      "name": "parse5",
+      "version": "8.1.1"
+    },
+    {
+      "name": "parseurl",
+      "version": "1.3.3"
+    },
+    {
+      "name": "path-exists",
+      "version": "4.0.0"
+    },
+    {
+      "name": "path-expression-matcher",
+      "version": "1.6.2"
+    },
+    {
+      "name": "path-key",
+      "version": "3.1.1"
+    },
+    {
+      "name": "path-scurry",
+      "version": "3.0.0"
+    },
+    {
+      "name": "path-to-regexp",
+      "version": "8.4.2"
+    },
+    {
+      "name": "pdf-parse",
+      "version": "2.4.5"
+    },
+    {
+      "name": "pdfjs-dist",
+      "version": "5.4.296"
+    },
+    {
+      "name": "pem",
+      "version": "1.14.8"
+    },
+    {
+      "name": "pend",
+      "version": "1.2.0"
+    },
+    {
+      "name": "pg",
+      "version": "8.23.1"
+    },
+    {
+      "name": "pg-cloudflare",
+      "version": "1.4.1"
+    },
+    {
+      "name": "pg-connection-string",
+      "version": "2.14.1"
+    },
+    {
+      "name": "pg-int8",
+      "version": "1.0.1"
+    },
+    {
+      "name": "pg-pool",
+      "version": "3.14.0"
+    },
+    {
+      "name": "pg-protocol",
+      "version": "1.16.1"
+    },
+    {
+      "name": "pg-types",
+      "version": "2.2.0"
+    },
+    {
+      "name": "pgpass",
+      "version": "1.0.5"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1"
+    },
+    {
+      "name": "picomatch",
+      "version": "2.3.2"
+    },
+    {
+      "name": "pino",
+      "version": "10.0.0"
+    },
+    {
+      "name": "pino-abstract-transport",
+      "version": "2.0.0"
+    },
+    {
+      "name": "pino-std-serializers",
+      "version": "7.1.0"
+    },
+    {
+      "name": "pkce-challenge",
+      "version": "5.0.1"
+    },
+    {
+      "name": "plist",
+      "version": "3.1.1"
+    },
+    {
+      "name": "pngjs",
+      "version": "5.0.0"
+    },
+    {
+      "name": "possible-typed-array-names",
+      "version": "1.1.0"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.34"
+    },
+    {
+      "name": "postgres",
+      "version": "3.4.9"
+    },
+    {
+      "name": "postgres-array",
+      "version": "2.0.0"
+    },
+    {
+      "name": "postgres-bytea",
+      "version": "1.0.1"
+    },
+    {
+      "name": "postgres-date",
+      "version": "1.0.7"
+    },
+    {
+      "name": "postgres-interval",
+      "version": "1.2.0"
+    },
+    {
+      "name": "posthog-node",
+      "version": "5.24.17"
+    },
+    {
+      "name": "powershell-utils",
+      "version": "0.2.1"
+    },
+    {
+      "name": "preact",
+      "version": "10.24.2"
+    },
+    {
+      "name": "process-nextick-args",
+      "version": "2.0.1"
+    },
+    {
+      "name": "process-warning",
+      "version": "5.1.1"
+    },
+    {
+      "name": "promise-limit",
+      "version": "2.7.0"
+    },
+    {
+      "name": "promptfoo",
+      "version": "0.125.1"
+    },
+    {
+      "name": "prompts",
+      "version": "2.4.2"
+    },
+    {
+      "name": "protobufjs",
+      "version": "8.8.1"
+    },
+    {
+      "name": "proxy-addr",
+      "version": "2.0.8"
+    },
+    {
+      "name": "proxy-agent",
+      "version": "8.0.3"
+    },
+    {
+      "name": "proxy-agent-negotiate",
+      "version": "1.1.0"
+    },
+    {
+      "name": "proxy-compare",
+      "version": "3.0.1"
+    },
+    {
+      "name": "proxy-from-env",
+      "version": "2.1.0"
+    },
+    {
+      "name": "punycode",
+      "version": "2.3.1"
+    },
+    {
+      "name": "puppeteer-core",
+      "version": "25.16.0"
+    },
+    {
+      "name": "python-shell",
+      "version": "5.0.0"
+    },
+    {
+      "name": "qrcode",
+      "version": "1.5.3"
+    },
+    {
+      "name": "qs",
+      "version": "6.17.1"
+    },
+    {
+      "name": "quick-format-unescaped",
+      "version": "4.0.4"
+    },
+    {
+      "name": "quickjs-wasi",
+      "version": "3.7.0"
+    },
+    {
+      "name": "radix3",
+      "version": "1.1.2"
+    },
+    {
+      "name": "range-parser",
+      "version": "1.3.0"
+    },
+    {
+      "name": "raw-body",
+      "version": "3.0.2"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1"
+    },
+    {
+      "name": "react-i18next",
+      "version": "17.1.13"
+    },
+    {
+      "name": "react-router",
+      "version": "7.18.5"
+    },
+    {
+      "name": "react-router-dom",
+      "version": "7.18.5"
+    },
+    {
+      "name": "read-excel-file",
+      "version": "9.3.14"
+    },
+    {
+      "name": "readable-stream",
+      "version": "2.3.8"
+    },
+    {
+      "name": "real-require",
+      "version": "0.2.0"
+    },
+    {
+      "name": "redis",
+      "version": "5.12.1"
+    },
+    {
+      "name": "require-directory",
+      "version": "2.1.1"
+    },
+    {
+      "name": "require-from-string",
+      "version": "2.0.2"
+    },
+    {
+      "name": "require-main-filename",
+      "version": "2.0.0"
+    },
+    {
+      "name": "restore-cursor",
+      "version": "5.1.0"
+    },
+    {
+      "name": "rfdc",
+      "version": "1.4.1"
+    },
+    {
+      "name": "rimraf",
+      "version": "6.1.4"
+    },
+    {
+      "name": "ripemd160",
+      "version": "2.0.3"
+    },
+    {
+      "name": "robot3",
+      "version": "0.4.1"
+    },
+    {
+      "name": "robots-parser",
+      "version": "3.0.1"
+    },
+    {
+      "name": "rolldown",
+      "version": "1.3.4"
+    },
+    {
+      "name": "router",
+      "version": "2.2.0"
+    },
+    {
+      "name": "rpc-websockets",
+      "version": "9.3.9"
+    },
+    {
+      "name": "run-applescript",
+      "version": "7.1.0"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.2.1"
+    },
+    {
+      "name": "safe-stable-stringify",
+      "version": "2.5.0"
+    },
+    {
+      "name": "safer-buffer",
+      "version": "2.1.2"
+    },
+    {
+      "name": "sax",
+      "version": "1.1.4"
+    },
+    {
+      "name": "saxen",
+      "version": "11.2.0"
+    },
+    {
+      "name": "saxes",
+      "version": "6.0.0"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0"
+    },
+    {
+      "name": "seedrandom",
+      "version": "3.0.5"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6"
+    },
+    {
+      "name": "send",
+      "version": "1.2.1"
+    },
+    {
+      "name": "sentry",
+      "version": "0.45.0"
+    },
+    {
+      "name": "serve-static",
+      "version": "2.2.1"
+    },
+    {
+      "name": "set-blocking",
+      "version": "2.0.0"
+    },
+    {
+      "name": "set-cookie-parser",
+      "version": "2.7.3"
+    },
+    {
+      "name": "set-function-length",
+      "version": "1.2.2"
+    },
+    {
+      "name": "setprototypeof",
+      "version": "1.2.0"
+    },
+    {
+      "name": "sha.js",
+      "version": "2.4.12"
+    },
+    {
+      "name": "sharp",
+      "version": "0.35.5"
+    },
+    {
+      "name": "shebang-command",
+      "version": "2.0.0"
+    },
+    {
+      "name": "shebang-regex",
+      "version": "3.0.0"
+    },
+    {
+      "name": "side-channel",
+      "version": "1.1.1"
+    },
+    {
+      "name": "side-channel-list",
+      "version": "1.0.1"
+    },
+    {
+      "name": "side-channel-map",
+      "version": "1.0.1"
+    },
+    {
+      "name": "side-channel-weakmap",
+      "version": "1.0.2"
+    },
+    {
+      "name": "sift",
+      "version": "17.1.4"
+    },
+    {
+      "name": "signal-exit",
+      "version": "3.0.7"
+    },
+    {
+      "name": "simple-git",
+      "version": "4.0.2"
+    },
+    {
+      "name": "simple-plist",
+      "version": "1.3.1"
+    },
+    {
+      "name": "sisteransi",
+      "version": "1.0.5"
+    },
+    {
+      "name": "slice-ansi",
+      "version": "4.0.0"
+    },
+    {
+      "name": "slow-redact",
+      "version": "0.3.2"
+    },
+    {
+      "name": "smart-buffer",
+      "version": "4.2.0"
+    },
+    {
+      "name": "socket.io",
+      "version": "4.8.4"
+    },
+    {
+      "name": "socket.io-adapter",
+      "version": "2.5.8"
+    },
+    {
+      "name": "socket.io-client",
+      "version": "4.8.4"
+    },
+    {
+      "name": "socket.io-parser",
+      "version": "4.2.7"
+    },
+    {
+      "name": "socks",
+      "version": "2.8.10"
+    },
+    {
+      "name": "socks-proxy-agent",
+      "version": "10.1.0"
+    },
+    {
+      "name": "sonic-boom",
+      "version": "4.2.1"
+    },
+    {
+      "name": "source-map",
+      "version": "0.6.1"
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.3.0"
+    },
+    {
+      "name": "sparse-bitfield",
+      "version": "3.0.3"
+    },
+    {
+      "name": "speedline-core",
+      "version": "1.4.3"
+    },
+    {
+      "name": "split2",
+      "version": "4.2.0"
+    },
+    {
+      "name": "stack-trace",
+      "version": "0.0.10"
+    },
+    {
+      "name": "standardwebhooks",
+      "version": "1.1.1"
+    },
+    {
+      "name": "statuses",
+      "version": "2.0.2"
+    },
+    {
+      "name": "stdin-discarder",
+      "version": "0.3.2"
+    },
+    {
+      "name": "stopwords-iso",
+      "version": "1.1.0"
+    },
+    {
+      "name": "stream-buffers",
+      "version": "2.2.0"
+    },
+    {
+      "name": "stream-chain",
+      "version": "2.2.5"
+    },
+    {
+      "name": "stream-json",
+      "version": "1.9.1"
+    },
+    {
+      "name": "string_decoder",
+      "version": "1.1.1"
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "6.0.1"
+    },
+    {
+      "name": "strnum",
+      "version": "2.5.1"
+    },
+    {
+      "name": "stubborn-fs",
+      "version": "2.0.0"
+    },
+    {
+      "name": "stubborn-utils",
+      "version": "1.0.2"
+    },
+    {
+      "name": "superstruct",
+      "version": "2.0.2"
+    },
+    {
+      "name": "supports-color",
+      "version": "8.1.1"
+    },
+    {
+      "name": "sylvester",
+      "version": "0.0.21"
+    },
+    {
+      "name": "tagged-tag",
+      "version": "1.0.0"
+    },
+    {
+      "name": "tar",
+      "version": "8.0.2"
+    },
+    {
+      "name": "text-encoding-utf-8",
+      "version": "1.0.2"
+    },
+    {
+      "name": "text-extensions",
+      "version": "3.1.0"
+    },
+    {
+      "name": "text-hex",
+      "version": "1.0.0"
+    },
+    {
+      "name": "textextensions",
+      "version": "6.11.0"
+    },
+    {
+      "name": "third-party-web",
+      "version": "0.30.0"
+    },
+    {
+      "name": "thread-stream",
+      "version": "3.2.0"
+    },
+    {
+      "name": "through2",
+      "version": "4.0.2"
+    },
+    {
+      "name": "tiny-emitter",
+      "version": "2.1.0"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17"
+    },
+    {
+      "name": "tldts-core",
+      "version": "7.4.20"
+    },
+    {
+      "name": "tldts-icann",
+      "version": "7.4.19"
+    },
+    {
+      "name": "to-buffer",
+      "version": "1.2.2"
+    },
+    {
+      "name": "toidentifier",
+      "version": "1.0.1"
+    },
+    {
+      "name": "tr46",
+      "version": "0.0.3"
+    },
+    {
+      "name": "tree-kill",
+      "version": "1.2.2"
+    },
+    {
+      "name": "triple-beam",
+      "version": "1.4.1"
+    },
+    {
+      "name": "ts-algebra",
+      "version": "2.0.0"
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1"
+    },
+    {
+      "name": "tsx",
+      "version": "4.23.15"
+    },
+    {
+      "name": "tweetnacl",
+      "version": "1.0.3"
+    },
+    {
+      "name": "type-fest",
+      "version": "5.10.0"
+    },
+    {
+      "name": "type-is",
+      "version": "2.1.0"
+    },
+    {
+      "name": "typed-array-buffer",
+      "version": "1.0.3"
+    },
+    {
+      "name": "typed-function",
+      "version": "4.2.2"
+    },
+    {
+      "name": "typed-query-selector",
+      "version": "2.12.3"
+    },
+    {
+      "name": "typescript",
+      "version": "5.8.3"
+    },
+    {
+      "name": "ufo",
+      "version": "1.6.4"
+    },
+    {
+      "name": "uint8arrays",
+      "version": "3.1.1"
+    },
+    {
+      "name": "uncrypto",
+      "version": "0.1.3"
+    },
+    {
+      "name": "underscore",
+      "version": "1.13.8"
+    },
+    {
+      "name": "undici",
+      "version": "7.30.2"
+    },
+    {
+      "name": "undici-types",
+      "version": "8.9.0"
+    },
+    {
+      "name": "universalify",
+      "version": "2.0.1"
+    },
+    {
+      "name": "unpipe",
+      "version": "1.0.0"
+    },
+    {
+      "name": "untildify",
+      "version": "4.0.0"
+    },
+    {
+      "name": "unzipper-esm",
+      "version": "0.13.3"
+    },
+    {
+      "name": "url-template",
+      "version": "2.0.8"
+    },
+    {
+      "name": "use-sync-external-store",
+      "version": "1.7.0"
+    },
+    {
+      "name": "utf-8-validate",
+      "version": "6.0.6"
+    },
+    {
+      "name": "util-deprecate",
+      "version": "1.0.2"
+    },
+    {
+      "name": "uuid",
+      "version": "8.3.2"
+    },
+    {
+      "name": "valtio",
+      "version": "2.1.7"
+    },
+    {
+      "name": "vary",
+      "version": "1.1.2"
+    },
+    {
+      "name": "version-range",
+      "version": "4.15.0"
+    },
+    {
+      "name": "viem",
+      "version": "2.58.8"
+    },
+    {
+      "name": "vite",
+      "version": "8.4.1"
+    },
+    {
+      "name": "web-push",
+      "version": "3.6.7"
+    },
+    {
+      "name": "web-streams-polyfill",
+      "version": "3.3.3"
+    },
+    {
+      "name": "webdriver-bidi-protocol",
+      "version": "1.0.1"
+    },
+    {
+      "name": "webidl-conversions",
+      "version": "3.0.1"
+    },
+    {
+      "name": "whatwg-url",
+      "version": "5.0.0"
+    },
+    {
+      "name": "when-exit",
+      "version": "2.1.5"
+    },
+    {
+      "name": "which",
+      "version": "2.0.2"
+    },
+    {
+      "name": "which-module",
+      "version": "2.0.1"
+    },
+    {
+      "name": "which-typed-array",
+      "version": "1.1.24"
+    },
+    {
+      "name": "winston",
+      "version": "3.19.0"
+    },
+    {
+      "name": "winston-transport",
+      "version": "4.9.0"
+    },
+    {
+      "name": "wordnet-db",
+      "version": "3.1.14"
+    },
+    {
+      "name": "worker-f",
+      "version": "0.1.21"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "7.0.0"
+    },
+    {
+      "name": "wrappy",
+      "version": "1.0.2"
+    },
+    {
+      "name": "ws",
+      "version": "8.23.1"
+    },
+    {
+      "name": "wsl-utils",
+      "version": "1.0.1"
+    },
+    {
+      "name": "xcode",
+      "version": "4.0.0"
+    },
+    {
+      "name": "xdg-basedir",
+      "version": "5.1.0"
+    },
+    {
+      "name": "xml-naming",
+      "version": "0.3.1"
+    },
+    {
+      "name": "xml2js",
+      "version": "0.6.2"
+    },
+    {
+      "name": "xmlbuilder",
+      "version": "15.1.1"
+    },
+    {
+      "name": "xmlchars",
+      "version": "2.2.0"
+    },
+    {
+      "name": "xmlhttprequest-ssl",
+      "version": "2.1.2"
+    },
+    {
+      "name": "xtend",
+      "version": "4.0.2"
+    },
+    {
+      "name": "y18n",
+      "version": "5.0.8"
+    },
+    {
+      "name": "yargs",
+      "version": "18.2.0"
+    },
+    {
+      "name": "yargs-parser",
+      "version": "22.0.0"
+    },
+    {
+      "name": "yauzl",
+      "version": "2.10.0"
+    },
+    {
+      "name": "yoctocolors",
+      "version": "2.2.0"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7"
+    },
+    {
+      "name": "zod-to-json-schema",
+      "version": "3.25.2"
+    },
+    {
+      "name": "zustand",
+      "version": "5.0.3"
+    }
+  ]
+}

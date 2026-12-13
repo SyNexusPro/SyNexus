@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { supabasePublicKey } from "./supabaseKeys.js";
 
 export type OwnerEnv = Record<string, string | undefined>;
 
@@ -19,7 +20,7 @@ export function emailsMatch(left: string | null | undefined, right: string | nul
 
 function supabaseAnon(env: OwnerEnv): { url: string; key: string } | null {
   const url = (env.VITE_SUPABASE_URL || env.SUPABASE_URL || "").trim();
-  const key = (env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || "").trim();
+  const key = supabasePublicKey(env);
   if (!url || !key) return null;
   return { url, key };
 }

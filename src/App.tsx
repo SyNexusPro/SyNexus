@@ -68,6 +68,15 @@ const NewsIntelligence = lazy(() =>
 const Automations = lazy(() =>
   import("./pages/Automations").then((m) => ({ default: m.Automations })),
 );
+const AlexisTradingCenter = lazy(() =>
+  import("./pages/AlexisTradingCenter").then((m) => ({ default: m.AlexisTradingCenter })),
+);
+const TitanTradingGateway = lazy(() =>
+  import("./pages/TitanTradingGateway").then((m) => ({ default: m.TitanTradingGateway })),
+);
+const AlexisSetup = lazy(() =>
+  import("./pages/AlexisSetup").then((m) => ({ default: m.AlexisSetup })),
+);
 const Watchlist = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.Watchlist })));
 const SiteAnalytics = lazy(() =>
   import("./pages/SiteAnalytics").then((m) => ({ default: m.SiteAnalytics })),
@@ -77,6 +86,7 @@ const HeraDeveloper = lazy(() => import("./pages/HeraDeveloper").then((m) => ({ 
 const OwnerHera = lazy(() => import("./pages/OwnerHera").then((m) => ({ default: m.OwnerHera })));
 const OwnerOlympus = lazy(() => import("./pages/OwnerOlympus").then((m) => ({ default: m.OwnerOlympus })));
 const OwnerIntegrations = lazy(() => import("./pages/OwnerIntegrations").then((m) => ({ default: m.OwnerIntegrations })));
+const OwnerIntelligence = lazy(() => import("./pages/OwnerIntelligence").then((m) => ({ default: m.OwnerIntelligence })));
 const ResetPassword = lazy(() =>
   import("./pages/ResetPassword").then((m) => ({ default: m.ResetPassword })),
 );
@@ -179,8 +189,10 @@ export default function App() {
             <Route path="god" element={<GodMode />} />
             <Route path="hera-developer" element={<HeraDeveloper />} />
             <Route path="owner/hera" element={<OwnerHera />} />
+            <Route path="owner/hera/command" element={<OwnerHera />} />
             <Route path="owner/olympus" element={<OwnerOlympus />} />
             <Route path="owner/integrations" element={<OwnerIntegrations />} />
+            <Route path="owner/intelligence" element={<OwnerIntelligence />} />
             <Route path="reset-password" element={<ResetPassword />} />
             <Route path="invite" element={<InviteEarn />} />
             <Route path="invite/:code" element={<InviteEarn />} />
@@ -206,6 +218,9 @@ export default function App() {
             <Route path="news" element={<NewsIntelligence />} />
             <Route path="business" element={<Navigate to="/hub" replace />} />
             <Route path="automations" element={<Automations />} />
+            <Route path="alexis" element={<AlexisTradingCenter />} />
+            <Route path="alexis/setup" element={<AlexisSetup />} />
+            <Route path="trading-gateway" element={<TitanTradingGateway />} />
             <Route path="learn" element={<Navigate to="/blog" replace />} />
             <Route
               path="watchlist"

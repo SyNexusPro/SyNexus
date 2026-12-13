@@ -1,0 +1,5 @@
+/* Standalone Hera only. The public SyNexus face keeps its own styling. */
+html.hera-companion .hera-hologram__opening {
+  display: none !important;
+  opacity: 0 !important;
+}

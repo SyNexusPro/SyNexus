@@ -18,6 +18,18 @@ android {
         versionName "1.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+    flavorDimensions "distribution"
+    productFlavors {
+        publicApp {
+            dimension "distribution"
+            applicationId "com.synexus.app"
+        }
+        hera {
+            dimension "distribution"
+            applicationId "com.synexus.hera"
+            versionNameSuffix "-hera"
+        }
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21

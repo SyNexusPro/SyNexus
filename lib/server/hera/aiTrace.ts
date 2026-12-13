@@ -14,6 +14,9 @@ export type TokenUsage = {
 const USD_PER_MILLION: Record<string, { input: number; output: number }> = {
   "gpt-4o-mini": { input: 0.15, output: 0.6 },
   "gpt-4o": { input: 2.5, output: 10 },
+  "gpt-6.1-terra": { input: 0.4, output: 1.6 },
+  "gpt-6.2-sol": { input: 2.5, output: 10 },
+  "gpt-6.2-astra": { input: 15, output: 60 },
   "text-embedding-3-small": { input: 0.02, output: 0 },
 };
 

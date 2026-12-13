@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="hera"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/hera_shortcut_label"
+        android:shortcutLongLabel="@string/hera_shortcut_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.synexus.hera"
+            android:targetClass="com.synexus.app.MainActivity"
+            android:data="http://127.0.0.1:5173/owner/hera" />
+    </shortcut>
+</shortcuts>

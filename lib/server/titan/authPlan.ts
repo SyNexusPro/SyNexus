@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import type { IncomingMessage } from "node:http";
 import { configuredOwnerEmail, emailsMatch } from "../ownerSession.js";
+import { supabaseAdminKey, supabasePublicKey } from "../supabaseKeys.js";
 
 export type TitanAuthPlan = {
   userId: string | null;
@@ -22,7 +23,7 @@ function isGooglePlayReviewEmail(email: string | null | undefined): boolean {
 
 function adminClient(env: Env): SupabaseClient | null {
   const url = env.VITE_SUPABASE_URL || env.SUPABASE_URL;
-  const key = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SECRET_KEY;
+  const key = supabaseAdminKey(env);
   if (!url?.trim() || !key?.trim()) return null;
   return createClient(url.trim(), key.trim(), {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -31,7 +32,7 @@ function adminClient(env: Env): SupabaseClient | null {
 
 function anonClient(env: Env): SupabaseClient | null {
   const url = env.VITE_SUPABASE_URL || env.SUPABASE_URL;
-  const key = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY;
+  const key = supabasePublicKey(env);
   if (!url?.trim() || !key?.trim()) return null;
   return createClient(url.trim(), key.trim(), {
     auth: { persistSession: false, autoRefreshToken: false },

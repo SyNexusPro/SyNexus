@@ -1,0 +1,497 @@
+[
+  {
+    "signInError": null,
+    "sessionCreated": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/owner/intelligence",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "ok",
+      "guarantee",
+      "simulationOnly",
+      "snapshot"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/owner/intelligence",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "ok",
+      "guarantee",
+      "simulationOnly",
+      "snapshot"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/owner/intelligence",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "ok",
+      "guarantee",
+      "simulationOnly",
+      "snapshot"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/owner/intelligence",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "ok",
+      "guarantee",
+      "simulationOnly",
+      "snapshot"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/owner/integrations",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "ok",
+      "guarantee",
+      "integrations",
+      "note"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/session",
+    "status": 200,
+    "error": null,
+    "sessionStatus": "stopped",
+    "mode": "paper",
+    "liveEnabled": false,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "persistence",
+      "included",
+      "pantheon",
+      "separateBotSubscription",
+      "pantheonPriceUsd",
+      "featureEnabled",
+      "scope",
+      "session",
+      "simulationOnly",
+      "lockdown",
+      "performance",
+      "security"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/lockdown",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/legion",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "legion",
+      "commander",
+      "titanLead",
+      "corpsDivisions",
+      "agents",
+      "byMyrmidonDivision",
+      "source",
+      "note",
+      "orchestration",
+      "health",
+      "specialists",
+      "openProposals"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/specialists",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "at",
+      "counts",
+      "specialists",
+      "divisions",
+      "architectureNote",
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/workers",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "frontendIndependent",
+      "durableQueue",
+      "persistence",
+      "liveWorkersArmed",
+      "simulationMode",
+      "featureEnabled",
+      "lockdown",
+      "workers",
+      "capabilities",
+      "note"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/sandbox",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "lockdown",
+      "venues",
+      "note"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/observability",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "at",
+      "simulationOnly",
+      "lockdown",
+      "persistence",
+      "legion",
+      "specialistInspection",
+      "workers",
+      "sandboxVenues",
+      "knowledgeGraph",
+      "modelRoutingSample",
+      "note"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/memory",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "memories",
+      "learning",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/division",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "snapshot",
+      "simulationOnly",
+      "lockdown"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/alexis/a2a",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "messages",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/config",
+    "status": 200,
+    "error": null,
+    "sessionStatus": "stopped",
+    "mode": "paper",
+    "liveEnabled": false,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "session",
+      "persistence",
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/control",
+    "status": 200,
+    "error": null,
+    "sessionStatus": "running",
+    "mode": "paper",
+    "liveEnabled": false,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "session",
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/control",
+    "status": 200,
+    "error": null,
+    "sessionStatus": "paused",
+    "mode": "paper",
+    "liveEnabled": false,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "session",
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/control",
+    "status": 200,
+    "error": null,
+    "sessionStatus": "running",
+    "mode": "paper",
+    "liveEnabled": false,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "session",
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/screen",
+    "status": 422,
+    "error": null,
+    "sessionStatus": "running",
+    "mode": "paper",
+    "liveEnabled": false,
+    "allowed": false,
+    "detail": "Emergency stop is active. Clear it before trading.",
+    "keys": [
+      "allowed",
+      "detail",
+      "session",
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/paper",
+    "status": 422,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "fill",
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/briefing",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "briefing",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/learn",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "lesson",
+      "route",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/a2a",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "message",
+      "backend",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/division",
+    "status": 200,
+    "error": null,
+    "sessionStatus": null,
+    "mode": null,
+    "liveEnabled": null,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "snapshot",
+      "simulationOnly",
+      "lockdown"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/control",
+    "status": 200,
+    "error": null,
+    "sessionStatus": "emergency_stop",
+    "mode": "paper",
+    "liveEnabled": false,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "session",
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/config",
+    "status": 200,
+    "error": null,
+    "sessionStatus": "emergency_stop",
+    "mode": "paper",
+    "liveEnabled": false,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "session",
+      "persistence",
+      "lockdown",
+      "simulationOnly"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/alexis/control",
+    "status": 200,
+    "error": null,
+    "sessionStatus": "stopped",
+    "mode": "paper",
+    "liveEnabled": false,
+    "allowed": null,
+    "detail": null,
+    "keys": [
+      "session",
+      "lockdown",
+      "simulationOnly"
+    ]
+  }
+]

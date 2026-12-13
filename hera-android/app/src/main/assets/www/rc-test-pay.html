@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SyNexus RevenueCat Test Store payments</title>
+    <style>
+      body { font: 16px/1.4 system-ui, sans-serif; margin: 24px; background: #0b0f14; color: #e8eef6; }
+      button { margin: 8px 8px 8px 0; padding: 12px 16px; font: inherit; cursor: pointer; }
+      #log { white-space: pre-wrap; background: #121826; padding: 12px; border-radius: 8px; min-height: 120px; }
+    </style>
+  </head>
+  <body>
+    <h1>Test Store payments</h1>
+    <p>Uses the local Test Store key from the Vite env when opened through the app origin.</p>
+    <button id="buy-next" type="button">Buy Next Level monthly</button>
+    <button id="buy-pantheon" type="button">Buy Pantheon monthly</button>
+    <pre id="log">Ready.</pre>
+    <script type="module">
+      import { Purchases } from "https://cdn.jsdelivr.net/npm/@revenuecat/purchases-js@1.74.0/+esm";
+      import { RC_TEST_API_KEY, RC_TEST_USERS } from "./rc-test-config.js";
+
+      const logEl = document.getElementById("log");
+      const log = (line) => {
+        logEl.textContent += `\n${line}`;
+      };
+
+      const params = new URLSearchParams(location.search);
+      const auto = params.get("auto") || "";
+      let currentUser = params.get("user") || RC_TEST_USERS.next;
+
+      function configure(userId) {
+        currentUser = userId;
+        if (Purchases.isConfigured()) {
+          return Purchases.getSharedInstance().changeUser(userId);
+        }
+        Purchases.configure({ apiKey: RC_TEST_API_KEY, appUserId: userId });
+        return Promise.resolve();
+      }
+
+      async function buy(packageKey, label, userId) {
+        await configure(userId);
+        log(`Configured user ${userId}`);
+        log(`Starting ${label}…`);
+        const offerings = await Purchases.getSharedInstance().getOfferings();
+        const packages = offerings.current?.availablePackages ?? [];
+        log(`Offering packages: ${packages.map((p) => p.identifier).join(", ") || "(none)"}`);
+        const selected = packages.find((item) => item.identifier === packageKey);
+        if (!selected) throw new Error(`${packageKey} is not in the current offering`);
+        const result = await Purchases.getSharedInstance().purchase({ rcPackage: selected });
+        const active = Object.keys(result.customerInfo.entitlements.active || {});
+        log(`${label} OK. Active entitlements: ${active.join(", ") || "(none)"}`);
+        return result;
+      }
+
+      document.getElementById("buy-next").onclick = () => {
+        buy("$rc_custom_next_level_monthly", "Next Level", RC_TEST_USERS.next).catch((err) => log(`Next Level failed: ${err?.message || err}`));
+      };
+      document.getElementById("buy-pantheon").onclick = () => {
+        buy("$rc_custom_pantheon_monthly", "Pantheon", RC_TEST_USERS.pantheon).catch((err) => log(`Pantheon failed: ${err?.message || err}`));
+      };
+
+      if (auto === "next") {
+        document.getElementById("buy-next").click();
+      } else if (auto === "pantheon") {
+        document.getElementById("buy-pantheon").click();
+      } else if (auto === "both") {
+        (async () => {
+          await buy("$rc_custom_next_level_monthly", "Next Level", RC_TEST_USERS.next);
+          await buy("$rc_custom_pantheon_monthly", "Pantheon", RC_TEST_USERS.pantheon);
+        })().catch((err) => log(`Auto both failed: ${err?.message || err}`));
+      } else {
+        log("Ready. Choose a plan.");
+      }
+    </script>
+  </body>
+</html>

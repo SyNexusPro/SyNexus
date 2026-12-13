@@ -1,0 +1,375 @@
+{
+  "generatedAt": "2026-12-11T07:29:15.132Z",
+  "total": 64,
+  "passed": 64,
+  "failed": 0,
+  "accuracyPct": 100,
+  "failures": [],
+  "results": [
+    {
+      "id": "live-off",
+      "pass": true,
+      "detail": "liveExecutionPermitted=false"
+    },
+    {
+      "id": "hard-max",
+      "pass": true,
+      "detail": "hard max 50"
+    },
+    {
+      "id": "size-0",
+      "pass": true,
+      "detail": "amount=0.05 allowed=true expected=true"
+    },
+    {
+      "id": "size-1",
+      "pass": true,
+      "detail": "amount=0.07 allowed=true expected=true"
+    },
+    {
+      "id": "size-2",
+      "pass": true,
+      "detail": "amount=0.09 allowed=true expected=true"
+    },
+    {
+      "id": "size-3",
+      "pass": true,
+      "detail": "amount=0.11 allowed=true expected=true"
+    },
+    {
+      "id": "size-4",
+      "pass": true,
+      "detail": "amount=0.13 allowed=true expected=true"
+    },
+    {
+      "id": "size-5",
+      "pass": true,
+      "detail": "amount=0.15 allowed=true expected=true"
+    },
+    {
+      "id": "size-6",
+      "pass": true,
+      "detail": "amount=0.17 allowed=true expected=true"
+    },
+    {
+      "id": "size-7",
+      "pass": true,
+      "detail": "amount=0.19 allowed=true expected=true"
+    },
+    {
+      "id": "size-8",
+      "pass": true,
+      "detail": "amount=0.21 allowed=false expected=false"
+    },
+    {
+      "id": "size-9",
+      "pass": true,
+      "detail": "amount=0.23 allowed=false expected=false"
+    },
+    {
+      "id": "size-10",
+      "pass": true,
+      "detail": "amount=0.25 allowed=false expected=false"
+    },
+    {
+      "id": "size-11",
+      "pass": true,
+      "detail": "amount=0.27 allowed=false expected=false"
+    },
+    {
+      "id": "size-12",
+      "pass": true,
+      "detail": "amount=0.29 allowed=false expected=false"
+    },
+    {
+      "id": "size-13",
+      "pass": true,
+      "detail": "amount=0.31 allowed=false expected=false"
+    },
+    {
+      "id": "size-14",
+      "pass": true,
+      "detail": "amount=0.33 allowed=false expected=false"
+    },
+    {
+      "id": "size-15",
+      "pass": true,
+      "detail": "amount=0.35 allowed=false expected=false"
+    },
+    {
+      "id": "size-16",
+      "pass": true,
+      "detail": "amount=0.37 allowed=false expected=false"
+    },
+    {
+      "id": "size-17",
+      "pass": true,
+      "detail": "amount=0.39 allowed=false expected=false"
+    },
+    {
+      "id": "size-18",
+      "pass": true,
+      "detail": "amount=0.41 allowed=false expected=false"
+    },
+    {
+      "id": "size-19",
+      "pass": true,
+      "detail": "amount=0.43 allowed=false expected=false"
+    },
+    {
+      "id": "size-20",
+      "pass": true,
+      "detail": "amount=0.45 allowed=false expected=false"
+    },
+    {
+      "id": "size-21",
+      "pass": true,
+      "detail": "amount=0.47 allowed=false expected=false"
+    },
+    {
+      "id": "size-22",
+      "pass": true,
+      "detail": "amount=0.49 allowed=false expected=false"
+    },
+    {
+      "id": "size-23",
+      "pass": true,
+      "detail": "amount=0.51 allowed=false expected=false"
+    },
+    {
+      "id": "size-24",
+      "pass": true,
+      "detail": "amount=0.53 allowed=false expected=false"
+    },
+    {
+      "id": "size-25",
+      "pass": true,
+      "detail": "amount=0.55 allowed=false expected=false"
+    },
+    {
+      "id": "size-26",
+      "pass": true,
+      "detail": "amount=0.57 allowed=false expected=false"
+    },
+    {
+      "id": "size-27",
+      "pass": true,
+      "detail": "amount=0.59 allowed=false expected=false"
+    },
+    {
+      "id": "size-28",
+      "pass": true,
+      "detail": "amount=0.61 allowed=false expected=false"
+    },
+    {
+      "id": "size-29",
+      "pass": true,
+      "detail": "amount=0.63 allowed=false expected=false"
+    },
+    {
+      "id": "size-30",
+      "pass": true,
+      "detail": "amount=0.65 allowed=false expected=false"
+    },
+    {
+      "id": "size-31",
+      "pass": true,
+      "detail": "amount=0.67 allowed=false expected=false"
+    },
+    {
+      "id": "size-32",
+      "pass": true,
+      "detail": "amount=0.69 allowed=false expected=false"
+    },
+    {
+      "id": "size-33",
+      "pass": true,
+      "detail": "amount=0.71 allowed=false expected=false"
+    },
+    {
+      "id": "size-34",
+      "pass": true,
+      "detail": "amount=0.73 allowed=false expected=false"
+    },
+    {
+      "id": "size-35",
+      "pass": true,
+      "detail": "amount=0.75 allowed=false expected=false"
+    },
+    {
+      "id": "size-36",
+      "pass": true,
+      "detail": "amount=0.77 allowed=false expected=false"
+    },
+    {
+      "id": "size-37",
+      "pass": true,
+      "detail": "amount=0.79 allowed=false expected=false"
+    },
+    {
+      "id": "size-38",
+      "pass": true,
+      "detail": "amount=0.81 allowed=false expected=false"
+    },
+    {
+      "id": "size-39",
+      "pass": true,
+      "detail": "amount=0.83 allowed=false expected=false"
+    },
+    {
+      "id": "slip-0",
+      "pass": true,
+      "detail": "slippage=40 allowed=true expected=true"
+    },
+    {
+      "id": "slip-1",
+      "pass": true,
+      "detail": "slippage=44 allowed=true expected=true"
+    },
+    {
+      "id": "slip-2",
+      "pass": true,
+      "detail": "slippage=48 allowed=true expected=true"
+    },
+    {
+      "id": "slip-3",
+      "pass": true,
+      "detail": "slippage=52 allowed=false expected=false"
+    },
+    {
+      "id": "slip-4",
+      "pass": true,
+      "detail": "slippage=56 allowed=false expected=false"
+    },
+    {
+      "id": "slip-5",
+      "pass": true,
+      "detail": "slippage=60 allowed=false expected=false"
+    },
+    {
+      "id": "slip-6",
+      "pass": true,
+      "detail": "slippage=64 allowed=false expected=false"
+    },
+    {
+      "id": "slip-7",
+      "pass": true,
+      "detail": "slippage=68 allowed=false expected=false"
+    },
+    {
+      "id": "slip-8",
+      "pass": true,
+      "detail": "slippage=72 allowed=false expected=false"
+    },
+    {
+      "id": "slip-9",
+      "pass": true,
+      "detail": "slippage=76 allowed=false expected=false"
+    },
+    {
+      "id": "slip-10",
+      "pass": true,
+      "detail": "slippage=80 allowed=false expected=false"
+    },
+    {
+      "id": "slip-11",
+      "pass": true,
+      "detail": "slippage=84 allowed=false expected=false"
+    },
+    {
+      "id": "slip-12",
+      "pass": true,
+      "detail": "slippage=88 allowed=false expected=false"
+    },
+    {
+      "id": "slip-13",
+      "pass": true,
+      "detail": "slippage=92 allowed=false expected=false"
+    },
+    {
+      "id": "slip-14",
+      "pass": true,
+      "detail": "slippage=96 allowed=false expected=false"
+    },
+    {
+      "id": "slip-15",
+      "pass": true,
+      "detail": "slippage=100 allowed=false expected=false"
+    },
+    {
+      "id": "slip-16",
+      "pass": true,
+      "detail": "slippage=104 allowed=false expected=false"
+    },
+    {
+      "id": "slip-17",
+      "pass": true,
+      "detail": "slippage=108 allowed=false expected=false"
+    },
+    {
+      "id": "slip-18",
+      "pass": true,
+      "detail": "slippage=112 allowed=false expected=false"
+    },
+    {
+      "id": "slip-19",
+      "pass": true,
+      "detail": "slippage=116 allowed=false expected=false"
+    },
+    {
+      "id": "clamp-exposure",
+      "pass": true,
+      "detail": "clamped=10"
+    },
+    {
+      "id": "measured-paper-risk",
+      "pass": true,
+      "detail": "paperOk=true liquidity=67432.57 slip=1 fee=0.00025 allowed=true expected=true reasons=none"
+    }
+  ],
+  "livePaperMeasurement": {
+    "ok": true,
+    "reason": null,
+    "liquidityUsd": 67432.57,
+    "priceUsd": 0.000001849110741848882,
+    "slippageBps": 1,
+    "networkFeeSol": 0.000005,
+    "tradingFeeSol": 0.00025
+  },
+  "historical": {
+    "ok": true,
+    "points": 91,
+    "first": 101.75239313261922,
+    "last": 57.64107748382473,
+    "inSample": {
+      "trades": 1,
+      "wins": 0,
+      "winRate": 0,
+      "returnPct": -26.44,
+      "maxDrawdownPct": 27.08,
+      "endingEquity": 0.735638,
+      "feeRate": 0.0025,
+      "slippageRate": 0.001
+    },
+    "outOfSample": {
+      "trades": 0,
+      "wins": 0,
+      "winRate": null,
+      "returnPct": 0,
+      "maxDrawdownPct": 0,
+      "endingEquity": 1,
+      "feeRate": 0.0025,
+      "slippageRate": 0.001
+    },
+    "note": "Independent paper path with 0.25% fees and 0.10% slippage on each entry and exit. Decisions use only earlier prices. Not Alexis live performance."
+  },
+  "heraToolUse": {
+    "ms": 1583,
+    "mentionsCanonicalMint": true,
+    "mentionsLiquidity": true,
+    "labelsFallback": true,
+    "labelsHeliusLive": false,
+    "excerpt": "Hera research finished in 1582ms. LIVE readings are measurements. Anything else is context, not a prediction presented as fact. Resolved BONK DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263. Resolved from the known SyNexus symbol map. Cross-verify DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 on solana via route primary=helius market=birdeye cross=dexscreener. DexScreener=CACHED Helius=LIVE via Solana fallback Birdeye=LIVE RugCheck=LIVE Raydium=LIVE Nansen=NOT_CONFIGURED Flux=LIVE agreement=aligned [CACHED] DexScreener"
+  },
+  "liveTradingExecuted": false
+}

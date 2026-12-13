@@ -1,12 +1,27 @@
 /** Perf helpers for Hera hologram — keep mobile / low-end devices light. */
 
+function isHeraCompanionShell(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.documentElement.classList.contains("hera-companion");
+}
+
 export function prefersReducedMotion(): boolean {
+  // Standalone Hera must keep blinks / lids / speech motion. Android accessibility
+  // "remove animations" must not freeze her face in the companion shell.
+  if (isHeraCompanionShell()) return false;
   if (typeof window === "undefined" || !window.matchMedia) return false;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export function detectHeraLowPerf(): boolean {
   if (typeof window === "undefined") return true;
+  // Companion still gets a lighter particle budget, but never drops lids/blinks.
+  if (isHeraCompanionShell()) {
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const memory = nav.deviceMemory ?? 4;
+    const cores = navigator.hardwareConcurrency ?? 4;
+    return memory <= 2 || cores <= 2;
+  }
   const nav = navigator as Navigator & {
     deviceMemory?: number;
     connection?: { saveData?: boolean; effectiveType?: string };

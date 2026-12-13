@@ -1,0 +1,5 @@
+source=/Users/chrisdebates/SyNexus
+flavor=hera
+note=Standalone companion is hera-android (com.titanai.hera). Capacitor hera flavor must not point at localhost.
+startUrl=https://www.synexus.pro/owner/hera
+cleartext=false

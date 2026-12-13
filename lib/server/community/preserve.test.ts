@@ -3,7 +3,7 @@
  * These assert product invariants that later phases must not regress.
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -36,14 +36,40 @@ test("community config keeps The Wire name and /community path", () => {
 });
 
 test("production Vercel project is synexus, not HiveMind", () => {
-  const project = JSON.parse(readFileSync(join(root, ".vercel/project.json"), "utf8")) as {
-    projectName?: string;
-  };
-  assert.equal(project.projectName, "synexus");
+  // `.vercel/project.json` is local-link only (gitignored). CI asserts the
+  // committed production-protection manifest; local runs still verify the link.
+  const protection = readFileSync(
+    join(root, "docs/baseline/PRODUCTION-PROTECTION.md"),
+    "utf8",
+  );
+  assert.match(protection, /Vercel project:\s*`synexus`/);
+  assert.match(protection, /prj_RRPJ2efdLKmwvJECBAEf1Eg5Shl4/);
+
+  const localProjectPath = join(root, ".vercel/project.json");
+  if (existsSync(localProjectPath)) {
+    const project = JSON.parse(readFileSync(localProjectPath, "utf8")) as {
+      projectName?: string;
+    };
+    assert.equal(project.projectName, "synexus");
+  }
+
   const vercel = readFileSync(join(root, "vercel.json"), "utf8");
   assert.match(vercel, /\/api\/cron\/wire-desk/);
   assert.match(vercel, /\/api\/cron\/hera-accuracy/);
   assert.doesNotMatch(vercel, /hivemind/i);
+  // Hobby-safe: no sub-daily cron expressions (blocks Git deployments on Hobby).
+  assert.doesNotMatch(vercel, /\*\/\d+\s+\*/);
+  assert.match(vercel, /\/api\/cron\/hera-jobs/);
+  // Gateway must ship titan canon text with heraPrompt (Realtime voice).
+  assert.match(vercel, /src\/lib\/titan\/\*\*/);
+  // Companion OTA assets must not be swallowed by the SPA rewrite.
+  assert.match(vercel, /hera-companion\/\.\*/);
+});
+
+test("legacy HiveMind localStorage keys still migrate into SyNexus keys", () => {
+  const migrate = readFileSync(join(root, "src/lib/legacyStorageMigrate.ts"), "utf8");
+  assert.match(migrate, /hivemind_paid_plan/);
+  assert.match(migrate, /synexus_paid_plan/);
 });
 
 test("gateway still registers community access, shield, and wire-desk", () => {
