@@ -64,10 +64,23 @@ if (!/ALEXIS_LIVE_EXECUTION_HARD_OFF\s*=\s*true/.test(live)) {
   fail("Live execution hard-off is not set.");
 }
 
-try {
-  execSync("git rev-parse --verify baseline/synexus-verified-20261211", { stdio: "ignore" });
-} catch {
-  fail("Verified baseline tag baseline/synexus-verified-20261211 is missing.");
+const baselineRefs = [
+  "refs/tags/SYNEXUS-LOCKED-BASELINE-V1",
+  "SYNEXUS-LOCKED-BASELINE-V1",
+  "baseline/synexus-verified-20261211",
+];
+const hasBaseline = baselineRefs.some((ref) => {
+  try {
+    execSync(`git rev-parse --verify ${ref}`, { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+});
+if (!hasBaseline) {
+  fail(
+    "Locked baseline ref missing. Expected SYNEXUS-LOCKED-BASELINE-V1 (or historical baseline/synexus-verified-20261211).",
+  );
 }
 
 console.log("Forward-only gate passed.");
