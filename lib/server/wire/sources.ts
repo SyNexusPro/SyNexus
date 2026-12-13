@@ -127,9 +127,11 @@ async function pulseMovers(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
 }
 
 const CRYPTO_FEEDS = [
-  "https://www.coindesk.com/arc/outboundfeeds/rss/",
+  // Prefer feeds that tolerate frequent desk polling; CoinDesk often 429s.
   "https://cointelegraph.com/rss",
   "https://decrypt.co/feed",
+  "https://www.coindesk.com/arc/outboundfeeds/rss/",
+  "https://bitcoinmagazine.com/.rss/full/",
 ];
 
 const SHIELD_RE =

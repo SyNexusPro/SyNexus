@@ -43,6 +43,9 @@ create table if not exists public.alexis_job_queue (
   updated_at timestamptz not null default now()
 );
 create index if not exists alexis_job_queue_status_idx on public.alexis_job_queue (status, created_at);
+-- Always re-assert RLS + revoke client grants (table may have been created earlier without locks).
+alter table public.alexis_job_queue enable row level security;
+revoke all on table public.alexis_job_queue from anon, authenticated;
 `;
 
 export async function enqueueAlexisJob(
