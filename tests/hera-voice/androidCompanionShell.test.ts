@@ -32,8 +32,8 @@ describe("Hera Android companion shell", () => {
   it("bumps companion version forward from the verified floor", () => {
     const gradle = read("hera-android/app/build.gradle");
     const code = Number((gradle.match(/versionCode\s+(\d+)/) || [])[1] || 0);
-    assert.ok(code >= 16, `versionCode ${code} must be >= 16`);
-    assert.match(gradle, /versionName "1\.14-hera"/);
+    assert.ok(code >= 17, `versionCode ${code} must be >= 17`);
+    assert.match(gradle, /versionName "1\.15-hera"/);
     assert.match(gradle, /applicationId "com\.titanai\.hera"/);
     assert.match(gradle, /androidx\.webkit:webkit/);
   });
@@ -49,7 +49,9 @@ describe("Hera Android companion shell", () => {
     const wake = read("hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java");
     assert.match(wake, /AudioManager/);
     assert.match(wake, /RESTART_BASE_MS/);
-    assert.match(wake, /setRecognizerBeepMuted/);
+    assert.match(wake, /pulseMuteRecognizerBeep/);
+    assert.match(wake, /BEEP_PULSE_MUTE_MS/);
+    assert.match(wake, /forceUnmuteNotifications/);
   });
 
   it("ships cloud auth vault and wireless update classes", () => {
@@ -90,7 +92,7 @@ describe("Hera Android companion shell", () => {
       versionCode?: number;
       apkUrl?: string;
     };
-    assert.ok((update.versionCode || 0) >= 16);
+    assert.ok((update.versionCode || 0) >= 17);
     assert.match(String(update.apkUrl || ""), /^https:\/\/www\.synexus\.pro\/hera-companion\/hera-companion\.apk$/);
   });
 });

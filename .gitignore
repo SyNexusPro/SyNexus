@@ -54,3 +54,6 @@ releases/*.apk
 
 # Nested companion APK artifacts (binaries stay local)
 releases/**/*.apk
+
+# Machine-local Android toolchain env
+hera-android/sdk.env

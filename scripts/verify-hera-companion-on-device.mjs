@@ -137,12 +137,18 @@ const api = await send("Runtime.evaluate", {
   expression: `(async () => {
     const out = {};
     try {
-      const s = await fetch('/api/owner/status', { cache: 'no-store' });
+      // Owner desk route (there is no /api/owner/status).
+      const s = await fetch('/api/owner/hera', { cache: 'no-store' });
       out.status = s.status;
       out.statusBody = (await s.text()).slice(0, 180);
     } catch (e) { out.statusError = String(e); }
     try {
-      const r = await fetch('/api/hera/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+      // Live companion path — Realtime SDP mint (not the empty client_secrets helper).
+      const r = await fetch('/api/hera/realtime-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      });
       out.session = r.status;
       out.sessionBody = (await r.text()).slice(0, 220);
     } catch (e) { out.sessionError = String(e); }
@@ -166,6 +172,8 @@ const result = {
 
 const ui = result.ui || {};
 const apiVal = result.api || {};
+// Owner/realtime may return 401 without a grant; companion must still reach the live host.
+// Reject hard gateway failures (5xx) and missing UI/voice pins.
 const ok =
   ui.face === true &&
   ui.companion === true &&
@@ -177,7 +185,8 @@ const ok =
   apiVal.status > 0 &&
   apiVal.status < 500 &&
   typeof apiVal.session === "number" &&
-  apiVal.session !== 502;
+  apiVal.session > 0 &&
+  apiVal.session < 500;
 
 console.log(JSON.stringify(result, null, 2));
 ws.close();

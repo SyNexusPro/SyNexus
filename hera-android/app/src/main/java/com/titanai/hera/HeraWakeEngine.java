@@ -21,8 +21,8 @@ import java.util.regex.Pattern;
  * On-device wake-word engine restored from the verified SyNexus Android implementation.
  * Listens for “Hera” / “Titan” (and common STT mishearings). Mic audio stays on-device.
  *
- * Restart backoff + temporary notification/system mute reduce OS recognizer beeps when
- * the cloud Marin session is down and the wake loop would otherwise thrash.
+ * Restart backoff reduces OS recognizer beep storms. A short pulse-mute around
+ * startListening suppresses the start chirp without leaving notification streams muted.
  */
 public final class HeraWakeEngine {
     public interface Listener {
@@ -33,6 +33,8 @@ public final class HeraWakeEngine {
     private static final String TAG = "HeraWakeEngine";
     private static final long RESTART_BASE_MS = 900L;
     private static final long RESTART_MAX_MS = 5000L;
+    /** Brief window only — never leave STREAM_NOTIFICATION muted for the session. */
+    private static final long BEEP_PULSE_MUTE_MS = 280L;
     private static final Pattern WAKE = Pattern.compile(
         "(?:(?:hey|hi|ok|okay|yo)\\s+)?(?:hera|hara|heera|heira|hira|haira|titan|tighten|tyton|titen|tytan)\\b[,.!?]?",
         Pattern.CASE_INSENSITIVE
@@ -41,10 +43,12 @@ public final class HeraWakeEngine {
     private final Context context;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Listener listener;
+    private final Runnable unmutePulse = this::forceUnmuteNotifications;
     private SpeechRecognizer recognizer;
     private boolean running;
     private boolean restarting;
     private int consecutiveErrors;
+    private int muteDepth;
     private String phrase = "hera";
 
     public HeraWakeEngine(Context context, Listener listener) {
@@ -68,7 +72,8 @@ public final class HeraWakeEngine {
         consecutiveErrors = 0;
         main.post(() -> {
             destroyRecognizer();
-            setRecognizerBeepMuted(false);
+            cancelPulseMute();
+            forceUnmuteNotifications();
         });
     }
 
@@ -102,12 +107,12 @@ public final class HeraWakeEngine {
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.US.toString());
         intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.getPackageName());
         try {
-            // Mute system/notification streams while the OS recognizer starts — avoids beep storms.
-            setRecognizerBeepMuted(true);
+            pulseMuteRecognizerBeep();
             recognizer.startListening(intent);
         } catch (Exception error) {
             Log.w(TAG, "startListening failed", error);
-            setRecognizerBeepMuted(false);
+            cancelPulseMute();
+            forceUnmuteNotifications();
             noteErrorAndRestart();
         }
     }
@@ -142,10 +147,37 @@ public final class HeraWakeEngine {
         }
     }
 
-    private void setRecognizerBeepMuted(boolean mute) {
+    /** Mute only for a short pulse around recognizer start; always schedule unmute. */
+    private void pulseMuteRecognizerBeep() {
+        cancelPulseMute();
+        applyNotificationMute(true);
+        main.postDelayed(unmutePulse, BEEP_PULSE_MUTE_MS);
+    }
+
+    private void cancelPulseMute() {
+        main.removeCallbacks(unmutePulse);
+    }
+
+    private void forceUnmuteNotifications() {
+        cancelPulseMute();
+        while (muteDepth > 0) {
+            applyNotificationMute(false);
+        }
+        // Belt-and-suspenders: always send an unmute even if depth was already 0.
+        applyNotificationMute(false);
+        muteDepth = 0;
+    }
+
+    private void applyNotificationMute(boolean mute) {
         try {
             AudioManager am = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
             if (am == null) return;
+            if (mute) {
+                muteDepth++;
+            } else if (muteDepth > 0) {
+                muteDepth--;
+            }
+            // Only touch notification/system streams for the pulse; restore promptly.
             if (Build.VERSION.SDK_INT >= 23) {
                 int adj = mute ? AudioManager.ADJUST_MUTE : AudioManager.ADJUST_UNMUTE;
                 am.adjustStreamVolume(AudioManager.STREAM_NOTIFICATION, adj, 0);
@@ -164,30 +196,28 @@ public final class HeraWakeEngine {
         if (!match.find()) return;
         String remainder = text.substring(match.end()).replaceFirst("^[,.!?\\s]+", "").trim();
         running = false;
-        setRecognizerBeepMuted(false);
+        cancelPulseMute();
+        forceUnmuteNotifications();
         destroyRecognizer();
         listener.onWake(phrase, remainder);
     }
 
     private final RecognitionListener recognitionListener = new RecognitionListener() {
         @Override public void onReadyForSpeech(Bundle params) {
-            // Recognizer is live; keep system muted while listening so start/stop beeps stay quiet.
+            // Listening is active — notifications must already be (or soon be) unmuted via pulse.
             noteHealthyCycle();
         }
 
         @Override public void onBeginningOfSpeech() {}
         @Override public void onRmsChanged(float rmsdB) {}
         @Override public void onBufferReceived(byte[] buffer) {}
-
-        @Override
-        public void onEndOfSpeech() {
-            // End-of-utterance click — keep muted until restart or wake.
-        }
+        @Override public void onEndOfSpeech() {}
 
         @Override
         public void onError(int error) {
             if (!running) return;
-            setRecognizerBeepMuted(false);
+            cancelPulseMute();
+            forceUnmuteNotifications();
             if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
                 listener.onError("Microphone permission denied");
                 running = false;
@@ -205,7 +235,8 @@ public final class HeraWakeEngine {
 
         @Override
         public void onResults(Bundle results) {
-            setRecognizerBeepMuted(false);
+            cancelPulseMute();
+            forceUnmuteNotifications();
             consume(results);
             if (running) {
                 noteHealthyCycle();
