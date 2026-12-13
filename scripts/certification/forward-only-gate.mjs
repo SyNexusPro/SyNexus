@@ -24,7 +24,7 @@ if (versionCode < 7) fail(`Android versionCode ${versionCode} is older than the 
 if (existsSync("hera-android/app/build.gradle")) {
   const hera = readFileSync("hera-android/app/build.gradle", "utf8");
   const heraCode = Number(hera.match(/versionCode\s+(\d+)/)?.[1] || 0);
-  if (heraCode < 15) fail(`Hera companion versionCode ${heraCode} is older than the verified minimum 15.`);
+  if (heraCode < 17) fail(`Hera companion versionCode ${heraCode} is older than the verified minimum 17.`);
   const main = readFileSync("hera-android/app/src/main/java/com/titanai/hera/MainActivity.java", "utf8");
   if (/127\.0\.0\.1:5173|localhost:5173/.test(main)) {
     fail("Hera companion MainActivity must not load localhost Vite.");

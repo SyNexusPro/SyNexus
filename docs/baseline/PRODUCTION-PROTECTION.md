@@ -9,7 +9,8 @@
 - No force-push to `main`, `baseline/SYNEXUS-LOCKED-V1`, or `backup/SYNEXUS-LOCKED-BASELINE-V1`.
 - Do not delete tag `SYNEXUS-LOCKED-BASELINE-V1`.
 - PRs into `main` / baseline require review + the `regression` status check (auto-merge may wait).
-- Companion Android `versionCode` must only move forward.
+- GitHub Actions workflow: `.github/workflows/certified-regression.yml` (job/check name **`regression`**).
+- Companion Android `versionCode` must only move forward (floor 17 / Hera 1.15).
 
 ## Companion OTA
 - Manifest: `https://www.synexus.pro/hera-companion/update.json`
