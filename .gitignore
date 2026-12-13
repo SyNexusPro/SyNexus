@@ -57,3 +57,6 @@ releases/**/*.apk
 
 # Machine-local Android toolchain env
 hera-android/sdk.env
+
+# Never embed OTA APK inside the WebView asset tree
+hera-android/app/src/main/assets/www/hera-companion/

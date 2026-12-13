@@ -8,9 +8,9 @@
 
 ## Fixes
 - Wake recognizer beep: short pulse-mute only (notifications restored within ~280ms)
-- Production Realtime packaging (PLATFORM CANON under hera serverless graph)
+- Production Realtime mint: drop rejected `audio.output.instructions`
 - OTA manifest served as static JSON
 
 ## Artifacts
-- APK sha256: b2150fb359eb08dbca2d9b139ea7032c0a3db58fd015401491675c424afb1a86
-- Size: 15985595 bytes
+- APK sha256: 96757fd236ccfdadb81b83812f46fe3a6b1cea6f37a2b9481dab623633860f30
+- Size: 8052254 bytes
