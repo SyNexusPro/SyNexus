@@ -34,11 +34,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "22.14.0"
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # Pin Node 22.14 — current engine floor for dependencies; keep lockfile-driven installs.
+        run: npm ci --no-audit --no-fund
 
       - name: Hera companion protected hashes
         run: node scripts/verify-hera-companion-protected.mjs
