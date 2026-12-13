@@ -1,0 +1,2 @@
+// SyNexusllc Debug — Team ID from ios/App/Team.xcconfig (gitignored local file).
+#include? "../App/Team.xcconfig"

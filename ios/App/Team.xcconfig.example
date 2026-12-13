@@ -1,3 +1,2 @@
-// Copy to Team.xcconfig after owner authorizes the Apple Developer Team ID.
-// APPLE_DEVELOPMENT_TEAM = YOURTEAMID
-APPLE_DEVELOPMENT_TEAM =
+// Copy to Team.xcconfig (gitignored) and set your Apple Developer Team ID.
+APPLE_DEVELOPMENT_TEAM = YOURTEAMID

@@ -1,0 +1,2 @@
+// SyNexusllc Release — set APPLE_DEVELOPMENT_TEAM in ios/App/Team.xcconfig before Archive.
+#include? "../App/Team.xcconfig"
