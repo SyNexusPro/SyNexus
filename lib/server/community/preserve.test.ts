@@ -3,7 +3,7 @@
  * These assert product invariants that later phases must not regress.
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -36,10 +36,23 @@ test("community config keeps The Wire name and /community path", () => {
 });
 
 test("production Vercel project is synexus, not HiveMind", () => {
-  const project = JSON.parse(readFileSync(join(root, ".vercel/project.json"), "utf8")) as {
-    projectName?: string;
-  };
-  assert.equal(project.projectName, "synexus");
+  // `.vercel/project.json` is local-link only (gitignored). CI asserts the
+  // committed production-protection manifest; local runs still verify the link.
+  const protection = readFileSync(
+    join(root, "docs/baseline/PRODUCTION-PROTECTION.md"),
+    "utf8",
+  );
+  assert.match(protection, /Vercel project:\s*`synexus`/);
+  assert.match(protection, /prj_RRPJ2efdLKmwvJECBAEf1Eg5Shl4/);
+
+  const localProjectPath = join(root, ".vercel/project.json");
+  if (existsSync(localProjectPath)) {
+    const project = JSON.parse(readFileSync(localProjectPath, "utf8")) as {
+      projectName?: string;
+    };
+    assert.equal(project.projectName, "synexus");
+  }
+
   const vercel = readFileSync(join(root, "vercel.json"), "utf8");
   assert.match(vercel, /\/api\/cron\/wire-desk/);
   assert.match(vercel, /\/api\/cron\/hera-accuracy/);
