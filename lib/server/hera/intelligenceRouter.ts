@@ -158,6 +158,15 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
         .catch(() => "DefiLlama: UNAVAILABLE. Do not invent TVL."),
     );
   }
+  const majorPriceAsk =
+    /\b(btc|bitcoin|eth|ethereum|sol|solana)\b/i.test(query) &&
+    /\b(price|quote|trading at|oracle)\b/i.test(query) &&
+    !/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/.test(query);
+  if (/\b(pyth|oracle price|oracle feed)\b/i.test(query) || majorPriceAsk) {
+    const asset =
+      /\b(btc|bitcoin)\b/i.test(query) ? "BTC" : /\b(eth|ethereum)\b/i.test(query) ? "ETH" : /\b(sol|solana)\b/i.test(query) ? "SOL" : "majors";
+    jobs.push(runners.pythPrice(asset).catch(() => "Pyth: UNAVAILABLE. Do not invent oracle prices."));
+  }
 
   if (plan.market && !evm && !major) {
     jobs.push((async () => {

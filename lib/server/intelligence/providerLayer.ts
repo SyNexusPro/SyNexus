@@ -28,6 +28,7 @@ const UPSTREAM: Record<string, string> = {
   CoinGecko: "coingecko",
   "Nansen (smart money / TGM read-only)": "nansen",
   "DefiLlama (public TVL API base)": "defillama",
+  "Pyth (DouroLabs oracle gateway)": "pyth",
   GoPlus: "goplus",
   "FluxRPC Solana": "flux",
 };
@@ -111,6 +112,44 @@ export async function probeProviders(env: Env, fetchImpl: typeof fetch = fetch):
   {
     const { defillamaApiBase } = await import("../market/defillama.js");
     add("defillama", `${defillamaApiBase(env)}/v2/chains`);
+  }
+  if (byUpstream.get("pyth")?.configured) {
+    jobs.push(
+      (async () => {
+        const { fetchPythPriceBrief } = await import("../market/pyth.js");
+        const brief = await fetchPythPriceBrief("SOL", env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        if (brief.ok) {
+          return {
+            id: "Pyth (DouroLabs oracle gateway)",
+            upstream: "pyth",
+            configured: true,
+            status: "live" as const,
+            checkedAt,
+            detail: brief.summary.slice(0, 180),
+          };
+        }
+        return {
+          id: "Pyth (DouroLabs oracle gateway)",
+          upstream: "pyth",
+          configured: true,
+          status: "unavailable" as const,
+          checkedAt,
+          detail: brief.summary.slice(0, 180),
+        };
+      })(),
+    );
+  } else {
+    jobs.push(
+      Promise.resolve({
+        id: "Pyth (DouroLabs oracle gateway)",
+        upstream: "pyth",
+        configured: false,
+        status: "missing",
+        checkedAt: new Date().toISOString(),
+        detail: "PYTH_API_KEY is absent. Oracle history was not claimed.",
+      }),
+    );
   }
   if (byUpstream.get("jupiter")?.configured) add("jupiter", "https://api.jup.ag/tokens/v2/search?query=SOL");
   else jobs.push(Promise.resolve({

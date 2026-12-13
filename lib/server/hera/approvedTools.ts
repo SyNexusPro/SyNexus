@@ -22,6 +22,7 @@ import {
 import { buildDexMarketBrief, searchDexPairs, fetchTrendingMetas, fetchTokenBoosts } from "../market/dexscreener.js";
 import { crossVerifyTokenMarket } from "../market/crossVerify.js";
 import { fetchDefiLlamaProtocolBrief } from "../market/defillama.js";
+import { fetchPythMajorsBrief, fetchPythPriceBrief } from "../market/pyth.js";
 import { parseSolanaMint } from "./solanaMint.js";
 import { heraAlexisOversightText } from "../alexis/division/oversight.js";
 import { buildAlexisBriefing } from "../alexis/intelligence.js";
@@ -49,6 +50,7 @@ export type ApprovedRunners = {
   }) => Promise<string>;
   marketCrossVerify: (args: { address: string; chainId?: string }) => Promise<string>;
   defillamaTvl: (query: string) => Promise<string>;
+  pythPrice: (query: string) => Promise<string>;
   alexisOversight: () => Promise<string>;
 };
 
@@ -91,6 +93,11 @@ const APPROVED = [
     name: "defillama_tvl",
     description:
       "Read-only DefiLlama TVL for a chain or protocol (Solana-primary). Macro context only — not token safety and never trades.",
+  },
+  {
+    name: "pyth_price",
+    description:
+      "Read-only Pyth oracle price history for majors (BTC/ETH/SOL) via the configured DouroLabs gateway. Not an order and never trades.",
   },
   {
     name: "alexis_oversight",
@@ -181,6 +188,13 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
       const q = (query || "solana").trim() || "solana";
       const brief = await fetchDefiLlamaProtocolBrief(q, env);
       return brief.summary;
+    },
+    pythPrice: async (query) => {
+      const q = (query || "").trim();
+      if (!q || /^(majors?|all|btc.?eth.?sol)$/i.test(q)) {
+        return fetchPythMajorsBrief(env);
+      }
+      return (await fetchPythPriceBrief(q, env)).summary;
     },
     marketCrossVerify: async (args) => {
       const address = (args.address || "").trim();
@@ -297,6 +311,14 @@ export async function callApprovedTool(
       (typeof record.symbol === "string" && record.symbol.trim()) ||
       "solana";
     return { ok: true, text: await runners.defillamaTvl(query) };
+  }
+  if (name === "pyth_price") {
+    const query =
+      (typeof record.query === "string" && record.query.trim()) ||
+      (typeof record.symbol === "string" && record.symbol.trim()) ||
+      (typeof record.asset === "string" && record.asset.trim()) ||
+      "majors";
+    return { ok: true, text: await runners.pythPrice(query) };
   }
   if (name === "dexscreener_market") {
     const modeRaw = typeof record.mode === "string" ? record.mode.trim().toLowerCase() : "";

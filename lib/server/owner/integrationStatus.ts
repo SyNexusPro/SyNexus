@@ -187,6 +187,18 @@ export function integrationPresence(env: Env): IntegrationRow[] {
       required: false,
     },
     {
+      service: "Pyth (DouroLabs oracle gateway)",
+      variable: "PYTH_API_KEY",
+      configured: present(env, "PYTH_API_KEY", "PYTH_BEARER_TOKEN"),
+      required: false,
+    },
+    {
+      service: "Pyth API base",
+      variable: "PYTH_API_URL",
+      configured: present(env, "PYTH_API_URL") || true,
+      required: false,
+    },
+    {
       service: "GoPlus",
       variable: "GOPLUS_API_KEY",
       configured: present(env, "GOPLUS_API_KEY", "GOPLUS_APP_KEY") && present(env, "GOPLUS_API_SECRET"),

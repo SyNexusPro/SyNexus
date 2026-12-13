@@ -111,12 +111,32 @@ export async function probeProviderHealth(
     ],
   });
 
-  rows.push({
-    id: "pyth",
-    status: "NOT_CONFIGURED",
-    detail: "Not integrated — venue/Jupiter/CoinGecko already cover major prices; skipped to avoid duplicate rate-limit surface.",
-    utilizedBy: [],
-  });
+  try {
+    const { fetchPythPriceBrief, pythApiBase, pythConfigured } = await import("./pyth.js");
+    if (!pythConfigured(env)) {
+      rows.push({
+        id: "pyth",
+        status: "NOT_CONFIGURED",
+        detail: `PYTH_API_KEY absent. base=${pythApiBase(env)}`,
+        utilizedBy: ["Hera pyth_price", "Hera venue_desk"],
+      });
+    } else {
+      const brief = await fetchPythPriceBrief("SOL", env, fetchImpl);
+      rows.push({
+        id: "pyth",
+        status: brief.ok ? "LIVE" : brief.freshness === "NOT_CONFIGURED" ? "NOT_CONFIGURED" : "DEGRADED",
+        detail: `${brief.summary} base=${pythApiBase(env)}`,
+        utilizedBy: ["Hera pyth_price", "Hera venue_desk", "Hera research majors"],
+      });
+    }
+  } catch (err) {
+    rows.push({
+      id: "pyth",
+      status: "UNAVAILABLE",
+      detail: err instanceof Error ? err.message : "probe failed",
+      utilizedBy: ["Hera pyth_price"],
+    });
+  }
   rows.push({
     id: "coinmetrics",
     status: "NOT_CONFIGURED",

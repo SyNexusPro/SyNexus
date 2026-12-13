@@ -205,6 +205,14 @@ export async function fetchVenueDeskBrief(fetchImpl: FetchImpl = fetch): Promise
   } catch {
     brief = `${brief}\n- DefiLlama: UNAVAILABLE. Do not invent TVL.`;
   }
+  try {
+    const { fetchPythMajorsBrief, pythConfigured } = await import("../market/pyth.js");
+    if (pythConfigured(process.env)) {
+      brief = `${brief}\n${await fetchPythMajorsBrief(process.env, fetchImpl)}`;
+    }
+  } catch {
+    brief = `${brief}\n- Pyth: UNAVAILABLE. Do not invent oracle prices.`;
+  }
   cache = { at: Date.now(), brief };
   return brief;
 }
