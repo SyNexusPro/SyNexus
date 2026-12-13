@@ -46,6 +46,10 @@ describe("Hera Android companion shell", () => {
       existsSync(new URL("../../hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java", import.meta.url)),
       true,
     );
+    const wake = read("hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java");
+    assert.match(wake, /AudioManager/);
+    assert.match(wake, /RESTART_BASE_MS/);
+    assert.match(wake, /setRecognizerBeepMuted/);
   });
 
   it("ships cloud auth vault and wireless update classes", () => {
@@ -77,5 +81,16 @@ describe("Hera Android companion shell", () => {
     const buildScript = read("scripts/build-hera-companion-assets.mjs");
     assert.match(buildScript, /hera-cloud\.json/);
     assert.match(buildScript, /update\.json/);
+    assert.match(buildScript, /public\/hera-companion/);
+  });
+
+  it("publishes OTA update.json under public/hera-companion", () => {
+    assert.equal(existsSync(new URL("../../public/hera-companion/update.json", import.meta.url)), true);
+    const update = JSON.parse(read("public/hera-companion/update.json")) as {
+      versionCode?: number;
+      apkUrl?: string;
+    };
+    assert.ok((update.versionCode || 0) >= 16);
+    assert.match(String(update.apkUrl || ""), /^https:\/\/www\.synexus\.pro\/hera-companion\/hera-companion\.apk$/);
   });
 });

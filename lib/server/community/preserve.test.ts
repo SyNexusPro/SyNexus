@@ -47,6 +47,10 @@ test("production Vercel project is synexus, not HiveMind", () => {
   // Hobby-safe: no sub-daily cron expressions (blocks Git deployments on Hobby).
   assert.doesNotMatch(vercel, /\*\/\d+\s+\*/);
   assert.match(vercel, /\/api\/cron\/hera-jobs/);
+  // Gateway must ship titan canon text with heraPrompt (Realtime voice).
+  assert.match(vercel, /src\/lib\/titan\/\*\*/);
+  // Companion OTA assets must not be swallowed by the SPA rewrite.
+  assert.match(vercel, /hera-companion\/\.\*/);
 });
 
 test("legacy HiveMind localStorage keys still migrate into SyNexus keys", () => {
