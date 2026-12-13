@@ -1,0 +1,29 @@
+▶ Alexis live trading lockdown
+  ✔ keeps hard-off engaged (0.860719ms)
+  ✔ denies live execution even when both env live flags are true (0.385157ms)
+  ✔ forces automated mode down to paper (0.131274ms)
+  ✔ survives empty env (restart/deploy default) (0.125313ms)
+✔ Alexis live trading lockdown (2.878041ms)
+▶ securityVeto — deterministic enforcement
+  ✔ rejects live execution while hard-off is active (1.205644ms)
+  ✔ rejects confirmed honeypot after Hera veto — Alexis cannot override (3.297322ms)
+  ✔ rejects scam and malicious contract findings (0.204035ms)
+  ✔ pauses on unverified / contradictory security info (0.271925ms)
+  ✔ fails closed when required screen is missing (0.188466ms)
+  ✔ rejects capital limit breaches via risk path (0.696902ms)
+✔ securityVeto — deterministic enforcement (7.530396ms)
+✔ Pantheon and owner open social; Next Level and trial do not (1.410868ms)
+✔ community config keeps The Wire name and /community path (0.42469ms)
+✔ production Vercel project is synexus, not HiveMind (0.898918ms)
+✔ legacy HiveMind localStorage keys still migrate into SyNexus keys (0.217353ms)
+✔ gateway still registers community access, shield, and wire-desk (0.567439ms)
+✔ Olympus Wire division bots remain five desk publishers (0.123565ms)
+✔ Hera face assets are preserved for later Wire integration (0.310824ms)
+ℹ tests 17
+ℹ suites 2
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 302.509391

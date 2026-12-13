@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-13T16:16:17.827Z",
+  "ms": 972,
+  "count": 9,
+  "withUrl": 8,
+  "withPub": 9,
+  "bots": [
+    "pulse-wire",
+    "chain-wire",
+    "globe-wire",
+    "macro-wire",
+    "shield-wire"
+  ],
+  "sample": [
+    {
+      "bot": "pulse-wire",
+      "publishedAt": "2026-12-13T16:16:17.502Z",
+      "verification": "desk_note",
+      "hasUrl": false,
+      "body": "Market heat (24h): CRO -4.1% · $0.0327 · QNT +3.7% · $118.12 · UNI +3.6% · $3.96. Snapshot only — not advice."
+    },
+    {
+      "bot": "chain-wire",
+      "publishedAt": "2026-12-13T14:25:00.000Z",
+      "verification": "unverified",
+      "hasUrl": true,
+      "body": "Crypto: Here’s what happened in crypto today [2026-12-13T14:25:00.000Z]. <p style=\"float:right; margin:0 0 10px 15px; width:240px;\"><img src=\"https://s3-images."
+    },
+    {
+      "bot": "chain-wire",
+      "publishedAt": "2026-12-13T12:15:00.000Z",
+      "verification": "unverified",
+      "hasUrl": true,
+      "body": "Crypto: Sports betting reportedly linked to increases in US bankruptcy, suicide [2026-12-13T12:15:00.000Z]. <p style=\"float:right; margin:0 0 10px 15px; width:2"
+    },
+    {
+      "bot": "globe-wire",
+      "publishedAt": "2026-12-13T10:38:08.000Z",
+      "verification": "unverified",
+      "hasUrl": true,
+      "body": "World: Smoke rises from site of Serbia blast as cause remains unclear [2026-12-13T10:38:08.000Z]. The blast killed 13 people and injured almost 1,800 others, wi"
+    },
+    {
+      "bot": "globe-wire",
+      "publishedAt": "2026-12-13T06:34:05.000Z",
+      "verification": "unverified",
+      "hasUrl": true,
+      "body": "World: What we know about the deadly Serbia factory blast [2026-12-13T06:34:05.000Z]. Authorities have not ruled out the possibility of sabotage triggering mult"
+    },
+    {
+      "bot": "macro-wire",
+      "publishedAt": "2026-12-13T14:25:00.000Z",
+      "verification": "unverified",
+      "hasUrl": true,
+      "body": "Macro: Here’s what happened in crypto today [2026-12-13T14:25:00.000Z]. <p style=\"float:right; margin:0 0 10px 15px; width:240px;\"><img src=\"https://s3-images.c"
+    },
+    {
+      "bot": "macro-wire",
+      "publishedAt": "2026-12-12T12:02:00.000Z",
+      "verification": "unverified",
+      "hasUrl": true,
+      "body": "Macro: Coinbase chief Armstrong says crypto will become preferred currency of AI [2026-12-12T12:02:00.000Z]. <p style=\"float:right; margin:0 0 10px 15px; width:"
+    },
+    {
+      "bot": "shield-wire",
+      "publishedAt": "2026-12-13T10:11:00.000Z",
+      "verification": "unverified",
+      "hasUrl": true,
+      "body": "Security: Australian PM to discuss wave of cyberattacks with AI chiefs at G-20 [2026-12-13T10:11:00.000Z]. <p style=\"float:right; margin:0 0 10px 15px; width:24"
+    }
+  ]
+}

@@ -248,13 +248,21 @@ export class HeraRealtimeController {
   interrupt(): void {
     if (this.state !== "speaking" && !this.outputLive) return;
     heraLog("assistant interrupted");
+    this.clearLiveTimers();
     this.outputLive = false;
     this.finishResponse(true);
     this.muteRemote(true);
     if (this.protocol === "realtime") {
       this.send({ type: "response.cancel" });
       this.send({ type: "output_audio_buffer.clear" });
+    } else if (this.protocol === "live" && this.canSend()) {
+      // Drop unfinished Live output so the next ask is not a restart of the interrupted sentence.
+      this.liveAppend(
+        "session.thinking.append",
+        "Operator interrupted with real words. Drop the unfinished answer completely. Answer only the new ask. Do not apologize at length or finish the old sentence.",
+      );
     }
+    if (typeof window !== "undefined") window.speechSynthesis?.cancel();
     this.setState("interrupted");
     this.setMouth(0);
     window.setTimeout(() => {
@@ -825,14 +833,13 @@ export class HeraRealtimeController {
    * assistant activity are inferred from transcript fragments going quiet.
    */
   private noteLiveUserSpeech(): void {
-    const companion = typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
     const heard = this.userPartial.replace(/\s+/g, " ").trim();
-    const backchannel = /^(m+h*m*|h+m+|u+h+|o+h+|a+h+|mm+|hmm+)$/i.test(heard.replace(/[^a-z]/gi, ""));
-    if (companion && heard.length >= 3 && !backchannel && (this.state === "speaking" || this.outputLive)) {
+    const compact = heard.replace(/[^a-z]/gi, "");
+    // Acknowledgements are not barge-in; real words cancel speaking output on all Live sessions.
+    const backchannel =
+      /^(m+h*m*|h+m+|u+h+|o+h+|a+h+|mm+|hmm+|uh+|um+|yeah|yep|yup|ok|okay|right|sure)$/i.test(compact);
+    if (heard.length >= 3 && !backchannel && (this.state === "speaking" || this.outputLive)) {
       this.interrupt();
-    }
-    if (companion && heard.length >= 3 && typeof window !== "undefined") {
-      window.speechSynthesis?.cancel();
     }
     if (!this.userSpeaking) {
       this.userSpeaking = true;
@@ -890,6 +897,11 @@ export class HeraRealtimeController {
     current.interrupted = interrupted;
     this.activeResponse = null;
     if (!current.text || this.committedResponseIds.has(current.id)) return;
+    // Do not seed history with a truncated barge-in fragment she will then restart.
+    if (interrupted && (current.text.length < 24 || /[,:;]\s*$|\band\s*$|\bor\s*$/i.test(current.text))) {
+      this.committedResponseIds.add(current.id);
+      return;
+    }
     this.committedResponseIds.add(current.id);
     this.emit("onAssistantTurn", current);
   }

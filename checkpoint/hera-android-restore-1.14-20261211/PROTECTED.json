@@ -15,7 +15,7 @@
     "src/pages/OwnerHera.tsx": "95c19267593e44ccccac31a3c16c9c82f117832f21d07cc339a8070a85bb6ba1",
     "src/lib/hera/heraVoicePreference.ts": "270a5d374ee637fff0573ac1b701de46f49f4c41f19a0e2bfde586c41d2b74e0",
     "src/hera-companion/main.tsx": "42f4bc95f58b10c2ce58f4b375db71f3ac0318aba5b9a4068bc2f8b4042ede51",
-    "src/lib/hera/HeraRealtimeController.ts": "776c85db4fd8c523c48146876bbb95c286c18c5e2047e218d8156ee2f16e9039",
+    "src/lib/hera/HeraRealtimeController.ts": "b1901565b8fa83cc2ad447b494200a5d9cba98bc5eb09b4684faeb09e646629d",
     "src/config/heraVoices.ts": "0edf053ed7959d960952ba62d74264f28ec9c7cb8940ef40c223ddb9b157d7c3",
     "src/lib/hera/hologramPerf.ts": "aeecc87d3f6c274164b011e3aba244425d7822c4b2e28d1c67dd6327050853b6",
     "public/hera/backup/hera-face.jpg": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",

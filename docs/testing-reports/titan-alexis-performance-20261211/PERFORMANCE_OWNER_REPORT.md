@@ -1,6 +1,6 @@
 # TITAN AI — Alexis Performance Upgrade Owner Report
 
-Generated: 2026-12-13T14:43:02.974Z
+Generated: 2026-12-13T16:16:57.722Z
 
 ## Hard constraints
 
@@ -61,10 +61,10 @@ Full-sample win rates are diagnostic only. **Promotion requires walk-forward OOS
 ### ETH
 
 - Candles: 11200 (1h Coinbase)
-- Opportunities evaluated: improved=2086, baseline=469 (target ≥1000: met)
-- Executed / rejected: 66 / 2020
-- Net return after fees: -2.7235% (baseline -29.0161%)
-- Max drawdown: 3.8068% (baseline 29.0008%)
+- Opportunities evaluated: improved=2087, baseline=469 (target ≥1000: met)
+- Executed / rejected: 66 / 2021
+- Net return after fees: -2.7235% (baseline -29.0423%)
+- Max drawdown: 3.8068% (baseline 29.0423%)
 - Profit factor: 0.5486
 - Risk-to-reward: 1.4629
 - Fees paid (fraction of unit equity): 0.019383
@@ -72,19 +72,19 @@ Full-sample win rates are diagnostic only. **Promotion requires walk-forward OOS
 - Promote reasons: oos_beats_baseline_on_win_rate_and_return; drawdown_not_worse_than_baseline
 - Reject reasons: oos_not_profitable
 - Overfitting flags: none
-- Investigation failure modes (baseline): {"trend_exit_valid":405,"whipsaw_entry":173,"insufficient_momentum":343,"fee_drag":26,"end_of_series":1}
+- Investigation failure modes (baseline): {"trend_exit_valid":406,"whipsaw_entry":172,"insufficient_momentum":343,"fee_drag":26}
 - Look-ahead guard: passed
 - Agent accuracy (on executed trades): {"technical":{"accuracy":27.27,"samples":66},"sentiment":{"accuracy":27.27,"samples":66},"whale":{"accuracy":34.85,"samples":66},"security":{"accuracy":27.27,"samples":66},"liquidity":{"accuracy":27.27,"samples":66},"risk":{"accuracy":27.27,"samples":66},"validation":{"accuracy":27.27,"samples":66}}
 
 ## API functionality and utilization
 
-- helius: ok=true detail={"configured":true,"ok":true,"reason":"ready","slot":481045491}
-- alchemy: ok=true detail={"configured":true,"ok":true,"reason":"ready","blockNumber":26622009}
-- flux: ok=true detail={"ok":true,"freshness":"LIVE","slot":481045495}
-- birdeye: ok=true detail={"ok":true,"freshness":"LIVE","priceUsd":0.000001890456119714502}
-- raydium: ok=true detail={"ok":true,"freshness":"LIVE","liquidityUsd":68747.64,"priceUsd":0.0000018913265380767521}
+- helius: ok=true detail={"configured":true,"ok":true,"reason":"ready","slot":481071663}
+- alchemy: ok=true detail={"configured":true,"ok":true,"reason":"ready","blockNumber":26622475}
+- flux: ok=true detail={"ok":true,"freshness":"LIVE","slot":481071667}
+- birdeye: ok=true detail={"ok":true,"freshness":"LIVE","priceUsd":0.0000018811651502159643}
+- raydium: ok=true detail={"ok":true,"freshness":"LIVE","liquidityUsd":68601.22,"priceUsd":0.0000018869886512497198}
 - rugcheck: ok=true detail={"ok":false,"freshness":"UNAVAILABLE","scoreNormalised":null}
-- dexscreener: ok=true detail={"ok":true,"freshness":"LIVE","liquidityUsd":181538.07}
+- dexscreener: ok=true detail={"ok":true,"freshness":"LIVE","liquidityUsd":181062.84}
 - coinbaseCandles: used for historical OHLCV (verified by successful candle counts above)
 
 ## Remaining weaknesses

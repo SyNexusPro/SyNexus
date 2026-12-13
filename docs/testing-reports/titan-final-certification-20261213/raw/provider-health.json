@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-13T16:17:27.820Z",
+  "rows": [
+    {
+      "id": "helius",
+      "status": "LIVE",
+      "detail": "configured=true ok=true slot=481071653 reason=ready",
+      "utilizedBy": [
+        "Hera market_cross_verify",
+        "Alexis spotter",
+        "Solana RPC failover"
+      ]
+    },
+    {
+      "id": "flux",
+      "status": "LIVE",
+      "detail": "[LIVE] FluxRPC Solana getSlot=481071654. Server-side only. No live trading.",
+      "utilizedBy": [
+        "Helius failover",
+        "crossVerify"
+      ]
+    },
+    {
+      "id": "rugcheck",
+      "status": "DEGRADED",
+      "detail": "RugCheck: UNAVAILABLE — HTTP 400. Do not invent risk scores.",
+      "utilizedBy": [
+        "Hera market_cross_verify",
+        "SyNScan/buyGate advisory"
+      ]
+    },
+    {
+      "id": "nansen",
+      "status": "LIVE",
+      "detail": "[LIVE] Nansen Solana token screener (24h sample). top=USDC(EPjFWd…),USDT(Es9vMF…),CBBTC(cbbtcf…) creditsUsed=1 Read-only. No Nansen trading endpoints. No live trading.",
+      "utilizedBy": [
+        "Hera market_cross_verify",
+        "Alexis briefing"
+      ]
+    },
+    {
+      "id": "jupiter_lite",
+      "status": "LIVE",
+      "detail": "HTTP 200 outAmount=57671",
+      "utilizedBy": [
+        "Hera route_compare",
+        "tradingGateway quote (paper)"
+      ]
+    },
+    {
+      "id": "alternative_me_fear_greed",
+      "status": "LIVE",
+      "detail": "Fear & Greed LIVE: 7 (Extreme Fear) as of 2026-12-13T00:00:00.000Z. Mood context only — not a buy/sell signal.",
+      "utilizedBy": [
+        "Hera venue_desk mood context"
+      ]
+    },
+    {
+      "id": "defillama",
+      "status": "DEGRADED",
+      "detail": "DefiLlama LIVE: Solana found but TVL missing.",
+      "utilizedBy": [
+        "Hera research TVL questions"
+      ]
+    },
+    {
+      "id": "pyth",
+      "status": "NOT_CONFIGURED",
+      "detail": "Not integrated — venue/Jupiter/CoinGecko already cover major prices; skipped to avoid duplicate rate-limit surface.",
+      "utilizedBy": []
+    },
+    {
+      "id": "coinmetrics",
+      "status": "NOT_CONFIGURED",
+      "detail": "Not integrated — typically paid; no free commercial path approved.",
+      "utilizedBy": []
+    },
+    {
+      "id": "fred",
+      "status": "NOT_CONFIGURED",
+      "detail": "Not integrated — optional free FRED key not wired; macro Wire uses RSS instead.",
+      "utilizedBy": []
+    }
+  ]
+}

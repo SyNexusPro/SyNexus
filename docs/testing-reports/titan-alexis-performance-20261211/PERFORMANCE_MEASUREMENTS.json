@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:43:02.974Z",
+  "generatedAt": "2026-12-13T16:16:57.722Z",
   "liveExecutionHardOff": true,
   "liveTradingEnabled": "false",
   "mode": "paper_simulation_only",
@@ -29,44 +29,44 @@
     "helius": {
       "label": "helius",
       "ok": true,
-      "ms": 1007,
-      "detail": "{\"configured\":true,\"ok\":true,\"reason\":\"ready\",\"slot\":481045491}"
+      "ms": 1374,
+      "detail": "{\"configured\":true,\"ok\":true,\"reason\":\"ready\",\"slot\":481071663}"
     },
     "alchemy": {
       "label": "alchemy",
       "ok": true,
-      "ms": 394,
-      "detail": "{\"configured\":true,\"ok\":true,\"reason\":\"ready\",\"blockNumber\":26622009}"
+      "ms": 384,
+      "detail": "{\"configured\":true,\"ok\":true,\"reason\":\"ready\",\"blockNumber\":26622475}"
     },
     "flux": {
       "label": "flux",
       "ok": true,
-      "ms": 206,
-      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"slot\":481045495}"
+      "ms": 278,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"slot\":481071667}"
     },
     "birdeye": {
       "label": "birdeye",
       "ok": true,
-      "ms": 1111,
-      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"priceUsd\":0.000001890456119714502}"
+      "ms": 1109,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"priceUsd\":0.0000018811651502159643}"
     },
     "raydium": {
       "label": "raydium",
       "ok": true,
-      "ms": 428,
-      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"liquidityUsd\":68747.64,\"priceUsd\":0.0000018913265380767521}"
+      "ms": 416,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"liquidityUsd\":68601.22,\"priceUsd\":0.0000018869886512497198}"
     },
     "rugcheck": {
       "label": "rugcheck",
       "ok": true,
-      "ms": 55650,
+      "ms": 22608,
       "detail": "{\"ok\":false,\"freshness\":\"UNAVAILABLE\",\"scoreNormalised\":null}"
     },
     "dexscreener": {
       "label": "dexscreener",
       "ok": true,
-      "ms": 181,
-      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"liquidityUsd\":181538.07}"
+      "ms": 386,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"liquidityUsd\":181062.84}"
     },
     "coinbaseCandles": {
       "note": "verified via candle fetch below"
@@ -78,9 +78,9 @@
       "candleCount": 11200,
       "granularity": "1h",
       "regimeWindows": {
-        "bullish": 52,
-        "bearish": 55,
-        "sideways": 126,
+        "bullish": 47,
+        "bearish": 54,
+        "sideways": 132,
         "volatile": 0
       },
       "previousWinRate": 46.67,
@@ -168,14 +168,14 @@
           "maxDrawdownPct": 1.1299,
           "profitFactor": 1.2244,
           "riskReward": 1.3186,
-          "rejected": 1174,
-          "opportunities": 1201
+          "rejected": 1175,
+          "opportunities": 1202
         },
         "baselineOos": {
           "executed": 236,
-          "wins": 32,
-          "winRate": 13.56,
-          "returnPct": -13.3171,
+          "wins": 33,
+          "winRate": 13.98,
+          "returnPct": -13.2589,
           "maxDrawdownPct": 4.5705
         },
         "promote": true,
@@ -197,8 +197,8 @@
       "granularity": "1h",
       "regimeWindows": {
         "bullish": 28,
-        "bearish": 39,
-        "sideways": 166,
+        "bearish": 34,
+        "sideways": 171,
         "volatile": 0
       },
       "previousWinRate": 28,
@@ -293,7 +293,7 @@
           "executed": 242,
           "wins": 33,
           "winRate": 13.64,
-          "returnPct": -16.5485,
+          "returnPct": -16.6008,
           "maxDrawdownPct": 4.1683
         },
         "promote": false,
@@ -317,9 +317,9 @@
       "candleCount": 11200,
       "granularity": "1h",
       "regimeWindows": {
-        "bullish": 41,
-        "bearish": 54,
-        "sideways": 138,
+        "bullish": 38,
+        "bearish": 53,
+        "sideways": 142,
         "volatile": 0
       },
       "previousWinRate": 23,
@@ -327,14 +327,13 @@
         "baselineTrades": 469,
         "baselineWinRate": 13.43,
         "failureCounts": {
-          "trend_exit_valid": 405,
-          "whipsaw_entry": 173,
+          "trend_exit_valid": 406,
+          "whipsaw_entry": 172,
           "insufficient_momentum": 343,
-          "fee_drag": 26,
-          "end_of_series": 1
+          "fee_drag": 26
         },
         "stopExits": 0,
-        "trendExits": 467,
+        "trendExits": 468,
         "targetExits": 1,
         "lookAheadGuard": "passed"
       },
@@ -345,19 +344,19 @@
         "rejected": 0,
         "wins": 63,
         "winRate": 13.43,
-        "returnPct": -29.0161,
-        "maxDrawdownPct": 29.0008,
-        "profitFactor": 0.2985,
-        "riskReward": 1.9236,
-        "feesPaid": 0.195734,
-        "slippagePaid": 0.078333,
-        "endingEquity": 0.709839
+        "returnPct": -29.0423,
+        "maxDrawdownPct": 29.0423,
+        "profitFactor": 0.2983,
+        "riskReward": 1.9222,
+        "feesPaid": 0.195733,
+        "slippagePaid": 0.078332,
+        "endingEquity": 0.709577
       },
       "improved": {
         "strategyVersion": "candidate-eth-v2-2026.12.13",
-        "opportunities": 2086,
+        "opportunities": 2087,
         "executed": 66,
-        "rejected": 2020,
+        "rejected": 2021,
         "wins": 18,
         "winRate": 27.27,
         "returnPct": -2.7235,
@@ -408,14 +407,14 @@
           "maxDrawdownPct": 0.9693,
           "profitFactor": 0.8566,
           "riskReward": 1.9702,
-          "rejected": 1106,
-          "opportunities": 1139
+          "rejected": 1108,
+          "opportunities": 1141
         },
         "baselineOos": {
           "executed": 238,
           "wins": 31,
           "winRate": 13.03,
-          "returnPct": -13.8456,
+          "returnPct": -13.8783,
           "maxDrawdownPct": 4.7408
         },
         "promote": false,
@@ -466,9 +465,9 @@
       "oosWinRate": 30.3,
       "oosReturnPct": -0.4101,
       "promoted": false,
-      "opportunities": 2086,
+      "opportunities": 2087,
       "executed": 66,
-      "rejected": 2020
+      "rejected": 2021
     }
   ]
 }

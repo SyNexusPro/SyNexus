@@ -150,10 +150,16 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
   if (/\b(alexis|spotter|five-agent|trading performance|operational status)\b/i.test(query)) {
     jobs.push(runners.alexisOversight().catch(() => "Alexis oversight: UNAVAILABLE."));
   }
-  if (/\b(alexis|spotter|five-agent|trading performance|operational status)\b/i.test(query)) {
-    jobs.push(runners.alexisOversight().catch(() => "Alexis oversight: UNAVAILABLE."));
-  }
   if (plan.venues || major) jobs.push(runners.venueDesk());
+  if (/\b(tvl|defi\s*llama|defillama|protocol tvl|total value locked)\b/i.test(query)) {
+    jobs.push(
+      (async () => {
+        const { fetchDefiLlamaProtocolBrief } = await import("../market/defillama.js");
+        const symbol = candidateSymbol(query) || "solana";
+        return (await fetchDefiLlamaProtocolBrief(symbol, env)).summary;
+      })().catch(() => "DefiLlama: UNAVAILABLE. Do not invent TVL."),
+    );
+  }
 
   if (plan.market && !evm && !major) {
     jobs.push((async () => {

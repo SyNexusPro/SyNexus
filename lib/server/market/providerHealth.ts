@@ -1,0 +1,129 @@
+/**
+ * Central free-tier provider health probe for release certification.
+ * Reports LIVE / UNAVAILABLE / NOT_CONFIGURED. Never invents readings.
+ */
+import { probeHelius } from "../helius/client.js";
+import { fetchRugcheckSummary } from "./rugcheck.js";
+import { fetchNansenSolanaScreenerBrief } from "./nansen.js";
+import { fetchFearGreedBrief } from "./fearGreed.js";
+import { fetchDefiLlamaProtocolBrief } from "./defillama.js";
+import { probeFluxHealth } from "./fluxRpc.js";
+
+const BONK = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263";
+const LITE_QUOTE =
+  "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=1000000&slippageBps=50";
+
+export type ProviderHealthRow = {
+  id: string;
+  status: "LIVE" | "UNAVAILABLE" | "NOT_CONFIGURED" | "DEGRADED";
+  detail: string;
+  utilizedBy: string[];
+};
+
+export async function probeProviderHealth(
+  env: Record<string, string | undefined> = process.env,
+  fetchImpl: typeof fetch = fetch,
+): Promise<{ generatedAt: string; rows: ProviderHealthRow[] }> {
+  const rows: ProviderHealthRow[] = [];
+
+  const helius = await probeHelius(env).catch(() => null);
+  rows.push({
+    id: "helius",
+    status: !helius
+      ? "UNAVAILABLE"
+      : !helius.configured
+        ? "NOT_CONFIGURED"
+        : helius.ok
+          ? "LIVE"
+          : "DEGRADED",
+    detail: helius
+      ? `configured=${helius.configured} ok=${helius.ok} slot=${helius.slot ?? "n/a"} reason=${helius.reason}`
+      : "probe failed",
+    utilizedBy: ["Hera market_cross_verify", "Alexis spotter", "Solana RPC failover"],
+  });
+
+  const flux = await probeFluxHealth(env, fetchImpl).catch(() => null);
+  rows.push({
+    id: "flux",
+    status: !flux ? "UNAVAILABLE" : (flux.freshness as ProviderHealthRow["status"]) || "UNAVAILABLE",
+    detail: flux?.summary || "probe failed",
+    utilizedBy: ["Helius failover", "crossVerify"],
+  });
+
+  const rug = await fetchRugcheckSummary(BONK, env, fetchImpl).catch(() => null);
+  rows.push({
+    id: "rugcheck",
+    status: rug?.ok ? "LIVE" : "DEGRADED",
+    detail: rug?.summary || "probe failed",
+    utilizedBy: ["Hera market_cross_verify", "SyNScan/buyGate advisory"],
+  });
+
+  const nansen = await fetchNansenSolanaScreenerBrief(env, fetchImpl).catch(() => null);
+  rows.push({
+    id: "nansen",
+    status: !nansen
+      ? "UNAVAILABLE"
+      : nansen.freshness === "NOT_CONFIGURED"
+        ? "NOT_CONFIGURED"
+        : nansen.ok
+          ? "LIVE"
+          : "DEGRADED",
+    detail: nansen?.summary || "probe failed",
+    utilizedBy: ["Hera market_cross_verify", "Alexis briefing"],
+  });
+
+  try {
+    const jup = await fetchImpl(LITE_QUOTE, { signal: AbortSignal.timeout(10_000) });
+    const body = (await jup.json().catch(() => null)) as { outAmount?: string } | null;
+    rows.push({
+      id: "jupiter_lite",
+      status: jup.ok && body?.outAmount ? "LIVE" : "DEGRADED",
+      detail: jup.ok ? `HTTP ${jup.status} outAmount=${body?.outAmount ?? "missing"}` : `HTTP ${jup.status}`,
+      utilizedBy: ["Hera route_compare", "tradingGateway quote (paper)"],
+    });
+  } catch (err) {
+    rows.push({
+      id: "jupiter_lite",
+      status: "UNAVAILABLE",
+      detail: err instanceof Error ? err.message : "error",
+      utilizedBy: ["Hera route_compare"],
+    });
+  }
+
+  const fear = await fetchFearGreedBrief(fetchImpl).catch(() => null);
+  rows.push({
+    id: "alternative_me_fear_greed",
+    status: fear?.ok ? "LIVE" : "DEGRADED",
+    detail: fear?.summary || "probe failed",
+    utilizedBy: ["Hera venue_desk mood context"],
+  });
+
+  const llama = await fetchDefiLlamaProtocolBrief("solana", env, fetchImpl).catch(() => null);
+  rows.push({
+    id: "defillama",
+    status: llama?.ok ? "LIVE" : "DEGRADED",
+    detail: llama?.summary || "probe failed",
+    utilizedBy: ["Hera research TVL questions"],
+  });
+
+  rows.push({
+    id: "pyth",
+    status: "NOT_CONFIGURED",
+    detail: "Not integrated — venue/Jupiter/CoinGecko already cover major prices; skipped to avoid duplicate rate-limit surface.",
+    utilizedBy: [],
+  });
+  rows.push({
+    id: "coinmetrics",
+    status: "NOT_CONFIGURED",
+    detail: "Not integrated — typically paid; no free commercial path approved.",
+    utilizedBy: [],
+  });
+  rows.push({
+    id: "fred",
+    status: "NOT_CONFIGURED",
+    detail: "Not integrated — optional free FRED key not wired; macro Wire uses RSS instead.",
+    utilizedBy: [],
+  });
+
+  return { generatedAt: new Date().toISOString(), rows };
+}

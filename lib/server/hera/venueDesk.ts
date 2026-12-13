@@ -190,6 +190,14 @@ export async function fetchVenueDesk(fetchImpl: FetchImpl = fetch): Promise<{ as
 export async function fetchVenueDeskBrief(fetchImpl: FetchImpl = fetch): Promise<string> {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.brief;
   const desk = await fetchVenueDesk(fetchImpl);
-  cache = { at: Date.now(), brief: desk.brief };
-  return desk.brief;
+  let brief = desk.brief;
+  try {
+    const { fetchFearGreedBrief } = await import("../market/fearGreed.js");
+    const mood = await fetchFearGreedBrief(fetchImpl);
+    brief = `${brief}\n- ${mood.summary}`;
+  } catch {
+    brief = `${brief}\n- Fear & Greed: UNAVAILABLE. Do not invent sentiment.`;
+  }
+  cache = { at: Date.now(), brief };
+  return brief;
 }

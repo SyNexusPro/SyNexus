@@ -1,0 +1,12 @@
+◇ injected env (120) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+helius                       LIVE - configured=true ok=true slot=481071653 reason=ready
+flux                         LIVE - [LIVE] FluxRPC Solana getSlot=481071654. Server-side only. No live trading.
+rugcheck                     DEGRADED - RugCheck: UNAVAILABLE — HTTP 400. Do not invent risk scores.
+nansen                       LIVE - [LIVE] Nansen Solana token screener (24h sample). top=USDC(EPjFWd…),USDT(Es9vMF…),CBBTC(cbbtcf…) cre
+jupiter_lite                 LIVE - HTTP 200 outAmount=57671
+alternative_me_fear_greed    LIVE - Fear & Greed LIVE: 7 (Extreme Fear) as of 2026-12-13T00:00:00.000Z. Mood context only — not a buy/se
+defillama                    DEGRADED - DefiLlama LIVE: Solana found but TVL missing.
+pyth                         NOT_CONFIGURED - Not integrated — venue/Jupiter/CoinGecko already cover major prices; skipped to avoid duplicate rate
+coinmetrics                  NOT_CONFIGURED - Not integrated — typically paid; no free commercial path approved.
+fred                         NOT_CONFIGURED - Not integrated — optional free FRED key not wired; macro Wire uses RSS instead.
