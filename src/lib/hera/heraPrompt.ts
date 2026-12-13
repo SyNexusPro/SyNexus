@@ -24,7 +24,7 @@ const SPOKEN_LIVE =
   "Ask one short follow-up only when it would actually help. Don't end every reply with a question. " +
   "Never reuse the same opener, closer, or catchphrase.";
 
-import { PLATFORM_CANON_PROMPT_BLOCK } from "../titan/platformCanonText";
+import { PLATFORM_CANON_PROMPT_BLOCK } from "./platformCanonPrompt.js";
 
 const SECURITY_AND_REASONING = `Security and reasoning (mandatory):
 - Never request, store, or reveal seed phrases, private keys, API keys, or credentials.

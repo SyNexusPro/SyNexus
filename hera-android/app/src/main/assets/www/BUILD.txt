@@ -1,7 +1,7 @@
-builtAt=2026-12-12T04:42:25.510Z
+builtAt=2026-12-13T07:30:53.777Z
 source=/Users/chrisdebates/SyNexus
 apiOrigin=https://www.synexus.pro
 entry=hera.html
-versionCode=16
-versionName=1.14-hera
+versionCode=17
+versionName=1.15-hera
 standalone=true

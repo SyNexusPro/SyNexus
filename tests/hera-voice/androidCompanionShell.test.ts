@@ -32,8 +32,8 @@ describe("Hera Android companion shell", () => {
   it("bumps companion version forward from the verified floor", () => {
     const gradle = read("hera-android/app/build.gradle");
     const code = Number((gradle.match(/versionCode\s+(\d+)/) || [])[1] || 0);
-    assert.ok(code >= 16, `versionCode ${code} must be >= 16`);
-    assert.match(gradle, /versionName "1\.14-hera"/);
+    assert.ok(code >= 17, `versionCode ${code} must be >= 17`);
+    assert.match(gradle, /versionName "1\.15-hera"/);
     assert.match(gradle, /applicationId "com\.titanai\.hera"/);
     assert.match(gradle, /androidx\.webkit:webkit/);
   });
@@ -46,6 +46,12 @@ describe("Hera Android companion shell", () => {
       existsSync(new URL("../../hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java", import.meta.url)),
       true,
     );
+    const wake = read("hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java");
+    assert.match(wake, /AudioManager/);
+    assert.match(wake, /RESTART_BASE_MS/);
+    assert.match(wake, /pulseMuteRecognizerBeep/);
+    assert.match(wake, /BEEP_PULSE_MUTE_MS/);
+    assert.match(wake, /forceUnmuteNotifications/);
   });
 
   it("ships cloud auth vault and wireless update classes", () => {
@@ -77,5 +83,16 @@ describe("Hera Android companion shell", () => {
     const buildScript = read("scripts/build-hera-companion-assets.mjs");
     assert.match(buildScript, /hera-cloud\.json/);
     assert.match(buildScript, /update\.json/);
+    assert.match(buildScript, /public\/hera-companion/);
+  });
+
+  it("publishes OTA update.json under public/hera-companion", () => {
+    assert.equal(existsSync(new URL("../../public/hera-companion/update.json", import.meta.url)), true);
+    const update = JSON.parse(read("public/hera-companion/update.json")) as {
+      versionCode?: number;
+      apkUrl?: string;
+    };
+    assert.ok((update.versionCode || 0) >= 17);
+    assert.match(String(update.apkUrl || ""), /^https:\/\/www\.synexus\.pro\/hera-companion\/hera-companion\.apk$/);
   });
 });

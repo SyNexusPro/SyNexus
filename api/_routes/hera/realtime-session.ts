@@ -127,7 +127,9 @@ function realtimeSessionConfig(model = realtimeModelName(), requestedVoice?: str
           interrupt_response: true,
         },
       },
-      output: { voice, instructions: HERA_VOICE_INSTRUCTIONS },
+      // Do not send audio.output.instructions — OpenAI client_secrets rejects it.
+      // Spoken delivery stays in top-level instructions via HERA_VOICE_INSTRUCTIONS.
+      output: { voice },
     },
     tools: HERA_VOICE_TOOLS,
     tool_choice: "auto",

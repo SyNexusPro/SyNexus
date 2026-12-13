@@ -111,18 +111,20 @@ writeFileSync(
 
 const releaseDir = resolve(root, "releases/hera-companion");
 mkdirSync(releaseDir, { recursive: true });
-writeFileSync(
-  resolve(releaseDir, "update.json"),
-  `${JSON.stringify(
-    {
-      versionCode,
-      versionName,
-      apkUrl: "https://www.synexus.pro/hera-companion/hera-companion.apk",
-      notes: "Standalone Hera companion — cloud-connected, no USB or local Vite required.",
-    },
-    null,
-    2,
-  )}\n`,
-);
+const updateManifest = `${JSON.stringify(
+  {
+    versionCode,
+    versionName,
+    apkUrl: "https://www.synexus.pro/hera-companion/hera-companion.apk",
+    notes: "Standalone Hera companion — cloud-connected, no USB or local Vite required.",
+  },
+  null,
+  2,
+)}\n`;
+writeFileSync(resolve(releaseDir, "update.json"), updateManifest);
+// Public path is what Vercel serves; SPA rewrite excludes /hera-companion/*.
+const publicCompanionDir = resolve(root, "public/hera-companion");
+mkdirSync(publicCompanionDir, { recursive: true });
+writeFileSync(resolve(publicCompanionDir, "update.json"), updateManifest);
 
 console.log(`Companion assets ready at ${outDir}`);

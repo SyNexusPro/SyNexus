@@ -24,7 +24,7 @@ if (versionCode < 7) fail(`Android versionCode ${versionCode} is older than the 
 if (existsSync("hera-android/app/build.gradle")) {
   const hera = readFileSync("hera-android/app/build.gradle", "utf8");
   const heraCode = Number(hera.match(/versionCode\s+(\d+)/)?.[1] || 0);
-  if (heraCode < 15) fail(`Hera companion versionCode ${heraCode} is older than the verified minimum 15.`);
+  if (heraCode < 17) fail(`Hera companion versionCode ${heraCode} is older than the verified minimum 17.`);
   const main = readFileSync("hera-android/app/src/main/java/com/titanai/hera/MainActivity.java", "utf8");
   if (/127\.0\.0\.1:5173|localhost:5173/.test(main)) {
     fail("Hera companion MainActivity must not load localhost Vite.");
@@ -64,10 +64,23 @@ if (!/ALEXIS_LIVE_EXECUTION_HARD_OFF\s*=\s*true/.test(live)) {
   fail("Live execution hard-off is not set.");
 }
 
-try {
-  execSync("git rev-parse --verify baseline/synexus-verified-20261211", { stdio: "ignore" });
-} catch {
-  fail("Verified baseline tag baseline/synexus-verified-20261211 is missing.");
+const baselineRefs = [
+  "refs/tags/SYNEXUS-LOCKED-BASELINE-V1",
+  "SYNEXUS-LOCKED-BASELINE-V1",
+  "baseline/synexus-verified-20261211",
+];
+const hasBaseline = baselineRefs.some((ref) => {
+  try {
+    execSync(`git rev-parse --verify ${ref}`, { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+});
+if (!hasBaseline) {
+  fail(
+    "Locked baseline ref missing. Expected SYNEXUS-LOCKED-BASELINE-V1 (or historical baseline/synexus-verified-20261211).",
+  );
 }
 
 console.log("Forward-only gate passed.");
