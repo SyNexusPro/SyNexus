@@ -15,6 +15,7 @@ export type VoiceLookup =
       arguments: { address?: string; query?: string; mode?: string; chainId?: string };
     }
   | { tool: "market_cross_verify"; arguments: { address: string; chainId?: string } }
+  | { tool: "defillama_tvl"; arguments: { query: string } }
   | { tool: "research"; arguments: { query: string } };
 
 export function voiceLookupForTranscript(text: string): VoiceLookup | null {
@@ -27,6 +28,10 @@ export function voiceLookupForTranscript(text: string): VoiceLookup | null {
   }
   if (/\b(jupiter|round-?trip|fee schedule|gmgn)\b/.test(lower) && mint) {
     return { tool: "route_compare", arguments: { mint } };
+  }
+  if (/\b(tvl|defi\s*llama|defillama|total value locked)\b/.test(lower)) {
+    const named = said.match(/\b([A-Za-z][A-Za-z0-9]{1,24})\b/g)?.find((w) => !/^(what|is|the|tvl|for|of|on|defi|llama|defillama|total|value|locked|please|tell|me|about)$/i.test(w));
+    return { tool: "defillama_tvl", arguments: { query: (named || "solana").slice(0, 48) } };
   }
   if (/\b(alexus|paper lessons?|paper trading|trade lessons?|trading lessons?)\b/.test(lower)) {
     return { tool: "alexus_learning", arguments: {} };

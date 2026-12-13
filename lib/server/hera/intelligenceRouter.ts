@@ -153,11 +153,9 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
   if (plan.venues || major) jobs.push(runners.venueDesk());
   if (/\b(tvl|defi\s*llama|defillama|protocol tvl|total value locked)\b/i.test(query)) {
     jobs.push(
-      (async () => {
-        const { fetchDefiLlamaProtocolBrief } = await import("../market/defillama.js");
-        const symbol = candidateSymbol(query) || "solana";
-        return (await fetchDefiLlamaProtocolBrief(symbol, env)).summary;
-      })().catch(() => "DefiLlama: UNAVAILABLE. Do not invent TVL."),
+      runners
+        .defillamaTvl(candidateSymbol(query) || "solana")
+        .catch(() => "DefiLlama: UNAVAILABLE. Do not invent TVL."),
     );
   }
 

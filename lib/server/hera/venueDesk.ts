@@ -198,6 +198,13 @@ export async function fetchVenueDeskBrief(fetchImpl: FetchImpl = fetch): Promise
   } catch {
     brief = `${brief}\n- Fear & Greed: UNAVAILABLE. Do not invent sentiment.`;
   }
+  try {
+    const { fetchDefiLlamaProtocolBrief } = await import("../market/defillama.js");
+    const llama = await fetchDefiLlamaProtocolBrief("solana", process.env, fetchImpl);
+    brief = `${brief}\n- ${llama.summary}`;
+  } catch {
+    brief = `${brief}\n- DefiLlama: UNAVAILABLE. Do not invent TVL.`;
+  }
   cache = { at: Date.now(), brief };
   return brief;
 }

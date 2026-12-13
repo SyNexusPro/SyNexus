@@ -84,7 +84,7 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
     type: "function",
     name: "market_cross_verify",
     description:
-      "Cross-check a token across DexScreener, Helius or its Solana fallback, Birdeye, RugCheck, Raydium, and CoinGecko when available. Advisory only. Never trades.",
+      "Cross-check a token across DexScreener, Helius or its Solana fallback, Birdeye, RugCheck, Raydium, DefiLlama, and CoinGecko when available. Advisory only. Never trades.",
     parameters: {
       type: "object",
       properties: {
@@ -92,6 +92,20 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
         chainId: { type: "string", description: "Chain id. Default solana." },
       },
       required: ["address"],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
+    name: "defillama_tvl",
+    description:
+      "Read DefiLlama TVL for a chain or protocol (Solana-primary). Macro context only — not token safety. Never trades.",
+    parameters: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Chain or protocol name, e.g. solana, Raydium, Jupiter." },
+      },
+      required: ["query"],
       additionalProperties: false,
     },
   },
@@ -118,7 +132,7 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
 ];
 
 export const HERA_TOOL_LINE =
-  "You can look up stored research, public venue prices, Dex Screener market data, a multi-provider token cross-check, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
+  "You can look up stored research, public venue prices, Dex Screener market data, DefiLlama TVL, a multi-provider token cross-check, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
   "For a token, price, safety, or market question, use the combined reading rather than a single provider. Say which readings agree, which conflict, and which were unavailable. " +
   "Call a tool only when the answer depends on it. A greeting or a question you can answer directly needs no tool. " +
   "If a tool says unavailable or empty, say that. Do not claim a lookup you did not receive. Do not place a trade or unpause Alexus. Live trading stays locked.";

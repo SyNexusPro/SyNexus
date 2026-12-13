@@ -143,7 +143,17 @@ async function pulseMovers(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
     return `${r.symbol.toUpperCase()} ${sign}${pct.toFixed(1)}% · ${price}`;
   });
 
-  const body = clean(`Market heat (24h): ${lines.join(" · ")}. Snapshot only — not advice.`);
+  let tvlNote = "";
+  try {
+    const { fetchDefiLlamaProtocolBrief } = await import("../market/defillama.js");
+    const llama = await fetchDefiLlamaProtocolBrief("solana", process.env, fetchImpl);
+    if (llama.ok && llama.tvlUsd != null) {
+      tvlNote = ` Solana DeFi TVL ≈ $${Math.round(llama.tvlUsd).toLocaleString()} (DefiLlama).`;
+    }
+  } catch {
+    /* fail-soft — movers still publish */
+  }
+  const body = clean(`Market heat (24h): ${lines.join(" · ")}.${tvlNote} Snapshot only — not advice.`);
   const ids = top.map((r) => r.id).join(",");
   return [
     {

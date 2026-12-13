@@ -1,12 +1,12 @@
 /**
- * DefiLlama public API — TVL / protocol context only (no SDK, no paid plan).
+ * DefiLlama public API — TVL / protocol / chain context (no SDK, no paid plan).
+ * Base URL from DEFILLAMA_API_URL (default https://api.llama.fi).
  * Never invent TVL. Missing reads stay UNAVAILABLE.
  */
 import { cacheGetJson, cacheSetJson, fetchWithRetry } from "./httpUtil.js";
 
 const CACHE_TTL_MS = 120_000;
-const PROTOCOLS_URL = "https://api.llama.fi/protocols";
-const CHAINS_URL = "https://api.llama.fi/v2/chains";
+export const DEFAULT_DEFILLAMA_API_URL = "https://api.llama.fi";
 
 export type DefiLlamaProtocolBrief = {
   ok: boolean;
@@ -29,9 +29,35 @@ type LlamaProtocol = {
   category?: string;
 };
 
+type LlamaChain = { name?: string; tvl?: number };
+
 function num(value: unknown): number | null {
   const n = typeof value === "number" ? value : typeof value === "string" ? Number(value) : NaN;
   return Number.isFinite(n) ? n : null;
+}
+
+/** Normalize owner-supplied base; correct the common .file typo for .fi. */
+export function defillamaApiBase(env: Record<string, string | undefined> = process.env): string {
+  let raw = (env.DEFILLAMA_API_URL || DEFAULT_DEFILLAMA_API_URL).trim().replace(/\/$/, "");
+  if (!raw) raw = DEFAULT_DEFILLAMA_API_URL;
+  // Typo guard: api.llama.file does not resolve; official host is api.llama.fi
+  raw = raw.replace(/^(https:\/\/api\.llama)\.file\b/i, "$1.fi");
+  if (!raw.startsWith("https://")) return DEFAULT_DEFILLAMA_API_URL;
+  return raw;
+}
+
+export function defillamaConfigured(env: Record<string, string | undefined> = process.env): boolean {
+  // Public API — always usable; env URL is an optional override.
+  void env;
+  return true;
+}
+
+function protocolsUrl(env: Record<string, string | undefined>): string {
+  return `${defillamaApiBase(env)}/protocols`;
+}
+
+function chainsUrl(env: Record<string, string | undefined>): string {
+  return `${defillamaApiBase(env)}/v2/chains`;
 }
 
 function matchProtocol(rows: LlamaProtocol[], query: string): LlamaProtocol | null {
@@ -47,14 +73,13 @@ function matchProtocol(rows: LlamaProtocol[], query: string): LlamaProtocol | nu
   );
 }
 
-type LlamaChain = { name?: string; tvl?: number };
-
 async function fetchChainBrief(
   query: string,
+  env: Record<string, string | undefined>,
   fetchImpl: typeof fetch,
 ): Promise<DefiLlamaProtocolBrief | null> {
   const res = await fetchWithRetry(
-    CHAINS_URL,
+    chainsUrl(env),
     { method: "GET", headers: { accept: "application/json" }, timeoutMs: 12_000, retries: 1 },
     fetchImpl,
   );
@@ -83,27 +108,25 @@ async function fetchChainBrief(
   };
 }
 
-/** Look up a protocol or chain by name/symbol. Public free endpoint; cached. */
+/** Look up a protocol or chain by name/symbol. Uses DEFILLAMA_API_URL when set. */
 export async function fetchDefiLlamaProtocolBrief(
   query: string,
   env: Record<string, string | undefined> = process.env,
   fetchImpl: typeof fetch = fetch,
 ): Promise<DefiLlamaProtocolBrief> {
-  void env;
-  const key = `defillama:protocol:${query.trim().toLowerCase()}`;
+  const key = `defillama:protocol:${defillamaApiBase(env)}:${query.trim().toLowerCase()}`;
   const cached = cacheGetJson<DefiLlamaProtocolBrief>(key);
   if (cached) return { ...cached, freshness: "CACHED" };
 
   try {
-    // Chains (Solana/Ethereum/…) live on /v2/chains — try first for common chain names.
-    const chain = await fetchChainBrief(query, fetchImpl).catch(() => null);
+    const chain = await fetchChainBrief(query, env, fetchImpl).catch(() => null);
     if (chain?.ok) {
       cacheSetJson(key, chain, CACHE_TTL_MS);
       return chain;
     }
 
     const res = await fetchWithRetry(
-      PROTOCOLS_URL,
+      protocolsUrl(env),
       { method: "GET", headers: { accept: "application/json" }, timeoutMs: 12_000, retries: 1 },
       fetchImpl,
     );
@@ -116,7 +139,7 @@ export async function fetchDefiLlamaProtocolBrief(
         symbol: null,
         tvlUsd: null,
         chainTvls: null,
-        summary: `DefiLlama: UNAVAILABLE (HTTP ${res.status}). Do not invent TVL.`,
+        summary: `DefiLlama: UNAVAILABLE (HTTP ${res.status} via ${defillamaApiBase(env)}). Do not invent TVL.`,
         liveTrading: false,
       };
     }
@@ -180,4 +203,12 @@ export async function fetchDefiLlamaProtocolBrief(
       liveTrading: false,
     };
   }
+}
+
+/** Solana-primary chain TVL helper for cross-verify / Alexis. */
+export async function fetchDefiLlamaSolanaBrief(
+  env: Record<string, string | undefined> = process.env,
+  fetchImpl: typeof fetch = fetch,
+): Promise<DefiLlamaProtocolBrief> {
+  return fetchDefiLlamaProtocolBrief("solana", env, fetchImpl);
 }

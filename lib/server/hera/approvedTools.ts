@@ -21,6 +21,7 @@ import {
 } from "../alchemy/webhooks/watchlist.js";
 import { buildDexMarketBrief, searchDexPairs, fetchTrendingMetas, fetchTokenBoosts } from "../market/dexscreener.js";
 import { crossVerifyTokenMarket } from "../market/crossVerify.js";
+import { fetchDefiLlamaProtocolBrief } from "../market/defillama.js";
 import { parseSolanaMint } from "./solanaMint.js";
 import { heraAlexisOversightText } from "../alexis/division/oversight.js";
 import { buildAlexisBriefing } from "../alexis/intelligence.js";
@@ -47,6 +48,7 @@ export type ApprovedRunners = {
     mode?: "token" | "search" | "boosts" | "trending";
   }) => Promise<string>;
   marketCrossVerify: (args: { address: string; chainId?: string }) => Promise<string>;
+  defillamaTvl: (query: string) => Promise<string>;
   alexisOversight: () => Promise<string>;
 };
 
@@ -83,7 +85,12 @@ const APPROVED = [
   {
     name: "market_cross_verify",
     description:
-      "Read-only cross-provider Solana intel: DexScreener + Helius + Birdeye + RugCheck + Nansen/Flux when keyed. Never clearance. Never trades.",
+      "Read-only cross-provider Solana intel: DexScreener + Helius + Birdeye + RugCheck + DefiLlama + Nansen/Flux when keyed. Never clearance. Never trades.",
+  },
+  {
+    name: "defillama_tvl",
+    description:
+      "Read-only DefiLlama TVL for a chain or protocol (Solana-primary). Macro context only — not token safety and never trades.",
   },
   {
     name: "alexis_oversight",
@@ -169,6 +176,11 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
     alexisOversight: async () => {
       const briefing = await buildAlexisBriefing({ question: "Alexis operational status", env });
       return `${heraAlexisOversightText(env)} ${briefing.heraLiaison} Risk: ${briefing.riskSummary}. Simulation only.`;
+    },
+    defillamaTvl: async (query) => {
+      const q = (query || "solana").trim() || "solana";
+      const brief = await fetchDefiLlamaProtocolBrief(q, env);
+      return brief.summary;
     },
     marketCrossVerify: async (args) => {
       const address = (args.address || "").trim();
@@ -277,6 +289,14 @@ export async function callApprovedTool(
     const chainId = typeof record.chainId === "string" ? record.chainId.trim() : undefined;
     if (!address) return { ok: false, error: "bad_arguments" };
     return { ok: true, text: await runners.marketCrossVerify({ address, chainId }) };
+  }
+  if (name === "defillama_tvl") {
+    const query =
+      (typeof record.query === "string" && record.query.trim()) ||
+      (typeof record.name === "string" && record.name.trim()) ||
+      (typeof record.symbol === "string" && record.symbol.trim()) ||
+      "solana";
+    return { ok: true, text: await runners.defillamaTvl(query) };
   }
   if (name === "dexscreener_market") {
     const modeRaw = typeof record.mode === "string" ? record.mode.trim().toLowerCase() : "";

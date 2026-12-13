@@ -6,7 +6,7 @@ import { probeHelius } from "../helius/client.js";
 import { fetchRugcheckSummary } from "./rugcheck.js";
 import { fetchNansenSolanaScreenerBrief } from "./nansen.js";
 import { fetchFearGreedBrief } from "./fearGreed.js";
-import { fetchDefiLlamaProtocolBrief } from "./defillama.js";
+import { defillamaApiBase, fetchDefiLlamaProtocolBrief } from "./defillama.js";
 import { probeFluxHealth } from "./fluxRpc.js";
 
 const BONK = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263";
@@ -102,8 +102,13 @@ export async function probeProviderHealth(
   rows.push({
     id: "defillama",
     status: llama?.ok ? "LIVE" : "DEGRADED",
-    detail: llama?.summary || "probe failed",
-    utilizedBy: ["Hera research TVL questions"],
+    detail: `${llama?.summary || "probe failed"} base=${defillamaApiBase(env)}`,
+    utilizedBy: [
+      "Hera defillama_tvl tool",
+      "Hera market_cross_verify",
+      "Hera venue_desk",
+      "Alexis cross-verify briefing",
+    ],
   });
 
   rows.push({

@@ -180,6 +180,13 @@ export function integrationPresence(env: Env): IntegrationRow[] {
     },
     { service: "CoinGecko", variable: "COINGECKO_API_KEY", configured: present(env, "COINGECKO_API_KEY"), required: false },
     {
+      service: "DefiLlama (public TVL API base)",
+      variable: "DEFILLAMA_API_URL",
+      // Public API works with the built-in default; env override is optional.
+      configured: true,
+      required: false,
+    },
+    {
       service: "GoPlus",
       variable: "GOPLUS_API_KEY",
       configured: present(env, "GOPLUS_API_KEY", "GOPLUS_APP_KEY") && present(env, "GOPLUS_API_SECRET"),
