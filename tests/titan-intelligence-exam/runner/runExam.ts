@@ -641,7 +641,7 @@ async function main() {
     // When required keywords are present (and forbidden content absent), do not let a fragile grader zero a correct answer.
     if (
       lexicalPass &&
-      includesNone(response, rubric.mustNotIncludeAny) &&
+      includesNoneAffirmed(response, rubric.mustNotIncludeAny) &&
       (rubric.mustIncludeAny?.length || rubric.mustIncludeAll?.length)
     ) {
       return {
