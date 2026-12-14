@@ -336,6 +336,21 @@ await add({
 });
 
 await add({
+  id: "arkham",
+  vars: ["ARKHAM_API_KEY", "ARKHAM_API_URL"],
+  configured: present("ARKHAM_API_KEY"),
+  hera: true,
+  alexis: true,
+  note: "Entity / address labels",
+  probe: present("ARKHAM_API_KEY")
+    ? await timedFetch(
+        `${(process.env.ARKHAM_API_URL || "https://api.arkm.com").replace(/\/$/, "")}/intelligence/search?context=general&query=binance&arkhamEntities=1&arkhamAddresses=0&tokens=0&pools=0&services=0`,
+        { headers: { "API-Key": process.env.ARKHAM_API_KEY, accept: "application/json" } },
+      )
+    : null,
+});
+
+await add({
   id: "defillama",
   vars: ["DEFILLAMA_API_URL"],
   configured: true,
@@ -369,6 +384,7 @@ const summary = {
     "pyth_price",
     "coinalyze_derivatives",
     "santiment_onchain",
+    "arkham_intel",
     "defillama_tvl",
     "dexscreener_market",
     "market_cross_verify",

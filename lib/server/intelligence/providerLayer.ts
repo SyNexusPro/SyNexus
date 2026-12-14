@@ -31,6 +31,7 @@ const UPSTREAM: Record<string, string> = {
   "Pyth (DouroLabs oracle gateway)": "pyth",
   "Coinalyze (funding / open interest)": "coinalyze",
   "Santiment (on-chain metrics)": "santiment",
+  "Arkham (entity / address labels)": "arkham",
   GoPlus: "goplus",
   "FluxRPC Solana": "flux",
 };
@@ -206,6 +207,34 @@ export async function probeProviders(env: Env, fetchImpl: typeof fetch = fetch):
         status: "missing" as const,
         checkedAt: new Date().toISOString(),
         detail: "SANTIMENT_API_KEY is absent. On-chain metrics were not claimed.",
+      }),
+    );
+  }
+  if (byUpstream.get("arkham")?.configured) {
+    jobs.push(
+      (async () => {
+        const { fetchArkhamProbeBrief } = await import("../market/arkham.js");
+        const brief = await fetchArkhamProbeBrief(env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "Arkham (entity / address labels)",
+          upstream: "arkham",
+          configured: true,
+          status: brief.ok ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: brief.summary.slice(0, 180),
+        };
+      })(),
+    );
+  } else {
+    jobs.push(
+      Promise.resolve({
+        id: "Arkham (entity / address labels)",
+        upstream: "arkham",
+        configured: false,
+        status: "missing" as const,
+        checkedAt: new Date().toISOString(),
+        detail: "ARKHAM_API_KEY is absent. Entity labels were not claimed.",
       }),
     );
   }

@@ -185,6 +185,21 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
         .catch(() => "Santiment: UNAVAILABLE. Do not invent on-chain metrics."),
     );
   }
+  if (/\b(arkham|entity label|wallet label|address attribution|who (?:owns|is) (?:this|that) (?:wallet|address))\b/i.test(query)) {
+    const evmAddr = query.match(/\b0x[a-fA-F0-9]{40}\b/)?.[0];
+    const solAddr = query.match(/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/)?.[0];
+    jobs.push(
+      runners
+        .arkhamIntel(
+          evmAddr
+            ? { address: evmAddr, chain: "ethereum" }
+            : solAddr
+              ? { address: solAddr, chain: "solana" }
+              : { query: candidateSymbol(query) || query.slice(0, 48) },
+        )
+        .catch(() => "Arkham: UNAVAILABLE. Do not invent entity labels."),
+    );
+  }
 
   if (plan.market && !evm && !major) {
     jobs.push((async () => {

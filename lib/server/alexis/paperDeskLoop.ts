@@ -129,14 +129,24 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
     // Fail-soft macro context for the desk (never a trade signal).
     let macroNote = "";
     try {
-      const [{ fetchCoinalyzeMajorsBrief, coinalyzeConfigured }, { fetchSantimentMajorsBrief, santimentConfigured }] =
-        await Promise.all([import("../market/coinalyze.js"), import("../market/santiment.js")]);
+      const [
+        { fetchCoinalyzeMajorsBrief, coinalyzeConfigured },
+        { fetchSantimentMajorsBrief, santimentConfigured },
+        { fetchArkhamProbeBrief, arkhamConfigured },
+      ] = await Promise.all([
+        import("../market/coinalyze.js"),
+        import("../market/santiment.js"),
+        import("../market/arkham.js"),
+      ]);
       const parts: string[] = [];
       if (coinalyzeConfigured(env)) {
         parts.push((await fetchCoinalyzeMajorsBrief(env)).summary);
       }
       if (santimentConfigured(env)) {
         parts.push(await fetchSantimentMajorsBrief(env));
+      }
+      if (arkhamConfigured(env)) {
+        parts.push((await fetchArkhamProbeBrief(env)).summary);
       }
       macroNote = parts.filter(Boolean).join(" | ").slice(0, 600);
       if (macroNote) {

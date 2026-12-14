@@ -192,6 +192,40 @@ export async function probeProviderHealth(
     });
   }
 
+  try {
+    const { fetchArkhamProbeBrief, arkhamApiBase, arkhamConfigured } = await import("./arkham.js");
+    if (!arkhamConfigured(env)) {
+      rows.push({
+        id: "arkham",
+        status: "NOT_CONFIGURED",
+        detail: `ARKHAM_API_KEY absent. base=${arkhamApiBase(env)}`,
+        utilizedBy: ["Hera arkham_intel", "Alexis paper briefing", "Alexis spotter"],
+      });
+    } else {
+      const brief = await fetchArkhamProbeBrief(env, fetchImpl);
+      rows.push({
+        id: "arkham",
+        status:
+          brief.ok
+            ? "LIVE"
+            : brief.freshness === "NOT_CONFIGURED"
+              ? "NOT_CONFIGURED"
+              : brief.freshness === "RESTRICTED"
+                ? "DEGRADED"
+                : "DEGRADED",
+        detail: `${brief.summary} base=${arkhamApiBase(env)}`,
+        utilizedBy: ["Hera arkham_intel", "Alexis paper briefing", "Alexis spotter"],
+      });
+    }
+  } catch (err) {
+    rows.push({
+      id: "arkham",
+      status: "UNAVAILABLE",
+      detail: err instanceof Error ? err.message : "probe failed",
+      utilizedBy: ["Hera arkham_intel"],
+    });
+  }
+
   rows.push({
     id: "coinmetrics",
     status: "NOT_CONFIGURED",

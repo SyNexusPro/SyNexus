@@ -25,6 +25,7 @@ import { fetchDefiLlamaProtocolBrief } from "../market/defillama.js";
 import { fetchPythMajorsBrief, fetchPythPriceBrief } from "../market/pyth.js";
 import { fetchCoinalyzeAssetBrief, fetchCoinalyzeMajorsBrief } from "../market/coinalyze.js";
 import { fetchSantimentMetricBrief } from "../market/santiment.js";
+import { fetchArkhamAddressBrief, fetchArkhamSearchBrief } from "../market/arkham.js";
 import { parseSolanaMint } from "./solanaMint.js";
 import { heraAlexisOversightText } from "../alexis/division/oversight.js";
 import { buildAlexisBriefing } from "../alexis/intelligence.js";
@@ -55,6 +56,7 @@ export type ApprovedRunners = {
   pythPrice: (query: string) => Promise<string>;
   coinalyzeDerivatives: (query: string) => Promise<string>;
   santimentOnchain: (args: { asset?: string; metric?: string }) => Promise<string>;
+  arkhamIntel: (args: { address?: string; query?: string; chain?: string }) => Promise<string>;
   alexisOversight: () => Promise<string>;
 };
 
@@ -112,6 +114,11 @@ const APPROVED = [
     name: "santiment_onchain",
     description:
       "Read-only Santiment on-chain metrics (e.g. daily active addresses) for bitcoin/ethereum/solana. Context only — never a trade signal.",
+  },
+  {
+    name: "arkham_intel",
+    description:
+      "Read-only Arkham entity/address/token attribution and search. Labels and entity links only — never a clearance and never trades.",
   },
   {
     name: "alexis_oversight",
@@ -226,6 +233,17 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
         env,
       );
       return brief.summary;
+    },
+    arkhamIntel: async (args) => {
+      const address = (args.address || "").trim();
+      const query = (args.query || "").trim();
+      if (address) {
+        return (await fetchArkhamAddressBrief(address, env, fetch, args.chain)).summary;
+      }
+      if (query) {
+        return (await fetchArkhamSearchBrief(query, env)).summary;
+      }
+      return "bad_arguments: address or query required";
     },
     marketCrossVerify: async (args) => {
       const address = (args.address || "").trim();
@@ -368,6 +386,16 @@ export async function callApprovedTool(
     const metric =
       (typeof record.metric === "string" && record.metric.trim()) || "daily_active_addresses";
     return { ok: true, text: await runners.santimentOnchain({ asset, metric }) };
+  }
+  if (name === "arkham_intel") {
+    const address = typeof record.address === "string" ? record.address.trim() : undefined;
+    const query =
+      (typeof record.query === "string" && record.query.trim()) ||
+      (typeof record.entity === "string" && record.entity.trim()) ||
+      undefined;
+    const chain = typeof record.chain === "string" ? record.chain.trim() : undefined;
+    if (!address && !query) return { ok: false, error: "bad_arguments" };
+    return { ok: true, text: await runners.arkhamIntel({ address, query, chain }) };
   }
   if (name === "dexscreener_market") {
     const modeRaw = typeof record.mode === "string" ? record.mode.trim().toLowerCase() : "";

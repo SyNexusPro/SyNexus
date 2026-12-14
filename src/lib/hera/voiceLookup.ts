@@ -19,6 +19,7 @@ export type VoiceLookup =
   | { tool: "pyth_price"; arguments: { query: string } }
   | { tool: "coinalyze_derivatives"; arguments: { query: string } }
   | { tool: "santiment_onchain"; arguments: { asset: string; metric?: string } }
+  | { tool: "arkham_intel"; arguments: { address?: string; query?: string; chain?: string } }
   | { tool: "research"; arguments: { query: string } };
 
 export function voiceLookupForTranscript(text: string): VoiceLookup | null {
@@ -53,6 +54,15 @@ export function voiceLookupForTranscript(text: string): VoiceLookup | null {
           ? "SOL"
           : "BTC";
     return { tool: "santiment_onchain", arguments: { asset, metric: "daily_active_addresses" } };
+  }
+  if (/\b(arkham|entity label|wallet label|who (?:owns|is) (?:this|that) (?:wallet|address)|address attribution)\b/.test(lower)) {
+    const evm = said.match(/\b0x[a-fA-F0-9]{40}\b/)?.[0];
+    if (evm) return { tool: "arkham_intel", arguments: { address: evm, chain: "ethereum" } };
+    if (mint) return { tool: "arkham_intel", arguments: { address: mint, chain: "solana" } };
+    const named = said
+      .match(/\b([A-Za-z][A-Za-z0-9._-]{1,40})\b/g)
+      ?.find((w) => !/^(what|who|is|the|arkham|label|entity|wallet|address|for|of|on|about|please|tell|me|attribution|owns|this|that)$/i.test(w));
+    return { tool: "arkham_intel", arguments: { query: (named || said.slice(0, 48)).trim() } };
   }
   if (/\b(alexus|paper lessons?|paper trading|trade lessons?|trading lessons?)\b/.test(lower)) {
     return { tool: "alexus_learning", arguments: {} };

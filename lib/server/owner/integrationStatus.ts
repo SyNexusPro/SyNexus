@@ -223,6 +223,18 @@ export function integrationPresence(env: Env): IntegrationRow[] {
       required: false,
     },
     {
+      service: "Arkham (entity / address labels)",
+      variable: "ARKHAM_API_KEY",
+      configured: present(env, "ARKHAM_API_KEY"),
+      required: false,
+    },
+    {
+      service: "Arkham API base",
+      variable: "ARKHAM_API_URL",
+      configured: present(env, "ARKHAM_API_URL") || true,
+      required: false,
+    },
+    {
       service: "GoPlus",
       variable: "GOPLUS_API_KEY",
       configured: present(env, "GOPLUS_API_KEY", "GOPLUS_APP_KEY") && present(env, "GOPLUS_API_SECRET"),

@@ -8,6 +8,7 @@ import { fetchRaydiumMarket } from "../../market/raydiumMarket.js";
 import { fetchBirdeyePriceUsd } from "../../market/birdeye.js";
 import { fetchRugcheckSummary } from "../../market/rugcheck.js";
 import { fetchNansenTokenBrief } from "../../market/nansen.js";
+import { fetchArkhamAddressBrief } from "../../market/arkham.js";
 import { probeHelius, recentSignatures } from "../../helius/client.js";
 import { probeFluxHealth } from "../../market/fluxRpc.js";
 import { compareSolanaRoute } from "../../hera/routeCompare.js";
@@ -88,12 +89,13 @@ export async function scanMint(input: {
   const fetchImpl = input.fetchImpl ?? fetch;
   const observedAt = now.toISOString();
 
-  const [dex, raydium, birdeye, rug, nansen, holders, route, screen, helius, flux, activity] = await Promise.all([
+  const [dex, raydium, birdeye, rug, nansen, arkham, holders, route, screen, helius, flux, activity] = await Promise.all([
     buildDexMarketBrief({ address: input.mint, chainId: input.chain, env: input.env, fetchImpl }).catch(() => null),
     input.chain === "solana" ? fetchRaydiumMarket(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? fetchBirdeyePriceUsd(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? fetchRugcheckSummary(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? fetchNansenTokenBrief(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
+    fetchArkhamAddressBrief(input.mint, input.env, fetchImpl, input.chain).catch(() => null),
     input.chain === "solana" ? measureHolderConcentration(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? compareSolanaRoute(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? assessSwap(input.mint, fetchImpl, now, input.env).catch(() => null) : Promise.resolve(null),
@@ -167,6 +169,25 @@ export async function scanMint(input: {
     sells: null,
     observedAt,
     detail: nansen?.summary || "Nansen did not return a reading.",
+  });
+  sources.push({
+    source: "arkham",
+    upstream: "arkham",
+    status:
+      arkham?.ok
+        ? "live"
+        : arkham?.freshness === "NOT_CONFIGURED"
+          ? "missing"
+          : arkham?.freshness === "RESTRICTED"
+            ? "unavailable"
+            : "unavailable",
+    priceUsd: null,
+    liquidityUsd: null,
+    volumeUsd: null,
+    buys: null,
+    sells: null,
+    observedAt,
+    detail: arkham?.summary || "Arkham did not return a reading.",
   });
   sources.push({
     source: "helius",

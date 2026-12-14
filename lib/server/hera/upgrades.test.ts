@@ -117,6 +117,7 @@ test("MCP lists only approved tools and refuses a swap", async () => {
     pythPrice: async () => "pyth ok",
     coinalyzeDerivatives: async () => "coinalyze ok",
     santimentOnchain: async () => "santiment ok",
+    arkhamIntel: async () => "arkham ok",
     alexisOversight: async () => "alexis ok",
   };
   const listed = await dispatchMcp({ jsonrpc: "2.0", id: 1, method: "tools/list" }, runners);
@@ -136,6 +137,7 @@ test("MCP lists only approved tools and refuses a swap", async () => {
     "pyth_price",
     "coinalyze_derivatives",
     "santiment_onchain",
+    "arkham_intel",
     "alexis_oversight",
   ]);
   const refused = await callApprovedTool("swap", {}, runners);

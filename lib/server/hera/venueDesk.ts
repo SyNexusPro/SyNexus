@@ -229,6 +229,14 @@ export async function fetchVenueDeskBrief(fetchImpl: FetchImpl = fetch): Promise
   } catch {
     brief = `${brief}\n- Santiment: UNAVAILABLE. Do not invent on-chain metrics.`;
   }
+  try {
+    const { fetchArkhamProbeBrief, arkhamConfigured } = await import("../market/arkham.js");
+    if (arkhamConfigured(process.env)) {
+      brief = `${brief}\n- ${(await fetchArkhamProbeBrief(process.env, fetchImpl)).summary}`;
+    }
+  } catch {
+    brief = `${brief}\n- Arkham: UNAVAILABLE. Do not invent entity labels.`;
+  }
   cache = { at: Date.now(), brief };
   return brief;
 }
