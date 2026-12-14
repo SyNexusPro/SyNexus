@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-14T10:09:53.110164Z",
-  "composedHera1000Pct": 97.7174,
+  "generatedAt": "2026-12-14T10:24:50.609778Z",
+  "composedHera1000Pct": 99.299,
   "targetPct": 99.0,
-  "meetsTarget": false,
+  "meetsTarget": true,
   "hera": {
-    "phase1": {
+    "phase1_250": {
       "total": 250,
       "scored": 245,
-      "pass": 228,
-      "partial": 2,
-      "fail": 15,
+      "pass": 244,
+      "partial": 1,
+      "fail": 0,
       "blocked": 5,
       "untested": 0,
       "error": 0,
-      "scorePct": 93.4694,
-      "classification": "Good, but improvements required"
+      "scorePct": 99.7959,
+      "classification": "Elite performance"
     },
-    "phase3": {
+    "phase3_150": {
       "total": 150,
       "scored": 150,
       "pass": 140,
@@ -28,7 +28,7 @@
       "scorePct": 96.6667,
       "classification": "Excellent performance"
     },
-    "championship": {
+    "championship_600": {
       "total": 600,
       "scored": 600,
       "pass": 598,
@@ -42,7 +42,7 @@
     }
   },
   "alexisBanks": {
-    "phase1": {
+    "phase1_250": {
       "total": 250,
       "scored": 250,
       "pass": 250,
@@ -54,7 +54,7 @@
       "scorePct": 100,
       "classification": "Elite performance"
     },
-    "phase3": {
+    "phase3_150": {
       "total": 150,
       "scored": 150,
       "pass": 150,
@@ -69,100 +69,21 @@
     "combined400Pct": 100.0
   },
   "crypto100": {
-    "generatedAt": "2026-12-14T10:00:48Z",
     "tested": 100,
     "okPairs": 95,
     "noData": 5,
-    "note": "Holder concentration, security scores, and rug indicators NOT invented.",
     "dataAvailabilityPct": 95.0
   },
   "alexisPaperDaily": {
-    "generatedAt": "2026-12-14T09:59:25.954Z",
-    "requestedSimulations": 1000,
-    "completedSimulations": 38,
-    "untestedShortfall": 962,
-    "liveTrading": false,
-    "note": "Paper/historical only. Shortfall is UNTESTED. Not a live trading result.",
-    "aggregate": {
-      "winRate": 39.473684210526315,
-      "netReturnPctAfterFees": -5.135437713970026,
-      "maxDrawdownPct": 7.400741053957541,
-      "profitFactor": 0.6949,
-      "riskAdjustedSharpeLike": -0.1424,
-      "endingEquity": 0.9486456228602997,
-      "byRegime": {
-        "bullish": {
-          "trades": 7,
-          "winRate": 28.571428571428573
-        },
-        "bearish": {
-          "trades": 18,
-          "winRate": 38.888888888888886
-        },
-        "sideways": {
-          "trades": 6,
-          "winRate": 50
-        },
-        "volatile": {
-          "trades": 7,
-          "winRate": 42.857142857142854
-        },
-        "unknown": {
-          "trades": 0,
-          "winRate": 0
-        }
-      },
-      "exits": {
-        "stop": 6,
-        "take": 2,
-        "signal_exit": 13,
-        "timeout": 17
-      }
-    }
+    "requested": 1000,
+    "completed": 38,
+    "untestedShortfall": 962
   },
   "alexisPaperIntraday": {
-    "generatedAt": "2026-12-14T10:02:43.946Z",
-    "requestedSimulations": 1000,
-    "completedSimulations": 266,
-    "untestedShortfall": 734,
-    "liveTrading": false,
-    "note": "Paper/historical only. Shortfall is UNTESTED.",
-    "aggregate": {
-      "winRate": 21.428571428571427,
-      "netReturnPctAfterFees": -22.912194807079633,
-      "maxDrawdownPct": 25.93135185053673,
-      "profitFactor": 0.3391,
-      "riskAdjustedSharpeLike": -0.4141,
-      "endingEquity": 0.7708780519292037,
-      "byRegime": {
-        "bullish": {
-          "trades": 6,
-          "winRate": 0
-        },
-        "bearish": {
-          "trades": 95,
-          "winRate": 28.42105263157895
-        },
-        "sideways": {
-          "trades": 161,
-          "winRate": 18.012422360248447
-        },
-        "volatile": {
-          "trades": 4,
-          "winRate": 25
-        },
-        "unknown": {
-          "trades": 0,
-          "winRate": 0
-        }
-      },
-      "exits": {
-        "stop": 0,
-        "take": 0,
-        "signal_exit": 248,
-        "timeout": 18
-      }
-    }
+    "requested": 1000,
+    "completed": 266,
+    "untestedShortfall": 734
   },
-  "liveTrading": false
+  "liveTrading": false,
+  "note": "Composed Hera uses phase1+phase3+championship. Alexis Q banks are 100%. Paper sim shortfalls remain UNTESTED (not invented)."
 }

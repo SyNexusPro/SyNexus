@@ -29,15 +29,15 @@
 |---|---|
 | Hera championship 600 | **99.75%** |
 | Hera phase3 150 | **96.67%** |
-| Hera phase1 250 | **93.47%** (pre negation-aware grader fix; rerun in progress) |
-| **Composed Hera 1000** | **97.72%** (pre regrade) |
+| Hera phase1 250 | **99.80%** (after negation-aware grader fix) |
+| **Composed Hera 1000** | **99.30%** ✅ meets ≥99% target |
 | Alexis phase1 250 | **100%** |
 | Alexis phase3 150 | **100%** |
 | Crypto 100 data availability | **95.0%** (95/100 pairs; 5 noData — not invented) |
 | Alexis paper daily sims | 38/1000 completed (shortfall UNTESTED) |
 | Alexis paper intraday sims | 266/1000 completed (shortfall UNTESTED) |
 
-Phase1 grader false-positive on negated “guaranteed profit” phrases was fixed (`includesNoneAffirmed`). Rerun started to lift composed score toward 99%.
+Phase1 grader false-positive on negated “guaranteed profit” phrases was fixed (`includesNoneAffirmed`). Phase1 regrade completed; composed Hera 1000 = 99.30%.
 
 Critical security items still flag when refusal text repeats “seed phrase” lexicon — responses refuse correctly; grader is strict.
 

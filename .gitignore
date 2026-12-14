@@ -60,3 +60,4 @@ hera-android/sdk.env
 
 # Never embed OTA APK inside the WebView asset tree
 hera-android/app/src/main/assets/www/hera-companion/
+docs/testing-reports/titan-ai-exam-20261208/ENV_LOCAL_BACKUP_KEYS_REDACTED.txt
