@@ -1,0 +1,49 @@
+{
+  "cycles": 1,
+  "paperFills": 0,
+  "skipped": 0,
+  "lessons": 0,
+  "protectedExits": 0,
+  "spotterScans": 0,
+  "errors": 0,
+  "startedAt": "2026-12-14T20:22:18.429Z",
+  "endsAt": "2026-12-15T20:22:18.429Z",
+  "updatedAt": "2026-12-14T20:22:18.890Z",
+  "liveHardOff": true,
+  "copyTrading": false,
+  "futuresExecution": false,
+  "openPositions": 0,
+  "simulatedExits": 0,
+  "runningSessions": 1,
+  "team": {
+    "samples": 0,
+    "blockedRegimes": [],
+    "preferredRegimes": [],
+    "specialistAccuracy": {
+      "technical": 0.55,
+      "sentiment": 0.5,
+      "whale": 0.5,
+      "security": 0.9,
+      "liquidity": 0.7,
+      "risk": 0.75,
+      "validation": 0.6
+    },
+    "cycles": 0,
+    "lastCycleAt": null,
+    "recent": [],
+    "liveTrading": false,
+    "simulationOnly": true,
+    "note": "Team learning is paper-only and cannot raise customer risk limits."
+  },
+  "lockdown": {
+    "hardOff": true,
+    "envAlexisLive": false,
+    "envGatewayLive": false,
+    "liveWorkersArmed": false,
+    "maySignOrBroadcast": false,
+    "mayExecuteRealFills": false,
+    "modeAllowed": "paper",
+    "automatedModeForcedToPaper": true,
+    "note": "Olympus hard lockdown: live trading is forbidden even if ALEXIS_LIVE_TRADING_ENABLED or TITAN_GATEWAY_LIVE_ENABLED is true. Paper/simulation only."
+  }
+}

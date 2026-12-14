@@ -1,0 +1,232 @@
+#!/usr/bin/env node
+/**
+ * Run Alexis paper desk continuously for 24h (local long-lived Node).
+ * Live trading stays hard-off. Copy trading stays disabled. No futures execution.
+ * Writes cycle logs + a rolling STATUS.md for the owner report.
+ */
+import { mkdirSync, writeFileSync, appendFileSync, readFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const outDir = join(root, "docs/testing-reports/titan-pro-final-integration-20261214/alexis-paper-24h");
+mkdirSync(outDir, { recursive: true });
+
+const DURATION_MS = Number(process.env.ALEXIS_PAPER_24H_MS || 24 * 60 * 60 * 1000);
+const INTERVAL_MS = Math.max(60_000, Number(process.env.ALEXIS_PAPER_DESK_INTERVAL_MS || 120_000) || 120_000);
+const OWNER_USER = process.env.ALEXIS_PAPER_OWNER_USER_ID || "owner-paper-24h";
+
+function loadEnvLocal() {
+  const p = join(root, ".env.local");
+  if (!existsSync(p)) return;
+  for (const line of readFileSync(p, "utf8").split("\n")) {
+    const t = line.trim();
+    if (!t || t.startsWith("#") || !t.includes("=")) continue;
+    const i = t.indexOf("=");
+    const k = t.slice(0, i).trim();
+    let v = t.slice(i + 1).trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+    if (!process.env[k]) process.env[k] = v;
+  }
+}
+
+loadEnvLocal();
+
+async function load(rel) {
+  return import(pathToFileURL(join(root, rel)).href);
+}
+
+const startedAt = Date.now();
+const endsAt = startedAt + DURATION_MS;
+const cyclesPath = join(outDir, "cycles.jsonl");
+const statusPath = join(outDir, "STATUS.md");
+const summaryPath = join(outDir, "SUMMARY.json");
+
+writeFileSync(
+  join(outDir, "STARTED.json"),
+  JSON.stringify(
+    {
+      startedAt: new Date(startedAt).toISOString(),
+      endsAt: new Date(endsAt).toISOString(),
+      intervalMs: INTERVAL_MS,
+      liveTrading: false,
+      copyTrading: false,
+      futuresExecution: false,
+      note: "Paper spot desk only. Copy trading stays off. Futures are intel-only (Coinalyze), not executed.",
+    },
+    null,
+    2,
+  ),
+);
+
+const {
+  ALEXIS_LIVE_EXECUTION_HARD_OFF,
+  liveLockdownSnapshot,
+} = await load("lib/server/alexis/liveLockdown.ts");
+const { getOrCreateAlexisSession, controlAlexisSession, listRunningAlexisSessions } = await load(
+  "lib/server/alexis/sessions.ts",
+);
+const { runAlexisPaperDeskCycle, startAlexisPaperDeskInterval, paperDeskLoopStatus, stopAlexisPaperDeskInterval } =
+  await load("lib/server/alexis/paperDeskLoop.ts");
+const { listPaperPositions } = await load("lib/server/alexis/division/paperPositions.ts");
+const { teamLearningSnapshot } = await load("lib/server/alexis/teamLearningStore.ts");
+
+if (!ALEXIS_LIVE_EXECUTION_HARD_OFF) {
+  console.error("Refusing to run: live hard-off must stay engaged.");
+  process.exit(1);
+}
+
+getOrCreateAlexisSession(OWNER_USER, "owner", process.env);
+controlAlexisSession(OWNER_USER, "start", process.env, "owner");
+startAlexisPaperDeskInterval(process.env, INTERVAL_MS);
+
+let totals = {
+  cycles: 0,
+  paperFills: 0,
+  skipped: 0,
+  lessons: 0,
+  protectedExits: 0,
+  spotterScans: 0,
+  errors: 0,
+};
+
+function writeStatus(extra = {}) {
+  const desk = paperDeskLoopStatus();
+  const positions = listPaperPositions();
+  const open = positions.filter((p) => p.status === "open");
+  const exited = positions.filter((p) => p.status === "exit_simulated");
+  const sessions = listRunningAlexisSessions();
+  const body = [
+    `# Alexis paper desk — 24h run`,
+    ``,
+    `**Started:** ${new Date(startedAt).toISOString()}`,
+    `**Ends:** ${new Date(endsAt).toISOString()}`,
+    `**Updated:** ${new Date().toISOString()}`,
+    `**Live trading:** OFF (hard-off)`,
+    `**Copy trading:** OFF (policy)`,
+    `**Futures execution:** OFF (Coinalyze = funding/OI intel only)`,
+    ``,
+    `## Totals`,
+    ``,
+    `- Cycles: ${totals.cycles}`,
+    `- Paper fills: ${totals.paperFills}`,
+    `- Skipped: ${totals.skipped}`,
+    `- Lessons: ${totals.lessons}`,
+    `- Protected exits: ${totals.protectedExits}`,
+    `- Spotter scans (sum): ${totals.spotterScans}`,
+    `- Errors: ${totals.errors}`,
+    `- Running sessions: ${sessions.length}`,
+    `- Open paper positions: ${open.length}`,
+    `- Simulated exits: ${exited.length}`,
+    `- Desk interval armed: ${desk.intervalArmed}`,
+    ``,
+    `## Modes`,
+    ``,
+    `| Mode | Status |`,
+    `| --- | --- |`,
+    `| Paper spot trading | ACTIVE (simulated fills only) |`,
+    `| Copy trading | DISABLED — not evaluated as live or paper copy fills |`,
+    `| Futures / perps | INTEL ONLY via Coinalyze — no futures paper orders |`,
+    ``,
+    extra.note ? `## Note\n\n${extra.note}\n` : "",
+  ].join("\n");
+  writeFileSync(statusPath, body);
+  writeFileSync(
+    summaryPath,
+    JSON.stringify(
+      {
+        ...totals,
+        startedAt: new Date(startedAt).toISOString(),
+        endsAt: new Date(endsAt).toISOString(),
+        updatedAt: new Date().toISOString(),
+        liveHardOff: true,
+        copyTrading: false,
+        futuresExecution: false,
+        openPositions: open.length,
+        simulatedExits: exited.length,
+        runningSessions: sessions.length,
+        team: teamLearningSnapshot(),
+        lockdown: liveLockdownSnapshot(process.env),
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+async function oneCycle() {
+  try {
+    const cycle = await runAlexisPaperDeskCycle(process.env);
+    totals.cycles += 1;
+    totals.paperFills += cycle.paperFills || 0;
+    totals.skipped += cycle.skipped || 0;
+    totals.lessons += cycle.lessons || 0;
+    totals.protectedExits += cycle.protectedExits || 0;
+    totals.spotterScans += cycle.spotterScans || 0;
+    appendFileSync(
+      cyclesPath,
+      `${JSON.stringify({
+        at: new Date().toISOString(),
+        paperFills: cycle.paperFills,
+        skipped: cycle.skipped,
+        lessons: cycle.lessons,
+        protectedExits: cycle.protectedExits,
+        spotterScans: cycle.spotterScans,
+        sessionsProcessed: cycle.sessionsProcessed,
+        note: cycle.note,
+      })}\n`,
+    );
+    writeStatus();
+    console.log(
+      JSON.stringify({
+        at: new Date().toISOString(),
+        cycle: totals.cycles,
+        fills: totals.paperFills,
+        skipped: totals.skipped,
+        open: listPaperPositions().filter((p) => p.status === "open").length,
+      }),
+    );
+  } catch (err) {
+    totals.errors += 1;
+    writeStatus({ note: err instanceof Error ? err.message : String(err) });
+    console.error("[alexis-paper-24h]", err);
+  }
+}
+
+writeStatus({ note: "Armed. First cycle starting." });
+await oneCycle();
+
+const timer = setInterval(() => {
+  if (Date.now() >= endsAt) {
+    clearInterval(timer);
+    stopAlexisPaperDeskInterval();
+    writeStatus({ note: "24h window complete. Live trading remained off." });
+    console.log(JSON.stringify({ done: true, ...totals }));
+    process.exit(0);
+  }
+  void oneCycle();
+}, INTERVAL_MS);
+
+// Keep the process alive for the full window (do not unref).
+process.on("SIGINT", () => {
+  clearInterval(timer);
+  stopAlexisPaperDeskInterval();
+  writeStatus({ note: "Stopped early (SIGINT). Live trading remained off." });
+  process.exit(0);
+});
+process.on("SIGTERM", () => {
+  clearInterval(timer);
+  stopAlexisPaperDeskInterval();
+  writeStatus({ note: "Stopped early (SIGTERM). Live trading remained off." });
+  process.exit(0);
+});
+
+console.log(
+  JSON.stringify({
+    started: true,
+    until: new Date(endsAt).toISOString(),
+    intervalMs: INTERVAL_MS,
+    outDir,
+    liveTrading: false,
+  }),
+);
