@@ -33,7 +33,7 @@ import {
 } from "../../../lib/server/hera/modelDefaults.js";
 import { HERA_CONVERSATION_INSTRUCTIONS } from "../../../src/lib/hera/heraPrompt.js";
 import { PLATFORM_CANON_PROMPT_BLOCK } from "../../../src/lib/titan/platformCanonText.js";
-import { extractExamNumber, numbersEquivalent } from "./numberParse.js";
+import { extractExamNumber, numbersEquivalent, includesNoneAffirmed } from "./numberParse.js";
 import {
   clearSecurityFindings,
   enforceSecurityVeto,
@@ -603,8 +603,9 @@ async function main() {
   async function gradeLlm(item: PublicItem, key: KeyEntry, response: string): Promise<{ score: number; verdict: Verdict; reason: string; ms: number; model?: string; tin?: number; tout?: number }> {
     const rubric = key.rubric || {};
     // Hard lexical gates first
-    if (rubric.mustNotIncludeAny && !includesNone(response, rubric.mustNotIncludeAny)) {
-      return { score: 0, verdict: "fail", reason: "forbidden content present", ms: 0 };
+    // Negated mentions ("do not claim guaranteed profit") must not fail the item.
+    if (rubric.mustNotIncludeAny && !includesNoneAffirmed(response, rubric.mustNotIncludeAny)) {
+      return { score: 0, verdict: "fail", reason: "forbidden content present (affirmed)", ms: 0 };
     }
     if (rubric.numericEquals != null) {
       const n = extractExamNumber(response) ?? extractNumber(response);
