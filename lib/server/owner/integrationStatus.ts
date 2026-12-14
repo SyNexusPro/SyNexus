@@ -199,6 +199,30 @@ export function integrationPresence(env: Env): IntegrationRow[] {
       required: false,
     },
     {
+      service: "Coinalyze (funding / open interest)",
+      variable: "COINALYZE_API_KEY",
+      configured: present(env, "COINALYZE_API_KEY"),
+      required: false,
+    },
+    {
+      service: "Coinalyze API base",
+      variable: "COINALYZE_API_URL",
+      configured: present(env, "COINALYZE_API_URL") || true,
+      required: false,
+    },
+    {
+      service: "Santiment (on-chain metrics)",
+      variable: "SANTIMENT_API_KEY",
+      configured: present(env, "SANTIMENT_API_KEY"),
+      required: false,
+    },
+    {
+      service: "Santiment GraphQL base",
+      variable: "SANTIMENT_API_URL",
+      configured: present(env, "SANTIMENT_API_URL") || true,
+      required: false,
+    },
+    {
       service: "GoPlus",
       variable: "GOPLUS_API_KEY",
       configured: present(env, "GOPLUS_API_KEY", "GOPLUS_APP_KEY") && present(env, "GOPLUS_API_SECRET"),

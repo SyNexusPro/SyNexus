@@ -137,6 +137,61 @@ export async function probeProviderHealth(
       utilizedBy: ["Hera pyth_price"],
     });
   }
+
+  try {
+    const { fetchCoinalyzeMajorsBrief, coinalyzeApiBase, coinalyzeConfigured } = await import("./coinalyze.js");
+    if (!coinalyzeConfigured(env)) {
+      rows.push({
+        id: "coinalyze",
+        status: "NOT_CONFIGURED",
+        detail: `COINALYZE_API_KEY absent. base=${coinalyzeApiBase(env)}`,
+        utilizedBy: ["Hera coinalyze_derivatives", "Hera venue_desk", "Alexis paper briefing"],
+      });
+    } else {
+      const brief = await fetchCoinalyzeMajorsBrief(env, fetchImpl);
+      rows.push({
+        id: "coinalyze",
+        status: brief.ok ? "LIVE" : brief.freshness === "NOT_CONFIGURED" ? "NOT_CONFIGURED" : "DEGRADED",
+        detail: `${brief.summary} base=${coinalyzeApiBase(env)}`,
+        utilizedBy: ["Hera coinalyze_derivatives", "Hera venue_desk", "Alexis paper briefing"],
+      });
+    }
+  } catch (err) {
+    rows.push({
+      id: "coinalyze",
+      status: "UNAVAILABLE",
+      detail: err instanceof Error ? err.message : "probe failed",
+      utilizedBy: ["Hera coinalyze_derivatives"],
+    });
+  }
+
+  try {
+    const { fetchSantimentMetricBrief, santimentApiUrl, santimentConfigured } = await import("./santiment.js");
+    if (!santimentConfigured(env)) {
+      rows.push({
+        id: "santiment",
+        status: "NOT_CONFIGURED",
+        detail: `SANTIMENT_API_KEY absent. base=${santimentApiUrl(env)}`,
+        utilizedBy: ["Hera santiment_onchain", "Hera venue_desk", "Alexis paper briefing"],
+      });
+    } else {
+      const brief = await fetchSantimentMetricBrief({ asset: "BTC" }, env, fetchImpl);
+      rows.push({
+        id: "santiment",
+        status: brief.ok ? "LIVE" : brief.freshness === "NOT_CONFIGURED" ? "NOT_CONFIGURED" : "DEGRADED",
+        detail: `${brief.summary} base=${santimentApiUrl(env)}`,
+        utilizedBy: ["Hera santiment_onchain", "Hera venue_desk", "Alexis paper briefing"],
+      });
+    }
+  } catch (err) {
+    rows.push({
+      id: "santiment",
+      status: "UNAVAILABLE",
+      detail: err instanceof Error ? err.message : "probe failed",
+      utilizedBy: ["Hera santiment_onchain"],
+    });
+  }
+
   rows.push({
     id: "coinmetrics",
     status: "NOT_CONFIGURED",

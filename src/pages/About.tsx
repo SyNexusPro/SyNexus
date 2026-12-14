@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { AppScreenshotGallery } from "../components/AppScreenshotGallery";
+import { TitanAiBrandSignature } from "../components/TitanAiBrandSignature";
 import { HOW_SYNEXUS_WORKS, SYN_COIN_ROADMAP } from "../config/site";
 import { SYN_MINT, SYN_PUMPFUN_URL, SYN_SYMBOL } from "../config/synToken";
 
@@ -49,17 +50,18 @@ export function About() {
       </section>
 
       <section className="about-page__section marketing-panel">
-        <h2>Titan</h2>
+        <TitanAiBrandSignature size="panel" className="about-page__titan-brand" />
+        <h2>Titan AI</h2>
         <p>
-          Titan is SyNexus&apos;s conversational AI commander — your synthetic bot and the strategic voice of
-          the network. You can rename Titan to whatever you want; the five Sentinels keep their fixed names.
-          Titan synthesizes Sentinel intel, token metadata, and market context into briefings you can read or
-          hear. Ask about a coin, request a risk summary, or get a plain-language explanation of why a token
-          flagged Warning or Danger.
+          Titan AI powers SyNexus with the brand promise Intelligence Beyond Limits. Hera is the member-facing
+          intelligence; Titan is her reasoning path. You can personalize Hera&apos;s display name; the five
+          Sentinels keep their fixed names. Together they synthesize Sentinel intel, token metadata, and market
+          context into briefings you can read or hear. Ask about a coin, request a risk summary, or get a
+          plain-language explanation of why a token flagged Warning or Danger.
         </p>
         <p>
-          Titan is informational only. It can be incomplete, delayed, or wrong. Always verify mint addresses
-          and on-chain data before trading.
+          Titan AI briefings are informational only. They can be incomplete, delayed, or wrong. Always verify
+          mint addresses and on-chain data before trading.
         </p>
       </section>
 

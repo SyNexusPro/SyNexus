@@ -23,6 +23,8 @@ import { buildDexMarketBrief, searchDexPairs, fetchTrendingMetas, fetchTokenBoos
 import { crossVerifyTokenMarket } from "../market/crossVerify.js";
 import { fetchDefiLlamaProtocolBrief } from "../market/defillama.js";
 import { fetchPythMajorsBrief, fetchPythPriceBrief } from "../market/pyth.js";
+import { fetchCoinalyzeAssetBrief, fetchCoinalyzeMajorsBrief } from "../market/coinalyze.js";
+import { fetchSantimentMetricBrief } from "../market/santiment.js";
 import { parseSolanaMint } from "./solanaMint.js";
 import { heraAlexisOversightText } from "../alexis/division/oversight.js";
 import { buildAlexisBriefing } from "../alexis/intelligence.js";
@@ -51,6 +53,8 @@ export type ApprovedRunners = {
   marketCrossVerify: (args: { address: string; chainId?: string }) => Promise<string>;
   defillamaTvl: (query: string) => Promise<string>;
   pythPrice: (query: string) => Promise<string>;
+  coinalyzeDerivatives: (query: string) => Promise<string>;
+  santimentOnchain: (args: { asset?: string; metric?: string }) => Promise<string>;
   alexisOversight: () => Promise<string>;
 };
 
@@ -98,6 +102,16 @@ const APPROVED = [
     name: "pyth_price",
     description:
       "Read-only Pyth oracle price history for majors (BTC/ETH/SOL) via the configured DouroLabs gateway. Not an order and never trades.",
+  },
+  {
+    name: "coinalyze_derivatives",
+    description:
+      "Read-only Coinalyze funding rate and open interest for BTC/ETH/SOL perpetuals. Derivatives context only — never a buy/sell signal and never trades.",
+  },
+  {
+    name: "santiment_onchain",
+    description:
+      "Read-only Santiment on-chain metrics (e.g. daily active addresses) for bitcoin/ethereum/solana. Context only — never a trade signal.",
   },
   {
     name: "alexis_oversight",
@@ -195,6 +209,23 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
         return fetchPythMajorsBrief(env);
       }
       return (await fetchPythPriceBrief(q, env)).summary;
+    },
+    coinalyzeDerivatives: async (query) => {
+      const q = (query || "majors").trim() || "majors";
+      if (/^(majors?|all|btc.?eth.?sol)$/i.test(q)) {
+        return (await fetchCoinalyzeMajorsBrief(env)).summary;
+      }
+      return fetchCoinalyzeAssetBrief(q, env);
+    },
+    santimentOnchain: async (args) => {
+      const brief = await fetchSantimentMetricBrief(
+        {
+          asset: args.asset || "bitcoin",
+          metric: args.metric || "daily_active_addresses",
+        },
+        env,
+      );
+      return brief.summary;
     },
     marketCrossVerify: async (args) => {
       const address = (args.address || "").trim();
@@ -319,6 +350,24 @@ export async function callApprovedTool(
       (typeof record.asset === "string" && record.asset.trim()) ||
       "majors";
     return { ok: true, text: await runners.pythPrice(query) };
+  }
+  if (name === "coinalyze_derivatives") {
+    const query =
+      (typeof record.query === "string" && record.query.trim()) ||
+      (typeof record.symbol === "string" && record.symbol.trim()) ||
+      (typeof record.asset === "string" && record.asset.trim()) ||
+      "majors";
+    return { ok: true, text: await runners.coinalyzeDerivatives(query) };
+  }
+  if (name === "santiment_onchain") {
+    const asset =
+      (typeof record.asset === "string" && record.asset.trim()) ||
+      (typeof record.slug === "string" && record.slug.trim()) ||
+      (typeof record.query === "string" && record.query.trim()) ||
+      "bitcoin";
+    const metric =
+      (typeof record.metric === "string" && record.metric.trim()) || "daily_active_addresses";
+    return { ok: true, text: await runners.santimentOnchain({ asset, metric }) };
   }
   if (name === "dexscreener_market") {
     const modeRaw = typeof record.mode === "string" ? record.mode.trim().toLowerCase() : "";

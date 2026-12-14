@@ -213,6 +213,22 @@ export async function fetchVenueDeskBrief(fetchImpl: FetchImpl = fetch): Promise
   } catch {
     brief = `${brief}\n- Pyth: UNAVAILABLE. Do not invent oracle prices.`;
   }
+  try {
+    const { fetchCoinalyzeMajorsBrief, coinalyzeConfigured } = await import("../market/coinalyze.js");
+    if (coinalyzeConfigured(process.env)) {
+      brief = `${brief}\n- ${(await fetchCoinalyzeMajorsBrief(process.env, fetchImpl)).summary}`;
+    }
+  } catch {
+    brief = `${brief}\n- Coinalyze: UNAVAILABLE. Do not invent funding or open interest.`;
+  }
+  try {
+    const { fetchSantimentMajorsBrief, santimentConfigured } = await import("../market/santiment.js");
+    if (santimentConfigured(process.env)) {
+      brief = `${brief}\n${await fetchSantimentMajorsBrief(process.env, fetchImpl)}`;
+    }
+  } catch {
+    brief = `${brief}\n- Santiment: UNAVAILABLE. Do not invent on-chain metrics.`;
+  }
   cache = { at: Date.now(), brief };
   return brief;
 }

@@ -29,6 +29,8 @@ const UPSTREAM: Record<string, string> = {
   "Nansen (smart money / TGM read-only)": "nansen",
   "DefiLlama (public TVL API base)": "defillama",
   "Pyth (DouroLabs oracle gateway)": "pyth",
+  "Coinalyze (funding / open interest)": "coinalyze",
+  "Santiment (on-chain metrics)": "santiment",
   GoPlus: "goplus",
   "FluxRPC Solana": "flux",
 };
@@ -148,6 +150,62 @@ export async function probeProviders(env: Env, fetchImpl: typeof fetch = fetch):
         status: "missing",
         checkedAt: new Date().toISOString(),
         detail: "PYTH_API_KEY is absent. Oracle history was not claimed.",
+      }),
+    );
+  }
+  if (byUpstream.get("coinalyze")?.configured) {
+    jobs.push(
+      (async () => {
+        const { fetchCoinalyzeMajorsBrief } = await import("../market/coinalyze.js");
+        const brief = await fetchCoinalyzeMajorsBrief(env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "Coinalyze (funding / open interest)",
+          upstream: "coinalyze",
+          configured: true,
+          status: brief.ok ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: brief.summary.slice(0, 180),
+        };
+      })(),
+    );
+  } else {
+    jobs.push(
+      Promise.resolve({
+        id: "Coinalyze (funding / open interest)",
+        upstream: "coinalyze",
+        configured: false,
+        status: "missing" as const,
+        checkedAt: new Date().toISOString(),
+        detail: "COINALYZE_API_KEY is absent. Funding and open interest were not claimed.",
+      }),
+    );
+  }
+  if (byUpstream.get("santiment")?.configured) {
+    jobs.push(
+      (async () => {
+        const { fetchSantimentMetricBrief } = await import("../market/santiment.js");
+        const brief = await fetchSantimentMetricBrief({ asset: "BTC" }, env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "Santiment (on-chain metrics)",
+          upstream: "santiment",
+          configured: true,
+          status: brief.ok ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: brief.summary.slice(0, 180),
+        };
+      })(),
+    );
+  } else {
+    jobs.push(
+      Promise.resolve({
+        id: "Santiment (on-chain metrics)",
+        upstream: "santiment",
+        configured: false,
+        status: "missing" as const,
+        checkedAt: new Date().toISOString(),
+        detail: "SANTIMENT_API_KEY is absent. On-chain metrics were not claimed.",
       }),
     );
   }

@@ -125,6 +125,38 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
   },
   {
     type: "function",
+    name: "coinalyze_derivatives",
+    description:
+      "Read Coinalyze funding rates and open interest for BTC, ETH, or SOL perpetuals. Derivatives context only. Never trades.",
+    parameters: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Asset or majors, e.g. BTC, ETH, SOL, or majors." },
+      },
+      required: ["query"],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
+    name: "santiment_onchain",
+    description:
+      "Read Santiment on-chain metrics such as daily active addresses for bitcoin, ethereum, or solana. Never trades.",
+    parameters: {
+      type: "object",
+      properties: {
+        asset: { type: "string", description: "Asset or slug, e.g. BTC, ethereum, solana." },
+        metric: {
+          type: "string",
+          description: "Santiment metric id. Default daily_active_addresses.",
+        },
+      },
+      required: ["asset"],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
     name: "dexscreener_market",
     description:
       "Read-only Dex Screener market intel: token price/liquidity/mcap/volume, pair search, paid boosts, trending metas. Solana primary. Never trades.",
@@ -146,7 +178,7 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
 ];
 
 export const HERA_TOOL_LINE =
-  "You can look up stored research, public venue prices, Pyth oracle majors, Dex Screener market data, DefiLlama TVL, a multi-provider token cross-check, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
+  "You can look up stored research, public venue prices, Pyth oracle majors, Coinalyze funding and open interest, Santiment on-chain activity, Dex Screener market data, DefiLlama TVL, a multi-provider token cross-check, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
   "For a token, price, safety, or market question, use the combined reading rather than a single provider. Say which readings agree, which conflict, and which were unavailable. " +
   "Call a tool only when the answer depends on it. A greeting or a question you can answer directly needs no tool. " +
   "If a tool says unavailable or empty, say that. Do not claim a lookup you did not receive. Do not place a trade or unpause Alexus. Live trading stays locked.";

@@ -22,6 +22,7 @@ import { isTradingEnabled } from "../config/trading";
 import { SecondFactorRedirect } from "../security/SecondFactorRedirect";
 import { OwnerConversationSync } from "./OwnerConversationSync";
 import { isOwnerScreen } from "../lib/ownerScreen";
+import { TitanAiBrandSignature } from "./TitanAiBrandSignature";
 
 export function AppShell() {
   return (
@@ -67,6 +68,9 @@ function AppShellFrame() {
         </main>
         {isHome || ownerScreen ? null : (
           <footer className="app-footer">
+            <div className="app-footer__brand">
+              <TitanAiBrandSignature size="footer" title="Titan AI — Intelligence Beyond Limits" />
+            </div>
             <Link className="app-footer__link" to="/about">
               {t("footer.about")}
             </Link>

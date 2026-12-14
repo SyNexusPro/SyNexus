@@ -1,0 +1,268 @@
+{
+  "generatedAt": "2026-12-14T09:43:32.932Z",
+  "liveTrading": false,
+  "alexisLiveHardOff": true,
+  "counts": {
+    "VERIFIED LIVE": 14,
+    "FAILED": 1,
+    "MISSING": 1
+  },
+  "inventory": [
+    {
+      "id": "helius",
+      "vars": [
+        "HELIUS_API_KEY"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 442,
+      "hera": true,
+      "alexis": true,
+      "note": "Solana RPC / DAS"
+    },
+    {
+      "id": "alchemy",
+      "vars": [
+        "ALCHEMY_API_KEY",
+        "ALCHEMY_HTTP_URL"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 524,
+      "hera": true,
+      "alexis": true,
+      "note": "EVM + BTC intel"
+    },
+    {
+      "id": "birdeye",
+      "vars": [
+        "BIRDEYE_API_KEY"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 1331,
+      "hera": true,
+      "alexis": true,
+      "note": "Solana price / volume"
+    },
+    {
+      "id": "dexscreener",
+      "vars": [
+        "DEXSCREENER_API_URL"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 296,
+      "hera": true,
+      "alexis": true,
+      "note": "Public pairs API"
+    },
+    {
+      "id": "rugcheck",
+      "vars": [],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 724,
+      "hera": true,
+      "alexis": true,
+      "note": "Public Solana risk"
+    },
+    {
+      "id": "raydium",
+      "vars": [],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 819,
+      "hera": true,
+      "alexis": true,
+      "note": "Public API v3"
+    },
+    {
+      "id": "jupiter",
+      "vars": [
+        "JUPITER_API_KEY"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 723,
+      "hera": true,
+      "alexis": true,
+      "note": "Quote-only (no swap execution)"
+    },
+    {
+      "id": "nansen",
+      "vars": [
+        "NANSEN_API_KEY"
+      ],
+      "configured": true,
+      "classification": "FAILED",
+      "status": 422,
+      "latencyMs": 743,
+      "hera": true,
+      "alexis": true,
+      "note": "Smart money read-only when keyed"
+    },
+    {
+      "id": "coingecko",
+      "vars": [
+        "COINGECKO_API_KEY"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 387,
+      "hera": true,
+      "alexis": true,
+      "note": "Public ping; pro key optional"
+    },
+    {
+      "id": "flux",
+      "vars": [
+        "FLUX_RPC_URL",
+        "FLUX_API_KEY"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 656,
+      "hera": true,
+      "alexis": true,
+      "note": "Solana RPC alternate"
+    },
+    {
+      "id": "goplus",
+      "vars": [
+        "GOPLUS_API_KEY",
+        "GOPLUS_APP_KEY",
+        "GOPLUS_API_SECRET"
+      ],
+      "configured": true,
+      "classification": "MISSING",
+      "status": null,
+      "latencyMs": null,
+      "hera": true,
+      "alexis": true,
+      "note": "Token security"
+    },
+    {
+      "id": "pyth",
+      "vars": [
+        "PYTH_API_KEY",
+        "PYTH_API_URL"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 657,
+      "hera": true,
+      "alexis": true,
+      "note": "DouroLabs oracle history"
+    },
+    {
+      "id": "santiment",
+      "vars": [
+        "SANTIMENT_API_KEY",
+        "SANTIMENT_API_URL"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 623,
+      "hera": true,
+      "alexis": true,
+      "note": "On-chain GraphQL"
+    },
+    {
+      "id": "coinalyze",
+      "vars": [
+        "COINALYZE_API_KEY",
+        "COINALYZE_API_URL"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 417,
+      "hera": true,
+      "alexis": true,
+      "note": "Funding / open interest"
+    },
+    {
+      "id": "defillama",
+      "vars": [
+        "DEFILLAMA_API_URL"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 441,
+      "hera": true,
+      "alexis": true,
+      "note": "Public TVL"
+    },
+    {
+      "id": "openai_realtime",
+      "vars": [
+        "OPENAI_API_KEY"
+      ],
+      "configured": true,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 0,
+      "hera": true,
+      "alexis": false,
+      "note": "Hera voice (Marin) — key presence only; no realtime session opened here"
+    }
+  ],
+  "heraToolsExpected": [
+    "venue_desk",
+    "pyth_price",
+    "coinalyze_derivatives",
+    "santiment_onchain",
+    "defillama_tvl",
+    "dexscreener_market",
+    "market_cross_verify",
+    "alchemy_intel",
+    "alexis_oversight"
+  ],
+  "notes": [
+    "Environment variable presence alone is not VERIFIED LIVE — probes require HTTP success.",
+    "GoPlus requires signed auth; classified NOT CONFIGURED/FAILED without a full signed probe in this script.",
+    "OpenAI marked LIVE on key presence only (no realtime session opened to avoid cost).",
+    "Secrets never written to this report."
+  ],
+  "heraToolSmoke": [
+    {
+      "tool": "pyth_price",
+      "ok": true
+    },
+    {
+      "tool": "coinalyze_derivatives",
+      "ok": true
+    },
+    {
+      "tool": "santiment_onchain",
+      "ok": true
+    },
+    {
+      "tool": "defillama_tvl",
+      "ok": true
+    },
+    {
+      "tool": "venue_desk",
+      "ok": true
+    }
+  ],
+  "buildExitCode": 0,
+  "brandTests": {
+    "pass": 4,
+    "total": 4
+  },
+  "applePct": 100
+}

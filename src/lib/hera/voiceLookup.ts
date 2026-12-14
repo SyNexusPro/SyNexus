@@ -17,6 +17,8 @@ export type VoiceLookup =
   | { tool: "market_cross_verify"; arguments: { address: string; chainId?: string } }
   | { tool: "defillama_tvl"; arguments: { query: string } }
   | { tool: "pyth_price"; arguments: { query: string } }
+  | { tool: "coinalyze_derivatives"; arguments: { query: string } }
+  | { tool: "santiment_onchain"; arguments: { asset: string; metric?: string } }
   | { tool: "research"; arguments: { query: string } };
 
 export function voiceLookupForTranscript(text: string): VoiceLookup | null {
@@ -37,6 +39,20 @@ export function voiceLookupForTranscript(text: string): VoiceLookup | null {
   if (/\b(pyth|oracle)\b/.test(lower) || (/\b(btc|bitcoin|eth|ethereum|sol|solana)\b/.test(lower) && /\b(oracle|pyth)\b/.test(lower))) {
     const asset = /\b(btc|bitcoin)\b/.test(lower) ? "BTC" : /\b(eth|ethereum)\b/.test(lower) ? "ETH" : /\b(sol|solana)\b/.test(lower) ? "SOL" : "majors";
     return { tool: "pyth_price", arguments: { query: asset } };
+  }
+  if (/\b(coinalyze|funding rate|open interest|perpetual(?:s)? funding)\b/.test(lower)) {
+    const asset = /\b(btc|bitcoin)\b/.test(lower) ? "BTC" : /\b(eth|ethereum)\b/.test(lower) ? "ETH" : /\b(sol|solana)\b/.test(lower) ? "SOL" : "majors";
+    return { tool: "coinalyze_derivatives", arguments: { query: asset } };
+  }
+  if (/\b(santiment|active addresses|on[- ]chain activity|daily active)\b/.test(lower)) {
+    const asset = /\b(btc|bitcoin)\b/.test(lower)
+      ? "BTC"
+      : /\b(eth|ethereum)\b/.test(lower)
+        ? "ETH"
+        : /\b(sol|solana)\b/.test(lower)
+          ? "SOL"
+          : "BTC";
+    return { tool: "santiment_onchain", arguments: { asset, metric: "daily_active_addresses" } };
   }
   if (/\b(alexus|paper lessons?|paper trading|trade lessons?|trading lessons?)\b/.test(lower)) {
     return { tool: "alexus_learning", arguments: {} };

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { TitanAiBrandSignature } from "../components/TitanAiBrandSignature";
 import { enableHeraWakeWordFromUi } from "../lib/hera/wakeWord";
 
 /**
@@ -19,7 +20,7 @@ export function AndroidHomeStatic() {
   return (
     <div className="page page--android-static" aria-label="SyNexus home">
       <header className="android-home__brand" data-tour="welcome-brand">
-        <p className="syn-brand-subtitle">Powered by Titan AI</p>
+        <TitanAiBrandSignature size="compact" className="android-home__titan-brand" />
         <img
           className="android-home__mark"
           src="/synexus-brand-mark.png"

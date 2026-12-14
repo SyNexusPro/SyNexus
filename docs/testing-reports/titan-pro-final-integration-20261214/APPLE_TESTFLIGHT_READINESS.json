@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-14T09:43:26.461Z",
+  "pass": 10,
+  "total": 10,
+  "pct": 100,
+  "checks": [
+    {
+      "id": "bundle_id",
+      "pass": true,
+      "detail": "com.synexus.app"
+    },
+    {
+      "id": "capacitor_remote_prod",
+      "pass": true,
+      "detail": "remote server"
+    },
+    {
+      "id": "team_xcconfig_present",
+      "pass": true,
+      "detail": "present"
+    },
+    {
+      "id": "team_id_set",
+      "pass": true,
+      "detail": "set"
+    },
+    {
+      "id": "info_plist",
+      "pass": true,
+      "detail": "present"
+    },
+    {
+      "id": "microphone_usage",
+      "pass": true,
+      "detail": "mic string"
+    },
+    {
+      "id": "account_deletion_route",
+      "pass": true,
+      "detail": "route"
+    },
+    {
+      "id": "privacy_manifest",
+      "pass": true,
+      "detail": "present"
+    },
+    {
+      "id": "testflight_script",
+      "pass": true,
+      "detail": "npm run ios:testflight"
+    },
+    {
+      "id": "icons",
+      "pass": true,
+      "detail": "AppIcon"
+    }
+  ],
+  "blockers": []
+}

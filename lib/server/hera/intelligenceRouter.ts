@@ -167,6 +167,24 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
       /\b(btc|bitcoin)\b/i.test(query) ? "BTC" : /\b(eth|ethereum)\b/i.test(query) ? "ETH" : /\b(sol|solana)\b/i.test(query) ? "SOL" : "majors";
     jobs.push(runners.pythPrice(asset).catch(() => "Pyth: UNAVAILABLE. Do not invent oracle prices."));
   }
+  if (/\b(coinalyze|funding rate|open interest|perp(?:etual)?s? funding)\b/i.test(query)) {
+    const asset =
+      /\b(btc|bitcoin)\b/i.test(query) ? "BTC" : /\b(eth|ethereum)\b/i.test(query) ? "ETH" : /\b(sol|solana)\b/i.test(query) ? "SOL" : "majors";
+    jobs.push(
+      runners
+        .coinalyzeDerivatives(asset)
+        .catch(() => "Coinalyze: UNAVAILABLE. Do not invent funding or open interest."),
+    );
+  }
+  if (/\b(santiment|active addresses|on[- ]chain activity|daily active)\b/i.test(query)) {
+    const asset =
+      /\b(btc|bitcoin)\b/i.test(query) ? "BTC" : /\b(eth|ethereum)\b/i.test(query) ? "ETH" : /\b(sol|solana)\b/i.test(query) ? "SOL" : "BTC";
+    jobs.push(
+      runners
+        .santimentOnchain({ asset, metric: "daily_active_addresses" })
+        .catch(() => "Santiment: UNAVAILABLE. Do not invent on-chain metrics."),
+    );
+  }
 
   if (plan.market && !evm && !major) {
     jobs.push((async () => {
