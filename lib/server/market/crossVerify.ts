@@ -7,7 +7,7 @@ import { buildDexMarketBrief, type DexMarketBrief } from "./dexscreener.js";
 import { fetchBirdeyePriceUsd } from "./birdeye.js";
 import { fetchRugcheckSummary, type RugCheckSummary } from "./rugcheck.js";
 import { fetchRaydiumMarket, type RaydiumMarketSnapshot } from "./raydiumMarket.js";
-import { fetchNansenTokenBrief, type NansenBrief } from "./nansen.js";
+import { fetchNansenTokenBrief, fetchNansenWhoBoughtSoldBrief, type NansenBrief } from "./nansen.js";
 import { probeFluxHealth, type FluxHealth } from "./fluxRpc.js";
 import { fetchDefiLlamaProtocolBrief, type DefiLlamaProtocolBrief } from "./defillama.js";
 import { heliusConfigured, lastSolanaRpcSource, solanaJsonRpc } from "../helius/client.js";
@@ -117,6 +117,23 @@ export async function crossVerifyTokenMarket(input: {
     nansen = n;
     flux = f;
     defillama = dl;
+    try {
+      const flows = await fetchNansenWhoBoughtSoldBrief(address, env, fetchImpl);
+      if (nansen && flows.ok) {
+        nansen = {
+          ...nansen,
+          summary: `${nansen.summary} ${flows.summary}`,
+          creditsUsed: flows.creditsUsed || nansen.creditsUsed,
+        };
+      } else if (nansen && !flows.ok && flows.freshness !== "NOT_CONFIGURED") {
+        nansen = {
+          ...nansen,
+          summary: `${nansen.summary} ${flows.summary}`,
+        };
+      }
+    } catch {
+      /* fail-soft: token-information alone remains */
+    }
   }
 
   const dexPrice = dex.pair?.priceUsd != null ? Number(dex.pair.priceUsd) : null;

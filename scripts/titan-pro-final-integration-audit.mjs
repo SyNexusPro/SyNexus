@@ -199,9 +199,9 @@ await add({
   configured: present("NANSEN_API_KEY"),
   hera: true,
   alexis: true,
-  note: "Smart money read-only when keyed",
+  note: "Smart money read-only — token-screener + TGM token-information + who-bought-sold",
   probe: present("NANSEN_API_KEY")
-    ? await timedFetch("https://api.nansen.ai/api/v1/tgm/who-bought-sold", {
+    ? await timedFetch("https://api.nansen.ai/api/v1/token-screener", {
         method: "POST",
         headers: {
           accept: "application/json",
@@ -209,8 +209,9 @@ await add({
           apikey: process.env.NANSEN_API_KEY,
         },
         body: JSON.stringify({
-          tokenAddress: "So11111111111111111111111111111111111111112",
-          chain: "solana",
+          chains: ["solana"],
+          timeframe: "24h",
+          pagination: { page: 1, per_page: 3 },
         }),
       })
     : null,
@@ -242,15 +243,44 @@ await add({
     : null,
 });
 
-await add({
-  id: "goplus",
-  vars: ["GOPLUS_API_KEY", "GOPLUS_APP_KEY", "GOPLUS_API_SECRET"],
-  configured: present("GOPLUS_API_KEY", "GOPLUS_APP_KEY") && present("GOPLUS_API_SECRET"),
-  hera: true,
-  alexis: true,
-  note: "Token security",
-  probe: null,
-});
+{
+  let goplusProbe = null;
+  const gpKey = (process.env.GOPLUS_API_KEY || process.env.GOPLUS_APP_KEY || "").trim();
+  const gpSecret = (process.env.GOPLUS_API_SECRET || "").trim();
+  const gpConfigured = gpKey.length > 8 && gpSecret.length > 8;
+  if (gpConfigured) {
+    const { createHash } = await import("node:crypto");
+    const time = Math.floor(Date.now() / 1000);
+    const sign = createHash("sha1").update(`${gpKey}${time}${gpSecret}`).digest("hex");
+    const tokenRes = await timedFetch("https://api.gopluslabs.io/api/v1/token", {
+      method: "POST",
+      headers: { accept: "application/json", "content-type": "application/json" },
+      body: JSON.stringify({ app_key: gpKey, time, sign }),
+    });
+    const access =
+      tokenRes.json && typeof tokenRes.json === "object"
+        ? tokenRes.json.result?.access_token
+        : null;
+    if (typeof access === "string" && access) {
+      const auth = /^Bearer\s/i.test(access) ? access : `Bearer ${access}`;
+      goplusProbe = await timedFetch(
+        "https://api.gopluslabs.io/api/v1/solana/token_security?contract_addresses=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        { headers: { accept: "application/json", Authorization: auth } },
+      );
+    } else {
+      goplusProbe = tokenRes;
+    }
+  }
+  await add({
+    id: "goplus",
+    vars: ["GOPLUS_API_KEY", "GOPLUS_APP_KEY", "GOPLUS_API_SECRET"],
+    configured: gpConfigured,
+    hera: true,
+    alexis: true,
+    note: "Signed access token + Solana token_security",
+    probe: goplusProbe,
+  });
+}
 
 await add({
   id: "pyth",
@@ -299,7 +329,7 @@ await add({
   note: "Funding / open interest",
   probe: present("COINALYZE_API_KEY")
     ? await timedFetch(
-        `${(process.env.COINALYZE_API_URL || "https://api.coinalyze.net/v1").replace(/\/$/, "")}/exchanges?api_key=${encodeURIComponent(process.env.COINALYZE_API_KEY)}`,
+        `${(process.env.COINALYZE_API_URL || "https://api.coinalyze.net/v1").replace(/\/$/, "")}/exchanges`,
         { headers: { api_key: process.env.COINALYZE_API_KEY, accept: "application/json" } },
       )
     : null,

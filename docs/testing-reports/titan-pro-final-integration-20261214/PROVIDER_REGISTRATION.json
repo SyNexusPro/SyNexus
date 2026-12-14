@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-12-14T09:59:15.172Z",
+  "liveTrading": false,
+  "alexisLiveHardOff": true,
+  "approvedToolCount": 15,
+  "approvedTools": [
+    "venue_desk",
+    "alexus_learning",
+    "route_compare",
+    "memory_search",
+    "gateway_status",
+    "sentinel_status",
+    "alchemy_intel",
+    "alchemy_watchlist",
+    "dexscreener_market",
+    "market_cross_verify",
+    "defillama_tvl",
+    "pyth_price",
+    "coinalyze_derivatives",
+    "santiment_onchain",
+    "alexis_oversight"
+  ],
+  "heraCalls": [
+    {
+      "tool": "pyth_price",
+      "ok": true,
+      "ms": 729,
+      "liveHint": true,
+      "preview": "Pyth LIVE Crypto.SOL/USD: $57.1905 (≈ -0.41% vs prior daily bar) as of 2026-12-14T00:00:00.000Z. Oracle history — not an order and not a saf"
+    },
+    {
+      "tool": "coinalyze_derivatives",
+      "ok": true,
+      "ms": 648,
+      "liveHint": true,
+      "preview": "Coinalyze SOL (LIVE): funding=0.3509%, open interest≈$542,832,057. Advisory only. No live trading."
+    },
+    {
+      "tool": "santiment_onchain",
+      "ok": true,
+      "ms": 729,
+      "liveHint": true,
+      "preview": "Santiment LIVE bitcoin daily_active_addresses=569,459 as of 2026-12-13T00:00:00Z (7 daily points). On-chain context only — not a buy/sell si"
+    },
+    {
+      "tool": "defillama_tvl",
+      "ok": true,
+      "ms": 225,
+      "liveHint": true,
+      "preview": "DefiLlama LIVE: chain Solana TVL ≈ $4,034,369,225 (advisory macro context, not token safety)."
+    },
+    {
+      "tool": "dexscreener_market",
+      "ok": true,
+      "ms": 302,
+      "liveHint": true,
+      "preview": "[LIVE] DexScreener Bonk (Bonk) on orca / solana. address=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 priceUsd=0.000001880 liquidityUsd=1804"
+    },
+    {
+      "tool": "market_cross_verify",
+      "ok": true,
+      "ms": 1907,
+      "liveHint": true,
+      "preview": "Cross-verify DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 on solana via route primary=helius market=birdeye cross=dexscreener. DexScreener=C"
+    },
+    {
+      "tool": "venue_desk",
+      "ok": true,
+      "ms": 3000,
+      "liveHint": true,
+      "preview": "VENUE DESK as of 2026-12-14T09:59:11.061Z. Public last prices only. A line marked unavailable was not read — do not invent it.\nThese quotes "
+    },
+    {
+      "tool": "alexis_oversight",
+      "ok": true,
+      "ms": 11,
+      "liveHint": true,
+      "preview": "Alexis oversight from recorded system data. Monitoring: no recorded opportunities in this process. Opportunities recorded: 0. Rejections rec"
+    }
+  ],
+  "crossProviders": {
+    "dexscreener": "LIVE",
+    "helius": "LIVE",
+    "birdeye": "LIVE",
+    "rugcheck": "LIVE",
+    "raydium": "LIVE",
+    "nansen": "CACHED",
+    "flux": "CACHED",
+    "defillama": "LIVE"
+  },
+  "goplus": {
+    "allowed": true,
+    "listed": true,
+    "reasons": [],
+    "note": "The current screen found no listed block. That does not guarantee this token is safe. GoPlus authenticated security reading. RugCheck assist (never a clearance): [LIVE] RugCheck DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB2"
+  },
+  "nansen": {
+    "screener": "LIVE",
+    "flows": "CACHED"
+  },
+  "alexisBriefingHasMacro": true,
+  "providers": [
+    {
+      "id": "helius",
+      "path": "market_cross_verify / Alexis spotter",
+      "evidence": true
+    },
+    {
+      "id": "alchemy",
+      "path": "alchemy_intel tool",
+      "evidence": true
+    },
+    {
+      "id": "birdeye",
+      "path": "market_cross_verify",
+      "evidence": true
+    },
+    {
+      "id": "dexscreener",
+      "path": "dexscreener_market + cross-verify",
+      "evidence": true
+    },
+    {
+      "id": "rugcheck",
+      "path": "cross-verify + buyGate",
+      "evidence": true
+    },
+    {
+      "id": "raydium",
+      "path": "cross-verify",
+      "evidence": true
+    },
+    {
+      "id": "jupiter",
+      "path": "route_compare tool",
+      "evidence": true
+    },
+    {
+      "id": "nansen",
+      "path": "cross-verify + screener + who-bought-sold",
+      "evidence": true
+    },
+    {
+      "id": "coingecko",
+      "path": "venue_desk",
+      "evidence": true
+    },
+    {
+      "id": "flux",
+      "path": "cross-verify",
+      "evidence": true
+    },
+    {
+      "id": "goplus",
+      "path": "SyNScan buyGate / Alexis security",
+      "evidence": true
+    },
+    {
+      "id": "pyth",
+      "path": "pyth_price tool",
+      "evidence": true
+    },
+    {
+      "id": "santiment",
+      "path": "santiment_onchain tool + Alexis briefing",
+      "evidence": true
+    },
+    {
+      "id": "coinalyze",
+      "path": "coinalyze_derivatives + Alexis briefing",
+      "evidence": true
+    },
+    {
+      "id": "defillama",
+      "path": "defillama_tvl + cross-verify",
+      "evidence": true
+    },
+    {
+      "id": "openai_realtime",
+      "path": "Hera voice session (key + tool surface)",
+      "evidence": true
+    }
+  ],
+  "registeredLive": 16,
+  "registeredTotal": 16
+}

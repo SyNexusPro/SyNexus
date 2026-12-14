@@ -1,0 +1,39 @@
+{
+  "nansen": {
+    "screener": {
+      "ok": true,
+      "freshness": "LIVE",
+      "summary": "[LIVE] Nansen Solana token screener (24h sample). top=USDC(EPjFWd…),USDT(Es9vMF…),CBBTC(cbbtcf…) creditsUsed=1 Read-only. No Nansen trading endpoints. No live trading."
+    },
+    "tokenInfo": {
+      "ok": true,
+      "freshness": "LIVE",
+      "summary": "[LIVE] Nansen TGM token-information for DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263. keys=name,symbol,contract_address,logo,token_details,spot_metrics creditsUsed=1 Snapshot only. No live trading."
+    },
+    "whoBoughtSold": {
+      "status": 200,
+      "ok": true,
+      "preview": "{\"data\":[{\"address\":\"MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa\",\"address_label\":\"USELESS Whale\",\"bought_token_volume\":827741887321.6328,\"sold_token_volume\":541816448760.4451,\"token_trade_volume\":1369558336082.078,\"bought_volume_usd\":16735",
+      "message": null
+    }
+  },
+  "goplus": {
+    "configured": true,
+    "accessTokenIssued": true,
+    "tokenSecurity": {
+      "ok": true,
+      "authenticated": true,
+      "status": 200,
+      "code": 1,
+      "hasResult": true
+    },
+    "buyGate": {
+      "allowed": false,
+      "listed": null,
+      "note": "The security screen did not answer, so this buy was not opened. This is not a finding that the token is safe or unsafe. GoPlus public security reading. RugCheck assist (never a clearance): UNAVAILABLE",
+      "reasons": [
+        "screening_unavailable"
+      ]
+    }
+  }
+}

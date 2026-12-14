@@ -1,11 +1,9 @@
 {
-  "generatedAt": "2026-12-14T09:43:32.932Z",
+  "generatedAt": "2026-12-14T09:59:04.639Z",
   "liveTrading": false,
   "alexisLiveHardOff": true,
   "counts": {
-    "VERIFIED LIVE": 14,
-    "FAILED": 1,
-    "MISSING": 1
+    "VERIFIED LIVE": 16
   },
   "inventory": [
     {
@@ -16,7 +14,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 442,
+      "latencyMs": 342,
       "hera": true,
       "alexis": true,
       "note": "Solana RPC / DAS"
@@ -30,7 +28,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 524,
+      "latencyMs": 472,
       "hera": true,
       "alexis": true,
       "note": "EVM + BTC intel"
@@ -43,7 +41,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 1331,
+      "latencyMs": 1170,
       "hera": true,
       "alexis": true,
       "note": "Solana price / volume"
@@ -56,7 +54,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 296,
+      "latencyMs": 252,
       "hera": true,
       "alexis": true,
       "note": "Public pairs API"
@@ -67,7 +65,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 724,
+      "latencyMs": 522,
       "hera": true,
       "alexis": true,
       "note": "Public Solana risk"
@@ -78,7 +76,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 819,
+      "latencyMs": 420,
       "hera": true,
       "alexis": true,
       "note": "Public API v3"
@@ -91,7 +89,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 723,
+      "latencyMs": 484,
       "hera": true,
       "alexis": true,
       "note": "Quote-only (no swap execution)"
@@ -102,12 +100,12 @@
         "NANSEN_API_KEY"
       ],
       "configured": true,
-      "classification": "FAILED",
-      "status": 422,
-      "latencyMs": 743,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 777,
       "hera": true,
       "alexis": true,
-      "note": "Smart money read-only when keyed"
+      "note": "Smart money read-only — token-screener + TGM token-information + who-bought-sold"
     },
     {
       "id": "coingecko",
@@ -117,7 +115,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 387,
+      "latencyMs": 280,
       "hera": true,
       "alexis": true,
       "note": "Public ping; pro key optional"
@@ -131,7 +129,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 656,
+      "latencyMs": 606,
       "hera": true,
       "alexis": true,
       "note": "Solana RPC alternate"
@@ -144,12 +142,12 @@
         "GOPLUS_API_SECRET"
       ],
       "configured": true,
-      "classification": "MISSING",
-      "status": null,
-      "latencyMs": null,
+      "classification": "VERIFIED LIVE",
+      "status": 200,
+      "latencyMs": 314,
       "hera": true,
       "alexis": true,
-      "note": "Token security"
+      "note": "Signed access token + Solana token_security"
     },
     {
       "id": "pyth",
@@ -160,7 +158,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 657,
+      "latencyMs": 501,
       "hera": true,
       "alexis": true,
       "note": "DouroLabs oracle history"
@@ -174,7 +172,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 623,
+      "latencyMs": 467,
       "hera": true,
       "alexis": true,
       "note": "On-chain GraphQL"
@@ -188,7 +186,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 417,
+      "latencyMs": 409,
       "hera": true,
       "alexis": true,
       "note": "Funding / open interest"
@@ -201,7 +199,7 @@
       "configured": true,
       "classification": "VERIFIED LIVE",
       "status": 200,
-      "latencyMs": 441,
+      "latencyMs": 282,
       "hera": true,
       "alexis": true,
       "note": "Public TVL"

@@ -73,7 +73,8 @@ async function getJson(
 ): Promise<{ ok: boolean; status: number; json: unknown }> {
   const key = apiKey(env);
   if (!key) return { ok: false, status: 0, json: null };
-  const url = `${coinalyzeApiBase(env)}${path}${path.includes("?") ? "&" : "?"}api_key=${encodeURIComponent(key)}`;
+  // Prefer header auth only — never put the key in the URL (proxy/access-log leakage).
+  const url = `${coinalyzeApiBase(env)}${path}`;
   const res = await fetchWithRetry(
     url,
     {

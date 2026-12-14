@@ -42,7 +42,7 @@ export function isExitMint(mint: string): boolean {
 
 export function screenFromGoPlus(mint: string, payload: unknown, checkedAt: string): BuyScreen {
   const body = payload && typeof payload === "object" ? payload as { code?: unknown; result?: unknown } : null;
-  if (!body || body.code !== 1 || !body.result || typeof body.result !== "object") {
+  if (!body || (body.code !== 1 && body.code !== "1") || !body.result || typeof body.result !== "object") {
     return { kind: "buy", allowed: false, guarantee: false, checkedAt, listed: null, priceUsd: null, reasons: ["screening_unavailable"], note: DOWN_NOTE };
   }
   const result = body.result as Record<string, unknown>;

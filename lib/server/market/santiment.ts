@@ -88,7 +88,19 @@ export async function fetchSantimentMetricBrief(
   fetchImpl: typeof fetch = fetch,
 ): Promise<SantimentBrief> {
   const slug = resolveSantimentSlug(input.asset || "bitcoin");
-  const metric = (input.metric || "daily_active_addresses").trim() || "daily_active_addresses";
+  const requested = (input.metric || "daily_active_addresses").trim() || "daily_active_addresses";
+  // Allowlist only — never interpolate untrusted metric names into GraphQL.
+  const ALLOWED_METRICS = new Set([
+    "daily_active_addresses",
+    "exchange_inflow",
+    "exchange_outflow",
+    "dev_activity",
+    "social_volume_total",
+    "transaction_volume",
+    "mvrv_usd",
+    "nvt",
+  ]);
+  const metric = ALLOWED_METRICS.has(requested) ? requested : "daily_active_addresses";
   const cacheKey = `santiment:${slug}:${metric}`;
   const cached = cacheGetJson<SantimentBrief>(cacheKey, CACHE_TTL_MS);
   if (cached) return { ...cached, freshness: "CACHED" };
