@@ -238,6 +238,15 @@ export function updateAlexisSession(
   return session;
 }
 
+/** Sessions currently marked running (paper desk background consumers). */
+export function listRunningAlexisSessions(): AlexisSession[] {
+  return [...sessionsByUser.values()].filter((s) => s.status === "running");
+}
+
+export function listAlexisSessions(): AlexisSession[] {
+  return [...sessionsByUser.values()];
+}
+
 export function controlAlexisSession(
   userId: string,
   action: "start" | "pause" | "emergency_stop" | "stop",

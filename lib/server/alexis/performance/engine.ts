@@ -3,13 +3,20 @@
  * Retains baseline comparison. Live trading stays off.
  */
 import { computeMarketFeatures } from "./marketFeatures.js";
+import {
+  accuracyForVotes,
+  createEmptyLesson,
+  learnFromClosedTrade,
+  shouldBlockRegime,
+  type AlexisLesson,
+} from "./journalLearner.js";
 import { resolveConsensus, specialistVotes, type ConsensusResult, type SpecialistRole } from "./specialistConsensus.js";
 import type { AssetStrategy, Candle } from "./strategies.js";
 import { BASELINE_STRATEGY } from "./strategies.js";
 
 export type JournalEntry = {
   barIndex: number;
-  action: "enter" | "exit" | "reject" | "hold";
+  action: "enter" | "exit" | "reject" | "hold" | "partial";
   reason: string;
   regime: string;
   pnlPct: number | null;
@@ -24,7 +31,7 @@ export type EngineTrade = {
   exitPrice: number;
   pnlPct: number;
   win: boolean;
-  exitReason: "stop" | "target" | "trend" | "end";
+  exitReason: "stop" | "target" | "trend" | "trail" | "end";
   holdBars: number;
   grossPnlPct: number;
   feesPct: number;
@@ -51,6 +58,7 @@ export type EngineStats = {
   agentAccuracy: Record<SpecialistRole, { correct: number; total: number; accuracy: number | null }>;
   trades: EngineTrade[];
   journal: JournalEntry[];
+  lesson: AlexisLesson;
   lookAheadGuard: "passed";
 };
 
@@ -68,15 +76,29 @@ function mapRegime(regime: string): "bullish" | "bearish" | "sideways" | "volati
 export function evaluateImprovedPaper(
   candles: Candle[],
   strategy: AssetStrategy,
-  opts?: { useConsensus?: boolean; accuracy?: Partial<Record<SpecialistRole, number>> },
+  opts?: {
+    useConsensus?: boolean;
+    accuracy?: Partial<Record<SpecialistRole, number>>;
+    /** Seed lesson from a prior train fold (walk-forward). */
+    lesson?: AlexisLesson;
+    /** Chronological online learning from closed paper trades (default on for candidates). */
+    learnOnline?: boolean;
+  },
 ): EngineStats {
   const useConsensus = opts?.useConsensus !== false;
+  const isBaselineEarly = strategy.version.startsWith("baseline");
+  const learnOnline = opts?.learnOnline ?? !isBaselineEarly;
+  let lesson: AlexisLesson = opts?.lesson ? { ...opts.lesson, specialistAccuracy: { ...opts.lesson.specialistAccuracy }, regimeStats: { ...opts.lesson.regimeStats } } : createEmptyLesson();
   let cash = 1;
   let units = 0;
   let entryFill = 0;
   let allocated = 0;
   let entryIndex = -1;
+  let entryRegime = "sideways";
   let belowFastStreak = 0;
+  let peakPrice = 0;
+  let partialTaken = false;
+  let stopFloorPct = -strategy.stopLossPct;
   let opportunities = 0;
   let rejected = 0;
   let feesPaid = 0;
@@ -102,6 +124,18 @@ export function evaluateImprovedPaper(
     return equity;
   };
 
+  const resetPosition = () => {
+    units = 0;
+    allocated = 0;
+    entryFill = 0;
+    entryIndex = -1;
+    entryRegime = "sideways";
+    belowFastStreak = 0;
+    peakPrice = 0;
+    partialTaken = false;
+    stopFloorPct = -strategy.stopLossPct;
+  };
+
   const close = (index: number, price: number, reason: EngineTrade["exitReason"]) => {
     const fill = price * (1 - strategy.slippageRate);
     const proceeds = units * fill;
@@ -113,6 +147,8 @@ export function evaluateImprovedPaper(
     const pnlPct = allocated > 0 ? ((net / allocated) - 1) * 100 : 0;
     const grossPnlPct = allocated > 0 ? ((units * price) / allocated - 1) * 100 : 0;
     const win = net > allocated;
+    const closedEntryIndex = entryIndex;
+    const closedRegime = entryRegime;
     const trade: EngineTrade = {
       entryIndex,
       exitIndex: index,
@@ -130,19 +166,49 @@ export function evaluateImprovedPaper(
       barIndex: index,
       action: "exit",
       reason: `${reason} pnl=${pnlPct.toFixed(2)}%`,
-      regime: "n/a",
+      regime: closedRegime,
       pnlPct: trade.pnlPct,
       consensus: null,
       lookAheadGuard: true,
     });
-    units = 0;
-    allocated = 0;
-    entryFill = 0;
-    entryIndex = -1;
-    belowFastStreak = 0;
+    if (learnOnline) {
+      const entryJournal = journal.find((j) => j.barIndex === closedEntryIndex && j.action === "enter");
+      lesson = learnFromClosedTrade(lesson, {
+        regime: closedRegime,
+        win,
+        votes: entryJournal?.consensus?.votes,
+      });
+    }
+    resetPosition();
   };
 
-  const warmup = Math.max(strategy.trendWindow, strategy.atrWindow, strategy.volumeWindow) + 2;
+  const takePartial = (index: number, price: number) => {
+    if (partialTaken || units <= 0 || strategy.partialTakeProfitPct <= 0) return;
+    const sellUnits = units * 0.5;
+    const fill = price * (1 - strategy.slippageRate);
+    const proceeds = sellUnits * fill;
+    const fee = proceeds * strategy.feeRate;
+    cash += proceeds - fee;
+    feesPaid += fee;
+    slippagePaid += sellUnits * price * strategy.slippageRate;
+    const soldAlloc = allocated * 0.5;
+    allocated -= soldAlloc;
+    units -= sellUnits;
+    partialTaken = true;
+    // Lock in breakeven (+ small buffer) after partial.
+    stopFloorPct = Math.max(stopFloorPct, 0.15);
+    journal.push({
+      barIndex: index,
+      action: "partial",
+      reason: `partial_tp_${strategy.partialTakeProfitPct}%`,
+      regime: "n/a",
+      pnlPct: soldAlloc > 0 ? Number((((proceeds - fee) / soldAlloc - 1) * 100).toFixed(4)) : null,
+      consensus: null,
+      lookAheadGuard: true,
+    });
+  };
+
+  const warmup = Math.max(strategy.trendWindow, strategy.atrWindow, strategy.volumeWindow, (strategy.higherTfBars || 1) * strategy.trendWindow) + 2;
 
   for (let i = warmup; i < candles.length; i += 1) {
     const history = candles.slice(0, i); // exclude current bar — no look-ahead
@@ -152,6 +218,7 @@ export function evaluateImprovedPaper(
       momentumWindow: strategy.momentumWindow,
       atrWindow: strategy.atrWindow,
       volumeWindow: strategy.volumeWindow,
+      higherTfBars: strategy.higherTfBars,
     });
     if (
       !features ||
@@ -168,15 +235,32 @@ export function evaluateImprovedPaper(
     const regime = mapRegime(features.regime);
 
     if (units > 0) {
+      peakPrice = Math.max(peakPrice, price);
       const changePct = ((price * (1 - strategy.slippageRate)) / entryFill - 1) * 100;
-      if (changePct <= -strategy.stopLossPct) {
+      const holdBars = i - entryIndex;
+      const softExitOk = holdBars >= strategy.minHoldBars;
+
+      if (!partialTaken && strategy.partialTakeProfitPct > 0 && changePct >= strategy.partialTakeProfitPct) {
+        takePartial(i, price);
+      }
+
+      // Hard exits always available; trend/trail wait for minHoldBars to cut whipsaw.
+      if (changePct <= stopFloorPct) {
         close(i, price, "stop");
       } else if (changePct >= strategy.takeProfitPct) {
         close(i, price, "target");
-      } else if (price < features.smaFast) {
+      } else if (
+        softExitOk &&
+        strategy.atrTrailMult > 0 &&
+        features.atrAbs != null &&
+        peakPrice > 0 &&
+        price <= peakPrice - strategy.atrTrailMult * features.atrAbs
+      ) {
+        close(i, price, "trail");
+      } else if (softExitOk && price < features.smaFast) {
         belowFastStreak += 1;
         if (belowFastStreak > strategy.confirmExitBars) close(i, price, "trend");
-      } else {
+      } else if (softExitOk) {
         belowFastStreak = 0;
       }
       markEquity(price);
@@ -214,6 +298,67 @@ export function evaluateImprovedPaper(
           barIndex: i,
           action: "reject",
           reason: "volatile_regime_filter",
+          regime,
+          pnlPct: null,
+          consensus: null,
+          lookAheadGuard: true,
+        });
+        continue;
+      }
+      if (regime === "sideways" && !strategy.allowSidewaysEntries) {
+        rejected += 1;
+        journal.push({
+          barIndex: i,
+          action: "reject",
+          reason: "sideways_regime_filter",
+          regime,
+          pnlPct: null,
+          consensus: null,
+          lookAheadGuard: true,
+        });
+        continue;
+      }
+      // Learned journal gate: block regimes that have already lost enough times in-sample.
+      if (shouldBlockRegime(lesson, regime)) {
+        rejected += 1;
+        journal.push({
+          barIndex: i,
+          action: "reject",
+          reason: "learned_regime_block",
+          regime,
+          pnlPct: null,
+          consensus: null,
+          lookAheadGuard: true,
+        });
+        continue;
+      }
+      // Fee/edge filter: skip when ATR-implied move cannot clear round-trip costs.
+      if (strategy.minEdgeMultiple > 0) {
+        const roundTripPct = (strategy.feeRate + strategy.slippageRate) * 2 * 100;
+        const expectedMovePct =
+          features.atrPct != null
+            ? features.atrPct * 100 * Math.max(1.5, strategy.atrTrailMult || 2)
+            : strategy.takeProfitPct;
+        if (expectedMovePct < roundTripPct * strategy.minEdgeMultiple) {
+          rejected += 1;
+          journal.push({
+            barIndex: i,
+            action: "reject",
+            reason: "fee_edge_filter",
+            regime,
+            pnlPct: null,
+            consensus: null,
+            lookAheadGuard: true,
+          });
+          continue;
+        }
+      }
+      if (strategy.higherTfBars > 1 && features.higherTfTrendOk === false) {
+        rejected += 1;
+        journal.push({
+          barIndex: i,
+          action: "reject",
+          reason: "higher_tf_filter",
           regime,
           pnlPct: null,
           consensus: null,
@@ -275,7 +420,7 @@ export function evaluateImprovedPaper(
         whaleConcentrationPct: features.whaleProxy != null ? Math.min(60, features.whaleProxy * 8) : null,
         securityOk: true,
         regime,
-        accuracy: opts?.accuracy,
+        accuracy: accuracyForVotes(learnOnline ? lesson : null, opts?.accuracy),
       });
       consensus = resolveConsensus(votes);
       if (!consensus.approved) {
@@ -309,6 +454,11 @@ export function evaluateImprovedPaper(
     cash -= size;
     entryFill = fill;
     entryIndex = i;
+    entryRegime = regime;
+    peakPrice = price;
+    partialTaken = false;
+    stopFloorPct = -strategy.stopLossPct;
+    belowFastStreak = 0;
     feesPaid += fee;
     slippagePaid += size * strategy.slippageRate;
     journal.push({
@@ -370,6 +520,7 @@ export function evaluateImprovedPaper(
     agentAccuracy: agentAcc,
     trades,
     journal,
+    lesson,
     lookAheadGuard: "passed",
   };
 }

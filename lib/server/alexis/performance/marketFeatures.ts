@@ -12,8 +12,10 @@ export type MarketFeatures = {
   smaTrend: number | null;
   momentumPct: number | null;
   atrPct: number | null;
+  atrAbs: number | null;
   volumeRatio: number | null;
   trendSlopePct: number | null;
+  higherTfTrendOk: boolean | null;
   regime: Regime;
   liquidityProxy: number | null;
   whaleProxy: number | null;
@@ -46,6 +48,21 @@ function atr(bars: Candle[], period: number): number | null {
   return Number.isFinite(mean) ? mean : null;
 }
 
+/** Coarse higher-TF closes by sampling every N bars (e.g. 4 → synthetic 4h on 1h). */
+function higherTfCloses(closes: number[], barsPerHt: number): number[] {
+  if (barsPerHt <= 1) return closes;
+  const out: number[] = [];
+  for (let i = barsPerHt - 1; i < closes.length; i += barsPerHt) {
+    out.push(closes[i]!);
+  }
+  // Include the latest close if the series does not land exactly on a bucket.
+  if (closes.length > 0 && (closes.length % barsPerHt !== 0 || out.length === 0)) {
+    const last = closes[closes.length - 1]!;
+    if (out.length === 0 || out[out.length - 1] !== last) out.push(last);
+  }
+  return out;
+}
+
 export function computeMarketFeatures(
   history: Candle[],
   opts: {
@@ -54,6 +71,7 @@ export function computeMarketFeatures(
     momentumWindow: number;
     atrWindow: number;
     volumeWindow: number;
+    higherTfBars?: number;
   },
 ): MarketFeatures | null {
   if (history.length < 2) return null;
@@ -88,13 +106,47 @@ export function computeMarketFeatures(
     trendSlopePct = older > 0 ? (close - older) / older : null;
   }
 
+  // Relative ATR vs recent history so "volatile" actually fires on hourly crypto
+  // (absolute atrPct > 6% almost never happens on 1h SOL/BTC/ETH).
+  const atrSeries: number[] = [];
+  const lookback = Math.min(history.length, Math.max(opts.atrWindow * 4, 60));
+  const start = Math.max(opts.atrWindow + 1, history.length - lookback);
+  for (let end = start; end <= history.length; end += 1) {
+    const slice = history.slice(0, end);
+    const a = atr(slice, opts.atrWindow);
+    const c = slice[slice.length - 1]!.c;
+    if (a != null && c > 0) atrSeries.push(a / c);
+  }
+  const sorted = [...atrSeries].sort((a, b) => a - b);
+  const p75 = sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.75))]! : 0.02;
+  const p90 = sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.9))]! : 0.03;
+
+  let higherTfTrendOk: boolean | null = null;
+  const htBars = opts.higherTfBars ?? 0;
+  if (htBars > 1) {
+    const ht = higherTfCloses(closes, htBars);
+    const htFast = sma(ht, Math.max(3, Math.ceil(opts.fastWindow / htBars)));
+    const htTrend = sma(ht, Math.max(5, Math.ceil(opts.trendWindow / htBars)));
+    if (htFast != null && htTrend != null) {
+      higherTfTrendOk = htFast >= htTrend && ht[ht.length - 1]! >= htTrend;
+    }
+  }
+
   let regime: Regime = "sideways";
-  if (atrPct != null && atrPct > 0.06) {
+  const slopeAbs = Math.abs(trendSlopePct ?? 0);
+  // Volatile = extreme relative ATR (top decile) or high ATR with flat trend (chop).
+  // Keep threshold high enough that hourly SOL/BTC still trade; absolute 6% never fired.
+  const elevatedVol =
+    atrPct != null &&
+    (atrPct >= Math.max(0.028, p90 * 1.05) ||
+      (atrPct >= Math.max(0.024, p75 * 1.15) && slopeAbs < 0.008));
+
+  if (elevatedVol) {
     regime = "volatile";
   } else if (smaFast != null && smaTrend != null && smaTrend !== 0) {
     const spread = (smaFast - smaTrend) / smaTrend;
-    if (spread > 0.01 && (trendSlopePct ?? 0) > 0.02) regime = "bull";
-    else if (spread < -0.01 && (trendSlopePct ?? 0) < -0.02) regime = "bear";
+    if (spread > 0.008 && (trendSlopePct ?? 0) > 0.015) regime = "bull";
+    else if (spread < -0.008 && (trendSlopePct ?? 0) < -0.015) regime = "bear";
     else regime = "sideways";
   }
 
@@ -111,8 +163,10 @@ export function computeMarketFeatures(
     smaTrend,
     momentumPct,
     atrPct,
+    atrAbs,
     volumeRatio,
     trendSlopePct,
+    higherTfTrendOk,
     regime,
     liquidityProxy,
     whaleProxy,

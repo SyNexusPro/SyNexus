@@ -6,6 +6,7 @@
 import { writeFileSync, mkdirSync, appendFileSync, existsSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import type { EngineStats, JournalEntry } from "./engine.js";
+import type { AlexisLesson } from "./journalLearner.js";
 
 export type JournalRecord = {
   recordedAt: string;
@@ -35,6 +36,8 @@ export type JournalRecord = {
     reason: string;
     regime: string;
   }>;
+  /** What Alexis learned from this paper pass (regime gates + specialist weights). */
+  lesson: AlexisLesson;
   lookAheadGuard: "passed";
 };
 
@@ -71,6 +74,7 @@ export function buildJournalRecord(stats: EngineStats): JournalRecord {
         reason: j.reason,
         regime: j.regime,
       })),
+    lesson: stats.lesson,
     lookAheadGuard: "passed",
   };
 }

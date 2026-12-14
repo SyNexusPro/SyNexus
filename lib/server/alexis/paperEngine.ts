@@ -9,6 +9,7 @@ import { appendAlexisAudit } from "./persistence.js";
 import { assessSwap } from "../market/buyGate.js";
 import { enforceSecurityVeto } from "./securityVeto.js";
 import { evaluateCopyWallet, measurePaperConditions } from "./paperMarket.js";
+import { applyPromotedPaperRules } from "./promotedPaperPolicy.js";
 
 export type PaperFill = {
   id: string;
@@ -122,11 +123,22 @@ export async function executePaperTrade(input: {
     return fill;
   }
 
+  // Walk-forward-promoted SOL candidate tightens paper desk risk (never raises it).
+  const promoted = applyPromotedPaperRules(
+    input.rules,
+    input.mint,
+    input.simulatedWalletSol,
+    input.amountSol,
+  );
+  const deskRules = promoted.rules;
+  const deskAmountSol = promoted.amountSol;
+  const promoteNote = promoted.overlay?.note ?? "";
+
   let copyNote = "";
   if (input.copyWallet) {
     const copy = await evaluateCopyWallet({
       wallet: input.copyWallet,
-      enabled: input.rules.copyTradingEnabled,
+      enabled: deskRules.copyTradingEnabled,
       env: input.env,
     });
     copyNote = copy.reason;
@@ -136,7 +148,7 @@ export async function executePaperTrade(input: {
         at: new Date().toISOString(),
         mint: input.mint,
         side: "buy",
-        amountSol: input.amountSol,
+        amountSol: deskAmountSol,
         simulatedPriceUsd: market.priceUsd,
         status: "skipped",
         note: copy.reason,
@@ -147,7 +159,7 @@ export async function executePaperTrade(input: {
   }
 
   const risk = evaluateTradeRisk({
-    rules: input.rules,
+    rules: deskRules,
     walletSol: input.simulatedWalletSol,
     openNotionalSol: input.openNotionalSol ?? 0,
     openPositions: input.openPositions ?? 0,
@@ -155,7 +167,7 @@ export async function executePaperTrade(input: {
     realizedPnlWeekSol: input.realizedPnlDaySol ?? 0,
     proposedSide: "buy",
     proposedMint: input.mint,
-    proposedAmountSol: input.amountSol,
+    proposedAmountSol: deskAmountSol,
     estimatedSlippageBps: market.slippageBps,
     estimatedNetworkFeeSol: market.networkFeeSol,
     estimatedTradingFeeSol: market.tradingFeeSol,
@@ -169,7 +181,7 @@ export async function executePaperTrade(input: {
       at: new Date().toISOString(),
       mint: input.mint,
       side: "buy",
-      amountSol: input.amountSol,
+      amountSol: deskAmountSol,
       simulatedPriceUsd: null,
       status: "skipped",
       note: risk.skippedTradeExplanation || risk.reasons.join(" "),
@@ -184,9 +196,9 @@ export async function executePaperTrade(input: {
     mint: input.mint,
     env: input.env,
     screen,
-    rules: input.rules,
+    rules: deskRules,
     walletSol: input.simulatedWalletSol,
-    proposedAmountSol: input.amountSol,
+    proposedAmountSol: deskAmountSol,
     openNotionalSol: input.openNotionalSol ?? 0,
     openPositions: input.openPositions ?? 0,
     realizedPnlDaySol: input.realizedPnlDaySol ?? 0,
@@ -203,7 +215,7 @@ export async function executePaperTrade(input: {
       at: new Date().toISOString(),
       mint: input.mint,
       side: "buy",
-      amountSol: input.amountSol,
+      amountSol: deskAmountSol,
       simulatedPriceUsd: screen.priceUsd,
       status: "skipped",
       note: gate.allowed
@@ -219,10 +231,10 @@ export async function executePaperTrade(input: {
     at: new Date().toISOString(),
     mint: input.mint,
     side: "buy",
-    amountSol: input.amountSol,
+    amountSol: deskAmountSol,
     simulatedPriceUsd: screen.priceUsd,
     status: "paper_fill",
-    note: `Paper fill only. Simulated entry cost includes estimated fees ${market.networkFeeSol + market.tradingFeeSol} SOL and slippage ${market.slippageBps} bps against measured liquidity $${market.liquidityUsd}. PnL is not claimed until an exit price is observed. ${copyNote} ${market.note} ${lockdown.note} SyNScan: ${screen.note}`,
+    note: `Paper fill only. Simulated entry cost includes estimated fees ${market.networkFeeSol + market.tradingFeeSol} SOL and slippage ${market.slippageBps} bps against measured liquidity $${market.liquidityUsd}. PnL is not claimed until an exit price is observed. ${copyNote} ${promoteNote} ${market.note} ${lockdown.note} SyNScan: ${screen.note}`,
   };
   await appendAlexisAudit(input.env, { userId: input.userId, kind: "paper", payload: fill as unknown as Record<string, unknown> });
   return fill;

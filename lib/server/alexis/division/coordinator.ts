@@ -15,6 +15,8 @@ export function coordinateSharedOpportunity(input: {
   security: SecurityEvidence;
   amountSol: number;
   walletSol: number;
+  /** Paper desk user — defaults to owner-paper for tests. */
+  userId?: string;
   now?: Date;
 }): { ok: boolean; reason: string; ticket: TradeTicket | null; messages: number } {
   const snapshot = readSharedSnapshot(input.chain, input.mint);
@@ -45,7 +47,7 @@ export function coordinateSharedOpportunity(input: {
   const ticketInput: TradeTicketInput = {
     decisionId: input.decisionId,
     revision: 1,
-    userId: "owner-paper",
+    userId: input.userId?.trim() || "owner-paper",
     chain: input.chain,
     mint: input.mint,
     symbol: snapshot.symbol || input.mint,
