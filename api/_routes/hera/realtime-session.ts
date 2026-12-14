@@ -193,7 +193,9 @@ async function createLiveSession(
   mind?: string,
 ): Promise<{ sdp: string; sessionId: string; model: string; voice: string } | null> {
   const voice = voiceName(requestedVoice);
-  for (const model of liveModelCandidates()) {
+  // Prefer the tip Live model only on the hot path — sequential ladder was adding multi-second cold opens.
+  const models = liveModelCandidates().slice(0, 1);
+  for (const model of models) {
     try {
       const upstream = await fetch("https://api.openai.com/v1/live/sessions", {
         method: "POST",
@@ -202,11 +204,11 @@ async function createLiveSession(
           "Content-Type": "application/json",
           "OpenAI-Safety-Identifier": "synexus-hera-web",
         },
-        signal: AbortSignal.timeout(2500),
+        signal: AbortSignal.timeout(1600),
         body: JSON.stringify({
           session: {
             model,
-            instructions: `${liveInstructions(mind)}\n\nAnswer a simple question yourself, out loud, right away. Ask the client for help only when you need a live price, stored research, Alexus paper lessons, or a route quote. Do not announce that you are asking for help.`,
+            instructions: `${liveInstructions(mind)}\n\nAnswer-first: the first spoken sentence must answer their exact ask. No warm-up, no filler, no session-context recap, no tool narration. Answer a simple question yourself, out loud, right away. Ask the client for help only when you need a live price, stored research, Alexus paper lessons, or a route quote. Do not announce that you are asking for help. Stay silent while waiting on a tool, then speak the answer.`,
             audio: { output: { voice } },
             delegation: { type: "client", acknowledgement_delay_ms: 100 },
           },
@@ -216,15 +218,18 @@ async function createLiveSession(
       const json = (await upstream.json()) as Record<string, unknown>;
       if (!upstream.ok) {
         console.error("[hera/realtime-session] live sessions failed", model, upstream.status, json);
-        continue;
+        // Hard fail → fall through to Realtime instead of burning another Live timeout.
+        break;
       }
       const answer = extractTransportSdp(json);
       if (answer.startsWith("v=")) {
         return { sdp: sdpWithFinalLine(answer), sessionId: extractSessionId(json), model, voice };
       }
       console.error("[hera/realtime-session] live sessions missing SDP", model, json);
+      break;
     } catch (err) {
       console.error("[hera/realtime-session] live sessions timed out", model, err);
+      break;
     }
   }
   return null;
@@ -237,7 +242,9 @@ async function createRealtimeCall(
   requestedPatience?: string,
   mind?: string,
 ): Promise<{ sdp: string; model: string } | null> {
-  for (const model of realtimeModelCandidates()) {
+  // Tip + one fallback only — full ladder was stacking multi-second timeouts on cold open.
+  const models = realtimeModelCandidates().slice(0, 2);
+  for (const [index, model] of models.entries()) {
     try {
       const fd = new FormData();
       fd.set("sdp", sdp);
@@ -249,11 +256,12 @@ async function createRealtimeCall(
           "OpenAI-Safety-Identifier": "synexus-hera-web",
         },
         body: fd,
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(index === 0 ? 5000 : 3500),
       });
       const body = await upstream.text();
       if (!upstream.ok) {
         console.error("[hera/realtime-session] realtime/calls failed", model, upstream.status, body.slice(0, 240));
+        if (upstream.status === 401 || upstream.status === 403) break;
         continue;
       }
       const answer = body.trim();
@@ -383,36 +391,41 @@ export async function handleHeraRealtimeSession(req: IncomingMessage, res: Serve
     const sdp = receivedSdp.endsWith("\n") ? receivedSdp : `${receivedSdp.replace(/\s+$/, "")}\r\n`;
     const requestedVoice = typeof body.voice === "string" ? body.voice : undefined;
     const requestedPatience = typeof body.patience === "string" ? body.patience.slice(0, 16) : undefined;
-    const mind = await mindForSession(auth);
+    // Start mind gather immediately; do not block the first Live attempt on owner brief races.
+    const mindPromise = mindForSession(auth);
 
     if (receivedSdp.trim().startsWith("v=0") && receivedSdp.includes("m=audio")) {
-      const voices = requestedVoice && requestedVoice !== "marin" ? [requestedVoice, "marin"] : [requestedVoice];
-      for (const voice of voices) {
-        const live = await createLiveSession(key, sdp, voice, mind);
-        if (live) {
-          sendJson(res, 200, {
-            mode: "live",
-            model: live.model,
-            voice: live.voice,
-            session: { id: live.sessionId },
-            transport: { type: "webrtc", sdp: live.sdp },
-          });
-          return;
-        }
-        const realtime = await createRealtimeCall(key, sdp, voice, requestedPatience, mind);
-        if (realtime) {
-          sendJson(res, 200, {
-            mode: "realtime",
-            model: realtime.model,
-            voice: voiceName(voice),
-            transport: { type: "webrtc", sdp: realtime.sdp },
-          });
-          return;
-        }
+      const voice = voiceName(requestedVoice);
+      // Race mind with a tight budget so a slow owner brief cannot stall cold open.
+      const mind = await Promise.race([
+        mindPromise,
+        new Promise<string>((resolve) => setTimeout(() => resolve(""), 450)),
+      ]);
+      const live = await createLiveSession(key, sdp, voice, mind);
+      if (live) {
+        sendJson(res, 200, {
+          mode: "live",
+          model: live.model,
+          voice: live.voice,
+          session: { id: live.sessionId },
+          transport: { type: "webrtc", sdp: live.sdp },
+        });
+        return;
+      }
+      const realtime = await createRealtimeCall(key, sdp, voice, requestedPatience, mind);
+      if (realtime) {
+        sendJson(res, 200, {
+          mode: "realtime",
+          model: realtime.model,
+          voice,
+          transport: { type: "webrtc", sdp: realtime.sdp },
+        });
+        return;
       }
       sendJson(res, 502, { error: "Voice session unavailable" });
       return;
     }
+    const mind = await mindPromise;
 
     const minted = (await mintGaSecret(key, mind)) ?? (await mintLegacySecret(key, mind));
     if (!minted) {

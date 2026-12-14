@@ -171,9 +171,11 @@ export function OracleSupremeChat({
       speaking: liveVoice ? realtime.speaking : speaking || voiceOut.speaking,
       audioLevel: liveVoice ? realtime.mouthOpen : Math.max(voiceIn.audioLevel, voiceOut.speaking ? 0.35 : 0),
       forceState: liveVoice
-        ? realtime.state === "error" || realtime.state === "connecting"
-          ? "listening"
-          : realtime.state
+        ? realtime.state === "connecting"
+          ? "thinking"
+          : realtime.state === "error"
+            ? "listening"
+            : realtime.state
         : textTalk
           ? speaking || voiceOut.speaking
             ? "speaking"
