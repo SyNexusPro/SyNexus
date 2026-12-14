@@ -66,8 +66,12 @@ const {
 const { getOrCreateAlexisSession, controlAlexisSession, listRunningAlexisSessions } = await load(
   "lib/server/alexis/sessions.ts",
 );
-const { runAlexisPaperDeskCycle, startAlexisPaperDeskInterval, paperDeskLoopStatus, stopAlexisPaperDeskInterval } =
-  await load("lib/server/alexis/paperDeskLoop.ts");
+const { runAlexisPaperDeskCycle, paperDeskLoopStatus, stopAlexisPaperDeskInterval } = await load(
+  "lib/server/alexis/paperDeskLoop.ts",
+);
+const { startSpotterMonitor, stopSpotterMonitor } = await load(
+  "lib/server/alexis/division/spotterMonitor.ts",
+);
 const { listPaperPositions } = await load("lib/server/alexis/division/paperPositions.ts");
 const { teamLearningSnapshot } = await load("lib/server/alexis/teamLearningStore.ts");
 
@@ -78,7 +82,9 @@ if (!ALEXIS_LIVE_EXECUTION_HARD_OFF) {
 
 getOrCreateAlexisSession(OWNER_USER, "owner", process.env);
 controlAlexisSession(OWNER_USER, "start", process.env, "owner");
-startAlexisPaperDeskInterval(process.env, INTERVAL_MS);
+// Spotter only — this script owns the desk cadence so cycles do not collide / unref-exit.
+startSpotterMonitor(process.env);
+stopAlexisPaperDeskInterval();
 
 let totals = {
   cycles: 0,
@@ -208,18 +214,15 @@ const timer = setInterval(() => {
 }, INTERVAL_MS);
 
 // Keep the process alive for the full window (do not unref).
-process.on("SIGINT", () => {
+function shutdown(reason) {
   clearInterval(timer);
   stopAlexisPaperDeskInterval();
-  writeStatus({ note: "Stopped early (SIGINT). Live trading remained off." });
+  stopSpotterMonitor();
+  writeStatus({ note: reason });
   process.exit(0);
-});
-process.on("SIGTERM", () => {
-  clearInterval(timer);
-  stopAlexisPaperDeskInterval();
-  writeStatus({ note: "Stopped early (SIGTERM). Live trading remained off." });
-  process.exit(0);
-});
+}
+process.on("SIGINT", () => shutdown("Stopped early (SIGINT). Live trading remained off."));
+process.on("SIGTERM", () => shutdown("Stopped early (SIGTERM). Live trading remained off."));
 
 console.log(
   JSON.stringify({
