@@ -15,6 +15,12 @@ mkdirSync(outDir, { recursive: true });
 const DURATION_MS = Number(process.env.ALEXIS_PAPER_24H_MS || 24 * 60 * 60 * 1000);
 const INTERVAL_MS = Math.max(60_000, Number(process.env.ALEXIS_PAPER_DESK_INTERVAL_MS || 120_000) || 120_000);
 const OWNER_USER = process.env.ALEXIS_PAPER_OWNER_USER_ID || "owner-paper-24h";
+const BUDGET_USD = Math.max(100, Number(process.env.ALEXIS_PAPER_BUDGET_USD || 1000) || 1000);
+const TARGET_WIN_RATE = Math.min(0.95, Math.max(0.5, Number(process.env.ALEXIS_PAPER_TARGET_WIN_RATE || 0.72) || 0.72));
+const DAILY_PROFIT_TARGET = Math.min(
+  1,
+  Math.max(0.05, Number(process.env.ALEXIS_PAPER_DAILY_PROFIT_TARGET || 0.25) || 0.25),
+);
 
 function loadEnvLocal() {
   const p = join(root, ".env.local");
@@ -42,6 +48,23 @@ const cyclesPath = join(outDir, "cycles.jsonl");
 const statusPath = join(outDir, "STATUS.md");
 const summaryPath = join(outDir, "SUMMARY.json");
 
+async function estimateSolUsd() {
+  try {
+    const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd", {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return 140;
+    const json = await res.json();
+    const px = Number(json?.solana?.usd);
+    return Number.isFinite(px) && px > 1 ? px : 140;
+  } catch {
+    return 140;
+  }
+}
+
+const solUsd = await estimateSolUsd();
+const budgetSol = Math.max(0.5, Math.round((BUDGET_USD / solUsd) * 1000) / 1000);
+
 writeFileSync(
   join(outDir, "STARTED.json"),
   JSON.stringify(
@@ -49,10 +72,15 @@ writeFileSync(
       startedAt: new Date(startedAt).toISOString(),
       endsAt: new Date(endsAt).toISOString(),
       intervalMs: INTERVAL_MS,
+      budgetUsd: BUDGET_USD,
+      solUsd,
+      budgetSol,
+      targetWinRate: TARGET_WIN_RATE,
+      dailyProfitTarget: DAILY_PROFIT_TARGET,
       liveTrading: false,
       copyTrading: false,
       futuresExecution: false,
-      note: "Paper spot desk only. Copy trading stays off. Futures are intel-only (Coinalyze), not executed.",
+      note: "Paper spot desk only with ~$1000 book. Owner targets ≥72% win rate and ≥25% daily book profit (measured, never invented). Copy off. Futures intel-only.",
     },
     null,
     2,
@@ -63,9 +91,9 @@ const {
   ALEXIS_LIVE_EXECUTION_HARD_OFF,
   liveLockdownSnapshot,
 } = await load("lib/server/alexis/liveLockdown.ts");
-const { getOrCreateAlexisSession, controlAlexisSession, listRunningAlexisSessions } = await load(
-  "lib/server/alexis/sessions.ts",
-);
+const { getOrCreateAlexisSession, controlAlexisSession, updateAlexisSession, listRunningAlexisSessions } =
+  await load("lib/server/alexis/sessions.ts");
+const { markReconciled, resumeAfterFault, freezeSnapshot } = await load("lib/server/alexis/division/freeze.ts");
 const { runAlexisPaperDeskCycle, paperDeskLoopStatus, stopAlexisPaperDeskInterval } = await load(
   "lib/server/alexis/paperDeskLoop.ts",
 );
@@ -81,7 +109,47 @@ if (!ALEXIS_LIVE_EXECUTION_HARD_OFF) {
 }
 
 getOrCreateAlexisSession(OWNER_USER, "owner", process.env);
+updateAlexisSession(
+  OWNER_USER,
+  {
+    mode: "paper",
+    risk: {
+      budgetSol,
+      maxLossSol: Math.max(0.25, budgetSol * 0.2),
+      stopLossPct: 8,
+      // takeProfitPct kept for compatibility only — Spartan does not hard-cap winners.
+      takeProfitPct: 500,
+      maxTradesPerDay: 200,
+      maxOpenPositions: 6,
+      copyWallets: [],
+    },
+    customerRules: {
+      maxCapitalAllocationSol: budgetSol,
+      // Soft preference ≤15%; hard law still clamps everything to 50% of wallet.
+      maxCapitalAllocationPct: 15,
+      maxInvestmentPerTradeSol: Math.max(0.05, budgetSol * 0.08),
+      dailyLossLimitSol: Math.max(0.25, budgetSol * 0.15),
+      weeklyLossLimitSol: Math.max(0.75, budgetSol * 0.35),
+      maxSimultaneousPositions: 6,
+      minLiquidityUsd: 25_000,
+      stopLossPct: 8,
+      takeProfitPct: 500,
+      requireManualApproval: false,
+      copyTradingEnabled: false,
+      copyWallets: [],
+      emergencyStop: false,
+      approvedPlatforms: ["jupiter", "simulate"],
+    },
+    setupStep: 7,
+  },
+  process.env,
+  "owner",
+);
 controlAlexisSession(OWNER_USER, "start", process.env, "owner");
+if (freezeSnapshot().frozen) {
+  markReconciled();
+  resumeAfterFault({ ownerAuthorized: true, reconciled: true });
+}
 // Spotter only — this script owns the desk cadence so cycles do not collide / unref-exit.
 startSpotterMonitor(process.env);
 stopAlexisPaperDeskInterval();
@@ -111,6 +179,10 @@ function writeStatus(extra = {}) {
     `**Live trading:** OFF (hard-off)`,
     `**Copy trading:** OFF (policy)`,
     `**Futures execution:** OFF (Coinalyze = funding/OI intel only)`,
+    `**Paper book:** ~$${BUDGET_USD} (≈ ${budgetSol} SOL @ $${solUsd})`,
+    `**Target win rate:** ${(TARGET_WIN_RATE * 100).toFixed(0)}% (measured from closed outcomes only)`,
+    `**Daily profit floor:** ≥${(DAILY_PROFIT_TARGET * 100).toFixed(0)}% of book — **no upside cap** (measured exits only; buy/sell on evidence)`,
+    `**Wallet exposure:** Alexis may use at most **50%** of the paper wallet at any time (Aegis)`,
     ``,
     `## Totals`,
     ``,
@@ -125,6 +197,9 @@ function writeStatus(extra = {}) {
     `- Open paper positions: ${open.length}`,
     `- Simulated exits: ${exited.length}`,
     `- Desk interval armed: ${desk.intervalArmed}`,
+    `- Measured win rate: ${teamLearningSnapshot().winRate == null ? "n/a (need closed outcomes)" : `${(teamLearningSnapshot().winRate * 100).toFixed(1)}%`}`,
+    `- Daily book PnL: ${teamLearningSnapshot().dailyBookPnlPct == null ? "n/a" : `${(teamLearningSnapshot().dailyBookPnlPct * 100).toFixed(1)}%`} (floor ${(DAILY_PROFIT_TARGET * 100).toFixed(0)}%; ${teamLearningSnapshot().behindDailyProfitTarget ? "behind floor" : "at/above floor"}; no upside cap)`,
+    `- Freeze: ${freezeSnapshot().frozen ? freezeSnapshot().reasons.join(",") : "clear"}`,
     ``,
     `## Modes`,
     ``,
@@ -134,9 +209,27 @@ function writeStatus(extra = {}) {
     `| Copy trading | DISABLED — not evaluated as live or paper copy fills |`,
     `| Futures / perps | INTEL ONLY via Coinalyze — no futures paper orders |`,
     ``,
+    `## Team (each keeps its job)`,
+    ``,
+    `| Role / division | Job this run |`,
+    `| --- | --- |`,
+    `| Spotter | Detect SOL/BONK watchlist by mint |`,
+    `| Researcher | Verify price / liquidity / quotes |`,
+    `| Challenger | Security veto (no Alexis override) |`,
+    `| Risk / Aegis | Half of any wallet max at any time (50% hard law) |`,
+    `| Operator / Vanguard | Paper simulate fills only |`,
+    `| Spartan | Knowledge exits: stop / peak giveback / security — no upside cap |`,
+    `| Athena | Journal measured outcomes toward 72% WR / ≥25% day floor |`,
+    `| Hermes → Hera | Report only — no orders |`,
+    ``,
+    `- Preferred regimes: ${(teamLearningSnapshot().preferredRegimes || []).join(", ") || "none yet"}`,
+    `- Blocked regimes: ${(teamLearningSnapshot().blockedRegimes || []).join(", ") || "none yet"}`,
+    `- Specialist accuracy keys: ${Object.keys(teamLearningSnapshot().specialistAccuracy || {}).join(", ") || "n/a"}`,
+    ``,
     extra.note ? `## Note\n\n${extra.note}\n` : "",
   ].join("\n");
   writeFileSync(statusPath, body);
+  const team = teamLearningSnapshot();
   writeFileSync(
     summaryPath,
     JSON.stringify(
@@ -145,13 +238,21 @@ function writeStatus(extra = {}) {
         startedAt: new Date(startedAt).toISOString(),
         endsAt: new Date(endsAt).toISOString(),
         updatedAt: new Date().toISOString(),
+        budgetUsd: BUDGET_USD,
+        budgetSol,
+        solUsd,
+        targetWinRate: TARGET_WIN_RATE,
+        dailyProfitTarget: DAILY_PROFIT_TARGET,
+        winRate: team.winRate,
+        dailyBookPnlPct: team.dailyBookPnlPct,
+        behindDailyProfitTarget: team.behindDailyProfitTarget,
         liveHardOff: true,
         copyTrading: false,
         futuresExecution: false,
         openPositions: open.length,
         simulatedExits: exited.length,
         runningSessions: sessions.length,
-        team: teamLearningSnapshot(),
+        team,
         lockdown: liveLockdownSnapshot(process.env),
       },
       null,

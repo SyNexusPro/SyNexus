@@ -35,8 +35,9 @@ const DEFAULT_ACC: Record<SpecialistRole, number> = {
 const MIN_REGIME_SAMPLES = 8;
 /** Only sideways/volatile/bearish may be learned-blocked; never hard-block bullish. */
 const BLOCKABLE_REGIMES = new Set(["sideways", "volatile", "bearish"]);
-const BLOCK_WIN_RATE = 28; // % — need clear underperformance before blocking
-const PREFER_WIN_RATE = 45;
+/** Aim for a high paper hit-rate: block clearly weak regimes earlier; prefer ≥72%. */
+const BLOCK_WIN_RATE = 40; // % — underperformance vs owner 72% paper target
+const PREFER_WIN_RATE = 72;
 
 export function createEmptyLesson(): AlexisLesson {
   return {

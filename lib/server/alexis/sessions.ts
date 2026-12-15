@@ -92,11 +92,12 @@ function nowIso() {
 
 function clampRisk(input: Partial<AlexisRiskConfig> | undefined): AlexisRiskConfig {
   const next = { ...DEFAULT_RISK, ...(input ?? {}) };
-  next.budgetSol = Math.max(0.01, Math.min(100, Number(next.budgetSol) || DEFAULT_RISK.budgetSol));
+  // Paper desk may size up to the same ceiling as customer capital rules (still simulation-only).
+  next.budgetSol = Math.max(0.01, Math.min(10_000, Number(next.budgetSol) || DEFAULT_RISK.budgetSol));
   next.maxLossSol = Math.max(0.01, Math.min(next.budgetSol, Number(next.maxLossSol) || DEFAULT_RISK.maxLossSol));
   next.stopLossPct = Math.max(1, Math.min(80, Number(next.stopLossPct) || DEFAULT_RISK.stopLossPct));
   next.takeProfitPct = Math.max(1, Math.min(500, Number(next.takeProfitPct) || DEFAULT_RISK.takeProfitPct));
-  next.maxTradesPerDay = Math.max(1, Math.min(50, Math.floor(Number(next.maxTradesPerDay) || DEFAULT_RISK.maxTradesPerDay)));
+  next.maxTradesPerDay = Math.max(1, Math.min(200, Math.floor(Number(next.maxTradesPerDay) || DEFAULT_RISK.maxTradesPerDay)));
   next.maxOpenPositions = Math.max(1, Math.min(20, Math.floor(Number(next.maxOpenPositions) || DEFAULT_RISK.maxOpenPositions)));
   next.copyWallets = Array.isArray(next.copyWallets)
     ? next.copyWallets.map((w) => String(w).trim()).filter(Boolean).slice(0, 25)
@@ -125,7 +126,7 @@ function syncLegacyRisk(rules: CustomerTradingRules): AlexisRiskConfig {
     maxLossSol: rules.dailyLossLimitSol,
     stopLossPct: rules.stopLossPct,
     takeProfitPct: rules.takeProfitPct,
-    maxTradesPerDay: 8,
+    maxTradesPerDay: Math.max(8, Math.min(200, rules.maxSimultaneousPositions * 10)),
     maxOpenPositions: rules.maxSimultaneousPositions,
     copyWallets: rules.copyWallets,
   };

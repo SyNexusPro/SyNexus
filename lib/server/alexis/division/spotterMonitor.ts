@@ -146,6 +146,46 @@ export async function scanMint(input: {
     observedAt,
     detail: birdeye?.summary || "Birdeye did not return a reading.",
   });
+
+  // Majors fallback: when Dex/Raydium/Birdeye all miss price, measure CoinGecko (never invent).
+  const hasVenuePrice = sources.some((row) => row.priceUsd != null && row.priceUsd > 0);
+  if (!hasVenuePrice) {
+    let cgPrice: number | null = null;
+    let cgDetail = "CoinGecko did not return a reading.";
+    try {
+      const cgUrl =
+        input.mint === WRAPPED_SOL_MINT
+          ? "https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd"
+          : `https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=${encodeURIComponent(input.mint)}&vs_currencies=usd`;
+      const cgRes = await fetchImpl(cgUrl, { signal: AbortSignal.timeout(8_000) });
+      if (cgRes.ok) {
+        const json = (await cgRes.json()) as Record<string, { usd?: number } | undefined>;
+        if (input.mint === WRAPPED_SOL_MINT) {
+          cgPrice = positive(json?.solana?.usd);
+        } else {
+          const row = json?.[input.mint] ?? json?.[input.mint.toLowerCase()];
+          cgPrice = positive(row?.usd);
+        }
+        cgDetail = cgPrice != null ? `CoinGecko measured $${cgPrice}.` : "CoinGecko returned no usd price.";
+      } else {
+        cgDetail = `CoinGecko HTTP ${cgRes.status}.`;
+      }
+    } catch {
+      cgDetail = "CoinGecko request failed.";
+    }
+    sources.push({
+      source: "coingecko",
+      upstream: "coingecko",
+      status: cgPrice != null ? "live" : "unavailable",
+      priceUsd: cgPrice,
+      liquidityUsd: null,
+      volumeUsd: null,
+      buys: null,
+      sells: null,
+      observedAt,
+      detail: cgDetail,
+    });
+  }
   sources.push({
     source: "rugcheck",
     upstream: "rugcheck",

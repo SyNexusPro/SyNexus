@@ -35,7 +35,7 @@
     },
     {
       "path": "/api/cron/alexis-paper",
-      "schedule": "*/15 * * * *"
+      "schedule": "50 15 * * *"
     }
   ],
   "redirects": [
