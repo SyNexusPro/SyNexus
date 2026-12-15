@@ -284,6 +284,68 @@ async function main() {
     });
   }
 
+  {
+    const key = env.ARKHAM_API_KEY;
+    if (!key) {
+      rec({ name: "arkham", status: "NOT_CONFIGURED", ms: 0, detail: "ARKHAM_API_KEY missing", configured: false });
+    } else {
+      const base = (env.ARKHAM_API_URL || "https://api.arkm.com").replace(/\/$/, "");
+      const r = await req(`${base}/intelligence/search?query=solana`, {
+        headers: { "API-Key": key, accept: "application/json" },
+      });
+      rec({
+        name: "arkham",
+        status: r.ok ? "PASS" : "FAIL",
+        ms: r.ms,
+        detail: `HTTP ${r.status}`,
+        configured: true,
+        sample: r.ok ? "search" : null,
+      });
+    }
+  }
+  {
+    const key = env.COINALYZE_API_KEY;
+    if (!key) {
+      rec({ name: "coinalyze", status: "NOT_CONFIGURED", ms: 0, detail: "COINALYZE_API_KEY missing", configured: false });
+    } else {
+      const r = await req(`https://api.coinalyze.net/v1/future-markets?api_key=${encodeURIComponent(key)}`);
+      rec({
+        name: "coinalyze",
+        status: r.ok ? "PASS" : "FAIL",
+        ms: r.ms,
+        detail: `HTTP ${r.status}`,
+        configured: true,
+        sample: r.ok ? "futures-markets" : null,
+      });
+    }
+  }
+  {
+    const key = env.SANTIMENT_API_KEY;
+    if (!key) {
+      rec({ name: "santiment", status: "NOT_CONFIGURED", ms: 0, detail: "SANTIMENT_API_KEY missing", configured: false });
+    } else {
+      const r = await req("https://api.santiment.net/graphql", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Apikey ${key}`,
+        },
+        body: JSON.stringify({
+          query: "{ getMetric(metric:\"daily_active_addresses\") { metadata { metric } } }",
+        }),
+      });
+      const ok = r.ok && !r.json?.errors;
+      rec({
+        name: "santiment",
+        status: ok ? "PASS" : "FAIL",
+        ms: r.ms,
+        detail: `HTTP ${r.status}`,
+        configured: true,
+        sample: ok ? "metric-metadata" : null,
+      });
+    }
+  }
+
   rec({ name: "walletconnect", status: env.VITE_WALLETCONNECT_PROJECT_ID ? "SET" : "MISSING", ms: 0, detail: "project id presence only; no session created", configured: Boolean(env.VITE_WALLETCONNECT_PROJECT_ID) });
   rec({ name: "gmgn", status: "KNOWLEDGE_ONLY", ms: 0, detail: "no runtime API configured", configured: false });
   rec({ name: "elevenlabs", status: env.ELEVENLABS_API_KEY ? "CONFIGURED_UNTESTED" : "NOT_CONFIGURED", ms: 0, detail: env.ELEVENLABS_API_KEY ? "key present" : "ELEVENLABS_API_KEY empty; OpenAI TTS remains the fallback", configured: Boolean(env.ELEVENLABS_API_KEY) });

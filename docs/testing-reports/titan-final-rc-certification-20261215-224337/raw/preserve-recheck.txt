@@ -1,0 +1,15 @@
+✔ Pantheon and owner open social; Next Level and trial do not (1.183082ms)
+✔ community config keeps The Wire name and /community path (0.474935ms)
+✔ production Vercel project is synexus, not HiveMind (0.645734ms)
+✔ legacy HiveMind localStorage keys still migrate into SyNexus keys (0.198074ms)
+✔ gateway still registers community access, shield, and wire-desk (0.207871ms)
+✔ Olympus Wire division bots remain five desk publishers (0.099839ms)
+✔ Hera face assets are preserved for later Wire integration (0.300957ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.766863

@@ -1,0 +1,19 @@
+PASS             dexscreener                 335ms  HTTP 200
+PASS             rugcheck                    553ms  HTTP 200
+FAIL             helius                      187ms  HTTP 429
+PASS             alchemy_eth                 254ms  HTTP 200
+PASS             alchemy_bnb                 285ms  HTTP 200
+PASS             alchemy_solana              226ms  HTTP 200
+PASS             alchemy_base                218ms  HTTP 200
+PASS             alchemy_polygon             301ms  HTTP 200
+PASS             birdeye                    1170ms  price ok
+PASS             flux                        494ms  HTTP 200
+PASS             jupiter                     144ms  HTTP 200
+PASS             coingecko                   239ms  HTTP 200 key=set
+PASS             goplus                      388ms  HTTP 200
+PASS             supabase                    237ms  HTTP 200
+PASS             openai                      867ms  HTTP 200
+CONFIGURED_UNTESTED nansen                        0ms  key present
+SET              walletconnect                 0ms  project id presence
+KNOWLEDGE_ONLY   gmgn                          0ms  no runtime API in app
+SUMMARY {"PASS":14,"FAIL":1,"CONFIGURED_UNTESTED":1,"SET":1,"KNOWLEDGE_ONLY":1}

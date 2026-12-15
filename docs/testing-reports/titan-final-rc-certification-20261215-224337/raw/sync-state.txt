@@ -1,0 +1,4 @@
+tip=6c8d6de3416743c81cacfae8533a1ce893af23c0
+main=a189e9ea7f5e0a9b84cfba409488a112c4f4e750
+paper_runner=45048 node --import tsx scripts/alexis-paper-24h-run.mjs
+pr5_clean=

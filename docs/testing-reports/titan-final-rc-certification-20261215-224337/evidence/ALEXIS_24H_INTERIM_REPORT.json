@@ -1,0 +1,82 @@
+{
+  "status": "INCOMPLETE_SESSION_RUNNING",
+  "liveTrading": false,
+  "hardOff": true,
+  "startedAt": "2026-12-15T21:15:05.215Z",
+  "endsAt": "2026-12-16T21:15:05.215Z",
+  "reportAt": "2026-12-15T22:43:51.171920+00:00",
+  "elapsedHours": 1.479,
+  "remainingHours": 22.521,
+  "startingBalance": {
+    "usd": 1000,
+    "sol": 17.94,
+    "solUsdMark": 55.74
+  },
+  "endingBalanceApprox": {
+    "sol": 17.936641534812487,
+    "usd": 999.79,
+    "note": "Approx from start book + measured closed PnL SOL; open position not marked-to-market in SUMMARY"
+  },
+  "grossPnlSol": -0.003358465187515149,
+  "netPnlSol": -0.003358465187515149,
+  "returnPctOfBook": -0.008509,
+  "trades": {
+    "cycles": 45,
+    "paperFills": 45,
+    "protectedExits": 44,
+    "skipped": 45,
+    "openPositions": 1,
+    "errors": 0
+  },
+  "closedOutcomes": {
+    "wins": 20,
+    "losses": 24,
+    "total": 44,
+    "winRate": 0.45454545454545453
+  },
+  "byAsset": {
+    "SOL": "primary (watchlist); BONK skipped (holders/chase rules)",
+    "BONK": "skipped \u2014 not filled in recent cycles"
+  },
+  "byStrategy": {
+    "promoted_sol_v4_learn": "active overlay on fills",
+    "half_wallet_aegis": true,
+    "knowledge_exits_trail_or_stop": true
+  },
+  "maxDrawdown": "not fully instrumented in SUMMARY \u2014 see weakness: frequent tiny exits",
+  "profitFactor": 0.2768,
+  "fees": {
+    "sampleFeeSolPerFill": 0.002248,
+    "samples": 6,
+    "typicalSlippageBps": 1
+  },
+  "olympianArmies": {
+    "technical": 0.55,
+    "sentiment": 0.5,
+    "whale": 0.5,
+    "security": 0.9,
+    "liquidity": 0.7,
+    "risk": 0.75,
+    "validation": 0.6
+  },
+  "failedTradesAndErrors": {
+    "deskErrors": 0,
+    "freeze": "clear per STATUS",
+    "skipsPerCycle": "typically BONK holder unmeasured or chase-25%"
+  },
+  "riskCompliance": {
+    "hardOff": true,
+    "halfWallet": true,
+    "copyOff": true,
+    "futuresIntelOnly": true,
+    "maxExposurePct": 50
+  },
+  "weaknesses": [
+    "Session only ~1.5h into 24h \u2014 full certification report cannot be final until endsAt",
+    "Measured win rate 0.45454545454545453 vs 72% target",
+    "Daily book PnL -8.50933715292174e-05 vs 25% floor \u2014 behind",
+    "High fill/exit churn (~every 2 min) with sub-1% marks \u2014 trail/security may exit too eagerly on SOL noise",
+    "Win=true for any mark>0 inflates win count vs economic edge"
+  ],
+  "dataIntegrity": "Measured from STATUS/SUMMARY/cycles only; no invented fills or PnL"
+}
