@@ -1,12 +1,15 @@
 /**
  * Santiment GraphQL — on-chain activity / exchange-flow style metrics (server-only).
  * Env: SANTIMENT_API_KEY, SANTIMENT_API_URL (default https://api.santiment.net/graphql).
+ * Auth: prefer `X-Api-Key` (verified live); fall back to official `Authorization: Apikey …`.
  * Fail-soft. Never invent metrics. Never a trade signal.
  */
-import { cacheGetJson, cacheSetJson, fetchWithRetry } from "./httpUtil.js";
+import { cacheGetJson, cacheSetJson, fetchWithRetry, sleep } from "./httpUtil.js";
 
 const CACHE_TTL_MS = 120_000;
+const RATE_LIMIT_COOLDOWN_MS = 90_000;
 export const DEFAULT_SANTIMENT_API_URL = "https://api.santiment.net/graphql";
+const SANTIMENT_UA = "SyNexusTitan/1.0 (+https://synexus.pro; intelligence)";
 
 export type SantimentSlug = "bitcoin" | "ethereum" | "solana";
 
@@ -27,6 +30,9 @@ export type SantimentBrief = {
   summary: string;
   liveTrading: false;
 };
+
+let santimentCoolUntil = 0;
+let lastSantimentAt = 0;
 
 const ASSET_SLUG: Record<string, SantimentSlug> = {
   BTC: "bitcoin",
@@ -82,6 +88,25 @@ function parsePoints(payload: unknown): SantimentMetricPoint[] {
   return out;
 }
 
+function santimentAuthHeaders(key: string, mode: "x-api-key" | "authorization"): Record<string, string> {
+  const headers: Record<string, string> = {
+    accept: "application/json",
+    "content-type": "application/json",
+    "user-agent": SANTIMENT_UA,
+  };
+  // Live probes: Authorization: Apikey is official but currently rate-limited on this plan;
+  // X-Api-Key returns authenticated metric data with remaining quota.
+  if (mode === "x-api-key") headers["X-Api-Key"] = key;
+  else headers.Authorization = `Apikey ${key}`;
+  return headers;
+}
+
+async function paceSantiment(): Promise<void> {
+  const wait = Math.max(0, lastSantimentAt + 350 - Date.now(), santimentCoolUntil - Date.now());
+  if (wait > 0) await sleep(wait);
+  lastSantimentAt = Date.now();
+}
+
 export async function fetchSantimentMetricBrief(
   input: { asset?: string; metric?: string } = {},
   env: Record<string, string | undefined> = process.env,
@@ -133,22 +158,37 @@ export async function fetchSantimentMetricBrief(
 
   try {
     const key = apiKey(env)!;
-    const res = await fetchWithRetry(
-      santimentApiUrl(env),
-      {
-        method: "POST",
-        headers: {
-          accept: "application/json",
-          "content-type": "application/json",
-          Authorization: `Apikey ${key}`,
+    const live = fetchImpl === fetch;
+    if (live) await paceSantiment();
+
+    const modes: Array<"x-api-key" | "authorization"> = ["x-api-key", "authorization"];
+    let lastStatus = 0;
+    let json: unknown = null;
+    for (const mode of modes) {
+      if (live && Date.now() < santimentCoolUntil && mode === "authorization") continue;
+      const res = await fetchWithRetry(
+        santimentApiUrl(env),
+        {
+          method: "POST",
+          headers: santimentAuthHeaders(key, mode),
+          body: JSON.stringify({ query }),
+          timeoutMs: 12_000,
+          retries: mode === "x-api-key" ? 1 : 0,
+          retryOn: [408, 425, 500, 502, 503, 504],
         },
-        body: JSON.stringify({ query }),
-        timeoutMs: 12_000,
-        retries: 1,
-      },
-      fetchImpl,
-    );
-    if (!res.ok) {
+        fetchImpl,
+      );
+      lastStatus = res.status;
+      if (res.status === 429) {
+        santimentCoolUntil = Date.now() + RATE_LIMIT_COOLDOWN_MS;
+        continue;
+      }
+      if (!res.ok) continue;
+      json = await res.json().catch(() => null);
+      break;
+    }
+
+    if (!json) {
       return {
         ok: false,
         freshness: "UNAVAILABLE",
@@ -158,11 +198,10 @@ export async function fetchSantimentMetricBrief(
         latest: null,
         asOf: null,
         points: 0,
-        summary: `Santiment: UNAVAILABLE (HTTP ${res.status}). Do not invent ${metric} for ${slug}.`,
+        summary: `Santiment: UNAVAILABLE (HTTP ${lastStatus || "n/a"}). Do not invent ${metric} for ${slug}.`,
         liveTrading: false,
       };
     }
-    const json = await res.json();
     const points = parsePoints(json);
     const latestPoint = points.length ? points[points.length - 1]! : null;
     if (!latestPoint) {
@@ -221,11 +260,10 @@ export async function fetchSantimentMajorsBrief(
   if (!santimentConfigured(env)) {
     return "Santiment: NOT_CONFIGURED. Do not invent active-address metrics.";
   }
-  const [btc, eth, sol] = await Promise.all([
-    fetchSantimentMetricBrief({ asset: "BTC", metric: "daily_active_addresses" }, env, fetchImpl),
-    fetchSantimentMetricBrief({ asset: "ETH", metric: "daily_active_addresses" }, env, fetchImpl),
-    fetchSantimentMetricBrief({ asset: "SOL", metric: "daily_active_addresses" }, env, fetchImpl),
-  ]);
+  // Sequential to stay under SanAPI free-tier rate limits.
+  const btc = await fetchSantimentMetricBrief({ asset: "BTC", metric: "daily_active_addresses" }, env, fetchImpl);
+  const eth = await fetchSantimentMetricBrief({ asset: "ETH", metric: "daily_active_addresses" }, env, fetchImpl);
+  const sol = await fetchSantimentMetricBrief({ asset: "SOL", metric: "daily_active_addresses" }, env, fetchImpl);
   return [
     "Santiment daily active addresses:",
     `- BTC: ${btc.ok ? btc.latest : btc.freshness}`,

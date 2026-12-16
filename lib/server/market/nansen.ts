@@ -1,23 +1,26 @@
 /**
  * Nansen API v1 — smart-money / token intelligence (read-only).
  * Docs: https://docs.nansen.ai/
- * Uses apikey header. Never call /api/v1/trade/* from SyNexus.
+ * Uses lowercase `apikey` header (Bearer is rejected). Never call /api/v1/trade/* from SyNexus.
  * Solana-primary when chain filters apply.
  */
 import { cacheGetJson, cacheSetJson, fetchWithRetry } from "./httpUtil.js";
 
 export const DEFAULT_NANSEN_API_URL = "https://api.nansen.ai";
 const CACHE_TTL_MS = 45_000;
+const CREDITS_COOLDOWN_MS = 15 * 60_000;
 
 export type NansenBrief = {
   ok: boolean;
-  freshness: "LIVE" | "CACHED" | "UNAVAILABLE" | "NOT_CONFIGURED";
+  freshness: "LIVE" | "CACHED" | "UNAVAILABLE" | "NOT_CONFIGURED" | "RESTRICTED";
   provider: "nansen";
   address?: string;
   summary: string;
   creditsUsed: string | null;
   liveTrading: false;
 };
+
+let nansenCreditsCoolUntil = 0;
 
 function apiKey(env: Record<string, string | undefined>): string | null {
   const key = (env.NANSEN_API_KEY || "").trim();
@@ -34,14 +37,43 @@ export function nansenConfigured(env: Record<string, string | undefined> = proce
   return Boolean(apiKey(env));
 }
 
+function isInsufficientCredits(status: number, json: unknown, error?: string): boolean {
+  if (status !== 403 && status !== 402) return false;
+  const blob = `${error || ""} ${typeof json === "object" && json ? JSON.stringify(json) : ""}`.toLowerCase();
+  return /insufficient[_ ]credits|credit/.test(blob);
+}
+
+function creditsRestrictedBrief(extra?: string): NansenBrief {
+  return {
+    ok: false,
+    freshness: "RESTRICTED",
+    provider: "nansen",
+    address: extra,
+    summary:
+      "Nansen: RESTRICTED — API key authenticates but plan has insufficient credits (HTTP 403 insufficient_credits). Do not invent smart-money data. Owner: top up credits at https://app.nansen.ai → API / Billing (no auto-upgrade).",
+    creditsUsed: "0",
+    liveTrading: false,
+  };
+}
+
 async function nansenPost(
   path: string,
   body: Record<string, unknown>,
   env: Record<string, string | undefined>,
   fetchImpl: typeof fetch,
-): Promise<{ ok: boolean; status: number; json: unknown; credits: string | null; error?: string }> {
+): Promise<{
+  ok: boolean;
+  status: number;
+  json: unknown;
+  credits: string | null;
+  error?: string;
+  insufficientCredits?: boolean;
+}> {
   const key = apiKey(env);
   if (!key) return { ok: false, status: 0, json: null, credits: null, error: "not_configured" };
+  if (fetchImpl === fetch && Date.now() < nansenCreditsCoolUntil) {
+    return { ok: false, status: 403, json: { code: "insufficient_credits" }, credits: "0", error: "credits_cooldown", insufficientCredits: true };
+  }
   const url = `${nansenApiBase(env)}${path.startsWith("/") ? path : `/${path}`}`;
   try {
     const res = await fetchWithRetry(
@@ -55,13 +87,18 @@ async function nansenPost(
         },
         body: JSON.stringify(body),
         timeoutMs: 20_000,
-        retries: 1,
+        retries: 0,
+        retryOn: [408, 425, 500, 502, 503, 504],
       },
       fetchImpl,
     );
     const credits = res.headers.get("x-nansen-credits-used");
     const json = await res.json().catch(() => null);
-    return { ok: res.ok, status: res.status, json, credits };
+    const insufficientCredits = isInsufficientCredits(res.status, json);
+    if (insufficientCredits && fetchImpl === fetch) {
+      nansenCreditsCoolUntil = Date.now() + CREDITS_COOLDOWN_MS;
+    }
+    return { ok: res.ok, status: res.status, json, credits, insufficientCredits };
   } catch (err) {
     return { ok: false, status: 0, json: null, credits: null, error: err instanceof Error ? err.message : "error" };
   }
@@ -97,6 +134,7 @@ export async function fetchNansenSolanaScreenerBrief(
     fetchImpl,
   );
   if (!result.ok) {
+    if (result.insufficientCredits) return creditsRestrictedBrief();
     return {
       ok: false,
       freshness: "UNAVAILABLE",
@@ -172,6 +210,7 @@ export async function fetchNansenTokenBrief(
     fetchImpl,
   );
   if (!result.ok) {
+    if (result.insufficientCredits) return { ...creditsRestrictedBrief(address), address };
     // Fall back to screener connectivity note rather than inventing.
     return {
       ok: false,
@@ -249,6 +288,7 @@ export async function fetchNansenWhoBoughtSoldBrief(
     fetchImpl,
   );
   if (!result.ok) {
+    if (result.insufficientCredits) return { ...creditsRestrictedBrief(address), address };
     const detail =
       result.json && typeof result.json === "object"
         ? String(

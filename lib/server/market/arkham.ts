@@ -7,7 +7,9 @@
 import { cacheGetJson, cacheSetJson, fetchWithRetry } from "./httpUtil.js";
 
 const CACHE_TTL_MS = 60_000;
+const RATE_LIMIT_COOLDOWN_MS = 120_000;
 export const DEFAULT_ARKHAM_API_URL = "https://api.arkm.com";
+let arkhamCoolUntil = 0;
 
 export type ArkhamBrief = {
   ok: boolean;
@@ -54,6 +56,9 @@ async function arkhamGet(
 ): Promise<{ ok: boolean; status: number; json: unknown; error?: string }> {
   const key = apiKey(env);
   if (!key) return { ok: false, status: 0, json: null, error: "not_configured" };
+  if (fetchImpl === fetch && Date.now() < arkhamCoolUntil) {
+    return { ok: false, status: 429, json: null, error: "rate_limit_cooldown" };
+  }
   const url = `${arkhamApiBase(env)}${pathAndQuery.startsWith("/") ? pathAndQuery : `/${pathAndQuery}`}`;
   try {
     const res = await fetchWithRetry(
@@ -63,12 +68,17 @@ async function arkhamGet(
         headers: {
           accept: "application/json",
           "API-Key": key,
+          "user-agent": "SyNexusTitan/1.0 (+https://synexus.pro; intelligence)",
         },
         timeoutMs: 12_000,
         retries: 1,
+        retryOn: [408, 425, 500, 502, 503, 504],
       },
       fetchImpl,
     );
+    if (res.status === 429 && fetchImpl === fetch) {
+      arkhamCoolUntil = Date.now() + RATE_LIMIT_COOLDOWN_MS;
+    }
     const json = await res.json().catch(() => null);
     return { ok: res.ok, status: res.status, json };
   } catch (err) {

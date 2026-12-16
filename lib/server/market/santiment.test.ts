@@ -26,10 +26,14 @@ describe("santiment", () => {
     assert.equal(santimentApiUrl({ SANTIMENT_API_URL: "http://evil.example" }), DEFAULT_SANTIMENT_API_URL);
   });
 
-  it("parses timeseriesDataJson fail-soft", async () => {
+  it("parses timeseriesDataJson fail-soft and prefers X-Api-Key", async () => {
     resetHttpUtilCache();
-    const fetchImpl = (async () =>
-      new Response(
+    const headersSeen: string[] = [];
+    const fetchImpl = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const h = new Headers(init?.headers);
+      if (h.get("X-Api-Key")) headersSeen.push("X-Api-Key");
+      if (h.get("Authorization")) headersSeen.push("Authorization");
+      return new Response(
         JSON.stringify({
           data: {
             getMetric: {
@@ -41,7 +45,8 @@ describe("santiment", () => {
           },
         }),
         { status: 200 },
-      )) as typeof fetch;
+      );
+    }) as typeof fetch;
 
     const brief = await fetchSantimentMetricBrief(
       { asset: "BTC", metric: "daily_active_addresses" },
@@ -53,5 +58,6 @@ describe("santiment", () => {
     assert.equal(brief.latest, 910_000);
     assert.match(brief.summary, /bitcoin/);
     assert.equal(brief.liveTrading, false);
+    assert.equal(headersSeen[0], "X-Api-Key");
   });
 });

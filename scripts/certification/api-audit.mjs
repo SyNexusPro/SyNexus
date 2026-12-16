@@ -106,19 +106,46 @@ async function main() {
     if (!key) rec({ name: "helius", status: "NOT_CONFIGURED", ms: 0, detail: "HELIUS_API_KEY missing", configured: false });
     else {
       const url = (env.HELIUS_RPC_URL || `https://mainnet.helius-rpc.com/?api-key=${key}`).trim();
+      const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getSlot", params: [] });
       const r = await req(url, {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getHealth" }),
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body,
       });
-      const message = r.json?.error?.message || "";
+      const message = typeof r.text === "string" && !r.json ? r.text.slice(0, 80) : r.json?.error?.message || "";
+      const primaryOk = r.ok && r.json && typeof r.json.result === "number";
+      let fallbackOk = false;
+      let fallbackSlot = null;
+      let fallbackName = null;
+      if (!primaryOk) {
+        const flux = (env.FLUX_RPC_URL || "").trim();
+        const alchemy = (env.ALCHEMY_SOLANA_RPC_URL || "").trim();
+        for (const [name, target] of [
+          ["flux", flux],
+          ["alchemy_solana", alchemy],
+          ["public", "https://api.mainnet-beta.solana.com"],
+        ]) {
+          if (!target) continue;
+          const headers = { "content-type": "application/json", accept: "application/json" };
+          if (name === "flux" && (env.FLUX_API_KEY || "").trim()) headers.Authorization = (env.FLUX_API_KEY || "").trim();
+          const fr = await req(target, { method: "POST", headers, body });
+          if (fr.ok && typeof fr.json?.result === "number") {
+            fallbackOk = true;
+            fallbackSlot = fr.json.result;
+            fallbackName = name;
+            break;
+          }
+        }
+      }
       rec({
         name: "helius",
-        status: r.ok && r.json && "result" in r.json ? "PASS" : "FAIL",
+        status: primaryOk ? "PASS" : fallbackOk ? "DEGRADED" : "FAIL",
         ms: r.ms,
-        detail: `HTTP ${r.status}${message ? " provider_error" : ""}`,
+        detail: primaryOk
+          ? `HTTP ${r.status} primary`
+          : `HTTP ${r.status}${message ? ` ${message}` : ""}${fallbackOk ? `; failover=${fallbackName}` : ""}`,
         configured: true,
-        sample: r.json?.result ?? null,
+        sample: primaryOk ? { slot: r.json.result, source: "helius" } : fallbackOk ? { slot: fallbackSlot, source: fallbackName } : null,
       });
     }
   }
@@ -234,8 +261,23 @@ async function main() {
     if (!key) rec({ name: "nansen", status: "NOT_CONFIGURED", ms: 0, detail: "NANSEN_API_KEY empty", configured: false });
     else {
       const base = (env.NANSEN_API_URL || "https://api.nansen.ai").replace(/\/$/, "");
-      const r = await req(`${base}/api/v1/`, { headers: { apiKey: key, "content-type": "application/json" } });
-      rec({ name: "nansen", status: r.ok ? "PASS" : "FAIL", ms: r.ms, detail: `HTTP ${r.status}`, configured: true });
+      const r = await req(`${base}/api/v1/token-screener`, {
+        method: "POST",
+        headers: { accept: "application/json", "content-type": "application/json", apikey: key },
+        body: JSON.stringify({ chains: ["solana"], timeframe: "24h", pagination: { page: 1, per_page: 1 } }),
+      });
+      const code = r.json?.code || "";
+      const restricted = r.status === 403 && /insufficient[_ ]credits/i.test(`${code} ${r.json?.message || ""}`);
+      rec({
+        name: "nansen",
+        status: r.ok ? "PASS" : restricted ? "RESTRICTED" : "FAIL",
+        ms: r.ms,
+        detail: restricted
+          ? "HTTP 403 insufficient_credits (key authenticates; plan out of credits)"
+          : `HTTP ${r.status}`,
+        configured: true,
+        sample: r.ok ? { rows: Array.isArray(r.json?.data) ? r.json.data.length : null } : null,
+      });
     }
   }
 
@@ -324,24 +366,36 @@ async function main() {
     if (!key) {
       rec({ name: "santiment", status: "NOT_CONFIGURED", ms: 0, detail: "SANTIMENT_API_KEY missing", configured: false });
     } else {
-      const r = await req("https://api.santiment.net/graphql", {
+      const url = (env.SANTIMENT_API_URL || "https://api.santiment.net/graphql").trim();
+      const r = await req(url, {
         method: "POST",
         headers: {
+          accept: "application/json",
           "content-type": "application/json",
-          authorization: `Apikey ${key}`,
+          "X-Api-Key": key,
+          "user-agent": "SyNexusTitan/1.0 (+https://synexus.pro; certification)",
         },
         body: JSON.stringify({
-          query: "{ getMetric(metric:\"daily_active_addresses\") { metadata { metric } } }",
+          query:
+            '{ getMetric(metric: "daily_active_addresses") { timeseriesDataJson(slug: "bitcoin" from: "utc_now-3d" to: "utc_now" interval: "1d") } }',
         }),
       });
-      const ok = r.ok && !r.json?.errors;
+      const series = r.json?.data?.getMetric?.timeseriesDataJson;
+      const points = Array.isArray(series) ? series : typeof series === "string" ? (() => { try { return JSON.parse(series); } catch { return []; } })() : [];
+      const ok = r.ok && !r.json?.errors && points.length > 0;
       rec({
         name: "santiment",
         status: ok ? "PASS" : "FAIL",
         ms: r.ms,
         detail: `HTTP ${r.status}`,
         configured: true,
-        sample: ok ? "metric-metadata" : null,
+        sample: ok
+          ? {
+              points: points.length,
+              latest: points[points.length - 1]?.value ?? null,
+              asOf: points[points.length - 1]?.datetime ?? null,
+            }
+          : null,
       });
     }
   }

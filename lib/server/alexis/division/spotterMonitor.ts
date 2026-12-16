@@ -239,7 +239,9 @@ export async function scanMint(input: {
     buys: null,
     sells: null,
     observedAt,
-    detail: helius ? `Helius ${helius.reason}; slot ${helius.slot ?? "unavailable"}.` : "Helius did not return a reading.",
+    detail: helius
+      ? `Helius ${helius.reason} via ${helius.source}; slot ${helius.slot ?? "unavailable"}.`
+      : "Helius did not return a reading.",
   });
   sources.push({
     source: "flux",
