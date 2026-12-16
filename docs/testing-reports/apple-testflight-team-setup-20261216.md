@@ -33,13 +33,12 @@ Unsigned Release simulator build: **BUILD SUCCEEDED**.
 | Team ID wired into Xcode build settings | **PASS** |
 | Bundle ID preserved | **PASS** (`com.synexus.app`) |
 | Automatic signing enabled in project | **PASS** |
-| Codesigning identities | **1** — `Apple Development: Christopher Debates (KP55TZWQK6)` only |
-| Apple Distribution cert for `TYTQVK9B48` | **MISSING** |
-| Provisioning profiles for `com.synexus.app` | **NONE** |
-| Signed device / Archive | **FAIL** — Apple returns: team has no registered devices; no Development profile for `com.synexus.app` |
+| Codesigning identities | **2** — Development (`KP55TZWQK6`) + **Apple Distribution: SYNEXUS LLC (TYTQVK9B48)** |
+| Apple Distribution cert for `TYTQVK9B48` | **PRESENT** |
+| Xcode knows org team | **YES** (`TYTQVK9B48` / SYNEXUS LLC; Personal Team still listed too) |
+| Provisioning profiles for `com.synexus.app` | **NONE** yet |
+| Archive | **FAIL** until an App Store profile exists **or** at least one device UDID is registered (Automatic still asks for Development profiles when the org has zero devices) |
 | App Store Connect app record | **Not verifiable from CLI** without your ASC login |
-
-Xcode Accounts still show a **Personal Team** (`9R2AKCXC77`) as last provisioning team. The paid **SYNEXUS LLC** team must be selected in Xcode after you refresh Accounts.
 
 ---
 

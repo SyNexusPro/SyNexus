@@ -1,7 +1,4 @@
 // SyNexusllc Release — Team ID from ios/App/Team.xcconfig (gitignored local file).
+// CODE_SIGN_STYLE stays Automatic in the project; do not force Apple Distribution here
+// (that conflicts with Automatic development signing). Xcode picks Distribution on Archive.
 #include? "../App/Team.xcconfig"
-
-// Automatic signing stays on (project CODE_SIGN_STYLE = Automatic).
-// Prefer Distribution for device/App Store archives so Xcode does not require a
-// Development profile (which needs a registered device UDID on a new org team).
-CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution
