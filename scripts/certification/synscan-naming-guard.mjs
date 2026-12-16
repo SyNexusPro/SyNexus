@@ -46,7 +46,7 @@ function allowedContext(line, nearby = "") {
   const l = `${line}\n${nearby}`.toLowerCase();
   // Negation / contrast / exam stems that teach the wrong name is wrong.
   if (
-    /never\s+(syncscan|cynscan|synscan)|never\s+syncscan\s*\/\s*cynscan|not\s+[“"']?(syncscan|cynscan)|vs\s+(syncscan|cynscan)|(syncscan|cynscan)\s+(or|vs)\s+synscan|synscan\s+(or|vs)\s+(syncscan|cynscan)|(syncscan|cynscan)\s+is\s+not|aliasesrejected|mustnotinclude|misspell|rejected|legacy|typo|incorrect|forbidden/.test(
+    /never\s+(syncscan|cynscan|synscan)|never\s+syncscan\s*\/\s*cynscan|not\s+[“"']?(syncscan|cynscan)|vs\s+(syncscan|cynscan)|(syncscan|cynscan)\s+(or|vs)\s+synscan|synscan\s+(or|vs)\s+(syncscan|cynscan)|(syncscan|cynscan)\s+is\s+not|aliasesrejected|mustnotinclude|misspell|reject(ed)?|legacy|typo|incorrect|forbidden|naming correction/.test(
       l,
     )
   ) {
