@@ -29,13 +29,20 @@ test("job queue processes paper_desk_cycle without live execution", async () => 
   resetPaperPositionsForTests();
   resetSpotterForTests();
   stopAlexisPaperDeskInterval();
-  const env = { ...process.env };
+  // Force process-local queue so processNextLocalJob can drain it (Postgres path is separate).
+  const env = {
+    ...process.env,
+    SUPABASE_DB_URL: "",
+    POSTGRES_URL: "",
+    DATABASE_URL: "",
+  };
   const enqueued = await enqueueAlexisJob(env, {
     userId: "desk-user-2",
     kind: "heartbeat",
     payload: { simulationOnly: true },
   });
-  assert.equal(enqueued.ok, true);
+  assert.equal(enqueued.ok, true, enqueued.ok ? undefined : enqueued.error);
+  assert.equal(enqueued.ok && enqueued.backend, "process-local");
   const job = await processNextLocalJob(env);
   assert.ok(job);
   assert.equal(job!.status, "done");

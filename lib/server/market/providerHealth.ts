@@ -34,10 +34,12 @@ export async function probeProviderHealth(
       : !helius.configured
         ? "NOT_CONFIGURED"
         : helius.ok
-          ? "LIVE"
+          ? helius.reason === "quota_fallback"
+            ? "DEGRADED"
+            : "LIVE"
           : "DEGRADED",
     detail: helius
-      ? `configured=${helius.configured} ok=${helius.ok} slot=${helius.slot ?? "n/a"} reason=${helius.reason}`
+      ? `configured=${helius.configured} ok=${helius.ok} slot=${helius.slot ?? "n/a"} reason=${helius.reason} source=${helius.source}`
       : "probe failed",
     utilizedBy: ["Hera market_cross_verify", "Alexis spotter", "Solana RPC failover"],
   });
@@ -65,11 +67,13 @@ export async function probeProviderHealth(
       ? "UNAVAILABLE"
       : nansen.freshness === "NOT_CONFIGURED"
         ? "NOT_CONFIGURED"
-        : nansen.ok
-          ? "LIVE"
-          : "DEGRADED",
+        : nansen.freshness === "RESTRICTED"
+          ? "DEGRADED"
+          : nansen.ok
+            ? "LIVE"
+            : "DEGRADED",
     detail: nansen?.summary || "probe failed",
-    utilizedBy: ["Hera market_cross_verify", "Alexis briefing"],
+    utilizedBy: ["Hera market_cross_verify", "Alexis briefing", "Alexis spotter"],
   });
 
   try {

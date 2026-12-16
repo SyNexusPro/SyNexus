@@ -1,33 +1,32 @@
 {
-  "generatedAt": "2026-12-11T20:25:33.728Z",
+  "generatedAt": "2026-12-15T22:46:05.985Z",
   "counts": {
-    "PASS": 20,
-    "FAIL": 3,
+    "PASS": 22,
+    "FAIL": 4,
     "DISABLED": 1,
-    "RATE_LIMITED": 1,
+    "NOT_CONFIGURED": 2,
     "SET": 1,
     "KNOWLEDGE_ONLY": 1,
-    "NOT_CONFIGURED": 1,
     "ARCHIVED": 1
   },
   "rows": [
     {
       "name": "dexscreener",
       "status": "PASS",
-      "ms": 538,
+      "ms": 253,
       "detail": "HTTP 200",
       "configured": true,
       "sample": {
         "symbol": "Bonk",
-        "priceUsd": "0.000001863",
-        "liquidityUsd": 178823.47,
+        "priceUsd": "0.000001789",
+        "liquidityUsd": 172942.8,
         "chainId": "solana"
       }
     },
     {
       "name": "rugcheck",
       "status": "PASS",
-      "ms": 568,
+      "ms": 761,
       "detail": "HTTP 200",
       "configured": true,
       "sample": {
@@ -38,7 +37,7 @@
     {
       "name": "helius",
       "status": "FAIL",
-      "ms": 245,
+      "ms": 578,
       "detail": "HTTP 429",
       "configured": true,
       "sample": null
@@ -46,23 +45,23 @@
     {
       "name": "alchemy_eth",
       "status": "PASS",
-      "ms": 392,
+      "ms": 263,
       "detail": "HTTP 200",
       "configured": true,
-      "sample": "0x19606c8"
+      "sample": "0x19679bf"
     },
     {
       "name": "alchemy_bnb",
       "status": "PASS",
-      "ms": 535,
+      "ms": 396,
       "detail": "HTTP 200",
       "configured": true,
-      "sample": "0x845b45e"
+      "sample": "0x851b240"
     },
     {
       "name": "alchemy_solana",
       "status": "PASS",
-      "ms": 442,
+      "ms": 222,
       "detail": "HTTP 200",
       "configured": true,
       "sample": "ok"
@@ -70,42 +69,42 @@
     {
       "name": "alchemy_base",
       "status": "PASS",
-      "ms": 401,
+      "ms": 221,
       "detail": "HTTP 200",
       "configured": true,
-      "sample": "0x41f2c03"
+      "sample": "0x43a2ebf"
     },
     {
       "name": "alchemy_polygon",
       "status": "PASS",
-      "ms": 415,
+      "ms": 224,
       "detail": "HTTP 200",
       "configured": true,
-      "sample": "0x5e4bd8a"
+      "sample": "0x5e8577b"
     },
     {
       "name": "alchemy_arbitrum",
       "status": "PASS",
-      "ms": 414,
+      "ms": 209,
       "detail": "HTTP 200",
       "configured": true,
-      "sample": "0x1fbcb6e3"
+      "sample": "0x1fcf2691"
     },
     {
       "name": "alchemy_avalanche",
       "status": "PASS",
-      "ms": 410,
+      "ms": 209,
       "detail": "HTTP 200",
       "configured": true,
-      "sample": "0x621b4db"
+      "sample": "0x626f7e0"
     },
     {
       "name": "alchemy_bitcoin",
       "status": "PASS",
-      "ms": 424,
+      "ms": 227,
       "detail": "HTTP 200",
       "configured": true,
-      "sample": 979720
+      "sample": 980333
     },
     {
       "name": "alchemy_bitcoin_cash",
@@ -116,61 +115,64 @@
     },
     {
       "name": "birdeye",
-      "status": "RATE_LIMITED",
-      "ms": 389,
-      "detail": "HTTP 429",
+      "status": "PASS",
+      "ms": 213,
+      "detail": "HTTP 200",
       "configured": true,
-      "sample": null
+      "sample": {
+        "solUsd": 55.55184816919041,
+        "updateUnixTime": 1797374759
+      }
     },
     {
       "name": "flux",
       "status": "PASS",
-      "ms": 539,
+      "ms": 619,
       "detail": "HTTP 200",
       "configured": true,
       "sample": {
-        "slot": 480335554
+        "slot": 481977933
       }
     },
     {
       "name": "jupiter",
       "status": "PASS",
-      "ms": 293,
+      "ms": 297,
       "detail": "HTTP 200",
       "configured": true,
       "sample": {
-        "outAmount": "56097",
-        "priceImpactPct": "0",
+        "outAmount": "55560",
+        "priceImpactPct": "0.0005610449647538905878157771",
         "routePlan": 1
       }
     },
     {
       "name": "coingecko",
       "status": "PASS",
-      "ms": 385,
+      "ms": 114,
       "detail": "HTTP 200 key=set",
       "configured": true,
       "sample": {
-        "solUsd": 56.14,
-        "btcUsd": 46517,
-        "solUpdated": 1797020666
+        "solUsd": 55.56,
+        "btcUsd": 44922,
+        "solUpdated": 1797374676
       }
     },
     {
       "name": "raydium",
       "status": "PASS",
-      "ms": 626,
+      "ms": 305,
       "detail": "HTTP 200",
       "configured": true,
       "sample": {
         "id": "89H89zom8X3x52soiNLhscxSP1WWfsGLMj8LABUxsAJg",
-        "tvl": 13651138.62
+        "tvl": 13524341.95
       }
     },
     {
       "name": "goplus",
       "status": "PASS",
-      "ms": 607,
+      "ms": 400,
       "detail": "HTTP 200",
       "configured": true,
       "sample": "report"
@@ -178,21 +180,21 @@
     {
       "name": "nansen",
       "status": "FAIL",
-      "ms": 749,
-      "detail": "HTTP 404",
+      "ms": 467,
+      "detail": "HTTP 403",
       "configured": true
     },
     {
       "name": "supabase",
       "status": "PASS",
-      "ms": 543,
+      "ms": 293,
       "detail": "HTTP 200",
       "configured": true
     },
     {
       "name": "openai",
       "status": "PASS",
-      "ms": 992,
+      "ms": 695,
       "detail": "HTTP 200",
       "configured": true,
       "sample": {
@@ -202,33 +204,56 @@
     {
       "name": "cryptocompare_news",
       "status": "FAIL",
-      "ms": 366,
+      "ms": 129,
       "detail": "HTTP 401",
       "configured": false
     },
     {
       "name": "coindesk_rss",
       "status": "PASS",
-      "ms": 559,
+      "ms": 177,
       "detail": "HTTP 200",
       "configured": true
     },
     {
       "name": "cointelegraph_rss",
       "status": "PASS",
-      "ms": 416,
+      "ms": 243,
       "detail": "HTTP 200",
       "configured": true
     },
     {
       "name": "wikipedia",
       "status": "PASS",
-      "ms": 577,
+      "ms": 370,
       "detail": "HTTP 200",
       "configured": true,
       "sample": {
         "title": "Solana"
       }
+    },
+    {
+      "name": "arkham",
+      "status": "NOT_CONFIGURED",
+      "ms": 0,
+      "detail": "ARKHAM_API_KEY missing",
+      "configured": false
+    },
+    {
+      "name": "coinalyze",
+      "status": "PASS",
+      "ms": 1195,
+      "detail": "HTTP 200",
+      "configured": true,
+      "sample": "futures-markets"
+    },
+    {
+      "name": "santiment",
+      "status": "FAIL",
+      "ms": 318,
+      "detail": "HTTP 429",
+      "configured": true,
+      "sample": null
     },
     {
       "name": "walletconnect",

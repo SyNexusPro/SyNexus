@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-16T03:37:51.396Z",
+  "note": "PASS requires real upstream data. Secrets never printed.",
+  "localKeyPresence": {
+    "HELIUS_API_KEY": true,
+    "NANSEN_API_KEY": true,
+    "SANTIMENT_API_KEY": true,
+    "ARKHAM_API_KEY": false,
+    "FLUX_RPC_URL": true,
+    "ALCHEMY_SOLANA_RPC_URL": true
+  },
+  "rows": [
+    {
+      "id": "helius",
+      "status": "DEGRADED",
+      "detail": "reason=quota_fallback source=fallback slot=482058450",
+      "sample": {
+        "slot": 482058450,
+        "source": "fallback"
+      },
+      "hera": "market_cross_verify / Solana RPC",
+      "alexis": "spotterMonitor / paper desk"
+    },
+    {
+      "id": "nansen",
+      "status": "RESTRICTED",
+      "detail": "Nansen: RESTRICTED — API key authenticates but plan has insufficient credits (HTTP 403 insufficient_credits). Do not invent smart-money data. Owner: top up credits at https://app.n",
+      "sample": null,
+      "hera": "market_cross_verify",
+      "alexis": "spotter + briefing"
+    },
+    {
+      "id": "santiment",
+      "status": "PASS",
+      "detail": "Santiment LIVE solana daily_active_addresses=2,710,020 as of 2026-12-15T00:00:00Z (7 daily points). On-chain context only — not a buy/sell signal. No live trading.",
+      "sample": {
+        "latest": 2710020,
+        "asOf": "2026-12-15T00:00:00Z",
+        "points": 7,
+        "majorsPreview": [
+          "Santiment daily active addresses:",
+          "- BTC: 697508",
+          "- ETH: 645594",
+          "- SOL: 2710020"
+        ]
+      },
+      "hera": "santiment_onchain / venue_desk",
+      "alexis": "paper briefing"
+    },
+    {
+      "id": "arkham",
+      "status": "NOT_CONFIGURED",
+      "detail": "Arkham: NOT_CONFIGURED (set ARKHAM_API_KEY). Do not invent entity labels.",
+      "sample": null,
+      "hera": "arkham_intel tool",
+      "alexis": "spotter + briefing"
+    }
+  ]
+}

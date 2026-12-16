@@ -43,7 +43,7 @@ describe("helius client", () => {
       if (body.method === "getSlot") return json({ result: 321 });
       return json({ error: { message: "unexpected" } }, 500);
     });
-    assert.deepEqual(reading, { configured: true, ok: true, slot: 321, reason: "ready" });
+    assert.deepEqual(reading, { configured: true, ok: true, slot: 321, reason: "ready", source: "helius" });
     assert.equal(JSON.stringify(reading).includes(KEY), false);
     assert.equal(calls.length, 2);
   });

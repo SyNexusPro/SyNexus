@@ -150,6 +150,7 @@ test("the research coordinator keeps a missing specialist silent instead of gues
   const brief = await coordinateResearch({ question: "is this token safe", market: "", security: "", history: "" });
   assert.match(brief, /UNAVAILABLE|Market specialist/);
   assert.match(brief, /Security specialist/);
-  assert.match(brief, /History specialist/);
+  // History may be UNAVAILABLE or CACHED from prior lessons — never invents a buy/sell permission.
+  assert.match(brief, /History/);
   assert.match(brief, /cannot trade/);
 });

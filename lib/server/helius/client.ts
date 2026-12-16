@@ -14,7 +14,8 @@ export type HeliusProbe = {
   configured: boolean;
   ok: boolean;
   slot: number | null;
-  reason: "ready" | "not_configured" | "unreachable";
+  reason: "ready" | "not_configured" | "unreachable" | "quota_fallback";
+  source: "helius" | "fallback" | "cache" | "none";
 };
 
 export type HeliusSignature = {
@@ -66,6 +67,8 @@ export function isSolanaAddress(value: string): boolean {
 
 /** HTTP RPC for server calls. Never send this string to a browser. */
 export function heliusHttpEndpoint(env: HeraIntelEnv): string | null {
+  const explicit = typeof env.HELIUS_RPC_URL === "string" ? env.HELIUS_RPC_URL.trim() : "";
+  if (explicit.startsWith("https://") && /helius/i.test(explicit)) return explicit;
   const key = keyFrom(env);
   if (!key) return null;
   return `https://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(key)}`;
@@ -91,8 +94,9 @@ const STANDARD_RPC = new Set([
   "getTokenSupply",
 ]);
 const RPC_CACHE_TTL_MS = 15_000;
-const HELIUS_MIN_GAP_MS = 120;
-const HELIUS_COOLDOWN_MS = 60_000;
+const HELIUS_MIN_GAP_MS = 150;
+/** Max-usage / 429 cooldowns — avoid hammering a depleted Helius plan. */
+const HELIUS_COOLDOWN_MS = 5 * 60_000;
 
 let heliusCoolUntil = 0;
 let lastHeliusAt = 0;
@@ -240,18 +244,24 @@ async function rpc(
 }
 
 export async function probeHelius(env: HeraIntelEnv, fetchImpl: FetchLike = fetch): Promise<HeliusProbe> {
-  if (!heliusConfigured(env)) return { configured: false, ok: false, slot: null, reason: "not_configured" };
+  if (!heliusConfigured(env)) {
+    return { configured: false, ok: false, slot: null, reason: "not_configured", source: "none" };
+  }
   try {
     await rpc(env, "getHealth", [], fetchImpl);
     const slot = await rpc(env, "getSlot", [], fetchImpl);
+    const source = lastSolanaRpcSource();
+    const ok = typeof slot === "number" && Number.isFinite(slot);
+    const quotaFallback = source === "fallback" || source === "cache";
     return {
       configured: true,
-      ok: typeof slot === "number" && Number.isFinite(slot),
+      ok,
       slot: typeof slot === "number" ? slot : null,
-      reason: typeof slot === "number" ? "ready" : "unreachable",
+      reason: !ok ? "unreachable" : quotaFallback ? "quota_fallback" : "ready",
+      source,
     };
   } catch {
-    return { configured: true, ok: false, slot: null, reason: "unreachable" };
+    return { configured: true, ok: false, slot: null, reason: "unreachable", source: lastSolanaRpcSource() };
   }
 }
 

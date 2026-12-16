@@ -125,8 +125,11 @@ export async function collectHeraFindings(env: Env): Promise<string> {
   const investigation = await investigateSyNexus("system health and missing integrations", env);
   const findings: string[] = [];
   if (!env.NANSEN_API_KEY?.trim()) findings.push("Nansen has no local key, so wallet-intelligence reads from Nansen stay unavailable.");
+  else findings.push("Nansen is keyed; if the plan is out of credits, smart-money reads stay RESTRICTED without inventing data.");
   if (!env.HELIUS_API_KEY?.trim()) findings.push("Helius has no local key.");
-  else findings.push("Helius is configured. A quota failure still falls back to the Solana RPC path.");
+  else findings.push("Helius is configured. A quota failure still falls back to Flux/Alchemy/public Solana RPC.");
+  if (!env.SANTIMENT_API_KEY?.trim()) findings.push("Santiment has no local key, so on-chain activity metrics stay unavailable.");
+  if (!env.ARKHAM_API_KEY?.trim()) findings.push("Arkham has no local key, so entity labels stay unavailable until ARKHAM_API_KEY is set.");
   if (!env.COINGECKO_API_KEY?.trim()) findings.push("CoinGecko has no key and uses public access, which can rate-limit.");
   if (liveTradingMustStayDisabled(env)) findings.push("Live trading remains disabled.");
   return `Proactive findings, held until asked and never spoken over a conversation. ${findings.join(" ")} ${investigation}`;
