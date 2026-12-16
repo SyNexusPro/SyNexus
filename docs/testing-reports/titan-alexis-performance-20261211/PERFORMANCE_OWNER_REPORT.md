@@ -1,6 +1,6 @@
 # TITAN AI — Alexis Performance Upgrade Owner Report
 
-Generated: 2026-12-12T00:20:44.684Z
+Generated: 2026-12-13T16:16:57.722Z
 
 ## Hard constraints
 
@@ -14,9 +14,9 @@ Generated: 2026-12-12T00:20:44.684Z
 
 | Asset | Previous WR | Baseline full-sample WR | Improved full-sample WR | Walk-forward OOS WR | Promoted |
 | --- | ---: | ---: | ---: | ---: | --- |
-| SOL | 46.67% | 14.06% | 22.41% | 29.17% | NO |
-| BTC | 28% | 13% | 25.53% | 28% | NO |
-| ETH | 23% | 13.49% | 25.93% | 24.53% | NO |
+| SOL | 46.67% | 13.99% | 29.23% | 48.15% | YES |
+| BTC | 28% | 13.14% | 26.23% | 28.13% | NO |
+| ETH | 23% | 13.43% | 27.27% | 30.3% | NO |
 
 Full-sample win rates are diagnostic only. **Promotion requires walk-forward OOS superiority without overfitting flags.**
 
@@ -25,66 +25,66 @@ Full-sample win rates are diagnostic only. **Promotion requires walk-forward OOS
 ### SOL
 
 - Candles: 11200 (1h Coinbase)
-- Opportunities evaluated: improved=1841, baseline=441 (target ≥1000: met)
-- Executed / rejected: 116 / 1725
-- Net return after fees: -8.6246% (baseline -27.1564%)
-- Max drawdown: 9.2104% (baseline 27.4905%)
-- Profit factor: 0.4845
-- Risk-to-reward: 1.6773
-- Fees paid (fraction of unit equity): 0.054867
-- Walk-forward OOS: WR=29.17% return=-0.6627% promote=false
-- Promote reasons: oos_beats_baseline_on_win_rate_and_return; drawdown_not_worse_than_baseline
-- Reject reasons: oos_not_profitable
+- Opportunities evaluated: improved=2042, baseline=436 (target ≥1000: met)
+- Executed / rejected: 65 / 1977
+- Net return after fees: -4.4084% (baseline -26.6467%)
+- Max drawdown: 4.8597% (baseline 27.2003%)
+- Profit factor: 0.4631
+- Risk-to-reward: 1.1212
+- Fees paid (fraction of unit equity): 0.025227
+- Walk-forward OOS: WR=48.15% return=0.5135% promote=true
+- Promote reasons: oos_beats_baseline_on_win_rate_and_return; profit_factor_ge_1.2; drawdown_not_worse_than_baseline
+- Reject reasons: none
 - Overfitting flags: none
-- Investigation failure modes (baseline): {"trend_exit_valid":379,"whipsaw_entry":164,"insufficient_momentum":283,"fee_drag":32}
+- Investigation failure modes (baseline): {"trend_exit_valid":375,"whipsaw_entry":162,"insufficient_momentum":279,"fee_drag":32}
 - Look-ahead guard: passed
-- Agent accuracy (on executed trades): {"technical":{"accuracy":22.41,"samples":116},"sentiment":{"accuracy":37.93,"samples":116},"whale":{"accuracy":23.28,"samples":116},"security":{"accuracy":22.41,"samples":116},"liquidity":{"accuracy":22.41,"samples":116},"risk":{"accuracy":22.41,"samples":116},"validation":{"accuracy":22.41,"samples":116}}
+- Agent accuracy (on executed trades): {"technical":{"accuracy":29.23,"samples":65},"sentiment":{"accuracy":29.23,"samples":65},"whale":{"accuracy":30.77,"samples":65},"security":{"accuracy":29.23,"samples":65},"liquidity":{"accuracy":29.23,"samples":65},"risk":{"accuracy":29.23,"samples":65},"validation":{"accuracy":29.23,"samples":65}}
 
 ### BTC
 
 - Candles: 11200 (1h Coinbase)
-- Opportunities evaluated: improved=2148, baseline=446 (target ≥1000: met)
-- Executed / rejected: 94 / 2054
-- Net return after fees: -7.0908% (baseline -27.179%)
-- Max drawdown: 7.2307% (baseline 27.396%)
-- Profit factor: 0.3328
-- Risk-to-reward: 0.9705
-- Fees paid (fraction of unit equity): 0.045014
-- Walk-forward OOS: WR=28% return=-2.4663% promote=false
+- Opportunities evaluated: improved=2287, baseline=449 (target ≥1000: met)
+- Executed / rejected: 61 / 2226
+- Net return after fees: -3.2805% (baseline -27.3908%)
+- Max drawdown: 3.4355% (baseline 27.4101%)
+- Profit factor: 0.4156
+- Risk-to-reward: 1.1688
+- Fees paid (fraction of unit equity): 0.023863
+- Walk-forward OOS: WR=28.13% return=-0.6597% promote=false
 - Promote reasons: oos_beats_baseline_on_win_rate_and_return; drawdown_not_worse_than_baseline
 - Reject reasons: oos_not_profitable
-- Overfitting flags: none
-- Investigation failure modes (baseline): {"trend_exit_valid":388,"insufficient_momentum":344,"whipsaw_entry":155,"fee_drag":29}
+- Overfitting flags: fold_1_train_oos_gap_27.0
+- Investigation failure modes (baseline): {"trend_exit_valid":390,"insufficient_momentum":345,"whipsaw_entry":157,"fee_drag":30}
 - Look-ahead guard: passed
-- Agent accuracy (on executed trades): {"technical":{"accuracy":25.53,"samples":94},"sentiment":{"accuracy":46.81,"samples":94},"whale":{"accuracy":31.91,"samples":94},"security":{"accuracy":25.53,"samples":94},"liquidity":{"accuracy":25.53,"samples":94},"risk":{"accuracy":25.53,"samples":94},"validation":{"accuracy":25.53,"samples":94}}
+- Agent accuracy (on executed trades): {"technical":{"accuracy":26.23,"samples":61},"sentiment":{"accuracy":39.34,"samples":61},"whale":{"accuracy":34.43,"samples":61},"security":{"accuracy":26.23,"samples":61},"liquidity":{"accuracy":26.23,"samples":61},"risk":{"accuracy":26.23,"samples":61},"validation":{"accuracy":26.23,"samples":61}}
 
 ### ETH
 
 - Candles: 11200 (1h Coinbase)
-- Opportunities evaluated: improved=1891, baseline=467 (target ≥1000: met)
-- Executed / rejected: 108 / 1783
-- Net return after fees: -6.4935% (baseline -28.8759%)
-- Max drawdown: 6.5075% (baseline 28.8759%)
-- Profit factor: 0.4931
-- Risk-to-reward: 1.4089
-- Fees paid (fraction of unit equity): 0.041642
-- Walk-forward OOS: WR=24.53% return=-2.1554% promote=false
+- Opportunities evaluated: improved=2087, baseline=469 (target ≥1000: met)
+- Executed / rejected: 66 / 2021
+- Net return after fees: -2.7235% (baseline -29.0423%)
+- Max drawdown: 3.8068% (baseline 29.0423%)
+- Profit factor: 0.5486
+- Risk-to-reward: 1.4629
+- Fees paid (fraction of unit equity): 0.019383
+- Walk-forward OOS: WR=30.3% return=-0.4101% promote=false
 - Promote reasons: oos_beats_baseline_on_win_rate_and_return; drawdown_not_worse_than_baseline
 - Reject reasons: oos_not_profitable
 - Overfitting flags: none
-- Investigation failure modes (baseline): {"trend_exit_valid":404,"whipsaw_entry":173,"insufficient_momentum":339,"fee_drag":25}
+- Investigation failure modes (baseline): {"trend_exit_valid":406,"whipsaw_entry":172,"insufficient_momentum":343,"fee_drag":26}
 - Look-ahead guard: passed
-- Agent accuracy (on executed trades): {"technical":{"accuracy":25.93,"samples":108},"sentiment":{"accuracy":48.15,"samples":108},"whale":{"accuracy":27.78,"samples":108},"security":{"accuracy":25.93,"samples":108},"liquidity":{"accuracy":25.93,"samples":108},"risk":{"accuracy":25.93,"samples":108},"validation":{"accuracy":25.93,"samples":108}}
+- Agent accuracy (on executed trades): {"technical":{"accuracy":27.27,"samples":66},"sentiment":{"accuracy":27.27,"samples":66},"whale":{"accuracy":34.85,"samples":66},"security":{"accuracy":27.27,"samples":66},"liquidity":{"accuracy":27.27,"samples":66},"risk":{"accuracy":27.27,"samples":66},"validation":{"accuracy":27.27,"samples":66}}
 
 ## API functionality and utilization
 
-- helius: ok=true detail={"configured":true,"ok":true,"reason":"ready","slot":480401405}
-- alchemy: ok=true detail={"configured":true,"ok":true,"reason":"ready","blockNumber":26610521}
-- flux: ok=true detail={"ok":true,"freshness":"LIVE","slot":480401408}
-- birdeye: ok=true detail={"ok":true,"freshness":"LIVE","priceUsd":0.0000018972283887695945}
-- raydium: ok=true detail={"ok":true,"freshness":"LIVE","liquidityUsd":69248.69,"priceUsd":0.0000018988057198621523}
-- rugcheck: ok=true detail={"ok":true,"freshness":"LIVE","scoreNormalised":7}
-- dexscreener: ok=true detail={"ok":true,"freshness":"LIVE","liquidityUsd":191050.82}
+- helius: ok=true detail={"configured":true,"ok":true,"reason":"ready","slot":481071663}
+- alchemy: ok=true detail={"configured":true,"ok":true,"reason":"ready","blockNumber":26622475}
+- flux: ok=true detail={"ok":true,"freshness":"LIVE","slot":481071667}
+- birdeye: ok=true detail={"ok":true,"freshness":"LIVE","priceUsd":0.0000018811651502159643}
+- raydium: ok=true detail={"ok":true,"freshness":"LIVE","liquidityUsd":68601.22,"priceUsd":0.0000018869886512497198}
+- rugcheck: ok=true detail={"ok":false,"freshness":"UNAVAILABLE","scoreNormalised":null}
+- dexscreener: ok=true detail={"ok":true,"freshness":"LIVE","liquidityUsd":181062.84}
 - coinbaseCandles: used for historical OHLCV (verified by successful candle counts above)
 
 ## Remaining weaknesses

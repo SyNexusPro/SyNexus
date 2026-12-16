@@ -1,0 +1,43 @@
+{
+  "pct": 100,
+  "pass": 7,
+  "total": 7,
+  "checks": [
+    {
+      "id": "bundle_id",
+      "pass": true
+    },
+    {
+      "id": "team_set",
+      "pass": true
+    },
+    {
+      "id": "privacy",
+      "pass": true
+    },
+    {
+      "id": "icons",
+      "pass": true
+    },
+    {
+      "id": "account_deletion",
+      "pass": true
+    },
+    {
+      "id": "testflight_script",
+      "pass": true
+    },
+    {
+      "id": "mic_usage",
+      "pass": true
+    }
+  ],
+  "manualOwnerActions": [
+    "Approve PR #5 in GitHub UI (write-access reviewer other than PR author)",
+    "Confirm Vercel Production env has SANTIMENT_API_KEY, COINALYZE_API_KEY, PYTH_API_KEY, NANSEN_API_KEY, GOPLUS_API_KEY+SECRET",
+    "After merge: verify www.synexus.pro serves new SHA",
+    "Xcode Archive + App Store Connect upload",
+    "TestFlight internal testing"
+  ],
+  "archiveNotRun": true
+}

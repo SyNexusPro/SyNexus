@@ -7,6 +7,7 @@ import { evaluateImprovedPaper, pricesToCandles, baselineStrategyFor } from "./e
 import { CANDIDATE_STRATEGIES, BASELINE_STRATEGY } from "./strategies.js";
 import { runWalkForward } from "./walkForward.js";
 import { buildJournalRecord } from "./tradeJournal.js";
+import { createEmptyLesson, learnFromClosedTrade, learnFromEngineStats, shouldBlockRegime } from "./journalLearner.js";
 import { PAPER_RISK_RULES, evaluatePaperRisk } from "../paperRisk.js";
 
 function synthSeries(n: number, start = 100, drift = 0.002, noise = 0.01): number[] {
@@ -90,8 +91,81 @@ test("market features mark look-ahead guard and never use future bars", () => {
 test("candidate strategies are independent per asset and baseline is retained", () => {
   assert.equal(BASELINE_STRATEGY.version.includes("baseline"), true);
   assert.notEqual(CANDIDATE_STRATEGIES.SOL.version, CANDIDATE_STRATEGIES.BTC.version);
-  assert.notEqual(CANDIDATE_STRATEGIES.BTC.minMomentumPct, CANDIDATE_STRATEGIES.ETH.minMomentumPct);
+  assert.notEqual(CANDIDATE_STRATEGIES.BTC.version, CANDIDATE_STRATEGIES.ETH.version);
+  assert.notEqual(CANDIDATE_STRATEGIES.BTC.exposurePct, CANDIDATE_STRATEGIES.ETH.exposurePct);
   assert.equal(CANDIDATE_STRATEGIES.SOL.allowBearEntries, false);
+  assert.ok(CANDIDATE_STRATEGIES.SOL.atrTrailMult > 0);
+  assert.ok(CANDIDATE_STRATEGIES.SOL.partialTakeProfitPct > 0);
+  assert.ok(CANDIDATE_STRATEGIES.SOL.higherTfBars >= 4);
+  assert.ok(CANDIDATE_STRATEGIES.SOL.minHoldBars >= 3);
+  assert.ok(CANDIDATE_STRATEGIES.SOL.minEdgeMultiple >= 2);
+  assert.equal(CANDIDATE_STRATEGIES.SOL.allowSidewaysEntries, false);
+  assert.ok(CANDIDATE_STRATEGIES.SOL.takeProfitPct / CANDIDATE_STRATEGIES.SOL.stopLossPct >= 3);
+});
+
+test("min-hold blocks soft exits before threshold but still honors stops", () => {
+  // Strong up then sharp drop: stop should fire even inside minHoldBars.
+  const prices = [
+    ...synthSeries(220, 40, 0.004, 0.005),
+    ...Array.from({ length: 3 }, (_, i) => 40 * Math.pow(0.9, i + 1)),
+  ];
+  const candles = pricesToCandles(prices);
+  const strategy = {
+    ...CANDIDATE_STRATEGIES.SOL,
+    minHoldBars: 8,
+    higherTfBars: 0,
+    allowSidewaysEntries: true,
+    minEdgeMultiple: 0,
+    minMomentumPct: 0,
+    minVolumeRatio: 0,
+    version: "test-min-hold",
+  };
+  const stats = evaluateImprovedPaper(candles, strategy, { useConsensus: false });
+  assert.equal(stats.lookAheadGuard, "passed");
+  const earlySoft = stats.trades.filter((t) => t.holdBars < 8 && (t.exitReason === "trend" || t.exitReason === "trail"));
+  assert.equal(earlySoft.length, 0);
+});
+
+test("regime classifier can mark volatile (not stuck at zero forever)", () => {
+  // High-amplitude noise → relative ATR should classify some windows as volatile.
+  const prices = synthSeries(120, 100, 0, 0.08);
+  const candles = pricesToCandles(prices);
+  let volatileHits = 0;
+  for (let i = 60; i < candles.length; i += 1) {
+    const features = computeMarketFeatures(candles.slice(0, i), {
+      fastWindow: 12,
+      trendWindow: 30,
+      momentumWindow: 5,
+      atrWindow: 14,
+      volumeWindow: 20,
+    });
+    if (features?.regime === "volatile") volatileHits += 1;
+  }
+  assert.ok(volatileHits > 0, "expected at least one volatile regime hit");
+});
+
+test("promoted SOL/ETH overlay tightens desk risk; BTC and random mints untouched", async () => {
+  const { applyPromotedPaperRules, PROMOTED_PAPER_ASSETS, SOL_NATIVE_MINT, resolvePaperAsset } = await import(
+    "../promotedPaperPolicy.js"
+  );
+  const { DEFAULT_CUSTOMER_RULES } = await import("../riskEngine.js");
+  assert.equal(PROMOTED_PAPER_ASSETS.has("SOL"), true);
+  assert.equal(PROMOTED_PAPER_ASSETS.has("ETH"), true);
+  assert.equal(PROMOTED_PAPER_ASSETS.has("BTC"), false);
+  const sol = applyPromotedPaperRules(DEFAULT_CUSTOMER_RULES, SOL_NATIVE_MINT, 10, 5);
+  assert.ok(sol.overlay);
+  assert.equal(sol.overlay!.strategyVersion, CANDIDATE_STRATEGIES.SOL.version);
+  assert.ok(sol.amountSol <= 10 * (CANDIDATE_STRATEGIES.SOL.exposurePct / 100));
+  assert.ok(sol.rules.stopLossPct <= CANDIDATE_STRATEGIES.SOL.stopLossPct);
+  const eth = applyPromotedPaperRules(DEFAULT_CUSTOMER_RULES, "ETH", 10, 5);
+  assert.ok(eth.overlay);
+  assert.equal(eth.overlay!.asset, "ETH");
+  const btc = applyPromotedPaperRules(DEFAULT_CUSTOMER_RULES, "BTC", 10, 5);
+  assert.equal(btc.overlay, null);
+  assert.equal(btc.amountSol, 5);
+  // Substring traps must not resolve (base58 can contain ETH/BTC letters).
+  assert.equal(resolvePaperAsset("SomeETHTokenMint1111111111111111111111111"), null);
+  assert.equal(resolvePaperAsset("xxxxBTCyyyy"), null);
 });
 
 test("improved engine rejects on insufficient evidence and journals decisions", () => {
@@ -103,6 +177,39 @@ test("improved engine rejects on insufficient evidence and journals decisions", 
   const record = buildJournalRecord(stats);
   assert.equal(record.liveTrading, false);
   assert.equal(record.mode, "paper");
+  assert.equal(record.lesson.liveTrading, false);
+  assert.ok(typeof record.lesson.samples === "number");
+});
+
+test("journal learner blocks chronically losing regimes and updates specialist weights", () => {
+  let lesson = createEmptyLesson();
+  for (let i = 0; i < 8; i += 1) {
+    lesson = learnFromClosedTrade(lesson, {
+      regime: "sideways",
+      win: false,
+      votes: [
+        {
+          role: "technical",
+          upstream: "price-structure",
+          score: 0.8,
+          approve: true,
+          veto: false,
+          reason: "test",
+          historicalAccuracy: 0.55,
+        },
+      ],
+    });
+  }
+  assert.ok(lesson.samples >= 8);
+  assert.equal(shouldBlockRegime(lesson, "sideways"), true);
+  assert.equal(shouldBlockRegime(lesson, "bullish"), false);
+  assert.ok((lesson.specialistAccuracy.technical ?? 1) < 0.55);
+
+  const candles = pricesToCandles(synthSeries(400, 50, 0.002, 0.02));
+  const stats = evaluateImprovedPaper(candles, CANDIDATE_STRATEGIES.SOL, { learnOnline: true });
+  const fromStats = learnFromEngineStats(stats);
+  assert.equal(fromStats.liveTrading, false);
+  assert.ok(fromStats.samples === stats.executed);
 });
 
 test("walk-forward retains baseline comparison and does not auto-promote weak candidates", () => {

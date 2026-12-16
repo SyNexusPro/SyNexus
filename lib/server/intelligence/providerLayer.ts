@@ -27,6 +27,11 @@ const UPSTREAM: Record<string, string> = {
   "RugCheck (Solana risk; public endpoints work without key)": "rugcheck",
   CoinGecko: "coingecko",
   "Nansen (smart money / TGM read-only)": "nansen",
+  "DefiLlama (public TVL API base)": "defillama",
+  "Pyth (DouroLabs oracle gateway)": "pyth",
+  "Coinalyze (funding / open interest)": "coinalyze",
+  "Santiment (on-chain metrics)": "santiment",
+  "Arkham (entity / address labels)": "arkham",
   GoPlus: "goplus",
   "FluxRPC Solana": "flux",
 };
@@ -69,7 +74,13 @@ async function probeOne(
   fetchImpl: typeof fetch,
 ): Promise<ProviderHealth> {
   const checkedAt = new Date().toISOString();
-  if (!configured && upstream !== "dexscreener" && upstream !== "rugcheck" && upstream !== "raydium") {
+  if (
+    !configured &&
+    upstream !== "dexscreener" &&
+    upstream !== "rugcheck" &&
+    upstream !== "raydium" &&
+    upstream !== "defillama"
+  ) {
     return { id, upstream, configured, status: "missing", checkedAt, detail: "Not configured. No request was treated as successful." };
   }
   try {
@@ -101,6 +112,132 @@ export async function probeProviders(env: Env, fetchImpl: typeof fetch = fetch):
   add("raydium", "https://api-v3.raydium.io/mint/price?mints=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263");
   add("rugcheck", "https://api.rugcheck.xyz/v1/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/report/summary");
   add("coingecko", "https://api.coingecko.com/api/v3/ping");
+  {
+    const { defillamaApiBase } = await import("../market/defillama.js");
+    add("defillama", `${defillamaApiBase(env)}/v2/chains`);
+  }
+  if (byUpstream.get("pyth")?.configured) {
+    jobs.push(
+      (async () => {
+        const { fetchPythPriceBrief } = await import("../market/pyth.js");
+        const brief = await fetchPythPriceBrief("SOL", env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        if (brief.ok) {
+          return {
+            id: "Pyth (DouroLabs oracle gateway)",
+            upstream: "pyth",
+            configured: true,
+            status: "live" as const,
+            checkedAt,
+            detail: brief.summary.slice(0, 180),
+          };
+        }
+        return {
+          id: "Pyth (DouroLabs oracle gateway)",
+          upstream: "pyth",
+          configured: true,
+          status: "unavailable" as const,
+          checkedAt,
+          detail: brief.summary.slice(0, 180),
+        };
+      })(),
+    );
+  } else {
+    jobs.push(
+      Promise.resolve({
+        id: "Pyth (DouroLabs oracle gateway)",
+        upstream: "pyth",
+        configured: false,
+        status: "missing",
+        checkedAt: new Date().toISOString(),
+        detail: "PYTH_API_KEY is absent. Oracle history was not claimed.",
+      }),
+    );
+  }
+  if (byUpstream.get("coinalyze")?.configured) {
+    jobs.push(
+      (async () => {
+        const { fetchCoinalyzeMajorsBrief } = await import("../market/coinalyze.js");
+        const brief = await fetchCoinalyzeMajorsBrief(env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "Coinalyze (funding / open interest)",
+          upstream: "coinalyze",
+          configured: true,
+          status: brief.ok ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: brief.summary.slice(0, 180),
+        };
+      })(),
+    );
+  } else {
+    jobs.push(
+      Promise.resolve({
+        id: "Coinalyze (funding / open interest)",
+        upstream: "coinalyze",
+        configured: false,
+        status: "missing" as const,
+        checkedAt: new Date().toISOString(),
+        detail: "COINALYZE_API_KEY is absent. Funding and open interest were not claimed.",
+      }),
+    );
+  }
+  if (byUpstream.get("santiment")?.configured) {
+    jobs.push(
+      (async () => {
+        const { fetchSantimentMetricBrief } = await import("../market/santiment.js");
+        const brief = await fetchSantimentMetricBrief({ asset: "BTC" }, env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "Santiment (on-chain metrics)",
+          upstream: "santiment",
+          configured: true,
+          status: brief.ok ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: brief.summary.slice(0, 180),
+        };
+      })(),
+    );
+  } else {
+    jobs.push(
+      Promise.resolve({
+        id: "Santiment (on-chain metrics)",
+        upstream: "santiment",
+        configured: false,
+        status: "missing" as const,
+        checkedAt: new Date().toISOString(),
+        detail: "SANTIMENT_API_KEY is absent. On-chain metrics were not claimed.",
+      }),
+    );
+  }
+  if (byUpstream.get("arkham")?.configured) {
+    jobs.push(
+      (async () => {
+        const { fetchArkhamProbeBrief } = await import("../market/arkham.js");
+        const brief = await fetchArkhamProbeBrief(env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "Arkham (entity / address labels)",
+          upstream: "arkham",
+          configured: true,
+          status: brief.ok ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: brief.summary.slice(0, 180),
+        };
+      })(),
+    );
+  } else {
+    jobs.push(
+      Promise.resolve({
+        id: "Arkham (entity / address labels)",
+        upstream: "arkham",
+        configured: false,
+        status: "missing" as const,
+        checkedAt: new Date().toISOString(),
+        detail: "ARKHAM_API_KEY is absent. Entity labels were not claimed.",
+      }),
+    );
+  }
   if (byUpstream.get("jupiter")?.configured) add("jupiter", "https://api.jup.ag/tokens/v2/search?query=SOL");
   else jobs.push(Promise.resolve({
     id: "Jupiter",

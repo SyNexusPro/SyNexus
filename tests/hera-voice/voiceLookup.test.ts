@@ -26,5 +26,12 @@ describe("voiceLookupForTranscript", () => {
     assert.equal(voiceLookupForTranscript("what is 47 multiplied by 8")?.tool, "research");
     assert.equal(voiceLookupForTranscript("check sentinel status")?.tool, "sentinel_status");
     assert.equal(voiceLookupForTranscript("how is aegis doing")?.tool, "sentinel_status");
+    assert.equal(voiceLookupForTranscript("what is the BTC funding rate")?.tool, "coinalyze_derivatives");
+    assert.equal(voiceLookupForTranscript("santiment daily active addresses for solana")?.tool, "santiment_onchain");
+    assert.equal(voiceLookupForTranscript("arkham label for binance")?.tool, "arkham_intel");
+    assert.equal(
+      voiceLookupForTranscript("arkham entity for 0x28C6c06298d514Db089934071355E5743bf21d60")?.tool,
+      "arkham_intel",
+    );
   });
 });

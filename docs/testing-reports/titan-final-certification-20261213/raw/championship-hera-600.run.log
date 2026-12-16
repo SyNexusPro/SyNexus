@@ -1,0 +1,16 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (120) from .env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+LLM subject items: 600; code/blocked already graded: 0
+Grading subject responses...
+Consistency repeats for 0 items × 2 extra runs
+{
+  "hera": 99.4167,
+  "alexis": 0,
+  "joint": 0,
+  "adversarial": 0,
+  "overall": 99.4167,
+  "criticalFailures": 1,
+  "estimatedCostUsd": 3.0481,
+  "report": "/Users/chrisdebates/SyNexus/docs/testing-reports/titan-final-certification-20261213/evidence/championship-hera-600/TITAN_AI_INTELLIGENCE_PERFORMANCE_REPORT.md"
+}

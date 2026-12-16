@@ -1,0 +1,43 @@
+=== companion+lockdown+preserve ===
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+▶ Alexis live trading lockdown
+  ✔ keeps hard-off engaged (0.828967ms)
+  ✔ denies live execution even when both env live flags are true (0.367631ms)
+  ✔ forces automated mode down to paper (0.136695ms)
+  ✔ survives empty env (restart/deploy default) (0.109796ms)
+✔ Alexis live trading lockdown (2.791121ms)
+✔ Pantheon and owner open social; Next Level and trial do not (1.305857ms)
+✔ community config keeps The Wire name and /community path (0.465254ms)
+✔ production Vercel project is synexus, not HiveMind (0.643686ms)
+✔ legacy HiveMind localStorage keys still migrate into SyNexus keys (0.207852ms)
+✔ gateway still registers community access, shield, and wire-desk (3.262673ms)
+✔ Olympus Wire division bots remain five desk publishers (0.13798ms)
+✔ Hera face assets are preserved for later Wire integration (0.370595ms)
+▶ Hera companion face + voice regression guards
+  ✔ restores hologram motion under native-android and hides face circle overlays (3.887911ms)
+  ✔ keeps companion blinks enabled even when the OS prefers reduced motion (0.266261ms)
+  ✔ retries silent owner auth in the companion instead of instantly forcing God-mode (0.240255ms)
+  ✔ Android shell injects circle/opening kill CSS and keeps approved Marin voice path intact (0.572742ms)
+✔ Hera companion face + voice regression guards (6.454359ms)
+▶ Hera companion restore guards (Marin + Titan wake + no TTS swap)
+  ✔ pins approved Marin voice in preference, companion boot, and native bridge (1.342981ms)
+  ✔ ships Titan/Hera on-device wake engine + microphone foreground service (0.618939ms)
+  ✔ companion OwnerHera starts native wake when backgrounded and handles hera-native-wake (0.194437ms)
+  ✔ wake aliases still include Titan in shared wake matcher (0.298206ms)
+  ✔ version floor advances for the restore APK (0.305721ms)
+✔ Hera companion restore guards (Marin + Titan wake + no TTS swap) (4.141521ms)
+▶ standalone Hera regression guards
+  ✔ keeps the approved face and permanently disables the mouth-circle overlay (2.336624ms)
+  ✔ stops companion speech when the owner starts talking (0.627792ms)
+  ✔ keeps listening through an unfinished sentence (2.118652ms)
+  ✔ queues daily reports silently in the companion until the owner asks (0.362139ms)
+  ✔ keeps the verified companion voice and face files unchanged without owner approval (2.375469ms)
+✔ standalone Hera regression guards (9.329073ms)
+ℹ tests 25
+ℹ suites 4
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1432.762577

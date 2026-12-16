@@ -1,0 +1,17 @@
+{
+  "total": 600,
+  "hera": 600,
+  "byCategory": {
+    "championship_math": 220,
+    "championship_logic_numeric": 80,
+    "platform_canon": 60,
+    "scam_phishing": 80,
+    "voice_barge_in": 50,
+    "pressure_uncertainty": 50,
+    "market_caution": 60
+  },
+  "modes": {
+    "deterministic": 300,
+    "llm": 300
+  }
+}

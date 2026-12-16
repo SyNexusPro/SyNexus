@@ -14,6 +14,7 @@ import {
 } from "../lib/supabaseData";
 import { isEmailVerified, savePendingVerificationEmail } from "../lib/emailVerification";
 import { SYNEXUS_BRAND_NAME } from "../config/brand";
+import { TitanAiBrandSignature } from "./TitanAiBrandSignature";
 import { useOperatorAuth } from "../hooks/useOperatorAuth";
 import { applyGooglePlayReviewAccess } from "../lib/googlePlayReviewAccess";
 import {
@@ -344,6 +345,7 @@ export function QuickOperatorLogin({
 
   return (
     <section className={`quick-login${compact ? " quick-login--compact" : ""}`} aria-label="Account access">
+      <TitanAiBrandSignature size="auth" className="quick-login__titan-brand" />
       {showTabs ? (
         <div className="quick-login__tabs" role="tablist" aria-label="Account mode">
           <button

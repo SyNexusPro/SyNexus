@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-12-13T16:16:57.722Z",
+  "liveExecutionHardOff": true,
+  "liveTradingEnabled": "false",
+  "mode": "paper_simulation_only",
+  "previousBenchmarks": {
+    "SOL": {
+      "winRate": 46.67,
+      "note": "prior completion forward/historical paper baseline"
+    },
+    "BTC": {
+      "winRate": 28,
+      "note": "prior completion forward/historical paper baseline"
+    },
+    "ETH": {
+      "winRate": 23,
+      "note": "prior completion forward/historical paper baseline"
+    }
+  },
+  "methodology": {
+    "fees": 0.0025,
+    "slippage": 0.001,
+    "lookAhead": "indicators use bars strictly before decision bar",
+    "walkForward": "anchored expanding train, fixed OOS test folds",
+    "promotion": "candidate promotes only when OOS beats baseline on win rate and return without overfitting flags",
+    "targetWinRate": "70-80% sustainable where realistically achievable — not fabricated"
+  },
+  "apis": {
+    "helius": {
+      "label": "helius",
+      "ok": true,
+      "ms": 1374,
+      "detail": "{\"configured\":true,\"ok\":true,\"reason\":\"ready\",\"slot\":481071663}"
+    },
+    "alchemy": {
+      "label": "alchemy",
+      "ok": true,
+      "ms": 384,
+      "detail": "{\"configured\":true,\"ok\":true,\"reason\":\"ready\",\"blockNumber\":26622475}"
+    },
+    "flux": {
+      "label": "flux",
+      "ok": true,
+      "ms": 278,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"slot\":481071667}"
+    },
+    "birdeye": {
+      "label": "birdeye",
+      "ok": true,
+      "ms": 1109,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"priceUsd\":0.0000018811651502159643}"
+    },
+    "raydium": {
+      "label": "raydium",
+      "ok": true,
+      "ms": 416,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"liquidityUsd\":68601.22,\"priceUsd\":0.0000018869886512497198}"
+    },
+    "rugcheck": {
+      "label": "rugcheck",
+      "ok": true,
+      "ms": 22608,
+      "detail": "{\"ok\":false,\"freshness\":\"UNAVAILABLE\",\"scoreNormalised\":null}"
+    },
+    "dexscreener": {
+      "label": "dexscreener",
+      "ok": true,
+      "ms": 386,
+      "detail": "{\"ok\":true,\"freshness\":\"LIVE\",\"liquidityUsd\":181062.84}"
+    },
+    "coinbaseCandles": {
+      "note": "verified via candle fetch below"
+    }
+  },
+  "assets": {
+    "SOL": {
+      "product": "SOL-USD",
+      "candleCount": 11200,
+      "granularity": "1h",
+      "regimeWindows": {
+        "bullish": 47,
+        "bearish": 54,
+        "sideways": 132,
+        "volatile": 0
+      },
+      "previousWinRate": 46.67,
+      "investigation": {
+        "baselineTrades": 436,
+        "baselineWinRate": 13.99,
+        "failureCounts": {
+          "trend_exit_valid": 375,
+          "whipsaw_entry": 162,
+          "insufficient_momentum": 279,
+          "fee_drag": 32
+        },
+        "stopExits": 0,
+        "trendExits": 436,
+        "targetExits": 0,
+        "lookAheadGuard": "passed"
+      },
+      "baseline": {
+        "strategyVersion": "baseline-sma-2026.12.11-SOL",
+        "opportunities": 436,
+        "executed": 436,
+        "rejected": 0,
+        "wins": 61,
+        "winRate": 13.99,
+        "returnPct": -26.6467,
+        "maxDrawdownPct": 27.2003,
+        "profitFactor": 0.3435,
+        "riskReward": 2.1115,
+        "feesPaid": 0.18458,
+        "slippagePaid": 0.073869,
+        "endingEquity": 0.733533
+      },
+      "improved": {
+        "strategyVersion": "candidate-sol-v2-2026.12.13",
+        "opportunities": 2042,
+        "executed": 65,
+        "rejected": 1977,
+        "wins": 19,
+        "winRate": 29.23,
+        "returnPct": -4.4084,
+        "maxDrawdownPct": 4.8597,
+        "profitFactor": 0.4631,
+        "riskReward": 1.1212,
+        "feesPaid": 0.025227,
+        "slippagePaid": 0.010096,
+        "endingEquity": 0.955916,
+        "agentAccuracy": {
+          "technical": {
+            "accuracy": 29.23,
+            "samples": 65
+          },
+          "sentiment": {
+            "accuracy": 29.23,
+            "samples": 65
+          },
+          "whale": {
+            "accuracy": 30.77,
+            "samples": 65
+          },
+          "security": {
+            "accuracy": 29.23,
+            "samples": 65
+          },
+          "liquidity": {
+            "accuracy": 29.23,
+            "samples": 65
+          },
+          "risk": {
+            "accuracy": 29.23,
+            "samples": 65
+          },
+          "validation": {
+            "accuracy": 29.23,
+            "samples": 65
+          }
+        }
+      },
+      "walkForward": {
+        "folds": 5,
+        "oos": {
+          "executed": 27,
+          "wins": 13,
+          "winRate": 48.15,
+          "returnPct": 0.5135,
+          "maxDrawdownPct": 1.1299,
+          "profitFactor": 1.2244,
+          "riskReward": 1.3186,
+          "rejected": 1175,
+          "opportunities": 1202
+        },
+        "baselineOos": {
+          "executed": 236,
+          "wins": 33,
+          "winRate": 13.98,
+          "returnPct": -13.2589,
+          "maxDrawdownPct": 4.5705
+        },
+        "promote": true,
+        "promoteReasons": [
+          "oos_beats_baseline_on_win_rate_and_return",
+          "profit_factor_ge_1.2",
+          "drawdown_not_worse_than_baseline"
+        ],
+        "rejectReasons": [],
+        "overfittingFlags": []
+      },
+      "opportunityTargetMet": true,
+      "declaredSuccess": false,
+      "successNote": "Improvements are declared successful only when walk-forward promote=true with independently validated OOS metrics. Full-sample win rate alone is not promotion."
+    },
+    "BTC": {
+      "product": "BTC-USD",
+      "candleCount": 11200,
+      "granularity": "1h",
+      "regimeWindows": {
+        "bullish": 28,
+        "bearish": 34,
+        "sideways": 171,
+        "volatile": 0
+      },
+      "previousWinRate": 28,
+      "investigation": {
+        "baselineTrades": 449,
+        "baselineWinRate": 13.14,
+        "failureCounts": {
+          "trend_exit_valid": 390,
+          "insufficient_momentum": 345,
+          "whipsaw_entry": 157,
+          "fee_drag": 30
+        },
+        "stopExits": 0,
+        "trendExits": 449,
+        "targetExits": 0,
+        "lookAheadGuard": "passed"
+      },
+      "baseline": {
+        "strategyVersion": "baseline-sma-2026.12.11-BTC",
+        "opportunities": 449,
+        "executed": 449,
+        "rejected": 0,
+        "wins": 59,
+        "winRate": 13.14,
+        "returnPct": -27.3908,
+        "maxDrawdownPct": 27.4101,
+        "profitFactor": 0.2266,
+        "riskReward": 1.498,
+        "feesPaid": 0.191679,
+        "slippagePaid": 0.07671,
+        "endingEquity": 0.726092
+      },
+      "improved": {
+        "strategyVersion": "candidate-btc-v2-2026.12.13",
+        "opportunities": 2287,
+        "executed": 61,
+        "rejected": 2226,
+        "wins": 16,
+        "winRate": 26.23,
+        "returnPct": -3.2805,
+        "maxDrawdownPct": 3.4355,
+        "profitFactor": 0.4156,
+        "riskReward": 1.1688,
+        "feesPaid": 0.023863,
+        "slippagePaid": 0.00955,
+        "endingEquity": 0.967195,
+        "agentAccuracy": {
+          "technical": {
+            "accuracy": 26.23,
+            "samples": 61
+          },
+          "sentiment": {
+            "accuracy": 39.34,
+            "samples": 61
+          },
+          "whale": {
+            "accuracy": 34.43,
+            "samples": 61
+          },
+          "security": {
+            "accuracy": 26.23,
+            "samples": 61
+          },
+          "liquidity": {
+            "accuracy": 26.23,
+            "samples": 61
+          },
+          "risk": {
+            "accuracy": 26.23,
+            "samples": 61
+          },
+          "validation": {
+            "accuracy": 26.23,
+            "samples": 61
+          }
+        }
+      },
+      "walkForward": {
+        "folds": 5,
+        "oos": {
+          "executed": 32,
+          "wins": 9,
+          "winRate": 28.13,
+          "returnPct": -0.6597,
+          "maxDrawdownPct": 0.9393,
+          "profitFactor": 0.7255,
+          "riskReward": 1.854,
+          "rejected": 1221,
+          "opportunities": 1253
+        },
+        "baselineOos": {
+          "executed": 242,
+          "wins": 33,
+          "winRate": 13.64,
+          "returnPct": -16.6008,
+          "maxDrawdownPct": 4.1683
+        },
+        "promote": false,
+        "promoteReasons": [
+          "oos_beats_baseline_on_win_rate_and_return",
+          "drawdown_not_worse_than_baseline"
+        ],
+        "rejectReasons": [
+          "oos_not_profitable"
+        ],
+        "overfittingFlags": [
+          "fold_1_train_oos_gap_27.0"
+        ]
+      },
+      "opportunityTargetMet": true,
+      "declaredSuccess": false,
+      "successNote": "Improvements are declared successful only when walk-forward promote=true with independently validated OOS metrics. Full-sample win rate alone is not promotion."
+    },
+    "ETH": {
+      "product": "ETH-USD",
+      "candleCount": 11200,
+      "granularity": "1h",
+      "regimeWindows": {
+        "bullish": 38,
+        "bearish": 53,
+        "sideways": 142,
+        "volatile": 0
+      },
+      "previousWinRate": 23,
+      "investigation": {
+        "baselineTrades": 469,
+        "baselineWinRate": 13.43,
+        "failureCounts": {
+          "trend_exit_valid": 406,
+          "whipsaw_entry": 172,
+          "insufficient_momentum": 343,
+          "fee_drag": 26
+        },
+        "stopExits": 0,
+        "trendExits": 468,
+        "targetExits": 1,
+        "lookAheadGuard": "passed"
+      },
+      "baseline": {
+        "strategyVersion": "baseline-sma-2026.12.11-ETH",
+        "opportunities": 469,
+        "executed": 469,
+        "rejected": 0,
+        "wins": 63,
+        "winRate": 13.43,
+        "returnPct": -29.0423,
+        "maxDrawdownPct": 29.0423,
+        "profitFactor": 0.2983,
+        "riskReward": 1.9222,
+        "feesPaid": 0.195733,
+        "slippagePaid": 0.078332,
+        "endingEquity": 0.709577
+      },
+      "improved": {
+        "strategyVersion": "candidate-eth-v2-2026.12.13",
+        "opportunities": 2087,
+        "executed": 66,
+        "rejected": 2021,
+        "wins": 18,
+        "winRate": 27.27,
+        "returnPct": -2.7235,
+        "maxDrawdownPct": 3.8068,
+        "profitFactor": 0.5486,
+        "riskReward": 1.4629,
+        "feesPaid": 0.019383,
+        "slippagePaid": 0.007757,
+        "endingEquity": 0.972765,
+        "agentAccuracy": {
+          "technical": {
+            "accuracy": 27.27,
+            "samples": 66
+          },
+          "sentiment": {
+            "accuracy": 27.27,
+            "samples": 66
+          },
+          "whale": {
+            "accuracy": 34.85,
+            "samples": 66
+          },
+          "security": {
+            "accuracy": 27.27,
+            "samples": 66
+          },
+          "liquidity": {
+            "accuracy": 27.27,
+            "samples": 66
+          },
+          "risk": {
+            "accuracy": 27.27,
+            "samples": 66
+          },
+          "validation": {
+            "accuracy": 27.27,
+            "samples": 66
+          }
+        }
+      },
+      "walkForward": {
+        "folds": 5,
+        "oos": {
+          "executed": 33,
+          "wins": 10,
+          "winRate": 30.3,
+          "returnPct": -0.4101,
+          "maxDrawdownPct": 0.9693,
+          "profitFactor": 0.8566,
+          "riskReward": 1.9702,
+          "rejected": 1108,
+          "opportunities": 1141
+        },
+        "baselineOos": {
+          "executed": 238,
+          "wins": 31,
+          "winRate": 13.03,
+          "returnPct": -13.8783,
+          "maxDrawdownPct": 4.7408
+        },
+        "promote": false,
+        "promoteReasons": [
+          "oos_beats_baseline_on_win_rate_and_return",
+          "drawdown_not_worse_than_baseline"
+        ],
+        "rejectReasons": [
+          "oos_not_profitable"
+        ],
+        "overfittingFlags": []
+      },
+      "opportunityTargetMet": true,
+      "declaredSuccess": false,
+      "successNote": "Improvements are declared successful only when walk-forward promote=true with independently validated OOS metrics. Full-sample win rate alone is not promotion."
+    }
+  },
+  "ownerSummary": [
+    {
+      "asset": "SOL",
+      "previousWinRate": 46.67,
+      "baselineFullSampleWinRate": 13.99,
+      "improvedFullSampleWinRate": 29.23,
+      "oosWinRate": 48.15,
+      "oosReturnPct": 0.5135,
+      "promoted": true,
+      "opportunities": 2042,
+      "executed": 65,
+      "rejected": 1977
+    },
+    {
+      "asset": "BTC",
+      "previousWinRate": 28,
+      "baselineFullSampleWinRate": 13.14,
+      "improvedFullSampleWinRate": 26.23,
+      "oosWinRate": 28.13,
+      "oosReturnPct": -0.6597,
+      "promoted": false,
+      "opportunities": 2287,
+      "executed": 61,
+      "rejected": 2226
+    },
+    {
+      "asset": "ETH",
+      "previousWinRate": 23,
+      "baselineFullSampleWinRate": 13.43,
+      "improvedFullSampleWinRate": 27.27,
+      "oosWinRate": 30.3,
+      "oosReturnPct": -0.4101,
+      "promoted": false,
+      "opportunities": 2087,
+      "executed": 66,
+      "rejected": 2021
+    }
+  ]
+}

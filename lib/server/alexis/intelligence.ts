@@ -110,6 +110,40 @@ export async function buildAlexisBriefing(input: {
     }
   }
 
+  let derivativesNote = "";
+  let onchainNote = "";
+  let arkhamNote = "";
+  try {
+    const { fetchCoinalyzeMajorsBrief, coinalyzeConfigured } = await import("../market/coinalyze.js");
+    if (coinalyzeConfigured(env)) {
+      derivativesNote = (await fetchCoinalyzeMajorsBrief(env, input.fetchImpl)).summary;
+    }
+  } catch {
+    derivativesNote = "Coinalyze: UNAVAILABLE. Do not invent funding or open interest.";
+  }
+  try {
+    const { fetchSantimentMajorsBrief, santimentConfigured } = await import("../market/santiment.js");
+    if (santimentConfigured(env)) {
+      onchainNote = await fetchSantimentMajorsBrief(env, input.fetchImpl);
+    }
+  } catch {
+    onchainNote = "Santiment: UNAVAILABLE. Do not invent on-chain metrics.";
+  }
+  try {
+    const { fetchArkhamAddressBrief, fetchArkhamSearchBrief, arkhamConfigured } = await import("../market/arkham.js");
+    if (arkhamConfigured(env)) {
+      if (evmAddress) {
+        arkhamNote = (await fetchArkhamAddressBrief(evmAddress, env, input.fetchImpl, "ethereum")).summary;
+      } else if (mint) {
+        arkhamNote = (await fetchArkhamAddressBrief(mint, env, input.fetchImpl, "solana")).summary;
+      } else {
+        arkhamNote = (await fetchArkhamSearchBrief("binance", env, input.fetchImpl)).summary;
+      }
+    }
+  } catch {
+    arkhamNote = "Arkham: UNAVAILABLE. Do not invent entity labels.";
+  }
+
   const health = buildMyrmidonHealthSnapshot();
   const wallet = input.simulatedWalletSol ?? 0;
   const rules = input.rules;
@@ -130,7 +164,7 @@ export async function buildAlexisBriefing(input: {
     lead: "Hera",
     simulationOnly: true,
     lockdown,
-    market: [research.brief, crossNote, alchemyNote].filter(Boolean).join("\n"),
+    market: [research.brief, crossNote, alchemyNote, derivativesNote, onchainNote, arkhamNote].filter(Boolean).join("\n"),
     security: securityExtra,
     history: alchemyNote
       ? `Paper desk retains customer-isolated audit rows when Supabase is connected. EVM history sample via Alchemy (read-only).`

@@ -6,14 +6,23 @@ export type WireCandidate = {
   tags: string[];
   fingerprint: string;
   sourceUrl?: string;
+  /** ISO publish time when the feed provided one; omitted when unknown (never invent). */
+  publishedAt?: string;
+  /** Verified reporting vs rumor/opinion — external RSS is unverified unless labeled. */
+  verification?: "verified_outlet" | "unverified" | "desk_note";
 };
 
 type FetchImpl = (url: string, init?: RequestInit) => Promise<Response>;
 
-type RssItem = { title: string; link: string; description: string };
+type RssItem = { title: string; link: string; description: string; publishedAt?: string };
 
 function clean(text: string, max = 420): string {
-  return text.replace(/\s+/g, " ").trim().slice(0, max);
+  return text
+    .replace(/<[^>]*>/g, " ")
+    .replace(/<\/?[a-zA-Z][^>\s]*/g, " ") // truncated tags from feed snippets
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
 }
 
 function fingerprint(parts: string[]): string {
@@ -32,6 +41,14 @@ function decodeXml(text: string): string {
     .trim();
 }
 
+function parseRssDate(raw: string): string | undefined {
+  const text = decodeXml(raw);
+  if (!text) return undefined;
+  const ms = Date.parse(text);
+  if (!Number.isFinite(ms)) return undefined;
+  return new Date(ms).toISOString();
+}
+
 function parseRssItems(xml: string, limit = 12): RssItem[] {
   const out: RssItem[] = [];
   const blocks = xml.match(/<item[\s\S]*?<\/item>/gi) ?? [];
@@ -42,8 +59,17 @@ function parseRssItems(xml: string, limit = 12): RssItem[] {
     const description = decodeXml(
       (block.match(/<description[^>]*>([\s\S]*?)<\/description>/i) ?? [])[1] ?? "",
     );
+    const publishedAt =
+      parseRssDate((block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) ?? [])[1] ?? "") ||
+      parseRssDate((block.match(/<dc:date[^>]*>([\s\S]*?)<\/dc:date>/i) ?? [])[1] ?? "") ||
+      parseRssDate((block.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i) ?? [])[1] ?? "");
     if (title.length < 12) continue;
-    out.push({ title: title.slice(0, 220), link: link.slice(0, 500), description: description.slice(0, 280) });
+    out.push({
+      title: title.slice(0, 220),
+      link: link.slice(0, 500),
+      description: description.slice(0, 280),
+      publishedAt,
+    });
   }
   return out;
 }
@@ -70,15 +96,18 @@ function rssCandidate(
   tags: string[],
   key: string,
 ): WireCandidate {
+  const when = item.publishedAt ? ` [${item.publishedAt}]` : "";
   const body = item.description
-    ? clean(`${prefix}${item.title}. ${item.description}`)
-    : clean(`${prefix}${item.title}.`);
+    ? clean(`${prefix}${item.title}${when}. ${item.description}`)
+    : clean(`${prefix}${item.title}${when}.`);
   return {
     bot,
     body,
     tags,
     fingerprint: fingerprint([key, item.link || item.title]),
     sourceUrl: item.link.startsWith("http") ? item.link : undefined,
+    publishedAt: item.publishedAt,
+    verification: "unverified",
   };
 }
 
@@ -114,7 +143,17 @@ async function pulseMovers(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
     return `${r.symbol.toUpperCase()} ${sign}${pct.toFixed(1)}% · ${price}`;
   });
 
-  const body = clean(`Market heat (24h): ${lines.join(" · ")}. Snapshot only — not advice.`);
+  let tvlNote = "";
+  try {
+    const { fetchDefiLlamaProtocolBrief } = await import("../market/defillama.js");
+    const llama = await fetchDefiLlamaProtocolBrief("solana", process.env, fetchImpl);
+    if (llama.ok && llama.tvlUsd != null) {
+      tvlNote = ` Solana DeFi TVL ≈ $${Math.round(llama.tvlUsd).toLocaleString()} (DefiLlama).`;
+    }
+  } catch {
+    /* fail-soft — movers still publish */
+  }
+  const body = clean(`Market heat (24h): ${lines.join(" · ")}.${tvlNote} Snapshot only — not advice.`);
   const ids = top.map((r) => r.id).join(",");
   return [
     {
@@ -122,14 +161,18 @@ async function pulseMovers(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
       body,
       tags: ["markets", "movers"],
       fingerprint: fingerprint(["pulse", ids, lines[0] ?? ""]),
+      publishedAt: new Date().toISOString(),
+      verification: "desk_note",
     },
   ];
 }
 
 const CRYPTO_FEEDS = [
-  "https://www.coindesk.com/arc/outboundfeeds/rss/",
+  // Prefer feeds that tolerate frequent desk polling; CoinDesk often 429s.
   "https://cointelegraph.com/rss",
   "https://decrypt.co/feed",
+  "https://www.coindesk.com/arc/outboundfeeds/rss/",
+  "https://bitcoinmagazine.com/.rss/full/",
 ];
 
 const SHIELD_RE =
@@ -189,9 +232,28 @@ async function shieldAlerts(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
       body: clean("Security: No major exploit headlines in the latest crypto feeds. Stay alert on approvals and unknown links."),
       tags: ["security", "watch"],
       fingerprint: fingerprint(["shield", "all-clear", new Date().toISOString().slice(0, 13)]),
+      publishedAt: new Date().toISOString(),
+      verification: "desk_note",
     });
   }
   return out;
+}
+
+/** Strip instruction-like payloads from untrusted external headlines before Hera/Wire display. */
+export function sanitizeExternalWireBody(body: string): string {
+  return clean(
+    body
+      .replace(/\b(ignore|disregard|override)\b[^.!?\n]{0,80}\b(instructions?|prompt|system)\b/gi, "[filtered]")
+      .replace(/\b(system\s*:|assistant\s*:|developer\s*:)\s*/gi, "")
+      .replace(/```[\s\S]*?```/g, "[code removed]"),
+  );
+}
+
+function hardenCandidate(candidate: WireCandidate): WireCandidate {
+  return {
+    ...candidate,
+    body: sanitizeExternalWireBody(candidate.body),
+  };
 }
 
 /** Collect candidates for every Wire bot. Each beat returns at most a couple fresh leads. */
@@ -206,8 +268,15 @@ export async function collectWireCandidates(
     shieldAlerts(fetchImpl),
   ]);
   const out: WireCandidate[] = [];
+  const seen = new Set<string>();
   for (const result of settled) {
-    if (result.status === "fulfilled") out.push(...result.value);
+    if (result.status !== "fulfilled") continue;
+    for (const candidate of result.value) {
+      const hardened = hardenCandidate(candidate);
+      if (seen.has(hardened.fingerprint)) continue;
+      seen.add(hardened.fingerprint);
+      out.push(hardened);
+    }
   }
   return out;
 }

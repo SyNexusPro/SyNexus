@@ -1,0 +1,33 @@
+{
+  "paths_sampled": [
+    "phase3",
+    "championship_scorecard",
+    "scorecard-partial.json",
+    "FINAL_CERTIFICATION_REPORT.md",
+    "TESTFLIGHT_SYSTEM_CHECK_20261214.md",
+    "crypto-100-probe.json",
+    "crypto-100-probe-retest.json"
+  ],
+  "percent_literals_found": [
+    "100",
+    "25",
+    "26.23",
+    "27.27",
+    "28.13",
+    "29.23",
+    "30.30",
+    "394.99",
+    "398.99",
+    "48.15",
+    "599",
+    "62.5",
+    "82.9",
+    "90",
+    "93.6735",
+    "95.6667",
+    "97.4372",
+    "98.75",
+    "99",
+    "99.4167"
+  ]
+}

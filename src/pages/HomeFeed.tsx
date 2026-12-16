@@ -14,6 +14,7 @@ import { COMMUNITY_PATH, isCommunityEnabled } from "../config/community";
 import { SYNEXUS_PRICING_PATH } from "../config/proPricing";
 import { SYN_IS_LIVE, SYN_TOKEN_ID } from "../config/synToken";
 import { formatPrice } from "../community/utils/format";
+import { TitanAiBrandSignature } from "../components/TitanAiBrandSignature";
 
 function formatPct(value: number): string {
   const sign = value > 0 ? "+" : "";
@@ -96,9 +97,9 @@ export function HomeFeed() {
     <div className={`page page--command syn-command-center home-desk${isSimple ? " page--easy" : ""}`}>
       <section className="home-stage" aria-label="SyNexus">
         <header className="syn-hero" data-tour="welcome-brand">
-          <p className="syn-hero__powered">Powered by Titan AI</p>
+          <TitanAiBrandSignature size="hero" className="syn-hero__titan-brand" />
           <img className="syn-hero__logo" src="/synexus-brand-mark.png" alt="SyNexus" draggable={false} />
-          <h1 className="syn-hero__headline">Intelligence Beyond Limits.</h1>
+          <h1 className="visually-hidden">SyNexus · Intelligence Beyond Limits</h1>
           <p className="syn-hero__support">The next generation of crypto intelligence.</p>
           <div className="home-stage__cta">
             <button type="button" className="syn-button" onClick={() => openTitanChat()}>

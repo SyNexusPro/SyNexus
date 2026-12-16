@@ -21,6 +21,11 @@ import {
 } from "../alchemy/webhooks/watchlist.js";
 import { buildDexMarketBrief, searchDexPairs, fetchTrendingMetas, fetchTokenBoosts } from "../market/dexscreener.js";
 import { crossVerifyTokenMarket } from "../market/crossVerify.js";
+import { fetchDefiLlamaProtocolBrief } from "../market/defillama.js";
+import { fetchPythMajorsBrief, fetchPythPriceBrief } from "../market/pyth.js";
+import { fetchCoinalyzeAssetBrief, fetchCoinalyzeMajorsBrief } from "../market/coinalyze.js";
+import { fetchSantimentMetricBrief } from "../market/santiment.js";
+import { fetchArkhamAddressBrief, fetchArkhamSearchBrief } from "../market/arkham.js";
 import { parseSolanaMint } from "./solanaMint.js";
 import { heraAlexisOversightText } from "../alexis/division/oversight.js";
 import { buildAlexisBriefing } from "../alexis/intelligence.js";
@@ -47,6 +52,11 @@ export type ApprovedRunners = {
     mode?: "token" | "search" | "boosts" | "trending";
   }) => Promise<string>;
   marketCrossVerify: (args: { address: string; chainId?: string }) => Promise<string>;
+  defillamaTvl: (query: string) => Promise<string>;
+  pythPrice: (query: string) => Promise<string>;
+  coinalyzeDerivatives: (query: string) => Promise<string>;
+  santimentOnchain: (args: { asset?: string; metric?: string }) => Promise<string>;
+  arkhamIntel: (args: { address?: string; query?: string; chain?: string }) => Promise<string>;
   alexisOversight: () => Promise<string>;
 };
 
@@ -83,7 +93,32 @@ const APPROVED = [
   {
     name: "market_cross_verify",
     description:
-      "Read-only cross-provider Solana intel: DexScreener + Helius + Birdeye + RugCheck + Nansen/Flux when keyed. Never clearance. Never trades.",
+      "Read-only cross-provider Solana intel: DexScreener + Helius + Birdeye + RugCheck + DefiLlama + Nansen/Flux when keyed. Never clearance. Never trades.",
+  },
+  {
+    name: "defillama_tvl",
+    description:
+      "Read-only DefiLlama TVL for a chain or protocol (Solana-primary). Macro context only — not token safety and never trades.",
+  },
+  {
+    name: "pyth_price",
+    description:
+      "Read-only Pyth oracle price history for majors (BTC/ETH/SOL) via the configured DouroLabs gateway. Not an order and never trades.",
+  },
+  {
+    name: "coinalyze_derivatives",
+    description:
+      "Read-only Coinalyze funding rate and open interest for BTC/ETH/SOL perpetuals. Derivatives context only — never a buy/sell signal and never trades.",
+  },
+  {
+    name: "santiment_onchain",
+    description:
+      "Read-only Santiment on-chain metrics (e.g. daily active addresses) for bitcoin/ethereum/solana. Context only — never a trade signal.",
+  },
+  {
+    name: "arkham_intel",
+    description:
+      "Read-only Arkham entity/address/token attribution and search. Labels and entity links only — never a clearance and never trades.",
   },
   {
     name: "alexis_oversight",
@@ -169,6 +204,46 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
     alexisOversight: async () => {
       const briefing = await buildAlexisBriefing({ question: "Alexis operational status", env });
       return `${heraAlexisOversightText(env)} ${briefing.heraLiaison} Risk: ${briefing.riskSummary}. Simulation only.`;
+    },
+    defillamaTvl: async (query) => {
+      const q = (query || "solana").trim() || "solana";
+      const brief = await fetchDefiLlamaProtocolBrief(q, env);
+      return brief.summary;
+    },
+    pythPrice: async (query) => {
+      const q = (query || "").trim();
+      if (!q || /^(majors?|all|btc.?eth.?sol)$/i.test(q)) {
+        return fetchPythMajorsBrief(env);
+      }
+      return (await fetchPythPriceBrief(q, env)).summary;
+    },
+    coinalyzeDerivatives: async (query) => {
+      const q = (query || "majors").trim() || "majors";
+      if (/^(majors?|all|btc.?eth.?sol)$/i.test(q)) {
+        return (await fetchCoinalyzeMajorsBrief(env)).summary;
+      }
+      return fetchCoinalyzeAssetBrief(q, env);
+    },
+    santimentOnchain: async (args) => {
+      const brief = await fetchSantimentMetricBrief(
+        {
+          asset: args.asset || "bitcoin",
+          metric: args.metric || "daily_active_addresses",
+        },
+        env,
+      );
+      return brief.summary;
+    },
+    arkhamIntel: async (args) => {
+      const address = (args.address || "").trim();
+      const query = (args.query || "").trim();
+      if (address) {
+        return (await fetchArkhamAddressBrief(address, env, fetch, args.chain)).summary;
+      }
+      if (query) {
+        return (await fetchArkhamSearchBrief(query, env)).summary;
+      }
+      return "bad_arguments: address or query required";
     },
     marketCrossVerify: async (args) => {
       const address = (args.address || "").trim();
@@ -277,6 +352,50 @@ export async function callApprovedTool(
     const chainId = typeof record.chainId === "string" ? record.chainId.trim() : undefined;
     if (!address) return { ok: false, error: "bad_arguments" };
     return { ok: true, text: await runners.marketCrossVerify({ address, chainId }) };
+  }
+  if (name === "defillama_tvl") {
+    const query =
+      (typeof record.query === "string" && record.query.trim()) ||
+      (typeof record.name === "string" && record.name.trim()) ||
+      (typeof record.symbol === "string" && record.symbol.trim()) ||
+      "solana";
+    return { ok: true, text: await runners.defillamaTvl(query) };
+  }
+  if (name === "pyth_price") {
+    const query =
+      (typeof record.query === "string" && record.query.trim()) ||
+      (typeof record.symbol === "string" && record.symbol.trim()) ||
+      (typeof record.asset === "string" && record.asset.trim()) ||
+      "majors";
+    return { ok: true, text: await runners.pythPrice(query) };
+  }
+  if (name === "coinalyze_derivatives") {
+    const query =
+      (typeof record.query === "string" && record.query.trim()) ||
+      (typeof record.symbol === "string" && record.symbol.trim()) ||
+      (typeof record.asset === "string" && record.asset.trim()) ||
+      "majors";
+    return { ok: true, text: await runners.coinalyzeDerivatives(query) };
+  }
+  if (name === "santiment_onchain") {
+    const asset =
+      (typeof record.asset === "string" && record.asset.trim()) ||
+      (typeof record.slug === "string" && record.slug.trim()) ||
+      (typeof record.query === "string" && record.query.trim()) ||
+      "bitcoin";
+    const metric =
+      (typeof record.metric === "string" && record.metric.trim()) || "daily_active_addresses";
+    return { ok: true, text: await runners.santimentOnchain({ asset, metric }) };
+  }
+  if (name === "arkham_intel") {
+    const address = typeof record.address === "string" ? record.address.trim() : undefined;
+    const query =
+      (typeof record.query === "string" && record.query.trim()) ||
+      (typeof record.entity === "string" && record.entity.trim()) ||
+      undefined;
+    const chain = typeof record.chain === "string" ? record.chain.trim() : undefined;
+    if (!address && !query) return { ok: false, error: "bad_arguments" };
+    return { ok: true, text: await runners.arkhamIntel({ address, query, chain }) };
   }
   if (name === "dexscreener_market") {
     const modeRaw = typeof record.mode === "string" ? record.mode.trim().toLowerCase() : "";

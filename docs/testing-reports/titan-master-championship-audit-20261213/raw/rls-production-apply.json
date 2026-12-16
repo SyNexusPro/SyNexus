@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-13T14:56:59.663Z",
+  "applied": true,
+  "before": {
+    "rls": false
+  },
+  "after": {
+    "rls": true,
+    "policies": 1
+  },
+  "anonVerify": {
+    "rows": 0,
+    "count": null,
+    "error": {
+      "code": "42501",
+      "message": "permission denied for table alexis_job_queue"
+    }
+  },
+  "secure": true
+}

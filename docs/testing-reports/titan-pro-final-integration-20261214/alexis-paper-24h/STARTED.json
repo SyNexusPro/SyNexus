@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-12-14T20:23:39.639Z",
+  "endsAt": "2026-12-15T20:23:39.639Z",
+  "intervalMs": 120000,
+  "liveTrading": false,
+  "copyTrading": false,
+  "futuresExecution": false,
+  "note": "Paper spot desk only. Copy trading stays off. Futures are intel-only (Coinalyze), not executed."
+}

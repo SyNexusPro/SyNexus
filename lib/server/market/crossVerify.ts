@@ -7,8 +7,9 @@ import { buildDexMarketBrief, type DexMarketBrief } from "./dexscreener.js";
 import { fetchBirdeyePriceUsd } from "./birdeye.js";
 import { fetchRugcheckSummary, type RugCheckSummary } from "./rugcheck.js";
 import { fetchRaydiumMarket, type RaydiumMarketSnapshot } from "./raydiumMarket.js";
-import { fetchNansenTokenBrief, type NansenBrief } from "./nansen.js";
+import { fetchNansenTokenBrief, fetchNansenWhoBoughtSoldBrief, type NansenBrief } from "./nansen.js";
 import { probeFluxHealth, type FluxHealth } from "./fluxRpc.js";
+import { fetchDefiLlamaProtocolBrief, type DefiLlamaProtocolBrief } from "./defillama.js";
 import { heliusConfigured, lastSolanaRpcSource, solanaJsonRpc } from "../helius/client.js";
 import { selectChainProvider } from "../alchemy/providerRouter.js";
 
@@ -24,12 +25,14 @@ export type CrossVerifyResult = {
     raydium: "LIVE" | "UNAVAILABLE" | "SKIPPED";
     nansen: "LIVE" | "UNAVAILABLE" | "NOT_CONFIGURED" | "SKIPPED";
     flux: "LIVE" | "UNAVAILABLE" | "NOT_CONFIGURED" | "SKIPPED";
+    defillama: "LIVE" | "UNAVAILABLE" | "SKIPPED";
   };
   dex: DexMarketBrief;
   rugcheck: RugCheckSummary | null;
   raydium: RaydiumMarketSnapshot | null;
   nansen: NansenBrief | null;
   flux: FluxHealth | null;
+  defillama: DefiLlamaProtocolBrief | null;
   heliusNote: string;
   birdeyeNote: string;
   agreement: "aligned" | "partial" | "unavailable" | "conflict";
@@ -93,15 +96,17 @@ export async function crossVerifyTokenMarket(input: {
   let raydium: RaydiumMarketSnapshot | null = null;
   let nansen: NansenBrief | null = null;
   let flux: FluxHealth | null = null;
+  let defillama: DefiLlamaProtocolBrief | null = null;
 
   if (chainId === "solana") {
-    const [h, b, r, n, f, ry] = await Promise.all([
+    const [h, b, r, n, f, ry, dl] = await Promise.all([
       probeHeliusMint(address, env, fetchImpl),
       fetchBirdeyePriceUsd(address, env, fetchImpl),
       fetchRugcheckSummary(address, env, fetchImpl),
       fetchNansenTokenBrief(address, env, fetchImpl),
       probeFluxHealth(env, fetchImpl),
       fetchRaydiumMarket(address, env, fetchImpl),
+      fetchDefiLlamaProtocolBrief("solana", env, fetchImpl),
     ]);
     raydium = ry;
     helius = h;
@@ -111,6 +116,24 @@ export async function crossVerifyTokenMarket(input: {
     rug = r;
     nansen = n;
     flux = f;
+    defillama = dl;
+    try {
+      const flows = await fetchNansenWhoBoughtSoldBrief(address, env, fetchImpl);
+      if (nansen && flows.ok) {
+        nansen = {
+          ...nansen,
+          summary: `${nansen.summary} ${flows.summary}`,
+          creditsUsed: flows.creditsUsed || nansen.creditsUsed,
+        };
+      } else if (nansen && !flows.ok && flows.freshness !== "NOT_CONFIGURED") {
+        nansen = {
+          ...nansen,
+          summary: `${nansen.summary} ${flows.summary}`,
+        };
+      }
+    } catch {
+      /* fail-soft: token-information alone remains */
+    }
   }
 
   const dexPrice = dex.pair?.priceUsd != null ? Number(dex.pair.priceUsd) : null;
@@ -131,6 +154,7 @@ export async function crossVerifyTokenMarket(input: {
     `Raydium=${raydium?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED"}`,
     `Nansen=${nansen?.freshness || "SKIPPED"}`,
     `Flux=${flux?.freshness || "SKIPPED"}`,
+    `DefiLlama=${defillama?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED"}`,
     `agreement=${agreement}`,
     dex.summary,
     helius.note,
@@ -139,6 +163,7 @@ export async function crossVerifyTokenMarket(input: {
     raydium?.summary || "",
     nansen?.summary || "",
     flux?.summary || "",
+    defillama?.summary || "",
     "Advisory only — never clearance. No live trading. Missing fields stay UNAVAILABLE.",
   ]
     .filter(Boolean)
@@ -156,12 +181,14 @@ export async function crossVerifyTokenMarket(input: {
       raydium: raydium?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED",
       nansen: (nansen?.freshness as CrossVerifyResult["providers"]["nansen"]) || "SKIPPED",
       flux: (flux?.freshness as CrossVerifyResult["providers"]["flux"]) || "SKIPPED",
+      defillama: defillama?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED",
     },
     dex,
     rugcheck: rug,
     raydium,
     nansen,
     flux,
+    defillama,
     heliusNote: helius.note,
     birdeyeNote,
     agreement,

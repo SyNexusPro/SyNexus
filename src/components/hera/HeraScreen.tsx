@@ -62,9 +62,20 @@ export function HeraScreen({
     root.classList.add("hera-mode");
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Prefetch portrait so the face paints while WebRTC/session mint runs.
+    const preloads: HTMLLinkElement[] = [];
+    for (const href of ["/hera/hera-face.jpg?v=holo-v2", "/hera/hera-lids.png?v=lid-v5"]) {
+      const link = document.createElement("link");
+      link.rel = "preload";
+      link.as = "image";
+      link.href = href;
+      document.head.appendChild(link);
+      preloads.push(link);
+    }
     return () => {
       root.classList.remove("hera-mode");
       document.body.style.overflow = previousOverflow;
+      for (const link of preloads) link.remove();
     };
   }, []);
 

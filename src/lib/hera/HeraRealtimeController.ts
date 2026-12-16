@@ -133,10 +133,13 @@ export class HeraRealtimeController {
   private liveUserTimer = 0;
   private liveOutputTimer = 0;
   private pendingTyped: string[] = [];
+  private warmedHeaders: HeadersInit | null = null;
   private speechStoppedAt = 0;
   private loggedThisTurn = false;
   private toolRunning = false;
   private handledCalls = new Set<string>();
+  /** Ignore barge-in briefly after she starts/stops so mic echo of her own voice cannot mute her again. */
+  private ignoreBargeUntil = 0;
 
   get conversationState(): HeraConversationState {
     return this.state;
@@ -248,13 +251,27 @@ export class HeraRealtimeController {
   interrupt(): void {
     if (this.state !== "speaking" && !this.outputLive) return;
     heraLog("assistant interrupted");
+    this.clearLiveTimers();
     this.outputLive = false;
     this.finishResponse(true);
     this.muteRemote(true);
+    // Echo of her own cut-off audio must not immediately re-trigger barge-in → permanent mute.
+    this.ignoreBargeUntil = performance.now() + 750;
     if (this.protocol === "realtime") {
       this.send({ type: "response.cancel" });
       this.send({ type: "output_audio_buffer.clear" });
+    } else if (this.protocol === "live" && this.canSend()) {
+      // Drop unfinished Live output so the next ask is not a restart of the interrupted sentence.
+      this.liveAppend(
+        "session.thinking.append",
+        "Operator interrupted with real words. Drop the unfinished answer completely. Answer only the new ask. Do not apologize at length or finish the old sentence.",
+      );
+      this.liveAppend(
+        "session.commentary.append",
+        "Speak the new answer out loud now. First sentence answers the new ask. No warm-up. Do not restart or finish the interrupted sentence.",
+      );
     }
+    if (typeof window !== "undefined") window.speechSynthesis?.cancel();
     this.setState("interrupted");
     this.setMouth(0);
     window.setTimeout(() => {
@@ -285,7 +302,7 @@ export class HeraRealtimeController {
       );
       this.liveAppend(
         "session.commentary.append",
-        "Answer that typed message now in one spoken reply. Do not read this cue or the word typed aloud.",
+        "Answer that typed message now in one spoken reply. First sentence is the answer. No warm-up. Do not read this cue or the word typed aloud.",
       );
       return true;
     }
@@ -312,18 +329,29 @@ export class HeraRealtimeController {
     this.connecting = true;
     this.setState("connecting");
     heraLog("realtime connecting");
-    await this.unlockAudio();
+    // Warm auth + unlock speaker while the mic prompt runs — cuts serial wait on cold open.
+    const headersWarm = authHeaders({ "Content-Type": "application/json" })
+      .then((headers) => {
+        this.warmedHeaders = headers;
+        return headers;
+      })
+      .catch(() => null);
+    const unlockWarm = this.unlockAudio();
     try {
       heraLog("microphone requested");
-      const mic = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-          channelCount: 1,
-        },
-        video: false,
-      });
+      const [mic] = await Promise.all([
+        navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+            channelCount: 1,
+          },
+          video: false,
+        }),
+        unlockWarm,
+        headersWarm,
+      ]);
       if (this.generation !== gen) {
         for (const track of mic.getTracks()) track.stop();
         return false;
@@ -439,7 +467,8 @@ export class HeraRealtimeController {
     if (pc.iceGatheringState === "complete") return;
     await new Promise<void>((resolve) => {
       let settled = false;
-      let sawCandidate = false;
+      let sawAny = false;
+      let sawReflexive = false;
       const finish = () => {
         if (settled) return;
         settled = true;
@@ -453,11 +482,17 @@ export class HeraRealtimeController {
         if (pc.iceGatheringState === "complete") finish();
       };
       const onCandidate = (event: RTCPeerConnectionIceEvent) => {
-        const kind = event.candidate?.type;
-        if (kind === "srflx" || kind === "relay") sawCandidate = true;
+        if (!event.candidate) return;
+        sawAny = true;
+        const kind = event.candidate.type;
+        if (kind === "srflx" || kind === "relay") {
+          sawReflexive = true;
+          // Reflexive/relay is enough for OpenAI WebRTC — do not wait for every local interface.
+          finish();
+        }
       };
       const early = window.setTimeout(() => {
-        if (sawCandidate) finish();
+        if (sawAny || sawReflexive) finish();
       }, ICE_EARLY_MS);
       const cap = window.setTimeout(finish, ICE_CAP_MS);
       pc.addEventListener("icegatheringstatechange", onGather);
@@ -473,16 +508,16 @@ export class HeraRealtimeController {
   private async createServerSession(
     offerSdp: string,
   ): Promise<{ mode: "live" | "realtime"; sdp: string; model?: string; voice?: string }> {
-    const headers = await authHeaders({ "Content-Type": "application/json" });
+    const headers =
+      this.warmedHeaders || (await authHeaders({ "Content-Type": "application/json" }));
+    this.warmedHeaders = null;
     const body = JSON.stringify({
       sdp: offerSdp,
       voice: getHeraVoicePreference() ?? "marin",
       patience: getHeraPatience(),
     });
-    let res = await fetch("/api/hera/session", { method: "POST", headers, body }).catch(() => null);
-    if (!res) {
-      res = await fetch("/api/hera/realtime-session", { method: "POST", headers, body });
-    }
+    // Both routes share one handler — call once to avoid a serial double-hop on cold open.
+    const res = await fetch("/api/hera/session", { method: "POST", headers, body });
     const json = (await res.json()) as TokenPayload;
     if (!res.ok) {
       if (json.error === "sign_in_required") throw new Error("Sign in to talk to Hera.");
@@ -527,6 +562,10 @@ export class HeraRealtimeController {
     this.livePrimed = true;
     if (this.protocol === "live") {
       this.liveAppend("session.instructions.append", HERA_VOICE_INSTRUCTIONS);
+      this.liveAppend(
+        "session.instructions.append",
+        "Answer-first: first spoken sentence answers their exact ask. No warm-up, filler, context recap, or tool narration. Stay silent while a tool runs, then answer.",
+      );
     } else {
       this.send({
         type: "session.update",
@@ -589,13 +628,19 @@ export class HeraRealtimeController {
     const history = this.pendingHistory.filter((item) => item.text.trim()).slice(-16);
     if (this.protocol === "live") {
       if (context) {
-        this.liveAppend("session.thinking.append", `Session context (do not read aloud unless asked): ${context}`);
+        this.liveAppend(
+          "session.thinking.append",
+          `Silent reference only — never read, summarize, or warm up from this before answering: ${context}`,
+        );
       }
       if (history.length) {
         const recap = history
           .map((turn) => `${turn.role === "oracle" ? "Hera" : "Operator"}: ${turn.text}`)
           .join(" | ");
-        this.liveAppend("session.thinking.append", `Earlier in this conversation: ${recap}`);
+        this.liveAppend(
+          "session.thinking.append",
+          `Earlier conversation (silent reference only; answer the latest ask first): ${recap}`,
+        );
       }
     } else {
       if (context) {
@@ -737,6 +782,7 @@ export class HeraRealtimeController {
       if (!this.activeResponse) this.activeResponse = { id: newId(), text: "", startedAt: Date.now() };
       this.outputLive = true;
       this.muteRemote(false);
+      this.ignoreBargeUntil = Math.max(this.ignoreBargeUntil, performance.now() + 500);
       this.setState("speaking");
       return;
     }
@@ -825,14 +871,19 @@ export class HeraRealtimeController {
    * assistant activity are inferred from transcript fragments going quiet.
    */
   private noteLiveUserSpeech(): void {
-    const companion = typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
     const heard = this.userPartial.replace(/\s+/g, " ").trim();
-    const backchannel = /^(m+h*m*|h+m+|u+h+|o+h+|a+h+|mm+|hmm+)$/i.test(heard.replace(/[^a-z]/gi, ""));
-    if (companion && heard.length >= 3 && !backchannel && (this.state === "speaking" || this.outputLive)) {
+    const compact = heard.replace(/[^a-z]/gi, "");
+    // Acknowledgements are not barge-in; real words cancel speaking output on all Live sessions.
+    const backchannel =
+      /^(m+h*m*|h+m+|u+h+|o+h+|a+h+|mm+|hmm+|uh+|um+|yeah|yep|yup|ok|okay|right|sure)$/i.test(compact);
+    const bargeArmed = performance.now() >= this.ignoreBargeUntil;
+    if (
+      bargeArmed &&
+      heard.length >= 3 &&
+      !backchannel &&
+      (this.state === "speaking" || this.outputLive)
+    ) {
       this.interrupt();
-    }
-    if (companion && heard.length >= 3 && typeof window !== "undefined") {
-      window.speechSynthesis?.cancel();
     }
     if (!this.userSpeaking) {
       this.userSpeaking = true;
@@ -860,6 +911,8 @@ export class HeraRealtimeController {
     }
     this.outputLive = true;
     this.muteRemote(false);
+    // First words often leak into the mic; hold barge-in so she does not mute herself.
+    this.ignoreBargeUntil = Math.max(this.ignoreBargeUntil, performance.now() + 500);
     this.setState("speaking");
     window.clearTimeout(this.liveOutputTimer);
     this.liveOutputTimer = window.setTimeout(() => {
@@ -890,6 +943,11 @@ export class HeraRealtimeController {
     current.interrupted = interrupted;
     this.activeResponse = null;
     if (!current.text || this.committedResponseIds.has(current.id)) return;
+    // Do not seed history with a truncated barge-in fragment she will then restart.
+    if (interrupted && (current.text.length < 24 || /[,:;]\s*$|\band\s*$|\bor\s*$/i.test(current.text))) {
+      this.committedResponseIds.add(current.id);
+      return;
+    }
     this.committedResponseIds.add(current.id);
     this.emit("onAssistantTurn", current);
   }

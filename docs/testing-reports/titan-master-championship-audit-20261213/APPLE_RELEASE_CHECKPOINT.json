@@ -1,0 +1,35 @@
+{
+  "checkpoint": "checkpoint/apple-testflight-prep-20261213",
+  "generatedAt": "2026-12-13T16:05:00Z",
+  "baseline": "SYNEXUS-LOCKED-BASELINE-V1",
+  "featureBranch": "feat/titan-master-execution",
+  "pr5Head": "05bb4515d7227e34a7e3161f581ac30c7b05d3c8",
+  "productionAtReport": {
+    "branch": "main",
+    "sha": "a189e9ea7f5e0a9b84cfba409488a112c4f4e750",
+    "deploymentId": "dpl_JA6H2h1D5hnm6mpL6L2SGQ61rkXm",
+    "includesPr5": false
+  },
+  "ios": {
+    "project": "ios/SyNexusllc.xcodeproj",
+    "bundleId": "com.synexus.app",
+    "version": "1.5",
+    "build": "3",
+    "unsignedReleaseBuild": "SUCCEEDED",
+    "codesignIdentities": 0,
+    "teamIdConfigured": false
+  },
+  "protections": {
+    "liveTradingHardOff": true,
+    "hiveMindDecommissioned": true,
+    "googlePlayDeferred": true,
+    "androidCompanionPreserved": true,
+    "forwardOnly": true
+  },
+  "ownerBlockers": [
+    "Approve and merge PR #5 without bypassing branch protection",
+    "Verify Vercel production deploys the PR #5 merge commit",
+    "Set APPLE_DEVELOPMENT_TEAM in ios/App/Team.xcconfig and sign in to Xcode",
+    "Archive and upload to App Store Connect / TestFlight"
+  ]
+}

@@ -7,13 +7,16 @@ import { liveQuietForTranscript, soundsUnfinished } from "../../src/lib/hera/end
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 
 describe("standalone Hera regression guards", () => {
-  it("hides the artificial mouth overlay only in the companion", () => {
-    const css = read("src/hera-companion/companion.css");
-    assert.match(css, /html\.hera-companion \.hera-hologram__opening/);
-    assert.match(css, /display:\s*none/);
+  it("keeps the approved face and permanently disables the mouth-circle overlay", () => {
+    const css = read("src/index.css");
+    assert.match(css, /\.hera-hologram__opening\s*\{[\s\S]*?display:\s*none\s*!important/);
+    const companion = read("src/hera-companion/companion.css");
+    assert.match(companion, /hera-hologram__opening/);
+    assert.match(companion, /display:\s*none/);
     const portrait = read("src/components/hera/HeraHologramPortrait.tsx");
     assert.match(portrait, /hera-face\.jpg\?v=holo-v2/);
-    assert.match(portrait, /hera-hologram__opening/);
+    assert.doesNotMatch(portrait, /hera-hologram__opening/);
+    assert.doesNotMatch(portrait, /hera-hologram__feat--lip-l/);
   });
 
   it("stops companion speech when the owner starts talking", () => {

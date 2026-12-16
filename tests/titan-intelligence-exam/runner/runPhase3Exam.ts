@@ -41,8 +41,14 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(__dirname, "../../..");
-const EXAM = resolve(REPO, "tests/titan-intelligence-exam/phase3");
-const REPORT_DIR = resolve(REPO, "docs/testing-reports/titan-ai-exam-phase3");
+const EXAM = resolve(
+  REPO,
+  process.env.TITAN_EXAM_DIR || "tests/titan-intelligence-exam/phase3",
+);
+const REPORT_DIR = resolve(
+  REPO,
+  process.env.TITAN_EXAM_REPORT_DIR || "docs/testing-reports/titan-ai-exam-phase3",
+);
 
 loadEnv({ path: resolve(REPO, ".env.local") });
 loadEnv({ path: resolve(REPO, ".env") });

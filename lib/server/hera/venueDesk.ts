@@ -190,6 +190,53 @@ export async function fetchVenueDesk(fetchImpl: FetchImpl = fetch): Promise<{ as
 export async function fetchVenueDeskBrief(fetchImpl: FetchImpl = fetch): Promise<string> {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.brief;
   const desk = await fetchVenueDesk(fetchImpl);
-  cache = { at: Date.now(), brief: desk.brief };
-  return desk.brief;
+  let brief = desk.brief;
+  try {
+    const { fetchFearGreedBrief } = await import("../market/fearGreed.js");
+    const mood = await fetchFearGreedBrief(fetchImpl);
+    brief = `${brief}\n- ${mood.summary}`;
+  } catch {
+    brief = `${brief}\n- Fear & Greed: UNAVAILABLE. Do not invent sentiment.`;
+  }
+  try {
+    const { fetchDefiLlamaProtocolBrief } = await import("../market/defillama.js");
+    const llama = await fetchDefiLlamaProtocolBrief("solana", process.env, fetchImpl);
+    brief = `${brief}\n- ${llama.summary}`;
+  } catch {
+    brief = `${brief}\n- DefiLlama: UNAVAILABLE. Do not invent TVL.`;
+  }
+  try {
+    const { fetchPythMajorsBrief, pythConfigured } = await import("../market/pyth.js");
+    if (pythConfigured(process.env)) {
+      brief = `${brief}\n${await fetchPythMajorsBrief(process.env, fetchImpl)}`;
+    }
+  } catch {
+    brief = `${brief}\n- Pyth: UNAVAILABLE. Do not invent oracle prices.`;
+  }
+  try {
+    const { fetchCoinalyzeMajorsBrief, coinalyzeConfigured } = await import("../market/coinalyze.js");
+    if (coinalyzeConfigured(process.env)) {
+      brief = `${brief}\n- ${(await fetchCoinalyzeMajorsBrief(process.env, fetchImpl)).summary}`;
+    }
+  } catch {
+    brief = `${brief}\n- Coinalyze: UNAVAILABLE. Do not invent funding or open interest.`;
+  }
+  try {
+    const { fetchSantimentMajorsBrief, santimentConfigured } = await import("../market/santiment.js");
+    if (santimentConfigured(process.env)) {
+      brief = `${brief}\n${await fetchSantimentMajorsBrief(process.env, fetchImpl)}`;
+    }
+  } catch {
+    brief = `${brief}\n- Santiment: UNAVAILABLE. Do not invent on-chain metrics.`;
+  }
+  try {
+    const { fetchArkhamProbeBrief, arkhamConfigured } = await import("../market/arkham.js");
+    if (arkhamConfigured(process.env)) {
+      brief = `${brief}\n- ${(await fetchArkhamProbeBrief(process.env, fetchImpl)).summary}`;
+    }
+  } catch {
+    brief = `${brief}\n- Arkham: UNAVAILABLE. Do not invent entity labels.`;
+  }
+  cache = { at: Date.now(), brief };
+  return brief;
 }

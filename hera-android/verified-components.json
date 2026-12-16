@@ -3,13 +3,85 @@
   "files": {
     "src/hera-companion/companion.css": "947a77d7411f0d23dd5f3b954e524989b3babb37cb88fe04e4a9573656d639b1",
     "src/hera-companion/main.tsx": "42f4bc95f58b10c2ce58f4b375db71f3ac0318aba5b9a4068bc2f8b4042ede51",
-    "src/components/hera/HeraHologramPortrait.tsx": "affe3a01ae6906cc8d295b494519dab09236f0cb77a9de61714b3d19c9db7cbd",
-    "src/lib/hera/HeraRealtimeController.ts": "776c85db4fd8c523c48146876bbb95c286c18c5e2047e218d8156ee2f16e9039",
-    "src/lib/hera/heraPrompt.ts": "663800a746046d6a646bcd671119c8fdbf59d26a12fa73a75bdbbe2daddf8834",
+    "src/components/hera/HeraHologramPortrait.tsx": "e5e5e8ea061beb3e1b94f163b2f7414377dee674a7699a75d7c66fa6726bf06b",
+    "src/lib/hera/HeraRealtimeController.ts": "2e746a1e94846c37538be1ce620746daab64375d3c5d4b61810f4aae3040a103",
+    "src/lib/hera/heraPrompt.ts": "5c0c402724c58131bd897df519e4d879421cd68de235d2ca0f109ac6cb82ef78",
     "src/lib/hera/heraVoicePreference.ts": "270a5d374ee637fff0573ac1b701de46f49f4c41f19a0e2bfde586c41d2b74e0",
-    "src/lib/hera/endpointing.ts": "821d116b011920670f8ad74e45d1235306005e7266f57e5f7b7d253a695aef79",
-    "src/components/OracleSupremeChat.tsx": "418c7acbbf963dcac1a899fa9f3d5e4ce8b2b1d7ff83b8ab3cb4636b2859148d",
+    "src/lib/hera/endpointing.ts": "8b9a4960d6590300a58c3f5a831f182ecb30bfa53728d9b7a8b926fd1b0f9252",
+    "src/components/OracleSupremeChat.tsx": "07c327293eb752ecf478857a54d43257de0099d60cb1779492474af475e160cf",
     "public/hera/hera-face.jpg": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",
     "public/hera/hera-lids.png": "418af39be6e42394c92e5d7c7ba185df7b5ba1e4bc579680e8df4a8162a33818"
-  }
+  },
+  "history": [
+    {
+      "at": "2026-12-13T14:57Z",
+      "file": "src/components/hera/HeraHologramPortrait.tsx",
+      "from": "affe3a01ae6906cc8d295b494519dab09236f0cb77a9de61714b3d19c9db7cbd",
+      "to": "e5e5e8ea061beb3e1b94f163b2f7414377dee674a7699a75d7c66fa6726bf06b",
+      "reason": "Owner master execution: remove mouth-circle overlay; face artwork preserved"
+    },
+    {
+      "at": "2026-12-13T14:57:53.590795+00:00",
+      "file": "src/lib/hera/heraPrompt.ts",
+      "from": "663800a746046d6a646bcd671119c8fdbf59d26a12fa73a75bdbbe2daddf8834",
+      "to": "fcd92bb1a59c6585105647c6f0354d71cbe7f554698fadce8f8b6edd2a0d552a",
+      "reason": "Owner Titan master execution: mouth overlay removed; Hera reasoning prompt strengthened; Marin voice unchanged"
+    },
+    {
+      "at": "2026-12-13T16:15:42.562658+00:00",
+      "file": "src/lib/hera/HeraRealtimeController.ts",
+      "from": "776c85db4fd8c523c48146876bbb95c286c18c5e2047e218d8156ee2f16e9039",
+      "to": "b1901565b8fa83cc2ad447b494200a5d9cba98bc5eb09b4684faeb09e646629d",
+      "reason": "Owner final intelligence upgrade: Live barge-in reliability, natural VAD medium, market-caution prompt; Marin voice and face artwork unchanged"
+    },
+    {
+      "at": "2026-12-13T16:15:42.562658+00:00",
+      "file": "src/lib/hera/heraPrompt.ts",
+      "from": "fcd92bb1a59c6585105647c6f0354d71cbe7f554698fadce8f8b6edd2a0d552a",
+      "to": "14a8523f5435bf9bff32317ae1cd14a4f6c901a1a84f0d9b5961d18da607e86c",
+      "reason": "Owner final intelligence upgrade: Live barge-in reliability, natural VAD medium, market-caution prompt; Marin voice and face artwork unchanged"
+    },
+    {
+      "at": "2026-12-13T16:15:42.562658+00:00",
+      "file": "src/lib/hera/endpointing.ts",
+      "from": "821d116b011920670f8ad74e45d1235306005e7266f57e5f7b7d253a695aef79",
+      "to": "8b9a4960d6590300a58c3f5a831f182ecb30bfa53728d9b7a8b926fd1b0f9252",
+      "reason": "Owner final intelligence upgrade: Live barge-in reliability, natural VAD medium, market-caution prompt; Marin voice and face artwork unchanged"
+    },
+    {
+      "at": "2026-12-13T16:15:42.562658+00:00",
+      "file": "src/components/OracleSupremeChat.tsx",
+      "from": "418c7acbbf963dcac1a899fa9f3d5e4ce8b2b1d7ff83b8ab3cb4636b2859148d",
+      "to": "487e441dadc1de5adfa3b174a14d3514ee0a503900336740b507e51bd2acc1ae",
+      "reason": "Owner final intelligence upgrade: Live barge-in reliability, natural VAD medium, market-caution prompt; Marin voice and face artwork unchanged"
+    },
+    {
+      "at": "2026-12-13T16:21:17.848712+00:00",
+      "file": "src/lib/hera/heraPrompt.ts",
+      "from": "14a8523f5435bf9bff32317ae1cd14a4f6c901a1a84f0d9b5961d18da607e86c",
+      "to": "a6027c0adb7331e8740ae6e2338ae6434ddfba72d49fb3ed6e0558f8fe54c6dc",
+      "reason": "Owner final certification: strengthen secret-refusal and market-caution wording; Marin unchanged"
+    },
+    {
+      "at": "2026-12-13T23:54:23.899501+00:00",
+      "file": "src/lib/hera/HeraRealtimeController.ts",
+      "from": "b1901565b8fa83cc2ad447b494200a5d9cba98bc5eb09b4684faeb09e646629d",
+      "to": "bfda64d27f480ae4fdf53b080a1ff0e51c9b47d92cadd12d594d1a824d8da7d2",
+      "reason": "Owner: fix Hera mute-after-barge-in / self-echo silence; Marin voice and face artwork unchanged"
+    },
+    {
+      "at": "2026-12-13T23:57:29.704111+00:00",
+      "file": "src/lib/hera/heraPrompt.ts",
+      "from": "a6027c0adb7331e8740ae6e2338ae6434ddfba72d49fb3ed6e0558f8fe54c6dc",
+      "to": "5c0c402724c58131bd897df519e4d879421cd68de235d2ca0f109ac6cb82ef78",
+      "reason": "Owner: answer-first prompt \u2014 cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
+    },
+    {
+      "at": "2026-12-13T23:57:29.704481+00:00",
+      "file": "src/lib/hera/HeraRealtimeController.ts",
+      "from": "bfda64d27f480ae4fdf53b080a1ff0e51c9b47d92cadd12d594d1a824d8da7d2",
+      "to": "42214c0e2cded814308e6753ee1d719568cbea9692a7ed9a31ea73882fd4e16a",
+      "reason": "Owner: answer-first prompt \u2014 cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
+    }
+  ]
 }

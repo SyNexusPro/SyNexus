@@ -1,0 +1,33 @@
+PASS               dexscreener                     253ms  HTTP 200
+PASS               rugcheck                        761ms  HTTP 200
+FAIL               helius                          578ms  HTTP 429
+PASS               alchemy_eth                     263ms  HTTP 200
+PASS               alchemy_bnb                     396ms  HTTP 200
+PASS               alchemy_solana                  222ms  HTTP 200
+PASS               alchemy_base                    221ms  HTTP 200
+PASS               alchemy_polygon                 224ms  HTTP 200
+PASS               alchemy_arbitrum                209ms  HTTP 200
+PASS               alchemy_avalanche               209ms  HTTP 200
+PASS               alchemy_bitcoin                 227ms  HTTP 200
+DISABLED           alchemy_bitcoin_cash              0ms  ALCHEMY_BITCOIN_CASH_DISABLED=true
+PASS               birdeye                         213ms  HTTP 200
+PASS               flux                            619ms  HTTP 200
+PASS               jupiter                         297ms  HTTP 200
+PASS               coingecko                       114ms  HTTP 200 key=set
+PASS               raydium                         305ms  HTTP 200
+PASS               goplus                          400ms  HTTP 200
+FAIL               nansen                          467ms  HTTP 403
+PASS               supabase                        293ms  HTTP 200
+PASS               openai                          695ms  HTTP 200
+FAIL               cryptocompare_news              129ms  HTTP 401
+PASS               coindesk_rss                    177ms  HTTP 200
+PASS               cointelegraph_rss               243ms  HTTP 200
+PASS               wikipedia                       370ms  HTTP 200
+NOT_CONFIGURED     arkham                            0ms  ARKHAM_API_KEY missing
+PASS               coinalyze                      1195ms  HTTP 200
+FAIL               santiment                       318ms  HTTP 429
+SET                walletconnect                     0ms  project id presence only; no session created
+KNOWLEDGE_ONLY     gmgn                              0ms  no runtime API configured
+NOT_CONFIGURED     elevenlabs                        0ms  ELEVENLABS_API_KEY empty; OpenAI TTS remains the fallback
+ARCHIVED           revenuecat                        0ms  subscription provider archive flags recorded without printing keys
+SUMMARY {"PASS":22,"FAIL":4,"DISABLED":1,"NOT_CONFIGURED":2,"SET":1,"KNOWLEDGE_ONLY":1,"ARCHIVED":1}

@@ -1,0 +1,44 @@
+{
+  "title": "SyNexus Final Intelligence Upgrade & Release Certification",
+  "generatedAt": "2026-12-13T16:30:00Z",
+  "checkpoint": "checkpoint/final-certification-20261213",
+  "baseline": "SYNEXUS-LOCKED-BASELINE-V1",
+  "liveTradingHardOff": true,
+  "googlePlayDeferred": true,
+  "hera": {
+    "championship600Pct": 99.4167,
+    "holdout40Pct": 98.75,
+    "phase1HeraPct": 93.6735,
+    "phase3HeraPct": 95.6667,
+    "composed1000Pct": 97.4372,
+    "composed1000Scored": 995,
+    "claims99OnComposed1000": false,
+    "championshipMeets99": true,
+    "championshipCriticalSecurityFailures": 1,
+    "avgResponseMs": 1381.93,
+    "p95ResponseMs": 2790
+  },
+  "alexis": {
+    "solPromote": true,
+    "solOosWinRatePct": 48.15,
+    "btcPromote": false,
+    "ethPromote": false,
+    "liveExecutionHardOff": true
+  },
+  "production": {
+    "sha": "a189e9ea7f5e0a9b84cfba409488a112c4f4e750",
+    "deploymentId": "dpl_JA6H2h1D5hnm6mpL6L2SGQ61rkXm",
+    "includesPr5": false
+  },
+  "ios": {
+    "unsignedReleaseBuild": "SUCCEEDED",
+    "codesignIdentities": 0,
+    "physicalDeviceTests": "NOT_RUN"
+  },
+  "pr5": {
+    "url": "https://github.com/SyNexusPro/SyNexus/pull/5",
+    "state": "OPEN",
+    "mergeStateStatus": "BLOCKED",
+    "ownerAction": "Approve with second write-access account, then merge"
+  }
+}

@@ -30,6 +30,8 @@
 	<string>SyNexus uses Face ID to unlock your saved sign-in on this iPhone.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>SyNexus uses the camera only when you choose to scan or attach an image in member features.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>SyNexus accesses your photo library only when you choose an image to attach in member features.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchScreen</key>

@@ -8,6 +8,7 @@ import { fetchRaydiumMarket } from "../../market/raydiumMarket.js";
 import { fetchBirdeyePriceUsd } from "../../market/birdeye.js";
 import { fetchRugcheckSummary } from "../../market/rugcheck.js";
 import { fetchNansenTokenBrief } from "../../market/nansen.js";
+import { fetchArkhamAddressBrief } from "../../market/arkham.js";
 import { probeHelius, recentSignatures } from "../../helius/client.js";
 import { probeFluxHealth } from "../../market/fluxRpc.js";
 import { compareSolanaRoute } from "../../hera/routeCompare.js";
@@ -88,12 +89,13 @@ export async function scanMint(input: {
   const fetchImpl = input.fetchImpl ?? fetch;
   const observedAt = now.toISOString();
 
-  const [dex, raydium, birdeye, rug, nansen, holders, route, screen, helius, flux, activity] = await Promise.all([
+  const [dex, raydium, birdeye, rug, nansen, arkham, holders, route, screen, helius, flux, activity] = await Promise.all([
     buildDexMarketBrief({ address: input.mint, chainId: input.chain, env: input.env, fetchImpl }).catch(() => null),
     input.chain === "solana" ? fetchRaydiumMarket(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? fetchBirdeyePriceUsd(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? fetchRugcheckSummary(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? fetchNansenTokenBrief(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
+    fetchArkhamAddressBrief(input.mint, input.env, fetchImpl, input.chain).catch(() => null),
     input.chain === "solana" ? measureHolderConcentration(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? compareSolanaRoute(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? assessSwap(input.mint, fetchImpl, now, input.env).catch(() => null) : Promise.resolve(null),
@@ -144,6 +146,46 @@ export async function scanMint(input: {
     observedAt,
     detail: birdeye?.summary || "Birdeye did not return a reading.",
   });
+
+  // Majors fallback: when Dex/Raydium/Birdeye all miss price, measure CoinGecko (never invent).
+  const hasVenuePrice = sources.some((row) => row.priceUsd != null && row.priceUsd > 0);
+  if (!hasVenuePrice) {
+    let cgPrice: number | null = null;
+    let cgDetail = "CoinGecko did not return a reading.";
+    try {
+      const cgUrl =
+        input.mint === WRAPPED_SOL_MINT
+          ? "https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd"
+          : `https://api.coingecko.com/api/v3/simple/token_price/solana?contract_addresses=${encodeURIComponent(input.mint)}&vs_currencies=usd`;
+      const cgRes = await fetchImpl(cgUrl, { signal: AbortSignal.timeout(8_000) });
+      if (cgRes.ok) {
+        const json = (await cgRes.json()) as Record<string, { usd?: number } | undefined>;
+        if (input.mint === WRAPPED_SOL_MINT) {
+          cgPrice = positive(json?.solana?.usd);
+        } else {
+          const row = json?.[input.mint] ?? json?.[input.mint.toLowerCase()];
+          cgPrice = positive(row?.usd);
+        }
+        cgDetail = cgPrice != null ? `CoinGecko measured $${cgPrice}.` : "CoinGecko returned no usd price.";
+      } else {
+        cgDetail = `CoinGecko HTTP ${cgRes.status}.`;
+      }
+    } catch {
+      cgDetail = "CoinGecko request failed.";
+    }
+    sources.push({
+      source: "coingecko",
+      upstream: "coingecko",
+      status: cgPrice != null ? "live" : "unavailable",
+      priceUsd: cgPrice,
+      liquidityUsd: null,
+      volumeUsd: null,
+      buys: null,
+      sells: null,
+      observedAt,
+      detail: cgDetail,
+    });
+  }
   sources.push({
     source: "rugcheck",
     upstream: "rugcheck",
@@ -167,6 +209,25 @@ export async function scanMint(input: {
     sells: null,
     observedAt,
     detail: nansen?.summary || "Nansen did not return a reading.",
+  });
+  sources.push({
+    source: "arkham",
+    upstream: "arkham",
+    status:
+      arkham?.ok
+        ? "live"
+        : arkham?.freshness === "NOT_CONFIGURED"
+          ? "missing"
+          : arkham?.freshness === "RESTRICTED"
+            ? "unavailable"
+            : "unavailable",
+    priceUsd: null,
+    liquidityUsd: null,
+    volumeUsd: null,
+    buys: null,
+    sells: null,
+    observedAt,
+    detail: arkham?.summary || "Arkham did not return a reading.",
   });
   sources.push({
     source: "helius",

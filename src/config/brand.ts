@@ -3,6 +3,11 @@
  */
 export const SYNEXUS_BRAND_NAME = "SyNexus";
 
+/** Official parent intelligence brand (see TitanAiBrandSignature). */
+export const TITAN_AI_BRAND_NAME = "Titan AI";
+export const TITAN_AI_BRAND_SLOGAN = "INTELLIGENCE BEYOND LIMITS";
+export const TITAN_AI_BRAND_LINE = "Titan AI — Intelligence Beyond Limits";
+
 /** Entry membership product name (legacy imports still use this symbol). */
 export const SYNEXUS_PRO_PRODUCT_NAME = "Next Level";
 

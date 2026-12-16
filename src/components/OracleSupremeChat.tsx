@@ -171,9 +171,11 @@ export function OracleSupremeChat({
       speaking: liveVoice ? realtime.speaking : speaking || voiceOut.speaking,
       audioLevel: liveVoice ? realtime.mouthOpen : Math.max(voiceIn.audioLevel, voiceOut.speaking ? 0.35 : 0),
       forceState: liveVoice
-        ? realtime.state === "error" || realtime.state === "connecting"
-          ? "listening"
-          : realtime.state
+        ? realtime.state === "connecting"
+          ? "thinking"
+          : realtime.state === "error"
+            ? "listening"
+            : realtime.state
         : textTalk
           ? speaking || voiceOut.speaking
             ? "speaking"
@@ -217,6 +219,12 @@ export function OracleSupremeChat({
       abortRef.current?.abort();
       voiceOut.stop();
       stopTitanSpeech();
+      // Join TTS energy barge-in to the live WebRTC path so Hera cannot talk over the operator.
+      try {
+        realtime.interrupt();
+      } catch {
+        /* realtime may be idle */
+      }
       setThinking(false);
       setSpeaking(false);
       if (voiceMode) {

@@ -14318,29 +14318,14 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .hera-hologram__feat--lip-l {
-  clip-path: ellipse(7.2% 2.4% at 50% 60.8%);
-  z-index: 7;
+  display: none !important;
 }
 
-/* Subtle mouth cavity — visible only while jawOpen drives opacity/scale in JS */
+/* Unwanted mouth-circle overlay — permanently off; face artwork stays untouched. */
 .hera-hologram__opening {
-  position: absolute;
-  left: 50%;
-  top: 60.5%;
-  z-index: 8;
-  width: 7.4%;
-  height: 2.8%;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at 50% 40%,
-    rgba(24, 10, 28, 0.72),
-    rgba(0, 0, 0, 0.88) 75%
-  );
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
-  transform: translate(-50%, -50%) scale(0.85, 0.1);
-  opacity: 0;
-  will-change: transform, opacity;
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .hera-hologram__circuit {
@@ -16075,6 +16060,99 @@ body {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+}
+
+/* Official Titan AI brand signature (SVG) — black surfaces only */
+.titan-ai-brand {
+  display: block;
+  margin: 0 auto;
+  padding: 0;
+  width: min(100%, 520px);
+  background: #000000;
+  text-align: center;
+}
+
+.titan-ai-brand__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.titan-ai-brand__wordmark {
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.titan-ai-brand__slogan {
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+.titan-ai-brand--hero {
+  width: min(100%, 560px);
+  margin-bottom: 8px;
+}
+
+.titan-ai-brand--panel {
+  width: min(100%, 420px);
+}
+
+.titan-ai-brand--auth {
+  width: min(100%, 320px);
+  margin: 0 auto 12px;
+  background: transparent;
+}
+
+.titan-ai-brand--footer {
+  width: min(100%, 280px);
+  margin: 0 auto 10px;
+  background: transparent;
+}
+
+.titan-ai-brand--compact {
+  width: min(100%, 220px);
+  background: transparent;
+}
+
+.titan-ai-brand--compact .titan-ai-brand__wordmark {
+  font-size: 64px;
+}
+
+.titan-ai-brand--compact .titan-ai-brand__slogan {
+  font-size: 16px;
+  letter-spacing: 0.32em;
+}
+
+.app-footer__brand {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 0 0 4px;
+}
+
+.about-page__titan-brand {
+  margin: 0 0 16px;
+}
+
+.quick-login__titan-brand {
+  margin: 0 0 10px;
+}
+
+@media (max-width: 640px) {
+  .titan-ai-brand--hero {
+    width: min(100%, 100%);
+  }
+
+  .titan-ai-brand__slogan {
+    letter-spacing: 0.28em;
+  }
 }
 
 .syn-hero__logo,

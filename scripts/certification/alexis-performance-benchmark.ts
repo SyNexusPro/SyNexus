@@ -10,7 +10,9 @@ import {
   baselineStrategyFor,
 } from "../../lib/server/alexis/performance/engine.js";
 import { CANDIDATE_STRATEGIES, type AssetId, type Candle } from "../../lib/server/alexis/performance/strategies.js";
+import { computeMarketFeatures } from "../../lib/server/alexis/performance/marketFeatures.js";
 import { runWalkForward } from "../../lib/server/alexis/performance/walkForward.js";
+import { PROMOTED_PAPER_ASSETS } from "../../lib/server/alexis/promotedPaperPolicy.js";
 import { buildJournalRecord, persistJournalRecord } from "../../lib/server/alexis/performance/tradeJournal.js";
 import { ALEXIS_LIVE_EXECUTION_HARD_OFF } from "../../lib/server/alexis/liveLockdown.js";
 import { probeHelius } from "../../lib/server/helius/client.js";
@@ -84,22 +86,31 @@ async function fetchCandles(product: string, granularity: 3600 | 86400, pages: n
 }
 
 function regimeBuckets(candles: Candle[]) {
+  // Prefer the same feature classifier the paper engine uses (relative ATR),
+  // with the prior return-window method as a coarse fallback bucket fill.
   const buckets = { bullish: 0, bearish: 0, sideways: 0, volatile: 0 };
   const window = 48;
   for (let i = window; i < candles.length; i += window) {
+    const history = candles.slice(0, i);
+    const features = computeMarketFeatures(history, {
+      fastWindow: 14,
+      trendWindow: 48,
+      momentumWindow: 8,
+      atrWindow: 14,
+      volumeWindow: 24,
+    });
+    if (features) {
+      if (features.regime === "volatile") buckets.volatile += 1;
+      else if (features.regime === "bull") buckets.bullish += 1;
+      else if (features.regime === "bear") buckets.bearish += 1;
+      else buckets.sideways += 1;
+      continue;
+    }
     const slice = candles.slice(i - window, i);
     const first = slice[0]!.c;
     const last = slice[slice.length - 1]!.c;
     const change = first > 0 ? (last - first) / first : 0;
-    const rets: number[] = [];
-    for (let j = 1; j < slice.length; j += 1) {
-      rets.push((slice[j]!.c - slice[j - 1]!.c) / slice[j - 1]!.c);
-    }
-    const mean = rets.reduce((a, b) => a + b, 0) / Math.max(rets.length, 1);
-    const variance = rets.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(rets.length, 1);
-    const vol = Math.sqrt(variance);
-    if (vol >= 0.02) buckets.volatile += 1;
-    else if (change >= 0.03) buckets.bullish += 1;
+    if (change >= 0.03) buckets.bullish += 1;
     else if (change <= -0.03) buckets.bearish += 1;
     else buckets.sideways += 1;
   }
@@ -133,6 +144,8 @@ async function main() {
       walkForward: "anchored expanding train, fixed OOS test folds",
       promotion: "candidate promotes only when OOS beats baseline on win rate and return without overfitting flags",
       targetWinRate: "70-80% sustainable where realistically achievable — not fabricated",
+      exitEngine: "ATR trail + delayed confirmExit + partial take-profit + optional higher-TF filter",
+      deskOverlay: [...PROMOTED_PAPER_ASSETS],
     },
   };
 

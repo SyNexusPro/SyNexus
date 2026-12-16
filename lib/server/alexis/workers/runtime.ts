@@ -118,3 +118,18 @@ export function workerRuntimeSnapshot(
     note: "Persistent workers are frontend-independent and simulation-safe. Live trading is NOT armed. Restart/deploy cannot activate live workers while Olympus hard-off is true.",
   };
 }
+
+/** Paper desk loop updates worker heartbeats without arming live execution. */
+export function markPaperDeskWorkers(
+  status: "idle" | "running" | "degraded",
+  detail: string,
+): void {
+  const at = new Date().toISOString();
+  for (const worker of workers) {
+    if (worker.id === "alexis-vanguard" || worker.id === "alexis-recon" || worker.id === "alexis-reconcile" || worker.id === "alexis-orchestrator") {
+      worker.status = status;
+      worker.lastHeartbeatAt = at;
+      worker.detail = `${detail} Live hard-off remains engaged.`;
+    }
+  }
+}

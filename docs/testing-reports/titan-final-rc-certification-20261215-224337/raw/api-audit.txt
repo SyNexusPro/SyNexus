@@ -1,0 +1,30 @@
+PASS               dexscreener                     302ms  HTTP 200
+PASS               rugcheck                        564ms  HTTP 200
+FAIL               helius                          151ms  HTTP 429
+PASS               alchemy_eth                     266ms  HTTP 200
+PASS               alchemy_bnb                     250ms  HTTP 200
+PASS               alchemy_solana                  249ms  HTTP 200
+PASS               alchemy_base                    582ms  HTTP 200
+PASS               alchemy_polygon                 241ms  HTTP 200
+PASS               alchemy_arbitrum                656ms  HTTP 200
+PASS               alchemy_avalanche               274ms  HTTP 200
+PASS               alchemy_bitcoin                 459ms  HTTP 200
+DISABLED           alchemy_bitcoin_cash              0ms  ALCHEMY_BITCOIN_CASH_DISABLED=true
+PASS               birdeye                         316ms  HTTP 200
+PASS               flux                            476ms  HTTP 200
+PASS               jupiter                         117ms  HTTP 200
+PASS               coingecko                       592ms  HTTP 200 key=set
+PASS               raydium                         278ms  HTTP 200
+PASS               goplus                          532ms  HTTP 200
+FAIL               nansen                          280ms  HTTP 403
+PASS               supabase                        897ms  HTTP 200
+PASS               openai                          841ms  HTTP 200
+FAIL               cryptocompare_news              217ms  HTTP 401
+PASS               coindesk_rss                    258ms  HTTP 200
+PASS               cointelegraph_rss               234ms  HTTP 200
+PASS               wikipedia                       135ms  HTTP 200
+SET                walletconnect                     0ms  project id presence only; no session created
+KNOWLEDGE_ONLY     gmgn                              0ms  no runtime API configured
+NOT_CONFIGURED     elevenlabs                        0ms  ELEVENLABS_API_KEY empty; OpenAI TTS remains the fallback
+ARCHIVED           revenuecat                        0ms  subscription provider archive flags recorded without printing keys
+SUMMARY {"PASS":21,"FAIL":3,"DISABLED":1,"SET":1,"KNOWLEDGE_ONLY":1,"NOT_CONFIGURED":1,"ARCHIVED":1}

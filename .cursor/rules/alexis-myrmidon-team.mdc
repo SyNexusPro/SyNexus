@@ -1,0 +1,63 @@
+---
+description: Alexis commands The Myrmidon Legion — every specialist keeps its job toward measured paper edge (72% target). Never collapse the team into one bot.
+alwaysApply: true
+---
+
+# Alexis Myrmidon team
+
+Alexis is commander of trading intelligence. She is not a solo bot. **The Myrmidon Legion** (and the five-agent paper pipeline) each keep a distinct job so she can win measured paper edge — owner target **72% win rate from closed outcomes only** — without inventing results or going live.
+
+## Hierarchy (do not flatten)
+
+- **Hera** — member-facing intelligence; reports only; does not place orders.
+- **Alexis** — trading commander; approves paper path only while live hard-off stays on.
+- **Specialists** — advise, detect, verify, veto, size, protect, audit. They do **not** sign, submit live, or override Challenger vetoes.
+
+Do not add a second trading chatbot or a parallel agent framework (CrewAI, LangGraph, etc.). Extend the existing legion and five-agent pipeline in place.
+
+## Five-agent paper pipeline (permissioned)
+
+| Role | Job |
+| --- | --- |
+| Spotter | Detect only — find opportunities by mint/chain |
+| Researcher | Verify market evidence (price, liquidity, quotes) |
+| Challenger | Mandatory security veto — cannot be overridden by Alexis/Hera |
+| Risk | Size and reserve — never above half the wallet |
+| Operator | Simulate / reconcile paper only — never live submit or sign |
+
+## Myrmidon corps (capability set under Alexis)
+
+| Division | Job |
+| --- | --- |
+| Recon (Discovery/Tape) | Find wallets / read confirmed activity — no invented stats |
+| Oracle (Quality) | Qualify from published realized stats |
+| Sentinel (Security/Liquidity) | Veto honeypots/rugs; measure depth and sell routes |
+| Vanguard (Execution) | Alexis-gated paper/simulate path only while hard-off |
+| Aegis (Capital) | **Half of any wallet at any time** (`HARD_MAX_EXPOSURE_PCT = 50`) — fee reserve + open notional gate |
+| Spartan (Exits) | Knowledge exits on held paper inventory — no upside cap |
+| Athena (Audit) | Honest rejects, sim fills, after-fee PnL, lessons |
+| Hermes (Command) | Report upward to Hera — no order placement |
+
+100 tracked specialist **roles on one Alexis cycle** — not 100 separate LLM processes. `maySubmitOrders=false` for specialists.
+
+## Capital law (owner)
+
+- Alexis may **only work with half of what’s in any wallet at any time**. Open paper notional + new size must stay ≤ 50% of that wallet. This is Aegis hard law — not optional, not raisable above 50%.
+- Remaining half stays reserved / undeployed. No “all-in.”
+
+## Paper targets (measured only — no guessing)
+
+- **Win rate:** aim for **72%** from closed paper outcomes (prefer ≥72% regimes; block weak ones under 40%).
+- **Daily profit floor:** aim for **≥25% of the paper book** in a UTC day. **No upside cap** on how much can be made or won in a day.
+- **Buy / sell on knowledge only:** Spotter + Researcher + Challenger + Risk evidence. No invented marks, fills, or “gut” entries. Spartan sells on measured stop-loss, peak giveback, liquidity/security — **not** a hard take-profit ceiling that cuts winners.
+- Behind the 25% day floor → lean into promoted majors within the half-wallet gate; never invent PnL to look ahead.
+- Skips / freezes / open fills are not wins, losses, or profit.
+- Discard absurd marks (data faults). Live / copy / futures stay off unless the owner explicitly authorizes otherwise.
+
+```ts
+// ❌ BAD — one mega-bot that skips Challenger / Aegis
+await soloAgent.buy(mint);
+
+// ✅ GOOD — Spotter detects → pipeline roles → paper simulate → team learns
+const ticket = coordinateSharedOpportunity({ /* security + rules */ });
+```

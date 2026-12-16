@@ -18,4 +18,4 @@
 HiveMind Vercel environment variable exports were written to the dated USB vault under `04-secrets-vault/hivemind-app/` before deletion (file permissions `600`). Values are not committed to Git.
 
 ## Cron note
-`/api/cron/hera-jobs` schedule changed from `*/10 * * * *` to `40 14 * * *` so Vercel Hobby-plan validation no longer blocks Git deployments. Owner may re-enable higher frequency on a Pro plan later without restoring HiveMind.
+`/api/cron/hera-jobs` schedule changed from `*/10 * * * *` to `40 14 * * *` so Vercel Hobby-plan validation no longer blocks Git deployments. `/api/cron/alexis-paper` stays Hobby-safe at `50 15 * * *` (daily kick); continuous paper desk runs on the owner’s long-lived Node runner, not a sub-daily Vercel cron. Owner may re-enable higher frequency on a Pro plan later without restoring HiveMind.

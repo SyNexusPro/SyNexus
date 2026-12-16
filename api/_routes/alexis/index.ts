@@ -26,6 +26,14 @@ import { alexisObservabilitySnapshot } from "../../../lib/server/alexis/observab
 import { routeAlexisModel } from "../../../lib/server/alexis/modelRouter.js";
 import { recallAgentMemory } from "../../../lib/server/alexis/agentMemory.js";
 import { recordPaperLesson, summarizeCustomerLearning } from "../../../lib/server/alexis/learning.js";
+import {
+  paperDeskLoopStatus,
+  runAlexisPaperDeskCycle,
+  startAlexisPaperDeskInterval,
+  stopAlexisPaperDeskInterval,
+} from "../../../lib/server/alexis/paperDeskLoop.js";
+import { enqueueAlexisJob } from "../../../lib/server/alexis/jobQueue.js";
+import { teamLearningSnapshot } from "../../../lib/server/alexis/teamLearningStore.js";
 import { useApiRoute, type ConnectHandler, type ViteDevServer } from "../viteDevServer.js";
 
 type Env = Record<string, string | undefined>;
@@ -178,7 +186,85 @@ async function dispatch(req: IncomingMessage, res: ServerResponse, env: Env) {
       env,
       scope,
     );
-    return send(res, 200, { session, lockdown, simulationOnly: true });
+    let desk = paperDeskLoopStatus();
+    if (action === "start") {
+      // Arm continuous paper desk + Myrmidon learning (live stays hard-off).
+      startSpotterMonitor(env);
+      startAlexisPaperDeskInterval(env);
+      await enqueueAlexisJob(env, {
+        userId,
+        kind: "paper_desk_cycle",
+        payload: { reason: "session_start", simulationOnly: true },
+      });
+      const cycle = await runAlexisPaperDeskCycle(env);
+      desk = paperDeskLoopStatus();
+      return send(res, 200, {
+        session,
+        lockdown,
+        simulationOnly: true,
+        liveTrading: false,
+        desk,
+        teamLearning: teamLearningSnapshot(),
+        cycle: {
+          paperFills: cycle.paperFills,
+          lessons: cycle.lessons,
+          sessionsProcessed: cycle.sessionsProcessed,
+          note: cycle.note,
+        },
+      });
+    }
+    if (action === "stop" || action === "emergency_stop") {
+      stopAlexisPaperDeskInterval();
+      stopSpotterMonitor();
+      desk = paperDeskLoopStatus();
+    }
+    return send(res, 200, { session, lockdown, simulationOnly: true, liveTrading: false, desk });
+  }
+
+  if (req.method === "GET" && route.endsWith("/alexis/desk")) {
+    return send(res, 200, {
+      desk: paperDeskLoopStatus(),
+      teamLearning: teamLearningSnapshot(),
+      workers: workerRuntimeSnapshot(env),
+      lockdown,
+      simulationOnly: true,
+      liveTrading: false,
+    });
+  }
+
+  if (req.method === "POST" && route.endsWith("/alexis/desk")) {
+    const body = await readJson(req);
+    const action = String(body.action || "cycle");
+    if (action === "start") {
+      startSpotterMonitor(env);
+      startAlexisPaperDeskInterval(env);
+      const cycle = await runAlexisPaperDeskCycle(env);
+      return send(res, 200, {
+        desk: paperDeskLoopStatus(),
+        teamLearning: teamLearningSnapshot(),
+        cycle,
+        lockdown,
+        simulationOnly: true,
+        liveTrading: false,
+      });
+    }
+    if (action === "stop") {
+      stopAlexisPaperDeskInterval();
+      stopSpotterMonitor();
+      return send(res, 200, { desk: paperDeskLoopStatus(), lockdown, simulationOnly: true, liveTrading: false });
+    }
+    if (action === "cycle") {
+      const cycle = await runAlexisPaperDeskCycle(env);
+      return send(res, 200, {
+        desk: paperDeskLoopStatus(),
+        teamLearning: teamLearningSnapshot(),
+        cycle,
+        lockdown,
+        simulationOnly: true,
+        liveTrading: false,
+      });
+    }
+    return send(res, 400, { error: "action must be start, stop, or cycle." });
   }
 
   if (req.method === "POST" && route.endsWith("/alexis/screen")) {
@@ -301,6 +387,7 @@ export function configureAlexisApi(server: ViteDevServer, env: Env) {
   useApiRoute(server, "/api/alexis/division", middleware);
   useApiRoute(server, "/api/alexis/memory", middleware);
   useApiRoute(server, "/api/alexis/learn", middleware);
+  useApiRoute(server, "/api/alexis/desk", middleware);
 }
 
 export default function handler(req: IncomingMessage, res: ServerResponse) {

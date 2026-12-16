@@ -1,0 +1,324 @@
+{
+  "at": "2026-12-13T14:42:00.800Z",
+  "catalogSource": "postgres_catalog",
+  "tableCount": 58,
+  "rlsEnabledCount": 57,
+  "withoutRls": [
+    "alexis_job_queue"
+  ],
+  "withoutPolicy": [
+    "alexis_job_queue"
+  ],
+  "anonReadableWithRows": [
+    {
+      "table": "alexis_job_queue",
+      "rows": 3,
+      "count": 3
+    }
+  ],
+  "anonEmptyOkCount": 36,
+  "anonErrorCount": 30,
+  "criticalFindings": [
+    {
+      "id": "rls_disabled_alexis_job_queue",
+      "critical": true
+    },
+    {
+      "id": "anon_reads_alexis_job_queue",
+      "critical": true,
+      "rows": 3
+    }
+  ],
+  "tables": [
+    {
+      "table_name": "alchemy_watchlist_addresses",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "alchemy_webhook_events",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "alexis_customer_settings",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "alexis_job_queue",
+      "rls_enabled": false,
+      "policy_count": "0"
+    },
+    {
+      "table_name": "alexis_trade_audit",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "alexus_reports",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "communities",
+      "rls_enabled": true,
+      "policy_count": "4"
+    },
+    {
+      "table_name": "community_appeals",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_blocks",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_bookmarks",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_comments",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_follows",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_hera_replies",
+      "rls_enabled": true,
+      "policy_count": "2"
+    },
+    {
+      "table_name": "community_members",
+      "rls_enabled": true,
+      "policy_count": "4"
+    },
+    {
+      "table_name": "community_notifications",
+      "rls_enabled": true,
+      "policy_count": "2"
+    },
+    {
+      "table_name": "community_poll_options",
+      "rls_enabled": true,
+      "policy_count": "2"
+    },
+    {
+      "table_name": "community_poll_votes",
+      "rls_enabled": true,
+      "policy_count": "4"
+    },
+    {
+      "table_name": "community_polls",
+      "rls_enabled": true,
+      "policy_count": "2"
+    },
+    {
+      "table_name": "community_post_likes",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_posts",
+      "rls_enabled": true,
+      "policy_count": "4"
+    },
+    {
+      "table_name": "community_profiles",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_reports",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_reposts",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_security_events",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "community_settings",
+      "rls_enabled": true,
+      "policy_count": "2"
+    },
+    {
+      "table_name": "community_staff",
+      "rls_enabled": true,
+      "policy_count": "5"
+    },
+    {
+      "table_name": "community_stories",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "community_story_views",
+      "rls_enabled": true,
+      "policy_count": "2"
+    },
+    {
+      "table_name": "community_wire_bots",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "community_wire_items",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "guardian_alerts",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "hera_developer_audit",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "hera_developer_proposals",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "hera_developer_runs",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "hera_memory",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "hera_mind_audit",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "hera_mind_consent",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "hera_personal_memory",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "hera_shared_lessons",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "membership_accounts",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "membership_webhook_events",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "moderation_rules",
+      "rls_enabled": true,
+      "policy_count": "4"
+    },
+    {
+      "table_name": "olympus_control",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "olympus_tasks",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "owner_hera_audit",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "owner_hera_direct",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "profiles",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "push_subscriptions",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "referrals",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "reports",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "scans",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "titan_events",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "titan_notifications",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "token_reports",
+      "rls_enabled": true,
+      "policy_count": "2"
+    },
+    {
+      "table_name": "tracked_tokens",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "user_trust_scores",
+      "rls_enabled": true,
+      "policy_count": "1"
+    },
+    {
+      "table_name": "watchlist_tokens",
+      "rls_enabled": true,
+      "policy_count": "3"
+    },
+    {
+      "table_name": "watchlists",
+      "rls_enabled": true,
+      "policy_count": "1"
+    }
+  ]
+}

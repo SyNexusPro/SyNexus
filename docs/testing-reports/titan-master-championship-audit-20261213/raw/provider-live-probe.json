@@ -1,0 +1,122 @@
+{
+  "at": "2026-12-13T14:57:41.256Z",
+  "tested": 12,
+  "ok": 8,
+  "configuredMissing": [],
+  "failed": [
+    {
+      "id": "Helius",
+      "detail": "Unexpected token 'm', \"max usage reached\" is not valid JSON"
+    },
+    {
+      "id": "RugCheck",
+      "detail": "http=400 body={\"error\":\"unable to generate report\"} keyed=true"
+    },
+    {
+      "id": "Nansen",
+      "detail": "http=404 (auth probe)"
+    },
+    {
+      "id": "Jupiter Quote",
+      "detail": "fetch failed"
+    }
+  ],
+  "rows": [
+    {
+      "id": "DexScreener",
+      "configured": true,
+      "ok": true,
+      "ms": 265,
+      "detail": "http=200 pairs=30",
+      "live": true
+    },
+    {
+      "id": "CoinGecko",
+      "configured": true,
+      "ok": true,
+      "ms": 172,
+      "detail": "http=200 sol=57.58 configuredKey=true",
+      "live": true
+    },
+    {
+      "id": "Helius",
+      "configured": true,
+      "ok": false,
+      "ms": 293,
+      "detail": "Unexpected token 'm', \"max usage reached\" is not valid JSON",
+      "live": false
+    },
+    {
+      "id": "Alchemy",
+      "configured": true,
+      "ok": true,
+      "ms": 296,
+      "detail": "http=200 block=0x1963881",
+      "live": true
+    },
+    {
+      "id": "Birdeye",
+      "configured": true,
+      "ok": true,
+      "ms": 861,
+      "detail": "http=200 value=57.6535655971633",
+      "live": true
+    },
+    {
+      "id": "RugCheck",
+      "configured": true,
+      "ok": false,
+      "ms": 6552,
+      "detail": "http=400 body={\"error\":\"unable to generate report\"} keyed=true",
+      "live": true
+    },
+    {
+      "id": "Raydium",
+      "configured": true,
+      "ok": true,
+      "ms": 319,
+      "detail": "http=200",
+      "live": true
+    },
+    {
+      "id": "Nansen",
+      "configured": true,
+      "ok": false,
+      "ms": 196,
+      "detail": "http=404 (auth probe)",
+      "live": false
+    },
+    {
+      "id": "Flux",
+      "configured": true,
+      "ok": true,
+      "ms": 554,
+      "detail": "http=200 {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"ok\"}",
+      "live": true
+    },
+    {
+      "id": "GeckoTerminal",
+      "configured": true,
+      "ok": true,
+      "ms": 210,
+      "detail": "http=200",
+      "live": true
+    },
+    {
+      "id": "OpenAI",
+      "configured": true,
+      "ok": true,
+      "ms": 1136,
+      "detail": "http=200",
+      "live": true
+    },
+    {
+      "id": "Jupiter Quote",
+      "configured": true,
+      "ok": false,
+      "ms": 42,
+      "detail": "fetch failed",
+      "live": false
+    }
+  ]
+}

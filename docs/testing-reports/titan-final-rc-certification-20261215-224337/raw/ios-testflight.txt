@@ -1,0 +1,6 @@
+Xcode is available, but this Mac has no Apple Development / Distribution certificate yet.
+1. Open ios/App/App.xcodeproj in Xcode
+2. Sign in with your Apple Developer account (Xcode → Settings → Accounts)
+3. Select the App target → Signing & Capabilities → Team
+4. Enable Automatically manage signing
+5. Re-run: npm run ios:testflight

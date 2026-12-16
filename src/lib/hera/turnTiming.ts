@@ -1,10 +1,12 @@
-/** Measured against the previous lip follower (attack 0.28, release 0.10) and a 1.5s ICE cap. */
+/** Measured against the previous lip follower (attack 0.28, release 0.10) and a short ICE cap. */
 
 export const LIP_ATTACK = 0.55;
 export const LIP_RELEASE = 0.32;
 export const MOUTH_FOLLOW = 0.42;
-export const ICE_EARLY_MS = 600;
-export const ICE_CAP_MS = 1800;
+/** Leave as soon as a reflexive/relay candidate exists, or after this wait once any candidate arrived. */
+export const ICE_EARLY_MS = 350;
+/** Hard cap so mobile ICE gathering cannot stall the first voice session. */
+export const ICE_CAP_MS = 1100;
 
 export function lipEnvelope(prev: number, raw: number): number {
   const gated = raw < 0.04 ? 0 : Math.min(1, raw);

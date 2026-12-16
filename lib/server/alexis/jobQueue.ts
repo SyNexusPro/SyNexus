@@ -4,6 +4,8 @@
  * Live trading jobs are never auto-executed here.
  */
 import postgres from "postgres";
+import { runAlexisPaperDeskCycle } from "./paperDeskLoop.js";
+import { ALEXIS_LIVE_EXECUTION_HARD_OFF } from "./liveLockdown.js";
 
 type Env = Record<string, string | undefined>;
 
@@ -12,7 +14,8 @@ export type AlexisJobKind =
   | "risk_recompute"
   | "reconcile_paper"
   | "heartbeat"
-  | "sentinel_refresh";
+  | "sentinel_refresh"
+  | "paper_desk_cycle";
 
 export type AlexisJob = {
   id: string;
@@ -22,6 +25,7 @@ export type AlexisJob = {
   status: "queued" | "running" | "done" | "failed";
   createdAt: string;
   updatedAt: string;
+  result?: Record<string, unknown>;
 };
 
 const localQueue: AlexisJob[] = [];
@@ -43,6 +47,9 @@ create table if not exists public.alexis_job_queue (
   updated_at timestamptz not null default now()
 );
 create index if not exists alexis_job_queue_status_idx on public.alexis_job_queue (status, created_at);
+-- Always re-assert RLS + revoke client grants (table may have been created earlier without locks).
+alter table public.alexis_job_queue enable row level security;
+revoke all on table public.alexis_job_queue from anon, authenticated;
 `;
 
 export async function enqueueAlexisJob(
@@ -93,14 +100,70 @@ export function listLocalQueuedJobs(): AlexisJob[] {
   return localQueue.filter((j) => j.status === "queued").slice();
 }
 
+async function executeJobKind(env: Env, kind: AlexisJobKind): Promise<Record<string, unknown>> {
+  if (!ALEXIS_LIVE_EXECUTION_HARD_OFF) {
+    return { refused: true, reason: "Live hard-off must stay engaged." };
+  }
+  if (kind === "heartbeat" || kind === "sentinel_refresh" || kind === "risk_recompute") {
+    return { ok: true, kind, simulationOnly: true, liveTrading: false };
+  }
+  // recon_tick / reconcile_paper / paper_desk_cycle all run the continuous paper desk.
+  const cycle = await runAlexisPaperDeskCycle(env);
+  return {
+    ok: cycle.ok,
+    kind,
+    paperFills: cycle.paperFills,
+    lessons: cycle.lessons,
+    sessionsProcessed: cycle.sessionsProcessed,
+    simulationOnly: true,
+    liveTrading: false,
+  };
+}
+
 /** Paper/heartbeat only — never places live orders. */
-export async function processNextLocalJob(): Promise<AlexisJob | null> {
+export async function processNextLocalJob(
+  env: Env = process.env,
+): Promise<AlexisJob | null> {
   const job = localQueue.find((j) => j.status === "queued");
   if (!job) return null;
   job.status = "running";
   job.updatedAt = new Date().toISOString();
-  // Intentionally no live execution.
-  job.status = "done";
+  try {
+    job.result = await executeJobKind(env, job.kind);
+    job.status = "done";
+  } catch (error) {
+    job.status = "failed";
+    job.result = { error: error instanceof Error ? error.message : "job failed" };
+  }
   job.updatedAt = new Date().toISOString();
   return job;
+}
+
+/** Drain up to N local paper/recon jobs (cron + session start). */
+export async function drainAlexisJobs(
+  env: Env,
+  max = 5,
+): Promise<{ processed: number; jobs: AlexisJob[] }> {
+  const jobs: AlexisJob[] = [];
+  for (let i = 0; i < max; i += 1) {
+    const job = await processNextLocalJob(env);
+    if (!job) break;
+    jobs.push(job);
+  }
+  return { processed: jobs.length, jobs };
+}
+
+/** Enqueue a full paper desk cycle and process local jobs. */
+export async function enqueueAndRunPaperDesk(env: Env): Promise<{
+  enqueued: boolean;
+  cycle: Awaited<ReturnType<typeof runAlexisPaperDeskCycle>>;
+  drained: number;
+}> {
+  const enqueued = await enqueueAlexisJob(env, {
+    kind: "paper_desk_cycle",
+    payload: { simulationOnly: true, liveTrading: false, at: new Date().toISOString() },
+  });
+  const cycle = await runAlexisPaperDeskCycle(env);
+  const drained = await drainAlexisJobs(env, 3);
+  return { enqueued: enqueued.ok, cycle, drained: drained.processed };
 }

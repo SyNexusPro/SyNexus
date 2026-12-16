@@ -7,6 +7,7 @@ import { readSharedSnapshot } from "./sharedIntel.js";
 import { publishAgentMessage, readAgentMessages } from "./agentBus.js";
 import { reviewTradeTicket, type SecurityEvidence, type TradeTicket, type TradeTicketInput } from "./pipeline.js";
 import { simulateApprovedOrder } from "./orderOperator.js";
+import type { CustomerTradingRules } from "../riskEngine.js";
 
 export function coordinateSharedOpportunity(input: {
   chain: string;
@@ -15,6 +16,13 @@ export function coordinateSharedOpportunity(input: {
   security: SecurityEvidence;
   amountSol: number;
   walletSol: number;
+  /** Open paper notional already deployed — Aegis half-wallet ceiling uses this. */
+  openNotionalSol?: number;
+  openPositions?: number;
+  /** Paper desk user — defaults to owner-paper for tests. */
+  userId?: string;
+  /** Session risk rules — required for $1000-scale paper sizes (defaults cap at 0.5 SOL). */
+  rules?: Partial<CustomerTradingRules>;
   now?: Date;
 }): { ok: boolean; reason: string; ticket: TradeTicket | null; messages: number } {
   const snapshot = readSharedSnapshot(input.chain, input.mint);
@@ -45,7 +53,7 @@ export function coordinateSharedOpportunity(input: {
   const ticketInput: TradeTicketInput = {
     decisionId: input.decisionId,
     revision: 1,
-    userId: "owner-paper",
+    userId: input.userId?.trim() || "owner-paper",
     chain: input.chain,
     mint: input.mint,
     symbol: snapshot.symbol || input.mint,
@@ -78,10 +86,11 @@ export function coordinateSharedOpportunity(input: {
     intendedSize: input.amountSol,
     amountSol: input.amountSol,
     walletSol: input.walletSol,
-    openNotionalSol: 0,
-    openPositions: 0,
+    openNotionalSol: Math.max(0, input.openNotionalSol ?? 0),
+    openPositions: Math.max(0, input.openPositions ?? 0),
     realizedPnlDaySol: 0,
     realizedPnlWeekSol: 0,
+    rules: input.rules,
     now,
     allowedRecipient: "paper-recipient",
   };

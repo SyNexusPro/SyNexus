@@ -180,6 +180,61 @@ export function integrationPresence(env: Env): IntegrationRow[] {
     },
     { service: "CoinGecko", variable: "COINGECKO_API_KEY", configured: present(env, "COINGECKO_API_KEY"), required: false },
     {
+      service: "DefiLlama (public TVL API base)",
+      variable: "DEFILLAMA_API_URL",
+      // Public API works with the built-in default; env override is optional.
+      configured: true,
+      required: false,
+    },
+    {
+      service: "Pyth (DouroLabs oracle gateway)",
+      variable: "PYTH_API_KEY",
+      configured: present(env, "PYTH_API_KEY", "PYTH_BEARER_TOKEN"),
+      required: false,
+    },
+    {
+      service: "Pyth API base",
+      variable: "PYTH_API_URL",
+      configured: present(env, "PYTH_API_URL") || true,
+      required: false,
+    },
+    {
+      service: "Coinalyze (funding / open interest)",
+      variable: "COINALYZE_API_KEY",
+      configured: present(env, "COINALYZE_API_KEY"),
+      required: false,
+    },
+    {
+      service: "Coinalyze API base",
+      variable: "COINALYZE_API_URL",
+      configured: present(env, "COINALYZE_API_URL") || true,
+      required: false,
+    },
+    {
+      service: "Santiment (on-chain metrics)",
+      variable: "SANTIMENT_API_KEY",
+      configured: present(env, "SANTIMENT_API_KEY"),
+      required: false,
+    },
+    {
+      service: "Santiment GraphQL base",
+      variable: "SANTIMENT_API_URL",
+      configured: present(env, "SANTIMENT_API_URL") || true,
+      required: false,
+    },
+    {
+      service: "Arkham (entity / address labels)",
+      variable: "ARKHAM_API_KEY",
+      configured: present(env, "ARKHAM_API_KEY"),
+      required: false,
+    },
+    {
+      service: "Arkham API base",
+      variable: "ARKHAM_API_URL",
+      configured: present(env, "ARKHAM_API_URL") || true,
+      required: false,
+    },
+    {
       service: "GoPlus",
       variable: "GOPLUS_API_KEY",
       configured: present(env, "GOPLUS_API_KEY", "GOPLUS_APP_KEY") && present(env, "GOPLUS_API_SECRET"),

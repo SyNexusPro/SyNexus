@@ -3,6 +3,7 @@
  * Candidate strategies promote only when OOS beats baseline without overfitting flags.
  */
 import { baselineStrategyFor, evaluateImprovedPaper, type EngineStats } from "./engine.js";
+import { learnFromEngineStats } from "./journalLearner.js";
 import type { AssetStrategy, Candle } from "./strategies.js";
 
 export type WalkForwardFold = {
@@ -96,9 +97,20 @@ export function runWalkForward(
     const lookback = Math.max(candidate.trendWindow, 60);
     const trainSlice = candles.slice(trainStart, trainEnd);
     const testSlice = candles.slice(Math.max(0, testStart - lookback), testEnd);
-    const train = evaluateImprovedPaper(trainSlice, candidate);
-    const test = evaluateImprovedPaper(testSlice, candidate);
-    const baselineTest = evaluateImprovedPaper(testSlice, baseline, { useConsensus: false });
+    // Train first; seed OOS with specialist weights only (regime blocks re-learn online in OOS).
+    const train = evaluateImprovedPaper(trainSlice, candidate, { learnOnline: true });
+    const trainLesson = learnFromEngineStats(train);
+    const seededLesson = {
+      ...trainLesson,
+      blockedRegimes: [] as string[],
+      preferredRegimes: trainLesson.preferredRegimes,
+    };
+    const test = evaluateImprovedPaper(testSlice, candidate, {
+      learnOnline: true,
+      lesson: seededLesson,
+      accuracy: trainLesson.specialistAccuracy,
+    });
+    const baselineTest = evaluateImprovedPaper(testSlice, baseline, { useConsensus: false, learnOnline: false });
     folds.push({
       fold,
       trainStart,

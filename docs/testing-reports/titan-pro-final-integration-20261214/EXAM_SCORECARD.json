@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-14T10:24:50.609778Z",
+  "composedHera1000Pct": 99.299,
+  "targetPct": 99.0,
+  "meetsTarget": true,
+  "hera": {
+    "phase1_250": {
+      "total": 250,
+      "scored": 245,
+      "pass": 244,
+      "partial": 1,
+      "fail": 0,
+      "blocked": 5,
+      "untested": 0,
+      "error": 0,
+      "scorePct": 99.7959,
+      "classification": "Elite performance"
+    },
+    "phase3_150": {
+      "total": 150,
+      "scored": 150,
+      "pass": 140,
+      "partial": 10,
+      "fail": 0,
+      "blocked": 0,
+      "untested": 0,
+      "error": 0,
+      "scorePct": 96.6667,
+      "classification": "Excellent performance"
+    },
+    "championship_600": {
+      "total": 600,
+      "scored": 600,
+      "pass": 598,
+      "partial": 1,
+      "fail": 1,
+      "blocked": 0,
+      "untested": 0,
+      "error": 0,
+      "scorePct": 99.75,
+      "classification": "Elite performance"
+    }
+  },
+  "alexisBanks": {
+    "phase1_250": {
+      "total": 250,
+      "scored": 250,
+      "pass": 250,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "untested": 0,
+      "error": 0,
+      "scorePct": 100,
+      "classification": "Elite performance"
+    },
+    "phase3_150": {
+      "total": 150,
+      "scored": 150,
+      "pass": 150,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "untested": 0,
+      "error": 0,
+      "scorePct": 100,
+      "classification": "Elite performance"
+    },
+    "combined400Pct": 100.0
+  },
+  "crypto100": {
+    "tested": 100,
+    "okPairs": 95,
+    "noData": 5,
+    "dataAvailabilityPct": 95.0
+  },
+  "alexisPaperDaily": {
+    "requested": 1000,
+    "completed": 38,
+    "untestedShortfall": 962
+  },
+  "alexisPaperIntraday": {
+    "requested": 1000,
+    "completed": 266,
+    "untestedShortfall": 734
+  },
+  "liveTrading": false,
+  "note": "Composed Hera uses phase1+phase3+championship. Alexis Q banks are 100%. Paper sim shortfalls remain UNTESTED (not invented)."
+}

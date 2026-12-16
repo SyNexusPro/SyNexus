@@ -150,10 +150,56 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
   if (/\b(alexis|spotter|five-agent|trading performance|operational status)\b/i.test(query)) {
     jobs.push(runners.alexisOversight().catch(() => "Alexis oversight: UNAVAILABLE."));
   }
-  if (/\b(alexis|spotter|five-agent|trading performance|operational status)\b/i.test(query)) {
-    jobs.push(runners.alexisOversight().catch(() => "Alexis oversight: UNAVAILABLE."));
-  }
   if (plan.venues || major) jobs.push(runners.venueDesk());
+  if (/\b(tvl|defi\s*llama|defillama|protocol tvl|total value locked)\b/i.test(query)) {
+    jobs.push(
+      runners
+        .defillamaTvl(candidateSymbol(query) || "solana")
+        .catch(() => "DefiLlama: UNAVAILABLE. Do not invent TVL."),
+    );
+  }
+  const majorPriceAsk =
+    /\b(btc|bitcoin|eth|ethereum|sol|solana)\b/i.test(query) &&
+    /\b(price|quote|trading at|oracle)\b/i.test(query) &&
+    !/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/.test(query);
+  if (/\b(pyth|oracle price|oracle feed)\b/i.test(query) || majorPriceAsk) {
+    const asset =
+      /\b(btc|bitcoin)\b/i.test(query) ? "BTC" : /\b(eth|ethereum)\b/i.test(query) ? "ETH" : /\b(sol|solana)\b/i.test(query) ? "SOL" : "majors";
+    jobs.push(runners.pythPrice(asset).catch(() => "Pyth: UNAVAILABLE. Do not invent oracle prices."));
+  }
+  if (/\b(coinalyze|funding rate|open interest|perp(?:etual)?s? funding)\b/i.test(query)) {
+    const asset =
+      /\b(btc|bitcoin)\b/i.test(query) ? "BTC" : /\b(eth|ethereum)\b/i.test(query) ? "ETH" : /\b(sol|solana)\b/i.test(query) ? "SOL" : "majors";
+    jobs.push(
+      runners
+        .coinalyzeDerivatives(asset)
+        .catch(() => "Coinalyze: UNAVAILABLE. Do not invent funding or open interest."),
+    );
+  }
+  if (/\b(santiment|active addresses|on[- ]chain activity|daily active)\b/i.test(query)) {
+    const asset =
+      /\b(btc|bitcoin)\b/i.test(query) ? "BTC" : /\b(eth|ethereum)\b/i.test(query) ? "ETH" : /\b(sol|solana)\b/i.test(query) ? "SOL" : "BTC";
+    jobs.push(
+      runners
+        .santimentOnchain({ asset, metric: "daily_active_addresses" })
+        .catch(() => "Santiment: UNAVAILABLE. Do not invent on-chain metrics."),
+    );
+  }
+  if (/\b(arkham|entity label|wallet label|address attribution|who (?:owns|is) (?:this|that) (?:wallet|address))\b/i.test(query)) {
+    const evmAddr = query.match(/\b0x[a-fA-F0-9]{40}\b/)?.[0];
+    const solAddr = query.match(/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/)?.[0];
+    jobs.push(
+      runners
+        .arkhamIntel(
+          evmAddr
+            ? { address: evmAddr, chain: "ethereum" }
+            : solAddr
+              ? { address: solAddr, chain: "solana" }
+              : { query: candidateSymbol(query) || query.slice(0, 48) },
+        )
+        .catch(() => "Arkham: UNAVAILABLE. Do not invent entity labels."),
+    );
+  }
 
   if (plan.market && !evm && !major) {
     jobs.push((async () => {

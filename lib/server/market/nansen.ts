@@ -164,9 +164,10 @@ export async function fetchNansenTokenBrief(
   const cached = cacheGetJson<NansenBrief>(cacheKey, CACHE_TTL_MS);
   if (cached) return { ...cached, freshness: "CACHED" };
 
+  // Official TGM token-information timeframes: 5m|1h|6h|12h|1d|7d (not 24h).
   const result = await nansenPost(
     "/api/v1/tgm/token-information",
-    { chain: "solana", token_address: address, timeframe: "24h" },
+    { chain: "solana", token_address: address, timeframe: "1d" },
     env,
     fetchImpl,
   );
@@ -196,6 +197,95 @@ export async function fetchNansenTokenBrief(
       `keys=${Object.keys(data).slice(0, 8).join(",") || "n/a"}`,
       result.credits ? `creditsUsed=${result.credits}` : "creditsUsed=n/a",
       "Snapshot only. No live trading.",
+    ].join(" "),
+    creditsUsed: result.credits,
+    liveTrading: false,
+  };
+  cacheSetJson(cacheKey, brief);
+  return brief;
+}
+
+/** TGM who-bought-sold — net buyers sample (read-only smart-money context). */
+export async function fetchNansenWhoBoughtSoldBrief(
+  mint: string,
+  env: Record<string, string | undefined> = process.env,
+  fetchImpl: typeof fetch = fetch,
+): Promise<NansenBrief> {
+  const address = mint.trim();
+  if (!nansenConfigured(env)) {
+    return {
+      ok: false,
+      freshness: "NOT_CONFIGURED",
+      provider: "nansen",
+      address,
+      summary: "Nansen: NOT_CONFIGURED — NANSEN_API_KEY absent. Do not invent who-bought/sold flows.",
+      creditsUsed: null,
+      liveTrading: false,
+    };
+  }
+  if (!address) {
+    return {
+      ok: false,
+      freshness: "UNAVAILABLE",
+      provider: "nansen",
+      summary: "Nansen: UNAVAILABLE — empty address for who-bought-sold.",
+      creditsUsed: null,
+      liveTrading: false,
+    };
+  }
+  const cacheKey = `nansen:wbs:${address}`;
+  const cached = cacheGetJson<NansenBrief>(cacheKey, CACHE_TTL_MS);
+  if (cached) return { ...cached, freshness: "CACHED" };
+
+  const result = await nansenPost(
+    "/api/v1/tgm/who-bought-sold",
+    {
+      chain: "solana",
+      token_address: address,
+      buy_or_sell: "BUY",
+      pagination: { page: 1, per_page: 5 },
+    },
+    env,
+    fetchImpl,
+  );
+  if (!result.ok) {
+    const detail =
+      result.json && typeof result.json === "object"
+        ? String(
+            (result.json as { message?: string; detail?: string }).message ||
+              (result.json as { detail?: string }).detail ||
+              "",
+          )
+        : "";
+    return {
+      ok: false,
+      freshness: "UNAVAILABLE",
+      provider: "nansen",
+      address,
+      summary: `Nansen who-bought-sold UNAVAILABLE for ${address} (HTTP ${result.status || "n/a"}${detail ? `: ${detail.slice(0, 120)}` : ""}). Do not invent smart-money flows.`,
+      creditsUsed: result.credits,
+      liveTrading: false,
+    };
+  }
+  const rows =
+    result.json && typeof result.json === "object" && Array.isArray((result.json as { data?: unknown }).data)
+      ? ((result.json as { data: Array<Record<string, unknown>> }).data)
+      : [];
+  const bits = rows.slice(0, 3).map((row, i) => {
+    const label = String(row.address_label || row.address || `addr${i + 1}`);
+    const net = typeof row.net_volume_usd === "number" ? `$${Math.round(row.net_volume_usd)}` : "n/a";
+    return `${label.slice(0, 28)} net≈${net}`;
+  });
+  const brief: NansenBrief = {
+    ok: true,
+    freshness: "LIVE",
+    provider: "nansen",
+    address,
+    summary: [
+      `[LIVE] Nansen TGM who-bought-sold (BUY) for ${address}.`,
+      bits.length ? `top=${bits.join(" · ")}` : "top=empty",
+      result.credits ? `creditsUsed=${result.credits}` : "creditsUsed=n/a",
+      "Smart-money context only. No live trading.",
     ].join(" "),
     creditsUsed: result.credits,
     liveTrading: false,

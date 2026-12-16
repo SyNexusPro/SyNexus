@@ -1,0 +1,24 @@
+{
+  "reportId": "titan-final-rc-certification-20261215-224337",
+  "decision": "NO-GO",
+  "label": "NO-GO — RELEASE BLOCKERS REMAIN",
+  "tipSha": "6c8d6de3416743c81cacfae8533a1ce893af23c0",
+  "productionShaExpected": "a189e9ea7f5e0a9b84cfba409488a112c4f4e750",
+  "productionSynced": false,
+  "pr5": "https://github.com/SyNexusPro/SyNexus/pull/5",
+  "pr5MergeState": "CLEAN",
+  "liveTrading": false,
+  "alexisPaperInterrupted": false,
+  "alexis24hComplete": false,
+  "heraWeightedAccuracyPct": 97.0352,
+  "heraTargetPct": 99,
+  "regressionPass": true,
+  "testflightArchiveReady": false,
+  "codesignIdentities": 0,
+  "blockers": [
+    "Apple codesigning: 0 valid identities",
+    "Production not on PR tip — merge PR #5 required",
+    "Alexis 24h paper session incomplete (~1.5h / 24h)",
+    "Hera weighted accuracy 97.04% < 99% target"
+  ]
+}

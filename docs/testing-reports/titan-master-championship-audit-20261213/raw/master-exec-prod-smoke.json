@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-13T14:57:58.882265+00:00",
+  "allOk": true,
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "ok": true,
+      "ms": 278
+    },
+    {
+      "path": "/community",
+      "status": 200,
+      "ok": true,
+      "ms": 242
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "ok": true,
+      "ms": 314
+    },
+    {
+      "path": "/hera",
+      "status": 200,
+      "ok": true,
+      "ms": 264
+    },
+    {
+      "path": "/connect",
+      "status": 200,
+      "ok": true,
+      "ms": 234
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "ok": true,
+      "ms": 342
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "ok": true,
+      "ms": 240
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "ok": true,
+      "ms": 235
+    },
+    {
+      "path": "/synexus-brand-mark.png",
+      "status": 200,
+      "ok": true,
+      "ms": 288
+    },
+    {
+      "path": "/hera/hera-face.jpg",
+      "status": 200,
+      "ok": true,
+      "ms": 276
+    },
+    {
+      "path": "/hera-companion/update.json",
+      "status": 200,
+      "ok": true,
+      "ms": 267
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "ok": true,
+      "ms": 392
+    }
+  ]
+}

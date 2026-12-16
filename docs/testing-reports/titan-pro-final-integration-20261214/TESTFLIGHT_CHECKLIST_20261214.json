@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-14T19:50:00Z",
+  "featureTip": "1534fad",
+  "branch": "feat/titan-master-execution",
+  "pr": "https://github.com/SyNexusPro/SyNexus/pull/5",
+  "verdict": "NOT_READY_UPLOAD",
+  "blockers": [
+    {
+      "id": "pr5_merge",
+      "severity": "blocker",
+      "status": "blocked",
+      "detail": "REVIEW_REQUIRED; auto-merge armed; checks green; self-approve invalid"
+    },
+    {
+      "id": "prod_sha",
+      "severity": "blocker",
+      "status": "stale",
+      "detail": "Production still main@a189e9e; feature tip 1534fad not live"
+    },
+    {
+      "id": "codesigning_identities",
+      "severity": "blocker",
+      "status": "fail",
+      "detail": "0 valid identities on build Mac"
+    },
+    {
+      "id": "signed_archive_upload",
+      "severity": "blocker",
+      "status": "not_run",
+      "detail": "Blocked by missing codesigning identity"
+    },
+    {
+      "id": "uncommitted_product_diffs",
+      "severity": "blocker",
+      "status": "dirty",
+      "detail": "heraPrompt / realtime-session / HeraRealtimeController / gateway / companion hash — commit or discard before ship"
+    }
+  ],
+  "pass": [
+    { "id": "ios_unsigned_compile", "status": "pass" },
+    { "id": "bundle_id_com.synexus.app", "status": "pass" },
+    { "id": "version_1.5_build_3", "status": "pass" },
+    { "id": "team_xcconfig_present", "status": "pass" },
+    { "id": "privacy_plist_and_privacyinfo", "status": "pass" },
+    { "id": "app_icon", "status": "pass" },
+    { "id": "account_deletion", "status": "pass" },
+    { "id": "capacitor_remote_www.synexus.pro", "status": "pass" },
+    { "id": "live_trading_hard_off", "status": "pass" },
+    { "id": "hera_companion_guards", "status": "pass" },
+    { "id": "mouth_overlay_regression", "status": "pass" },
+    { "id": "preserve_community_hivemind", "status": "pass" },
+    { "id": "arkham_unit_tests", "status": "pass" },
+    { "id": "pr5_ci_regression_vercel", "status": "pass" },
+    { "id": "prod_http_200", "status": "pass" }
+  ],
+  "soft": [
+    "device_e2e_untested",
+    "asc_nutrition_labels_owner",
+    "alexis_paper_1000_shortfall",
+    "confirm_GOPLUS_API_SECRET_presence",
+    "live_arkham_http_not_probed"
+  ]
+}

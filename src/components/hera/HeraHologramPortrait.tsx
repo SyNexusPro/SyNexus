@@ -29,15 +29,10 @@ function applyLid(el: HTMLElement | null, blink: number) {
   sheet.style.transform = `translateY(${(amount * travel).toFixed(3)}%)`;
 }
 
-function applyFeat(el: HTMLElement | null, transform: string, origin: string) {
-  if (!el) return;
-  el.style.transformOrigin = origin;
-  el.style.transform = transform;
-}
-
 /**
  * Image-based holographic Hera. One portrait only.
  * A second copy of the eye is not drawn over the original.
+ * Mouth-circle / lip-sheet overlays are intentionally not rendered.
  */
 export function HeraHologramPortrait({
   state = "idle",
@@ -53,10 +48,8 @@ export function HeraHologramPortrait({
   const stackRef = useRef<HTMLDivElement>(null);
   const faceRef = useRef<HTMLImageElement>(null);
   const scanRef = useRef<HTMLDivElement>(null);
-  const lipLRef = useRef<HTMLDivElement>(null);
   const lidLRef = useRef<HTMLDivElement>(null);
   const lidRRef = useRef<HTMLDivElement>(null);
-  const openingRef = useRef<HTMLSpanElement>(null);
   const lipEnvRef = useRef(0);
   const poseRef = useRef({ x: 0, y: 0, rx: 0, ry: 0, rz: 0 });
   const nodRef = useRef(0);
@@ -140,21 +133,8 @@ export function HeraHologramPortrait({
         applyLid(lidLRef.current, weights.eyeBlinkLeft);
         applyLid(lidRRef.current, weights.eyeBlinkRight);
 
-        // Mouth only — lids/blink above are untouched.
-        applyFeat(
-          lipLRef.current,
-          `translateY(${(jaw * 4.4).toFixed(2)}px)`,
-          "50% 60.8%",
-        );
-
-        const opening = openingRef.current;
-        if (opening) {
-          const mouthOpen = jaw > 0.02;
-          opening.style.opacity = mouthOpen ? String(Math.min(0.72, jaw * 1.15)) : "0";
-          opening.style.transform = mouthOpen
-            ? `translate(-50%, -50%) scale(${(0.92 + jaw * 0.18).toFixed(3)}, ${(0.12 + jaw * 0.95).toFixed(3)})`
-            : "translate(-50%, -50%) scale(0.85, 0.1)";
-        }
+        // Mouth-circle / lip-sheet overlays removed — keep the approved face artwork clean.
+        void jaw;
       }
 
       if (scan && !reducedMotion) {
@@ -227,10 +207,6 @@ export function HeraHologramPortrait({
             >
               <img src={HERA_LIDS_SRC} alt="" draggable={false} />
             </div>
-            <div ref={lipLRef} className="hera-hologram__feat hera-hologram__feat--lip-l">
-              <img src={HERA_FACE_SRC} alt="" draggable={false} />
-            </div>
-            <span ref={openingRef} className="hera-hologram__opening" />
           </>
         )}
       </div>

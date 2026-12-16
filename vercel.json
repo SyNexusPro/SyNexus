@@ -32,6 +32,10 @@
     {
       "path": "/api/cron/titan-launch-watch",
       "schedule": "30 15 * * *"
+    },
+    {
+      "path": "/api/cron/alexis-paper",
+      "schedule": "50 15 * * *"
     }
   ],
   "redirects": [

@@ -1,0 +1,177 @@
+{
+  "cycles": 45,
+  "paperFills": 45,
+  "skipped": 45,
+  "lessons": 89,
+  "protectedExits": 44,
+  "spotterScans": 90,
+  "errors": 0,
+  "startedAt": "2026-12-15T21:15:05.215Z",
+  "endsAt": "2026-12-16T21:15:05.215Z",
+  "updatedAt": "2026-12-15T22:43:19.364Z",
+  "budgetUsd": 1000,
+  "budgetSol": 17.94,
+  "solUsd": 55.74,
+  "targetWinRate": 0.72,
+  "dailyProfitTarget": 0.25,
+  "winRate": 0.45454545454545453,
+  "dailyBookPnlPct": -0.0000850933715292174,
+  "behindDailyProfitTarget": true,
+  "liveHardOff": true,
+  "copyTrading": false,
+  "futuresExecution": false,
+  "openPositions": 1,
+  "simulatedExits": 44,
+  "runningSessions": 1,
+  "team": {
+    "samples": 44,
+    "closedWins": 20,
+    "closedTotal": 44,
+    "winRate": 0.45454545454545453,
+    "targetWinRate": 0.72,
+    "dailyProfitTarget": 0.25,
+    "dailyBookPnlPct": -0.0000850933715292174,
+    "dailyClosedCount": 44,
+    "dailyPnlSol": -0.003358465187515149,
+    "dailyNotionalSol": 39.46799999999996,
+    "dayKey": "2026-12-15",
+    "behindDailyProfitTarget": true,
+    "blockedRegimes": [],
+    "preferredRegimes": [],
+    "specialistAccuracy": {
+      "technical": 0.55,
+      "sentiment": 0.5,
+      "whale": 0.5,
+      "security": 0.9,
+      "liquidity": 0.7,
+      "risk": 0.75,
+      "validation": 0.6
+    },
+    "cycles": 45,
+    "lastCycleAt": "2026-12-15T22:43:15.078Z",
+    "recent": [
+      {
+        "at": "2026-12-15T22:43:17.354Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "paper_fill",
+        "note": "Paper fill only. Simulated entry cost includes estimated fees 0.002248 SOL and slippage 1 bps against measured liquidity $13524341.95. PnL is not claimed until an exit price is observed.  Promoted paper overlay candidate-sol-v4-learn-2026.1",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-15T22:43:16.871Z",
+        "userId": "desk",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": false,
+        "source": "protect_exit",
+        "note": "Knowledge-based paper exit was simulated. mark -0.04%",
+        "pnlPct": -0.0003601008282317908
+      },
+      {
+        "at": "2026-12-15T22:41:17.125Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "paper_fill",
+        "note": "Paper fill only. Simulated entry cost includes estimated fees 0.002248 SOL and slippage 1 bps against measured liquidity $13524341.95. PnL is not claimed until an exit price is observed.  Promoted paper overlay candidate-sol-v4-learn-2026.1",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-15T22:41:16.564Z",
+        "userId": "desk",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": true,
+        "source": "protect_exit",
+        "note": "Knowledge-based paper exit was simulated. mark 0.14%",
+        "pnlPct": 0.0014424810674360522
+      },
+      {
+        "at": "2026-12-15T22:39:18.774Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "paper_fill",
+        "note": "Paper fill only. Simulated entry cost includes estimated fees 0.002248 SOL and slippage 1 bps against measured liquidity $13507030.8. PnL is not claimed until an exit price is observed.  Promoted paper overlay candidate-sol-v4-learn-2026.12",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-15T22:39:18.045Z",
+        "userId": "desk",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": false,
+        "source": "protect_exit",
+        "note": "Knowledge-based paper exit was simulated. mark -0.04%",
+        "pnlPct": -0.00036049026676276963
+      },
+      {
+        "at": "2026-12-15T22:37:19.312Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "paper_fill",
+        "note": "Paper fill only. Simulated entry cost includes estimated fees 0.002248 SOL and slippage 1 bps against measured liquidity $13507030.8. PnL is not claimed until an exit price is observed.  Promoted paper overlay candidate-sol-v4-learn-2026.12",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-15T22:37:18.538Z",
+        "userId": "desk",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": false,
+        "source": "protect_exit",
+        "note": "Knowledge-based paper exit was simulated. mark 0.00%",
+        "pnlPct": 0
+      },
+      {
+        "at": "2026-12-15T22:35:19.181Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "paper_fill",
+        "note": "Paper fill only. Simulated entry cost includes estimated fees 0.002248 SOL and slippage 1 bps against measured liquidity $13507030.8. PnL is not claimed until an exit price is observed.  Promoted paper overlay candidate-sol-v4-learn-2026.12",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-15T22:35:18.574Z",
+        "userId": "desk",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": false,
+        "source": "protect_exit",
+        "note": "Knowledge-based paper exit was simulated. mark -0.31%",
+        "pnlPct": -0.003054806828391765
+      },
+      {
+        "at": "2026-12-15T22:33:19.267Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "paper_fill",
+        "note": "Paper fill only. Simulated entry cost includes estimated fees 0.002248 SOL and slippage 1 bps against measured liquidity $13507030.8. PnL is not claimed until an exit price is observed.  Promoted paper overlay candidate-sol-v4-learn-2026.12",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-15T22:33:18.708Z",
+        "userId": "desk",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": false,
+        "source": "protect_exit",
+        "note": "Knowledge-based paper exit was simulated. mark -0.14%",
+        "pnlPct": -0.0014354925533823781
+      }
+    ],
+    "liveTrading": false,
+    "simulationOnly": true,
+    "note": "Team learning is paper-only and cannot raise customer risk limits. Win rate and daily PnL are measured from closed outcomes only — never invented."
+  },
+  "lockdown": {
+    "hardOff": true,
+    "envAlexisLive": false,
+    "envGatewayLive": false,
+    "liveWorkersArmed": false,
+    "maySignOrBroadcast": false,
+    "mayExecuteRealFills": false,
+    "modeAllowed": "paper",
+    "automatedModeForcedToPaper": true,
+    "note": "Olympus hard lockdown: live trading is forbidden even if ALEXIS_LIVE_TRADING_ENABLED or TITAN_GATEWAY_LIVE_ENABLED is true. Paper/simulation only."
+  }
+}
