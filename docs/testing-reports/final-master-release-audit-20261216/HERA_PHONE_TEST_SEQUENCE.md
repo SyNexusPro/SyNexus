@@ -1,6 +1,6 @@
 # Hera physical phone test sequence
 
-**Build under test:** companion `1.16-hera` / versionCode **18** / `com.titanai.hera`  
+**Build under test:** companion `1.19-hera` / versionCode **21** / `com.titanai.hera`  
 **Voice lock:** Marin — do not swap voices or face artwork (`/hera/hera-face.jpg`).  
 **Live trading:** hard-off (out of scope for companion).  
 **Owner required:** physical device steps below. Automation evidence from Pixel 10a 2026-12-16 is cited where measured.
@@ -11,7 +11,7 @@
 
 | # | Step | Pass criteria |
 | --- | --- | --- |
-| P1 | Confirm APK hash / `public/hera-companion/update.json` says `1.16-hera` vc18 | Matches installed build |
+| P1 | Confirm APK hash / `public/hera-companion/update.json` says `1.19-hera` vc21 | Matches installed build |
 | P2 | Confirm production `https://www.synexus.pro/hera-companion/update.json` (OTA) | Owner deploy if CDN still 1.15 |
 | P3 | `node scripts/verify-hera-companion-protected.mjs` | Exit 0 |
 | P4 | `npm run test:hera-voice` + companion restore guards | All pass |
@@ -22,7 +22,7 @@
 
 | # | Action | Observe | Pass / Fail |
 | --- | --- | --- | --- |
-| 1 | Sideload or OTA to **1.16-hera** only (forward-only) | Version in About / update.json | |
+| 1 | Sideload or OTA to **1.19-hera** only (forward-only) | Version in About / update.json | |
 | 2 | Grant mic + notification (wake FG service) | System prompts | |
 | 3 | Owner device bind / restore grant | Owner surfaces unlock; stranger denied | |
 | 4 | Cold open → face visible, opening overlay hides | Hera face only; no second chatbot UI | |

@@ -29,8 +29,60 @@ import { appendJournal } from "./division/journal.js";
 import { freezeSnapshot, markReconciled, resumeAfterFault } from "./division/freeze.js";
 import { getTeamLesson } from "./teamLearningStore.js";
 import { HARD_MAX_EXPOSURE_PCT } from "./riskEngine.js";
+import {
+  GUARD_PRODUCTS,
+  VALIDATED_RISK_STACK,
+  classifyRegime,
+  cooldownRemainingMs,
+  entryDecision,
+  fetchHourlyCandles,
+  noteGuardExit,
+  riskGuardEnabled,
+  roundTripCostPct,
+  trendExitDecision,
+} from "./performance/riskGuard.js";
 
 /** Owner paper target — measured from closed outcomes only; never invented. */
+
+/**
+ * A whale/concentration exit signal must be a real warning. The spotter's neutral
+ * activity line ("Recent mint activity signatures=8. This is activity, not a named
+ * whale identity.") contains the word "whale" in its disclaimer and used to force an
+ * exit on every cycle, turning every paper trade into a ~0% coin flip.
+ */
+export function isSuspiciousWhaleSignal(signal: string): boolean {
+  if (/not a named whale|this is activity/i.test(signal)) return false;
+  return /whale|concentration/i.test(signal);
+}
+
+export type PaperExitRecord = {
+  at: string;
+  mint: string;
+  asset: string | null;
+  entryPriceUsd: number | null;
+  exitPriceUsd: number | null;
+  amountSol: number | null;
+  grossChangePct: number | null;
+  roundTripCostPct: number;
+  netPnlPct: number | null;
+  feesSol: number | null;
+  win: boolean | null;
+  holdMs: number | null;
+  regime: string;
+  /** Exact triggers that caused the exit, verbatim from the protect step. */
+  reasons: string[];
+  guardOn: boolean;
+};
+
+/** In-memory ledger of every paper exit (wins and losses). The runner persists it; nothing is excluded. */
+const paperExitLedger: PaperExitRecord[] = [];
+export function listPaperExitLedger(): readonly PaperExitRecord[] {
+  return paperExitLedger;
+}
+export function resetPaperExitLedgerForTests(): void {
+  paperExitLedger.length = 0;
+}
+
 export const ALEXIS_PAPER_TARGET_WIN_RATE = 0.72;
 export { ALEXIS_PAPER_DAILY_PROFIT_TARGET };
 /** Alexis may only work with half of any wallet at any time (Aegis hard law). */
@@ -179,6 +231,7 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
     const teamSnap = teamLearningSnapshot();
     const chaseTarget = winRate != null && closedTotal >= 8 && winRate < ALEXIS_PAPER_TARGET_WIN_RATE;
     const chaseDailyProfit = teamSnap.behindDailyProfitTarget;
+    const guardOn = riskGuardEnabled(env);
 
     // Fail-soft macro context for the desk (never a trade signal).
     let macroNote = "";
@@ -232,12 +285,22 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
         snap?.sources.map((s) => s.priceUsd).find((p) => typeof p === "number" && p > 0) ?? null;
       const liq =
         snap?.sources.map((s) => s.liquidityUsd).find((p) => typeof p === "number" && p > 0) ?? null;
+      let guardExtra: string[] = [];
+      const guardAsset = resolvePaperAsset(position.mint);
+      if (guardOn && guardAsset && GUARD_PRODUCTS[guardAsset]) {
+        const candles = await fetchHourlyCandles(guardAsset).catch(() => null);
+        if (candles) {
+          const trend = trendExitDecision(candles);
+          if (trend.exit) guardExtra = [trend.reason];
+        }
+      }
       const mark = {
+        extraExitReasons: guardExtra,
         priceUsd: price,
         liquidityUsd: liq,
         previousLiquidityUsd: position.liquidityUsd,
         permissionsChanged: false,
-        suspiciousWhale: Boolean(snap?.signals.some((s) => /whale|concentration/i.test(s))),
+        suspiciousWhale: Boolean(snap?.signals.some(isSuspiciousWhaleSignal)),
         securityWarning: Boolean(snap?.signals.some((s) => /rug|scam|honeypot/i.test(s))),
         scamDetected: Boolean(snap?.signals.some((s) => /scam|honeypot/i.test(s))),
         walletSol: deskWalletSol,
@@ -255,16 +318,47 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
               : null;
         // Reject absurd marks (e.g. entry fallback of $1 vs SOL ~$55) — do not invent wins.
         const saneMark = changePct != null && Math.abs(changePct) <= 80;
-        const pnlPct = saneMark && changePct != null ? changePct / 100 : null;
-        const win = !saneMark || changePct == null ? null : changePct > 0;
+        const costPct = roundTripCostPct(VALIDATED_RISK_STACK);
+        // Guard on: a win is a win AFTER round-trip fees and slippage (owner rule: after-fee PnL).
+        const netPct = saneMark && changePct != null ? changePct - costPct : null;
+        const effectivePct = guardOn ? netPct : changePct;
+        const pnlPct = saneMark && effectivePct != null ? effectivePct / 100 : null;
+        const win = !saneMark || effectivePct == null ? null : effectivePct > 0;
+        const exitAsset = resolvePaperAsset(position.mint);
+        // Regime label: the guard's per-asset volatility-relative classifier when candles exist; otherwise
+        // the legacy realized-move label. (It used to be hard-coded "bullish" on every fill.)
+        let guardRegimeLabel: string | null = null;
+        if (guardOn && exitAsset && GUARD_PRODUCTS[exitAsset]) {
+          const cs = await fetchHourlyCandles(exitAsset).catch(() => null);
+          guardRegimeLabel = cs ? classifyRegime(cs) : null;
+        }
         const regime =
-          changePct == null || !saneMark
+          guardRegimeLabel ??
+          (changePct == null || !saneMark
             ? "sideways"
             : changePct >= 2
               ? "bullish"
               : changePct <= -2
                 ? "bearish"
-                : "sideways";
+                : "sideways");
+        paperExitLedger.push({
+          at: new Date().toISOString(),
+          mint: position.mint,
+          asset: exitAsset,
+          entryPriceUsd: position.entryPriceUsd,
+          exitPriceUsd: price,
+          amountSol: position.amountSol,
+          grossChangePct: changePct != null ? Number(changePct.toFixed(4)) : null,
+          roundTripCostPct: costPct,
+          netPnlPct: netPct != null ? Number(netPct.toFixed(4)) : null,
+          feesSol: Number(((position.amountSol * costPct) / 100).toFixed(6)),
+          win: netPct != null ? netPct > 0 : null,
+          holdMs: Date.now() - Date.parse(position.openedAt),
+          regime,
+          reasons: (protectedResult as { reasons?: string[] }).reasons ?? [],
+          guardOn,
+        });
+        if (exitAsset) noteGuardExit(exitAsset);
         applyTeamPaperOutcome({
           userId: "desk",
           mint: position.mint,
@@ -275,6 +369,9 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
           amountSol: position.amountSol,
           note: [
             protectedResult.reason || "Paper protect exit simulated.",
+            Array.isArray((protectedResult as { reasons?: string[] }).reasons)
+              ? `trigger: ${((protectedResult as { reasons?: string[] }).reasons ?? []).join("; ").slice(0, 160)}.`
+              : "",
             changePct == null
               ? "mark unavailable"
               : saneMark
@@ -351,6 +448,44 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
             note: "Holder concentration unmeasured — skipped before Challenger (avoids UNKNOWN freeze).",
           });
           continue;
+        }
+
+        let guardRegime: string | null = null;
+        if (guardOn) {
+          const blockGuard = (why: string) => {
+            skipped += 1;
+            skipReasons.push(`${item.symbol}: risk guard — ${why}`.slice(0, 200));
+            applyTeamPaperOutcome({
+              userId: session.userId,
+              mint: item.mint,
+              win: null,
+              regime: "sideways",
+              source: "skip",
+              note: `Risk guard blocked entry: ${why}`.slice(0, 240),
+            });
+          };
+          if (!asset || !GUARD_PRODUCTS[asset]) {
+            blockGuard("no validated hourly risk profile for this asset");
+            continue;
+          }
+          const waitMs = cooldownRemainingMs(asset);
+          if (waitMs > 0) {
+            blockGuard(`anti-churn cooldown ${(waitMs / 3_600_000).toFixed(1)}h left after the last exit (exits are never delayed)`);
+            continue;
+          }
+          const candles = await fetchHourlyCandles(asset).catch(() => null);
+          if (!candles) {
+            blockGuard("hourly candles unavailable (fail closed)");
+            continue;
+          }
+          const decision = entryDecision(candles);
+          if (!decision.allow) {
+            blockGuard(
+              `${decision.reason}; regime=${decision.regime ?? "n/a"} atr=${decision.atrPct != null ? (decision.atrPct * 100).toFixed(2) + "%" : "n/a"} expectedMove=${decision.expectedMovePct != null ? decision.expectedMovePct.toFixed(2) + "%" : "n/a"} vs roundTripCost=${decision.roundTripCostPct.toFixed(2)}%`,
+            );
+            continue;
+          }
+          guardRegime = decision.regime;
         }
 
         openNotionalSol = openPaperNotionalSol();
@@ -508,7 +643,7 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
             userId: session.userId,
             mint: item.mint,
             win: null,
-            regime: "bullish",
+            regime: guardRegime ?? "bullish",
             source: "paper_fill",
             note: fill.note.slice(0, 240),
           });

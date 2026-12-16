@@ -42,6 +42,8 @@ export type PaperMark = {
   scamDetected: boolean;
   walletSol: number;
   openExposureSol: number;
+  /** Additional measured exit reasons supplied by the risk guard (e.g. trend exit). Never delays other exits. */
+  extraExitReasons?: string[];
 };
 
 const positions = new Map<string, PaperPosition>();
@@ -145,6 +147,7 @@ export function protectPaperPosition(id: string, mark: PaperMark, now = new Date
   }, now);
   reasons.push(...alert.reasons.filter((reason) => !reasons.includes(reason)));
   if (mark.scamDetected || mark.securityWarning) reasons.push("Scam or security warning requires an emergency exit proposal.");
+  if (mark.extraExitReasons?.length) reasons.push(...mark.extraExitReasons.filter((r) => !reasons.includes(r)));
   if (!reasons.length) {
     return {
       ok: true,

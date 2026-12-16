@@ -2,7 +2,7 @@
  * Improved paper evaluation engine for Alexis performance upgrade.
  * Retains baseline comparison. Live trading stays off.
  */
-import { computeMarketFeatures } from "./marketFeatures.js";
+import { computeMarketFeatures, type MarketFeatures } from "./marketFeatures.js";
 import {
   accuracyForVotes,
   createEmptyLesson,
@@ -31,10 +31,15 @@ export type EngineTrade = {
   exitPrice: number;
   pnlPct: number;
   win: boolean;
-  exitReason: "stop" | "target" | "trend" | "trail" | "end";
+  exitReason: "stop" | "target" | "trend" | "trail" | "end" | "profit_trail" | "giveback" | "forced";
   holdBars: number;
   grossPnlPct: number;
   feesPct: number;
+  /** Exact human-readable trigger for the exit. */
+  exitDetail?: string;
+  regime?: string;
+  stopPct?: number;
+  asset?: string;
 };
 
 export type EngineStats = {
@@ -83,12 +88,38 @@ export function evaluateImprovedPaper(
     lesson?: AlexisLesson;
     /** Chronological online learning from closed paper trades (default on for candidates). */
     learnOnline?: boolean;
+    /** Do not open new positions before this candle index (warm-up prefix for out-of-sample windows). */
+    tradeFrom?: number;
+    /** Precomputed causal features per bar (speed for large studies). Must use only bars before index i. */
+    featuresAt?: (i: number) => MarketFeatures | null;
   },
 ): EngineStats {
   const useConsensus = opts?.useConsensus !== false;
   const isBaselineEarly = strategy.version.startsWith("baseline");
   const learnOnline = opts?.learnOnline ?? !isBaselineEarly;
   let lesson: AlexisLesson = opts?.lesson ? { ...opts.lesson, specialistAccuracy: { ...opts.lesson.specialistAccuracy }, regimeStats: { ...opts.lesson.regimeStats } } : createEmptyLesson();
+  // Verified specialist weighting: accuracy comes only from measured outcomes of this run's closed trades.
+  // A role that approves every trade carries no information (lift 0) and stays neutral at 0.5.
+  const verifiedWeighting = strategy.specialistWeighting === "verified";
+  const VERIFIED_MIN_SAMPLES = 30;
+  const verifiedStats: Record<string, { approvedN: number; approvedWins: number }> = {};
+  let verifiedTotal = 0;
+  let verifiedWins = 0;
+  const verifiedAccuracy = (): Partial<Record<SpecialistRole, number>> => {
+    const roles: SpecialistRole[] = ["technical", "sentiment", "whale", "security", "liquidity", "risk", "validation"];
+    const out: Partial<Record<SpecialistRole, number>> = {};
+    const overall = verifiedTotal > 0 ? verifiedWins / verifiedTotal : 0.5;
+    for (const role of roles) {
+      const row = verifiedStats[role];
+      if (!row || row.approvedN < VERIFIED_MIN_SAMPLES || verifiedTotal < VERIFIED_MIN_SAMPLES) {
+        out[role] = 0.5;
+        continue;
+      }
+      const lift = row.approvedWins / row.approvedN - overall;
+      out[role] = Number((0.5 + Math.max(-0.4, Math.min(0.4, lift))).toFixed(4));
+    }
+    return out;
+  };
   let cash = 1;
   let units = 0;
   let entryFill = 0;
@@ -99,6 +130,9 @@ export function evaluateImprovedPaper(
   let peakPrice = 0;
   let partialTaken = false;
   let stopFloorPct = -strategy.stopLossPct;
+  let entryStopPct = strategy.stopLossPct;
+  let lastExitIndex = -1_000_000;
+  let lastExitWasStop = false;
   let opportunities = 0;
   let rejected = 0;
   let feesPaid = 0;
@@ -136,7 +170,7 @@ export function evaluateImprovedPaper(
     stopFloorPct = -strategy.stopLossPct;
   };
 
-  const close = (index: number, price: number, reason: EngineTrade["exitReason"]) => {
+  const close = (index: number, price: number, reason: EngineTrade["exitReason"], detail?: string) => {
     const fill = price * (1 - strategy.slippageRate);
     const proceeds = units * fill;
     const fee = proceeds * strategy.feeRate;
@@ -160,7 +194,13 @@ export function evaluateImprovedPaper(
       holdBars: index - entryIndex,
       grossPnlPct: Number(grossPnlPct.toFixed(4)),
       feesPct: Number((fee / Math.max(allocated, 1e-9) * 100).toFixed(4)),
+      exitDetail: detail ?? `${reason} at bar ${index}`,
+      regime: closedRegime,
+      stopPct: entryStopPct,
+      asset: strategy.asset,
     };
+    lastExitIndex = index;
+    lastExitWasStop = reason === "stop";
     trades.push(trade);
     journal.push({
       barIndex: index,
@@ -171,6 +211,19 @@ export function evaluateImprovedPaper(
       consensus: null,
       lookAheadGuard: true,
     });
+    if (verifiedWeighting) {
+      const entryVotes = journal.find((j) => j.barIndex === closedEntryIndex && j.action === "enter")?.consensus?.votes;
+      if (entryVotes?.length) {
+        verifiedTotal += 1;
+        if (win) verifiedWins += 1;
+        for (const vote of entryVotes) {
+          if (!vote.approve) continue;
+          const row = (verifiedStats[vote.role] ??= { approvedN: 0, approvedWins: 0 });
+          row.approvedN += 1;
+          if (win) row.approvedWins += 1;
+        }
+      }
+    }
     if (learnOnline) {
       const entryJournal = journal.find((j) => j.barIndex === closedEntryIndex && j.action === "enter");
       lesson = learnFromClosedTrade(lesson, {
@@ -211,15 +264,16 @@ export function evaluateImprovedPaper(
   const warmup = Math.max(strategy.trendWindow, strategy.atrWindow, strategy.volumeWindow, (strategy.higherTfBars || 1) * strategy.trendWindow) + 2;
 
   for (let i = warmup; i < candles.length; i += 1) {
-    const history = candles.slice(0, i); // exclude current bar — no look-ahead
-    const features = computeMarketFeatures(history, {
-      fastWindow: strategy.fastWindow,
-      trendWindow: strategy.trendWindow,
-      momentumWindow: strategy.momentumWindow,
-      atrWindow: strategy.atrWindow,
-      volumeWindow: strategy.volumeWindow,
-      higherTfBars: strategy.higherTfBars,
-    });
+    const features = opts?.featuresAt
+      ? opts.featuresAt(i)
+      : computeMarketFeatures(candles.slice(0, i), { // exclude current bar — no look-ahead
+          fastWindow: strategy.fastWindow,
+          trendWindow: strategy.trendWindow,
+          momentumWindow: strategy.momentumWindow,
+          atrWindow: strategy.atrWindow,
+          volumeWindow: strategy.volumeWindow,
+          higherTfBars: strategy.higherTfBars,
+        });
     if (
       !features ||
       features.smaFast == null ||
@@ -235,20 +289,77 @@ export function evaluateImprovedPaper(
     const regime = mapRegime(features.regime);
 
     if (units > 0) {
-      peakPrice = Math.max(peakPrice, price);
-      const changePct = ((price * (1 - strategy.slippageRate)) / entryFill - 1) * 100;
+      const bar = candles[i]!;
+      const intrabar = strategy.intrabarExits === true;
+      const slip = strategy.slippageRate;
       const holdBars = i - entryIndex;
       const softExitOk = holdBars >= strategy.minHoldBars;
+      const costPct = (strategy.feeRate + strategy.slippageRate) * 2 * 100;
+      const gainAt = (px: number) => ((px * (1 - slip)) / entryFill - 1) * 100;
+      const priceForGain = (gainPct: number) => (entryFill * (1 + gainPct / 100)) / (1 - slip);
+
+      // Replicates the observed desk defect: positions closed on the bar after entry.
+      if ((strategy.forceExitAfterBars ?? 0) > 0 && holdBars >= (strategy.forceExitAfterBars ?? 0)) {
+        close(i, price, "forced", `forced exit ${holdBars} bar(s) after entry (desk defect replica)`);
+        markEquity(price);
+        continue;
+      }
+
+      // 1) Hard stop is always evaluated first (pessimistic ordering). Never delayed by cooldown or minHold.
+      const stopPrice = priceForGain(stopFloorPct);
+      const stopProbe = intrabar ? bar.l : price;
+      if (gainAt(stopProbe) <= stopFloorPct) {
+        const fillRef = intrabar ? Math.min(bar.o, stopPrice) : price;
+        close(
+          i,
+          fillRef,
+          "stop",
+          `stop ${stopFloorPct.toFixed(2)}% (${entryStopPct.toFixed(2)}% at entry) touched: ${intrabar ? "low" : "close"} ${stopProbe.toFixed(6)} <= ${stopPrice.toFixed(6)}`,
+        );
+        markEquity(price);
+        continue;
+      }
+
+      // Levels from the peak known BEFORE this bar: a true gap through them fills at the open.
+      const trailArm = strategy.trailArmCostMultiple ?? 0;
+      const trailGb = strategy.trailGivebackOfProfitPct ?? 50;
+      const legacyG = strategy.legacyGivebackPct ?? 0;
+      const prevPeakGain = gainAt(peakPrice);
+      const prevTrailLevel = trailArm > 0 && prevPeakGain >= trailArm * costPct ? prevPeakGain * (1 - trailGb / 100) : null;
+      const prevLegacyLevel = legacyG > 0 ? peakPrice * (1 - legacyG / 100) : null;
+      const gapTrail = intrabar && prevTrailLevel != null && gainAt(bar.o) <= prevTrailLevel;
+      const gapLegacy = intrabar && prevLegacyLevel != null && prevLegacyLevel > entryFill && bar.o <= prevLegacyLevel;
+
+      peakPrice = Math.max(peakPrice, intrabar ? bar.h : price);
+      const changePct = gainAt(price);
 
       if (!partialTaken && strategy.partialTakeProfitPct > 0 && changePct >= strategy.partialTakeProfitPct) {
         takePartial(i, price);
       }
 
-      // Hard exits always available; trend/trail wait for minHoldBars to cut whipsaw.
-      if (changePct <= stopFloorPct) {
-        close(i, price, "stop");
-      } else if (changePct >= strategy.takeProfitPct) {
-        close(i, price, "target");
+      const targetHit = intrabar ? gainAt(bar.h) >= strategy.takeProfitPct : changePct >= strategy.takeProfitPct;
+      const peakGainPct = gainAt(peakPrice);
+      const trailArmed = trailArm > 0 && peakGainPct >= trailArm * costPct;
+      const trailLevelGain = trailArmed ? peakGainPct * (1 - trailGb / 100) : null;
+      const trailProbe = intrabar ? bar.l : price;
+      const legacyLevel = legacyG > 0 ? peakPrice * (1 - legacyG / 100) : null;
+
+      if (targetHit) {
+        close(i, intrabar ? priceForGain(strategy.takeProfitPct) : price, "target", `target ${strategy.takeProfitPct}% reached`);
+      } else if (trailLevelGain != null && (gapTrail || gainAt(trailProbe) <= trailLevelGain)) {
+        close(
+          i,
+          intrabar ? (gapTrail ? bar.o : priceForGain(trailLevelGain)) : price,
+          "profit_trail",
+          `profit trail: peak gain ${peakGainPct.toFixed(2)}% (armed >= ${(trailArm * costPct).toFixed(2)}% = ${trailArm}x round-trip cost ${costPct.toFixed(2)}%), gave back ${trailGb}% -> exit level +${trailLevelGain.toFixed(2)}%${gapTrail ? " (gapped through at open)" : ""}`,
+        );
+      } else if (legacyLevel != null && legacyLevel > entryFill && (gapLegacy || (intrabar ? bar.l : price) <= legacyLevel)) {
+        close(
+          i,
+          intrabar ? (gapLegacy ? bar.o : legacyLevel) : price,
+          "giveback",
+          `legacy price giveback ${legacyG}% from peak ${peakPrice.toFixed(6)} (only fires once peak >= +${((1 / (1 - legacyG / 100) - 1) * 100).toFixed(2)}% over entry)`,
+        );
       } else if (
         softExitOk &&
         strategy.atrTrailMult > 0 &&
@@ -256,10 +367,10 @@ export function evaluateImprovedPaper(
         peakPrice > 0 &&
         price <= peakPrice - strategy.atrTrailMult * features.atrAbs
       ) {
-        close(i, price, "trail");
+        close(i, price, "trail", `ATR trail ${strategy.atrTrailMult}x: close ${price.toFixed(6)} <= peak ${peakPrice.toFixed(6)} - ${strategy.atrTrailMult}*ATR`);
       } else if (softExitOk && price < features.smaFast) {
         belowFastStreak += 1;
-        if (belowFastStreak > strategy.confirmExitBars) close(i, price, "trend");
+        if (belowFastStreak > strategy.confirmExitBars) close(i, price, "trend", `trend: close below fast SMA for ${belowFastStreak} bars`);
       } else if (softExitOk) {
         belowFastStreak = 0;
       }
@@ -267,14 +378,32 @@ export function evaluateImprovedPaper(
       continue;
     }
 
+    if (i < (opts?.tradeFrom ?? 0)) continue;
+
     // Entry opportunity: price above both averages (baseline filter).
     const structureOk =
       price > features.smaFast &&
       price > features.smaTrend &&
       features.smaFast >= features.smaTrend;
-    if (!structureOk) continue;
+    if (strategy.entryMode !== "always" && !structureOk) continue;
 
     opportunities += 1;
+
+    // Anti-churn: only entries wait. Stops and every other exit stay live.
+    const cool = (strategy.cooldownBars ?? 0) + (lastExitWasStop ? (strategy.cooldownAfterStopBars ?? 0) : 0);
+    if (cool > 0 && i - lastExitIndex <= cool) {
+      rejected += 1;
+      journal.push({
+        barIndex: i,
+        action: "reject",
+        reason: `cooldown_${cool}_bars_after_${lastExitWasStop ? "stop" : "exit"}`,
+        regime,
+        pnlPct: null,
+        consensus: null,
+        lookAheadGuard: true,
+      });
+      continue;
+    }
 
     // Candidate filters beyond baseline.
     const isBaseline = strategy.version.startsWith("baseline");
@@ -337,7 +466,7 @@ export function evaluateImprovedPaper(
         const roundTripPct = (strategy.feeRate + strategy.slippageRate) * 2 * 100;
         const expectedMovePct =
           features.atrPct != null
-            ? features.atrPct * 100 * Math.max(1.5, strategy.atrTrailMult || 2)
+            ? features.atrPct * 100 * (strategy.edgeAtrMult ?? Math.max(1.5, strategy.atrTrailMult || 2))
             : strategy.takeProfitPct;
         if (expectedMovePct < roundTripPct * strategy.minEdgeMultiple) {
           rejected += 1;
@@ -420,7 +549,9 @@ export function evaluateImprovedPaper(
         whaleConcentrationPct: features.whaleProxy != null ? Math.min(60, features.whaleProxy * 8) : null,
         securityOk: true,
         regime,
-        accuracy: accuracyForVotes(learnOnline ? lesson : null, opts?.accuracy),
+        accuracy: verifiedWeighting
+          ? { ...verifiedAccuracy(), ...opts?.accuracy }
+          : accuracyForVotes(learnOnline ? lesson : null, opts?.accuracy),
       });
       consensus = resolveConsensus(votes);
       if (!consensus.approved) {
@@ -457,7 +588,13 @@ export function evaluateImprovedPaper(
     entryRegime = regime;
     peakPrice = price;
     partialTaken = false;
-    stopFloorPct = -strategy.stopLossPct;
+    entryStopPct = strategy.stopLossPct;
+    if ((strategy.volStopAtrMult ?? 0) > 0 && features.atrPct != null) {
+      const lo = strategy.volStopMinPct ?? 1;
+      const hi = strategy.volStopMaxPct ?? strategy.stopLossPct;
+      entryStopPct = Math.max(lo, Math.min(hi, strategy.volStopAtrMult! * features.atrPct * 100));
+    }
+    stopFloorPct = -entryStopPct;
     belowFastStreak = 0;
     feesPaid += fee;
     slippagePaid += size * strategy.slippageRate;

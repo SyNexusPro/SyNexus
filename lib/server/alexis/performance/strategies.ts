@@ -38,6 +38,31 @@ export type AssetStrategy = {
   allowBearEntries: false;
   allowVolatileEntries: boolean;
   version: string;
+  // ---- Risk-optimization extensions (all optional; undefined/0 = legacy behavior) ----
+  /** Evaluate stop/trail on bar high/low (stop checked first = pessimistic) instead of close only. */
+  intrabarExits?: boolean;
+  /** Volatility-adjusted stop: stop% = clamp(mult * ATR% * 100, volStopMinPct, volStopMaxPct) set at entry. */
+  volStopAtrMult?: number;
+  volStopMinPct?: number;
+  volStopMaxPct?: number;
+  /** Fee-aware profit trail: arms only after peak gain >= mult x round-trip cost (fees + slippage). */
+  trailArmCostMultiple?: number;
+  /** Once armed, exit when this % of the peak open profit has been given back. */
+  trailGivebackOfProfitPct?: number;
+  /** Legacy desk giveback: exit when price <= peak*(1-pct) while above entry (replicates paperPositions.ts). */
+  legacyGivebackPct?: number;
+  /** Bars to wait after any exit before a new entry (entries only; exits are never delayed). */
+  cooldownBars?: number;
+  /** Extra wait after a stop-out. */
+  cooldownAfterStopBars?: number;
+  /** "structure" = SMA structure (default). "always" = enter whenever flat (replicates the desk's unfiltered entries). */
+  entryMode?: "structure" | "always";
+  /** Expected move = ATR% x this (default keeps legacy formula). Used with minEdgeMultiple. */
+  edgeAtrMult?: number;
+  /** Replicates the observed desk bug: force exit on the bar after entry. */
+  forceExitAfterBars?: number;
+  /** Specialist weighting: "assumed" (legacy default priors) or "verified" (measured lift only). */
+  specialistWeighting?: "assumed" | "verified";
 };
 
 export const BASELINE_STRATEGY: AssetStrategy = {

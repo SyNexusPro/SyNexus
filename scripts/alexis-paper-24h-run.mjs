@@ -98,7 +98,7 @@ const {
 const { getOrCreateAlexisSession, controlAlexisSession, updateAlexisSession, listRunningAlexisSessions } =
   await load("lib/server/alexis/sessions.ts");
 const { markReconciled, resumeAfterFault, freezeSnapshot } = await load("lib/server/alexis/division/freeze.ts");
-const { runAlexisPaperDeskCycle, paperDeskLoopStatus, stopAlexisPaperDeskInterval } = await load(
+const { runAlexisPaperDeskCycle, paperDeskLoopStatus, stopAlexisPaperDeskInterval, listPaperExitLedger } = await load(
   "lib/server/alexis/paperDeskLoop.ts",
 );
 const { startSpotterMonitor, stopSpotterMonitor } = await load(
@@ -265,9 +265,17 @@ function writeStatus(extra = {}) {
   );
 }
 
+let exitsWritten = 0;
+const exitsPath = join(outDir, "exits.jsonl");
+
 async function oneCycle() {
   try {
     const cycle = await runAlexisPaperDeskCycle(process.env);
+    // Every paper exit, wins and losses, with the exact trigger text. Nothing is filtered.
+    const ledger = listPaperExitLedger();
+    for (; exitsWritten < ledger.length; exitsWritten += 1) {
+      appendFileSync(exitsPath, `${JSON.stringify(ledger[exitsWritten])}\n`);
+    }
     totals.cycles += 1;
     totals.paperFills += cycle.paperFills || 0;
     totals.skipped += cycle.skipped || 0;
