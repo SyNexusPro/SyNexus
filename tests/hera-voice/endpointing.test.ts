@@ -108,10 +108,10 @@ describe("liveTurnQuietMs", () => {
 });
 
 describe("vadEagernessForPatience", () => {
-  it("waits through a natural pause and stays quick when asked", () => {
-    assert.equal(vadEagernessForPatience("natural"), "medium");
+  it("commits quickly for natural/quick and stays patient when asked", () => {
+    assert.equal(vadEagernessForPatience("natural"), "high");
     assert.equal(vadEagernessForPatience("quick"), "high");
-    assert.equal(vadEagernessForPatience(null), "medium");
+    assert.equal(vadEagernessForPatience(null), "high");
     assert.equal(vadEagernessForPatience("patient"), "low");
     assert.equal(vadEagernessForPatience("natural", "low"), "low");
   });

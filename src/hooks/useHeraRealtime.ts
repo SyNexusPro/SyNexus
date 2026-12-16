@@ -72,9 +72,9 @@ export function useHeraRealtime(options: Options) {
       seedText: seed.length >= 6 ? seed : "",
       contextNote: contextRef.current,
     });
-    return () => {
-      heraLiveVoice.disconnect();
-    };
+    // Keep the WebRTC session warm across StrictMode remounts / brief effect churn.
+    // Hard disconnect only when this effect re-enters with live=false (app hidden / screen closed).
+    return undefined;
   }, [live, unavailable]);
 
   const sendText = useCallback((text: string) => {

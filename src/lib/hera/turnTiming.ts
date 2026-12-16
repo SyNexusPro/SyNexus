@@ -4,9 +4,9 @@ export const LIP_ATTACK = 0.55;
 export const LIP_RELEASE = 0.32;
 export const MOUTH_FOLLOW = 0.42;
 /** Leave as soon as a reflexive/relay candidate exists, or after this wait once any candidate arrived. */
-export const ICE_EARLY_MS = 350;
+export const ICE_EARLY_MS = 220;
 /** Hard cap so mobile ICE gathering cannot stall the first voice session. */
-export const ICE_CAP_MS = 1100;
+export const ICE_CAP_MS = 850;
 
 export function lipEnvelope(prev: number, raw: number): number {
   const gated = raw < 0.04 ? 0 : Math.min(1, raw);

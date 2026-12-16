@@ -34,7 +34,8 @@ type PatienceProfile = {
 
 const PROFILES: Record<HeraPatience, PatienceProfile> = {
   quick: { finishedMs: 280, unfinishedMs: 850, recorderMs: 360, liveTurnMs: 240 },
-  natural: { finishedMs: 360, unfinishedMs: 920, recorderMs: 440, liveTurnMs: 420 },
+  // Tighter natural turn gap — less dead air between conversational turns on mobile.
+  natural: { finishedMs: 300, unfinishedMs: 820, recorderMs: 400, liveTurnMs: 320 },
   patient: { finishedMs: 1400, unfinishedMs: 2800, recorderMs: 1600, liveTurnMs: 1200 },
 };
 
@@ -139,7 +140,7 @@ export function vadEagernessForPatience(patience?: string | null, forced?: strin
   if (override === "low" || override === "medium" || override === "high" || override === "auto") return override;
   const chosen = normalizeHeraPatience(patience) ?? HERA_DEFAULT_PATIENCE;
   if (chosen === "patient") return "low";
-  if (chosen === "natural") return "medium";
+  // Natural/quick lean high so semantic_vad commits sooner (less mobile dead air).
   return "high";
 }
 

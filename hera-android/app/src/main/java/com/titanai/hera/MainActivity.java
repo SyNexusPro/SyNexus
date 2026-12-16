@@ -158,6 +158,7 @@ public class MainActivity extends Activity {
         if (remainder == null) return;
         intent.removeExtra("heraWakeRemainder");
         final String safe = remainder;
+        // Keep under 200ms so wake → live mic handoff feels immediate (target ≤500ms).
         mainHandler.postDelayed(() -> {
             if (webView == null) return;
             webView.evaluateJavascript(
@@ -170,7 +171,7 @@ public class MainActivity extends Activity {
                     + "}catch(e){}})();",
                 null
             );
-        }, 600);
+        }, 150);
     }
 
     private JSONObject readCloudConfig() {

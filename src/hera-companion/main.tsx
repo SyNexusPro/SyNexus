@@ -1,4 +1,3 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { OwnerHera } from "../pages/OwnerHera";
@@ -29,13 +28,12 @@ markNativePerformanceMode();
 
 const root = document.getElementById("root");
 if (root) {
+  // No StrictMode on companion: remount tears WebRTC and creates dead air + wake beeps.
   createRoot(root).render(
-    <StrictMode>
-      <BrowserRouter>
-        <Routes>
-          <Route path="*" element={<OwnerHera />} />
-        </Routes>
-      </BrowserRouter>
-    </StrictMode>,
+    <BrowserRouter>
+      <Routes>
+        <Route path="*" element={<OwnerHera />} />
+      </Routes>
+    </BrowserRouter>,
   );
 }
