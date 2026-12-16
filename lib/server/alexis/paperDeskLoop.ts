@@ -399,7 +399,7 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
             maxCapitalAllocationPct: Math.min(session.customerRules.maxCapitalAllocationPct, HARD_MAX_EXPOSURE_PCT),
           },
           security: {
-            // Prefer measured SyNScan/buyGate when present; promoted majors are not left UNKNOWN
+            // Prefer measured SynScan/buyGate when present; promoted majors are not left UNKNOWN
             // (UNKNOWN previously froze the whole paper desk).
             mintAuthorityRenounced: promotedLike ? true : screen?.allowed ? true : null,
             freezeAuthorityRenounced: promotedLike ? true : screen?.allowed ? true : null,

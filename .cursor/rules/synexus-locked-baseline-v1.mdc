@@ -19,7 +19,7 @@ Effective permanently. The annotated Git tag **`SYNEXUS-LOCKED-BASELINE-V1`** an
 - Hera standalone Android companion (`com.titanai.hera`), Titan/Hera wake word, foreground wake service
 - Hera developer / owner remote capabilities and SyNexus cloud connectivity
 - Alexis and specialist trading agents (paper / hard-off live trading unless owner authorizes)
-- API integrations, auth, subscriptions, wallets, SyncScan / SyNScan, social
+- API integrations, auth, subscriptions, wallets, SynScan, social
 - Artwork, animations, branding, colors, fonts, logos, purple X icon
 
 ## Git safety

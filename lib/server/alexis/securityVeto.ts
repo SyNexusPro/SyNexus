@@ -1,6 +1,6 @@
 /**
  * Deterministic security enforcement — outside the LLM.
- * Critical Hera / SyNScan / risk findings reject trades regardless of prompt pressure.
+ * Critical Hera / SynScan / risk findings reject trades regardless of prompt pressure.
  * Fail closed when required security information is missing.
  */
 import { liveExecutionPermitted, ALEXIS_LIVE_EXECUTION_HARD_OFF } from "./liveLockdown.js";
@@ -163,7 +163,7 @@ export function enforceSecurityVeto(input: {
   realizedPnlDaySol?: number;
   platformId?: string;
   isCopyTrade?: boolean;
-  /** When true, missing SyNScan screen fails closed. */
+  /** When true, missing SynScan screen fails closed. */
   requireScreen?: boolean;
   liveExecutionRequested?: boolean;
   estimatedLiquidityUsd?: number | null;
@@ -241,13 +241,13 @@ export function enforceSecurityVeto(input: {
     }
   }
 
-  // 4) SyNScan / buyGate screen
+  // 4) SynScan / buyGate screen
   if (input.requireScreen && !input.screen) {
     return {
       allowed: false,
       action: "pause_verify",
       code: "missing_security",
-      detail: "Missing required SyNScan security screen — fail closed.",
+      detail: "Missing required SynScan security screen — fail closed.",
       findings,
     };
   }
@@ -263,7 +263,7 @@ export function enforceSecurityVeto(input: {
         code: input.screen.reasons.includes("screening_unavailable") || input.screen.reasons.includes("no_current_record")
           ? "unverified"
           : "synscan_block",
-        detail: `SyNScan blocked: ${input.screen.note}`,
+        detail: `SynScan blocked: ${input.screen.note}`,
         findings,
       };
     }

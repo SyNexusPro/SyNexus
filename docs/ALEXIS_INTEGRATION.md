@@ -13,7 +13,7 @@ The existing Alexus trading engine lives at `~/Alexus` (copied from USB `The Ale
 - Never stores customer seed phrases or private keys
 - Owner bot process (`~/Alexus`) stays isolated from member session state
 - Shared venue layer: Titan AI Trading Gateway at `/trading-gateway` (see `docs/TITAN_TRADING_GATEWAY.md`)
-- Alexis risk screens call SyNScan/buyGate before paper/approval fills
+- Alexis risk screens call SynScan/buyGate before paper/approval fills
 
 ## Phase 3/4 APIs
 

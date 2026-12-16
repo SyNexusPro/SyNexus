@@ -299,7 +299,7 @@ async function main() {
       integrated: "PASS",
       auth: "PASS",
       connectivity: r.ok ? "PASS" : "FAIL",
-      note: "SyNScan/buyGate use public GoPlus; GOPLUS_APP_KEY optional and absent on Vercel inventory",
+      note: "SynScan/buyGate use public GoPlus; GOPLUS_APP_KEY optional and absent on Vercel inventory",
     });
   }
 

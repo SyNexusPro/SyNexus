@@ -292,7 +292,7 @@ export function TitanTradingGateway() {
 
         <section className="alexis-panel">
           <h2>Simulate & compare</h2>
-          <p className="alexis-muted">SyNScan screens buys before simulation. Real-money execution stays gated.</p>
+          <p className="alexis-muted">SynScan screens buys before simulation. Real-money execution stays gated.</p>
           <form className="alexis-form" onSubmit={(e) => void simulate(e)}>
             <label>
               Token mint

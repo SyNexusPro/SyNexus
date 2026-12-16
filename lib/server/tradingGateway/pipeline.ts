@@ -1,5 +1,5 @@
 /**
- * Unified simulate pipeline: membership → member auth → SyNScan → adapter simulate.
+ * Unified simulate pipeline: membership → member auth → SynScan → adapter simulate.
  * Never executes live fills from this module.
  */
 import { assertTradingAllowed, getMemberTradingAuth } from "./memberAuth.js";

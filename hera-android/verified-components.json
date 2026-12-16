@@ -5,7 +5,7 @@
     "src/hera-companion/main.tsx": "42f4bc95f58b10c2ce58f4b375db71f3ac0318aba5b9a4068bc2f8b4042ede51",
     "src/components/hera/HeraHologramPortrait.tsx": "e5e5e8ea061beb3e1b94f163b2f7414377dee674a7699a75d7c66fa6726bf06b",
     "src/lib/hera/HeraRealtimeController.ts": "2e746a1e94846c37538be1ce620746daab64375d3c5d4b61810f4aae3040a103",
-    "src/lib/hera/heraPrompt.ts": "5c0c402724c58131bd897df519e4d879421cd68de235d2ca0f109ac6cb82ef78",
+    "src/lib/hera/heraPrompt.ts": "a5ac5498fd7471a6912328d8a7fdc6f40ba1632b43635d5b17ef3e3f38268988",
     "src/lib/hera/heraVoicePreference.ts": "270a5d374ee637fff0573ac1b701de46f49f4c41f19a0e2bfde586c41d2b74e0",
     "src/lib/hera/endpointing.ts": "8b9a4960d6590300a58c3f5a831f182ecb30bfa53728d9b7a8b926fd1b0f9252",
     "src/components/OracleSupremeChat.tsx": "07c327293eb752ecf478857a54d43257de0099d60cb1779492474af475e160cf",
@@ -82,6 +82,13 @@
       "from": "bfda64d27f480ae4fdf53b080a1ff0e51c9b47d92cadd12d594d1a824d8da7d2",
       "to": "42214c0e2cded814308e6753ee1d719568cbea9692a7ed9a31ea73882fd4e16a",
       "reason": "Owner: answer-first prompt \u2014 cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
+    },
+    {
+      "at": "2026-12-16T04:15:00.000000+00:00",
+      "file": "src/lib/hera/heraPrompt.ts",
+      "from": "5c0c402724c58131bd897df519e4d879421cd68de235d2ca0f109ac6cb82ef78",
+      "to": "a5ac5498fd7471a6912328d8a7fdc6f40ba1632b43635d5b17ef3e3f38268988",
+      "reason": "Owner: permanent SynScan naming correction (S-Y-N-S-C-A-N); lock official branding; Marin voice and face unchanged"
     }
   ]
 }

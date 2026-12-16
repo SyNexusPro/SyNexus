@@ -307,7 +307,7 @@ async function main() {
     "- Cross-verify: `lib/server/market/crossVerify.ts` (DexScreener + Helius + Birdeye)",
     "- Hera: researchAgents, intelSources, approved tool `dexscreener_market`, voice tools",
     "- Alexis: briefing + modelRouter allow list",
-    "- SyNScan: DexScreener assist on gateway screen (never clearance)",
+    "- SynScan: DexScreener assist on gateway screen (never clearance)",
     "- Dashboard / discovery / live token intel / launch watch: shared client paths",
     "",
     "Official docs: https://docs.dexscreener.com/api/reference",

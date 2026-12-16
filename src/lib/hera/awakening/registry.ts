@@ -130,7 +130,7 @@ export const AWAKENING_LESSONS: readonly AwakeningLesson[] = [
           plain: "a smart contract is a little program on a blockchain that follows written rules.",
           meaning: "it can hold tokens or run a swap without a human clerk sitting in a booth.",
           why: "if the program is buggy or malicious, people who sign can get hurt.",
-          tip: "scan unfamiliar contracts with SyNScan. A clear scan is still not a safety promise.",
+          tip: "scan unfamiliar contracts with SynScan. A clear scan is still not a safety promise.",
         }),
         speakAdvanced: "Smart contract = on-chain program. Scan first. Clear ≠ safe.",
         caption: "Smart contracts are programs. Scan before you trust.",
@@ -189,7 +189,7 @@ export const AWAKENING_LESSONS: readonly AwakeningLesson[] = [
   },
   {
     id: "synscan",
-    title: "SyNScan",
+    title: "SynScan",
     summary: "How to scan a token like using a flashlight.",
     academy: true,
     track: "tools",
@@ -197,17 +197,17 @@ export const AWAKENING_LESSONS: readonly AwakeningLesson[] = [
     steps: [
       {
         id: "open-scan",
-        title: "Open SyNScan",
+        title: "Open SynScan",
         route: "/#synscan",
         highlight: "#synscan",
         speak: breakItDown({
-          plain: "SyNScan is a flashlight for a token.",
+          plain: "SynScan is a flashlight for a token.",
           meaning: "paste a name, symbol, or contract address, then press Scan Token to read live risk rows.",
           why: "a bright flashlight still cannot promise the dark road is safe.",
           tip: "if holder data, honeypot status, or a developer wallet is missing, the panel says Unavailable.",
         }),
         speakAdvanced:
-          "SyNScan accepts a name, symbol, or contract. A clear result is not a safety guarantee. Missing feeds stay Unavailable.",
+          "SynScan accepts a name, symbol, or contract. A clear result is not a safety guarantee. Missing feeds stay Unavailable.",
         caption: "Paste a contract, scan, and read only what the feed returned.",
       },
       {
@@ -335,7 +335,7 @@ export const AWAKENING_LESSONS: readonly AwakeningLesson[] = [
           plain: "urgent links and surprise approvals are classic traps.",
           meaning: "a bad approval can let a contract pull tokens later without asking again.",
           why: "fear and hurry make people skip reading.",
-          tip: "slow down, check the site address, refuse what you do not understand, and use SyNScan. Clear still ≠ safe.",
+          tip: "slow down, check the site address, refuse what you do not understand, and use SynScan. Clear still ≠ safe.",
         }),
         speakAdvanced:
           "Refuse surprise approvals. Verify links. Scan contracts. A clear scan is not a guarantee.",
@@ -506,7 +506,7 @@ export const AWAKENING_LESSONS: readonly AwakeningLesson[] = [
           plain: "set a budget, max loss, stop-loss, and take-profit, then choose paper or approval mode.",
           meaning: "Start, Pause, and Emergency Stop control your own session — not anyone else’s.",
           why: "every trade is risk-screened first, and owner trading stays isolated from member accounts.",
-          tip: "use SyNScan before you trust a mint, then let Alexis screen it again.",
+          tip: "use SynScan before you trust a mint, then let Alexis screen it again.",
         }),
         speakAdvanced:
           "Member sessions are independent. Automated live fills remain disabled until ALEXIS_LIVE_TRADING_ENABLED is explicitly verified.",
@@ -537,7 +537,7 @@ export const ACADEMY_TRACKS: { id: AwakeningLesson["track"]; title: string; blur
     title: "Foundation",
     blurb: "Everyday words for crypto, fees, DeFi, and membership.",
   },
-  { id: "tools", title: "SyNexus tools", blurb: "Desk, SyNScan, charts, Wire, and Forge — shown live." },
+  { id: "tools", title: "SyNexus tools", blurb: "Desk, SynScan, charts, Wire, and Forge — shown live." },
   { id: "safety", title: "Safety", blurb: "Wallets, scams, and account controls in plain language." },
   { id: "trading", title: "Trading literacy", blurb: "Honest risk, Trading Gateway, and Alexis under Hera." },
 ];

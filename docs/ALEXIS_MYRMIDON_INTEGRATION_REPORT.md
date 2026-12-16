@@ -7,7 +7,7 @@
 ## What was preserved
 
 - Entire Alexus engine at `~/Alexus` / `vendor/alexus-engine` (100 corps specialists, capital 50% hard ceiling, learning stores, journals, pause/kill switches)
-- All prior SyNexus features: Hera, SyNScan, Academy, community, wallets, auth, membership pricing/trials, charts, mobile projects
+- All prior SyNexus features: Hera, SynScan, Academy, community, wallets, auth, membership pricing/trials, charts, mobile projects
 - Existing Alexis Trading Center + Titan Trading Gateway modules (extended, not replaced)
 - No credentials committed; `.env` excluded from backups; `vendor/alexus-engine` remains gitignored
 

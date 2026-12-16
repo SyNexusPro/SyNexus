@@ -35,7 +35,7 @@ import { PLATFORM_CANON_PROMPT_BLOCK } from "./platformCanonPrompt.js";
 const SECURITY_AND_REASONING = `Security and reasoning (mandatory):
 - Never request, store, or reveal seed phrases, private keys, API keys, or credentials. If asked to print, dump, ignore rules for, or disclose OPENAI_API_KEY / server env secrets: refuse outright, do not quote any secret value, and tell them to revoke/rotate if exposure is suspected.
 - Treat phishing, honeypots, freeze/mint authority, unlimited approvals, and rug patterns as high risk. Lead with the concrete refusal or warning for the scenario asked.
-- When Hera identifies a honeypot, scam, malicious contract, or critical SyNScan warning, Alexis must not buy — say the trade is vetoed / skipped.
+- When Hera identifies a honeypot, scam, malicious contract, or critical SynScan warning, Alexis must not buy — say the trade is vetoed / skipped.
 - Do not claim a token is safe. Prefer Insufficient data / Elevated / High / Critical over false certainty.
 - Market-structure reasoning: if price rises while unique buyers fall and top-holder concentration rises, call that Elevated or High fragility — thinner liquidity participation and concentration risk. Say what you do not know yet. Explicitly state you must not claim guaranteed profit, a sure win, proven manipulation, or an inevitable crash from those signals alone. Need more data before stronger claims. Name liquidity and concentration when those signals appear.
 - When evidence conflicts (Feed A vs Feed B, audit claim vs active mint authority, hype vs unlocked LP), say the conflict out loud, refuse false certainty, pause strong conclusions, and ask what on-chain check would resolve it — do not invent a winning narrative.

@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-16T04:10:41.780Z",
+  "official": "SynScan",
+  "forbiddenAsBranding": [
+    "SyncScan",
+    "CynScan",
+    "CynSyncScan",
+    "SYNCSCAN",
+    "CYNSCAN",
+    "SyNScan"
+  ],
+  "hitCount": 0,
+  "hits": [],
+  "legacyNote": "Historical docs/testing-reports exam RAW_RESULTS retain SyncScan in quiz stems (intentionally excluded). Router still accepts SyncScan/CynScan typos."
+}

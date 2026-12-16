@@ -1,7 +1,7 @@
 /**
  * Cross-verify market + risk readings across SyNexus providers.
  * DexScreener + Helius + Birdeye + RugCheck (+ Nansen/Flux when keyed).
- * Advisory only — never clears SyNScan / buyGate and never trades.
+ * Advisory only — never clears SynScan / buyGate and never trades.
  */
 import { buildDexMarketBrief, type DexMarketBrief } from "./dexscreener.js";
 import { fetchBirdeyePriceUsd } from "./birdeye.js";

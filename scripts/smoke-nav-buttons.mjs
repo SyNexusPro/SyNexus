@@ -62,9 +62,9 @@ async function main() {
     await page.waitForURL(url, { timeout: 8000 });
   }
 
-  // Bottom SyNScan hash
+  // Bottom SynScan hash
   await page.goto(BASE, { waitUntil: "domcontentloaded" });
-  await nav.getByRole("link", { name: /SyNScan/i }).click();
+  await nav.getByRole("link", { name: /SynScan/i }).click();
   await page.waitForURL(/\/(?:\?|#).*synscan|\/#synscan|#synscan/, { timeout: 8000 });
 
   if (errors.length) {

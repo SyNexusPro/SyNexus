@@ -53,7 +53,7 @@ describe("researchAgents", () => {
     assert.equal(result.marketFreshness, "LIVE");
     assert.equal(result.securityFreshness, "LIVE");
     assert.match(result.brief, /\[LIVE\]/);
-    assert.match(result.brief, /GoPlus|SyNScan|Security specialist/);
+    assert.match(result.brief, /GoPlus|SynScan|Security specialist/);
   });
 
   it("preserves supplied history with SUPPLIED freshness", async () => {

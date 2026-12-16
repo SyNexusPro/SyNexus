@@ -74,7 +74,7 @@ export function HomeFeed() {
     enabled: appActive && toolsReady,
     intervalMs: nativeAndroid ? 120_000 : 90_000,
   });
-  // SyNScan pool — do not expand or reshape this for Pulse.
+  // SynScan pool — do not expand or reshape this for Pulse.
   const allTokens = feedTokens.length ? feedTokens : sampleTokens;
   const { rows: pulseRows, loading: pulseLoading, updatedAt: pulseUpdatedAt } = usePulseBoard(
     appActive && toolsReady,
@@ -106,7 +106,7 @@ export function HomeFeed() {
               Talk to Hera
             </button>
             <button type="button" className="syn-button" onClick={openScan}>
-              SyNScan
+              SynScan
             </button>
           </div>
           {communityOn && listenEnabled && !nativeAndroid ? <EnterSynexusButton /> : null}
@@ -152,13 +152,13 @@ export function HomeFeed() {
         ) : null}
       </nav>
 
-      {/* LOCKED: SyNScan — do not edit this section. */}
-      <section id="synscan" className="home-synscan" aria-label="SyNScan">
+      {/* LOCKED: SynScan — do not edit this section. */}
+      <section id="synscan" className="home-synscan" aria-label="SynScan">
         {toolsReady ? (
           <ShouldIBuyPanel poolTokens={allTokens} initialScan={scanQuery} synscan />
         ) : (
           <p className="home-command-tools__loading" role="status">
-            Loading SyNScan…
+            Loading SynScan…
           </p>
         )}
       </section>

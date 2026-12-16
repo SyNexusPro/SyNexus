@@ -3,7 +3,7 @@
  * Docs: https://fluxrpc.com/docs/rugcheck
  * Auth: X-API-KEY header (preferred) or ?key= query parameter.
  * Shield host is independent of the account API key and of FluxRPC credentials.
- * Read-only. Never clearance for SyNScan. No live trading.
+ * Read-only. Never clearance for SynScan. No live trading.
  */
 import { cacheGetJson, cacheSetJson, fetchWithRetry } from "./httpUtil.js";
 
@@ -153,7 +153,7 @@ function parseSummary(mint: string, body: {
       `scoreNorm=${scoreNormalised ?? "n/a"}`,
       `rugged=${rugged ?? "n/a"}`,
       top ? `risks=${top}` : "risks=none_listed",
-      "Advisory only — never SyNScan clearance. No live trading.",
+      "Advisory only — never SynScan clearance. No live trading.",
     ].join(" "),
   };
 }

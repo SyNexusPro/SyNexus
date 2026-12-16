@@ -1,5 +1,5 @@
 /**
- * Official DEX Screener API client for Titan AI (Hera / Alexis / SyNScan / dashboard).
+ * Official DEX Screener API client for Titan AI (Hera / Alexis / SynScan / dashboard).
  * Docs: https://docs.dexscreener.com/api/reference
  * Solana-primary; multichain supported. Read-only. No live trading.
  * Upgrade of the existing module — do not duplicate as a parallel client.
@@ -564,7 +564,7 @@ function clip(value: string, max = 1600): string {
   return text ? text.slice(0, max) : "";
 }
 
-/** Compact market note for Hera / Alexis / SyNScan cross-checks. */
+/** Compact market note for Hera / Alexis / SynScan cross-checks. */
 export async function buildDexMarketBrief(input: {
   address: string;
   chainId?: string;
@@ -639,7 +639,7 @@ export async function buildDexMarketBrief(input: {
           buys != null || sells != null ? `txns24h buys=${buys ?? "?"} sells=${sells ?? "?"}` : "txns24h=n/a",
           boostActive != null ? `boostActive=${boostActive}` : "boostActive=none",
           paid.length ? `paidBoostOrProfile=${paid.length}` : "paidBoostOrProfile=none",
-          "Snapshot only — not advice. Cross-check Helius/Birdeye/SyNScan when available. No live trading.",
+          "Snapshot only — not advice. Cross-check Helius/Birdeye/SynScan when available. No live trading.",
         ].join(" "),
       ),
     };

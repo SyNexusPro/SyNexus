@@ -49,7 +49,7 @@ const inventory = {
     "Security veto",
     "Risk engine with 50% hard capital ceiling",
     "Copy-trading controls",
-    "SyNScan",
+    "SynScan",
     "GoPlus authenticated security",
     "Owner dashboard",
     "Live execution hard-off",

@@ -1,5 +1,5 @@
 /**
- * Server-only Alchemy multi-network client for Titan AI (Hera / Alexis / SyNScan).
+ * Server-only Alchemy multi-network client for Titan AI (Hera / Alexis / SynScan).
  * Read-only — never signs, broadcasts, or places orders.
  * Solana primary remains Helius; Alchemy Solana is secondary.
  * Optimism is not supported.

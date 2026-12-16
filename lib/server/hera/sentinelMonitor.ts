@@ -36,7 +36,7 @@ async function monitorAegis(fetchImpl: FetchLike, now: string): Promise<Sentinel
       id: "aegis",
       name: "Aegis",
       status: screen.reasons.includes("screening_unavailable") ? "DEGRADED" : live ? "LIVE" : "DEGRADED",
-      detail: `SyNScan/GoPlus probe mint=${probeMint} allowedBuy=${screen.allowed} listed=${screen.listed} reasons=${screen.reasons.join(",") || "none"}. ${screen.note}`,
+      detail: `SynScan/GoPlus probe mint=${probeMint} allowedBuy=${screen.allowed} listed=${screen.listed} reasons=${screen.reasons.join(",") || "none"}. ${screen.note}`,
       checkedAt: now,
       source: "lib/server/market/buyGate.ts",
       syntheticUiAllowed: true,

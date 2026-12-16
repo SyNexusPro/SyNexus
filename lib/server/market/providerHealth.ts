@@ -57,7 +57,7 @@ export async function probeProviderHealth(
     id: "rugcheck",
     status: rug?.ok ? "LIVE" : "DEGRADED",
     detail: rug?.summary || "probe failed",
-    utilizedBy: ["Hera market_cross_verify", "SyNScan/buyGate advisory"],
+    utilizedBy: ["Hera market_cross_verify", "SynScan/buyGate advisory"],
   });
 
   const nansen = await fetchNansenSolanaScreenerBrief(env, fetchImpl).catch(() => null);

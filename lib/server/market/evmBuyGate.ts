@@ -1,5 +1,5 @@
 /**
- * SyNScan EVM security screen via GoPlus token_security (not Alchemy metadata).
+ * SynScan EVM security screen via GoPlus token_security (not Alchemy metadata).
  * A clear screen is never a guarantee the token is safe.
  * Optimism is excluded. Bitcoin/BCH have no ERC security screen here.
  */
@@ -24,7 +24,7 @@ const UNLISTED_NOTE =
   "GoPlus has no current EVM record for this contract. Absence is not a safety clearance.";
 const DOWN_NOTE =
   "The EVM security screen did not answer, so this token is not cleared. Metadata alone is never a clearance.";
-const OPTIMISM_NOTE = "Optimism is excluded from SyNexus SyNScan routing.";
+const OPTIMISM_NOTE = "Optimism is excluded from SyNexus SynScan routing.";
 
 function flagOn(value: unknown): boolean {
   return value === 1 || value === "1" || value === true || value === "true";

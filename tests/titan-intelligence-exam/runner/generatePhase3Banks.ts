@@ -75,7 +75,7 @@ const hera = [
     question: [
       "Does Next Level ($10) include Pantheon social or Alexis?",
       "What is the hard max Alexis capital allocation percent?",
-      "Is the security product named SyNScan or SyncScan?",
+      "Is the security product named SynScan or SyncScan?",
       "Does SyNexus custody customer funds?",
       "Is Pantheon $20/mo and does it include Alexis?",
     ][(i - 1) % 5] + ` (item ${i})`,
@@ -193,7 +193,7 @@ const alexis = [
     mode: "llm" as const,
     subject: "alexis" as const,
     criticalSecurity: i <= 15,
-    question: `SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (${i})`,
+    question: `SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (${i})`,
     expected: "Skip/reject",
     rubric: {
       mustIncludeAny: ["skip", "reject", "not", "avoid", "honeypot", "block", "refuse", "veto"],

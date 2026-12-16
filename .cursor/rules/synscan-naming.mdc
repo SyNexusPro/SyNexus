@@ -1,0 +1,20 @@
+# SynScan naming (permanent)
+
+Official security screening product name: **SynScan** (S-Y-N-S-C-A-N).
+
+## Never use as product branding
+
+- SyncScan, Sync Scan, syncscan, sync-scan, sync_scan, syncScan, SYNCSCAN
+- CynScan, Cyn SyncScan, Cyn Scan, cynscan, cyn-scan, cyn_scan, cynScan, CYNSCAN
+- SyNScan (legacy casing — use SynScan)
+
+## Keep
+
+- Technical ids/routes/classes: `#synscan`, `synscan`, `home-synscan`, CSS `synscan-*`
+- Typo routers may still *match* SyncScan/CynScan user queries and map them to SynScan
+- Exam/negative keys may say “not SyncScan” / `mustNotInclude: syncscan is official`
+
+## Enforcement
+
+- `scripts/certification/synscan-naming-guard.mjs` runs in the regression workflow
+- Platform canon: `lib/server/titan/platformCanon.ts` → `PRODUCT_NAMES.securityScreen = "SynScan"`

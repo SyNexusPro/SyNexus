@@ -40,10 +40,10 @@ export function readPricingTiers(): Tier[] {
       name: "Next Level",
       id: "starter",
       legacyAlias: "Starter",
-      description: "Hera, SyNScan, and wallet-aware tools to get going.",
+      description: "Hera, SynScan, and wallet-aware tools to get going.",
       features: [
         "Hera conversation and market discovery",
-        "SyNScan token security checks",
+        "SynScan token security checks",
         "Connect any Solana wallet via WalletConnect",
         "Read-only holdings and advisory risk analysis",
         "Does not include Pantheon social network or Alexis",

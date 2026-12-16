@@ -188,8 +188,8 @@ export async function buildAlexisBriefing(input: {
     customerGuidance: [
       "You are in simulation / paper mode — no real funds move.",
       "Pantheon ($20/mo) includes Alexis; there is no separate bot fee. Next Level ($10/mo) does not include Pantheon, social, or Alexis.",
-      "SyNScan security screening is required; missing or blocked screens fail closed.",
-      "If Hera or SyNScan flags a honeypot, scam, malicious contract, or critical warning — skip the trade.",
+      "SynScan security screening is required; missing or blocked screens fail closed.",
+      "If Hera or SynScan flags a honeypot, scam, malicious contract, or critical warning — skip the trade.",
       "Connect only officially permitted platform auth; Alexis will not bypass authorization.",
       "Live trading stays locked for Olympus until you explicitly authorize a future phase.",
       "Simulated accuracy is not a guaranteed win rate or profit.",

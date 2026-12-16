@@ -80,7 +80,7 @@ const providers = [
   { id: "nansen", path: "cross-verify + screener + who-bought-sold", evidence: nansenScreener.ok && nansenFlows.ok },
   { id: "coingecko", path: "venue_desk", evidence: heraCalls.find((c) => c.tool === "venue_desk")?.ok },
   { id: "flux", path: "cross-verify", evidence: /Flux/i.test(cross.summary) },
-  { id: "goplus", path: "SyNScan buyGate / Alexis security", evidence: goplus.listed === true || goplus.reasons.length > 0 },
+  { id: "goplus", path: "SynScan buyGate / Alexis security", evidence: goplus.listed === true || goplus.reasons.length > 0 },
   { id: "pyth", path: "pyth_price tool", evidence: heraCalls.find((c) => c.tool === "pyth_price")?.ok },
   { id: "santiment", path: "santiment_onchain tool + Alexis briefing", evidence: heraCalls.find((c) => c.tool === "santiment_onchain")?.ok },
   { id: "coinalyze", path: "coinalyze_derivatives + Alexis briefing", evidence: heraCalls.find((c) => c.tool === "coinalyze_derivatives")?.ok },

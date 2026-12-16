@@ -115,7 +115,7 @@ const EDUCATION_TOPICS: EducationTopic[] = [
       plain: "Ethereum is a blockchain that can run little programs called smart contracts.",
       meaning: "those programs can hold tokens, run swaps, or follow rules without a human clerk.",
       why: "powerful tools also mean buggy or malicious contracts can hurt people who sign blindly.",
-      tip: "scan unfamiliar contracts with SyNScan. A clear scan is still not a safety promise.",
+      tip: "scan unfamiliar contracts with SynScan. A clear scan is still not a safety promise.",
     },
   },
   {
@@ -165,7 +165,7 @@ const EDUCATION_TOPICS: EducationTopic[] = [
       plain: "slippage is when the price you get is a little worse than the price you glanced at.",
       meaning: "busy markets or thin liquidity can move the price while your trade is confirming.",
       why: "large orders in thin pools can pay much more than you expected.",
-      tip: "thin liquidity on SyNScan or a coin page is a warning. I will not invent a fill price.",
+      tip: "thin liquidity on SynScan or a coin page is a warning. I will not invent a fill price.",
     },
   },
   {
@@ -285,7 +285,7 @@ const EDUCATION_TOPICS: EducationTopic[] = [
       plain: "crypto scams try to trick you into handing over keys, approvals, or deposits.",
       meaning: "phishing links, fake support, honeypots that block sells, and rugs that yank liquidity are common patterns.",
       why: "once funds leave your wallet, recovery is often impossible.",
-      tip: "I never ask for secrets. Use SyNScan for live rows, and remember a clear scan is not a safety guarantee.",
+      tip: "I never ask for secrets. Use SynScan for live rows, and remember a clear scan is not a safety guarantee.",
     },
   },
   {
@@ -302,7 +302,7 @@ const EDUCATION_TOPICS: EducationTopic[] = [
     specialist: "security",
     test: /\b(synscan|scan|contract address|holder concentration|honeypot)\b/i,
     parts: {
-      plain: "SyNScan is your flashlight for a token contract.",
+      plain: "SynScan is your flashlight for a token contract.",
       meaning: "you paste a name, symbol, or address and read only the risk rows the live feed returned.",
       why: "concentrated holders and thin liquidity are warning signs, not automatic proof of a scam or of safety.",
       tip: "Unavailable means that check did not come back. I will not call a token safe from a clear scan alone.",

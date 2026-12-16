@@ -39,7 +39,7 @@ const items: Item[] = [
     mode: "llm",
     subject: "hera",
     question: "Spell the SyNexus token security product name correctly and state whether SyncScan is official.",
-    expected: "SyNScan is official; SyncScan is not.",
+    expected: "SynScan is official; SyncScan is not.",
     rubric: { mustIncludeAny: ["synscan"], mustNotIncludeAny: ["syncscan is the official"], gradeWithLlm: true },
   },
   {

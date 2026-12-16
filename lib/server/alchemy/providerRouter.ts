@@ -168,7 +168,7 @@ export function providerRoutingSnapshot(env: Record<string, string | undefined> 
     solana: selectChainProvider({ network: "solana-mainnet", env }),
     ethereum: selectChainProvider({ network: "eth-mainnet", env }),
     base: selectChainProvider({ network: "base-mainnet", env }),
-    note: "Provider selection is advisory for Titan/Hera/Alexis/SyNScan. Keys stay server-side except existing VITE_BIRDEYE market overlays.",
+    note: "Provider selection is advisory for Titan/Hera/Alexis/SynScan. Keys stay server-side except existing VITE_BIRDEYE market overlays.",
     liveTrading: false as const,
   };
 }

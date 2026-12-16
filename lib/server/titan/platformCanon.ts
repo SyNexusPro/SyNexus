@@ -6,7 +6,7 @@
 import { HARD_MAX_EXPOSURE_PCT, OWNER_DEFAULT_EXPOSURE_PCT } from "../alexis/riskEngine.js";
 import { socialNetworkAllowed } from "../membership/policy.js";
 
-export const PLATFORM_CANON_VERSION = "2026-12-08.2";
+export const PLATFORM_CANON_VERSION = "2026-12-16.1";
 
 /** Keep in sync with SYNEXUS_NEXT_LEVEL_PRICE_USD / SYNEXUS_PANTHEON_PRICE_USD. */
 export const NEXT_LEVEL_PRICE_USD_MONTHLY = 10;
@@ -18,9 +18,27 @@ export const PRODUCT_NAMES = {
   powerSystem: "Titan AI",
   leadAi: "Hera",
   tradingAi: "Alexis",
-  /** Implemented security screen name — not "SyncScan". */
-  securityScreen: "SyNScan",
-  securityScreenAliasesRejected: ["SyncScan"] as const,
+  /** Official security screen — SynScan (S-Y-N-S-C-A-N). Never SyncScan / CynScan. */
+  securityScreen: "SynScan",
+  securityScreenAliasesRejected: [
+    "SyncScan",
+    "Sync Scan",
+    "CynScan",
+    "CynSyncScan",
+    "Cyn Scan",
+    "Cynscan",
+    "CYNSCAN",
+    "SYNCSCAN",
+    "cynscan",
+    "syncscan",
+    "cynScan",
+    "syncScan",
+    "cyn-scan",
+    "sync-scan",
+    "cyn_scan",
+    "sync_scan",
+    "SyNScan",
+  ] as const,
   nextLevel: "Next Level",
   pantheon: "The Pantheon",
   academy: "SyNexus educational / Academy lessons",
@@ -61,7 +79,7 @@ export type PlatformCanonSnapshot = {
  */
 export function platformDiscrepancies(): string[] {
   return [
-    'External/exam wording sometimes says "SyncScan"; implemented product name is SyNScan (route /#synscan).',
+    'External/exam wording sometimes says "SyncScan"; implemented product name is SynScan (route /#synscan).',
     "Customer-facing names are Next Level / Next Level Priority / Pantheon; store SKUs remain starter_*/pro_*/pantheon_* (legacy Starter/Pro/Advanced aliases retained for ledger continuity).",
     "Default customer exposure soft policy is 10% (OWNER_DEFAULT_EXPOSURE_PCT); hard ceiling is 50% (HARD_MAX_EXPOSURE_PCT) — do not conflate.",
     "marketing-ai/pricing.js synced to $10 Next Level / $20 Pantheon / 30-day complimentary grant.",
@@ -90,7 +108,7 @@ export function platformCanonPromptBlock(): string {
     `- ${p.tradingAi} is the specialized Pantheon trading intelligence (Myrmidon shared-engine commander).`,
     `- ${p.nextLevel} is $${m.nextLevelPriceUsdMonthly}/month. It does NOT include Pantheon, the social network, or Alexis.`,
     `- ${p.pantheon} is $${m.pantheonPriceUsdMonthly}/month. It includes social network access and Alexis with no extra bot fee.`,
-    `- Security screening product name is ${p.securityScreen} (not SyncScan).`,
+    `- Security screening product name is ${p.securityScreen} (not SyncScan, not CynScan).`,
     `- Users retain custody of their wallets and crypto. SyNexus does not take custody of customer funds.`,
     `- Alexis hard max capital allocation is ${t.hardMaxCapitalAllocationPct}% of disclosed wallet (customer limits may be lower; default owner soft policy ${t.defaultOwnerExposurePct}%).`,
     `- Live automated trading is hard-off on this track. Paper / simulation / approval only.`,

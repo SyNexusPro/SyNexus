@@ -49,6 +49,9 @@ jobs:
       - name: Forward-only gate
         run: node scripts/certification/forward-only-gate.mjs
 
+      - name: SynScan naming guard
+        run: node scripts/certification/synscan-naming-guard.mjs
+
       - name: Alexis live-trading hard-off
         run: npx tsx --test --test-concurrency=1 lib/server/alexis/liveLockdown.test.ts
 

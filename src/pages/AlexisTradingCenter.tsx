@@ -200,7 +200,7 @@ export function AlexisTradingCenter() {
           Gateway at no extra charge. She never asks for seed phrases or private keys.
         </p>
         <p className="alexis-muted">
-          Venue discovery, SyNScan screening, and simulate-first routing live in the{" "}
+          Venue discovery, SynScan screening, and simulate-first routing live in the{" "}
           <Link to="/trading-gateway">Trading Gateway</Link>. New here?{" "}
           <Link to="/alexis/setup">Hera-guided setup</Link>.
         </p>
@@ -296,7 +296,7 @@ export function AlexisTradingCenter() {
 
         <section className="alexis-panel">
           <h2>Risk screen before trade</h2>
-          <p className="alexis-muted">Required before Alexis proposes a fill. Links with SyNScan discipline.</p>
+          <p className="alexis-muted">Required before Alexis proposes a fill. Links with SynScan discipline.</p>
           <form className="alexis-form" onSubmit={(e) => void runScreen(e)}>
             <label>
               Mint
@@ -313,7 +313,7 @@ export function AlexisTradingCenter() {
             </p>
           ) : null}
           <Link className="syn-button syn-button--ghost" to="/#synscan">
-            Open SyNScan
+            Open SynScan
           </Link>
         </section>
 

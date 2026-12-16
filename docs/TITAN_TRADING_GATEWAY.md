@@ -10,7 +10,7 @@ See `Documents/SyNexus-Complete-Backup/backups/pre-titan-trading-gateway-*`.
 
 - Existing Alexis Trading Center, sessions, live gates, and Alexus engine link
 - Jupiter `/api/trade/quote` + `/swap`
-- SyNScan / buyGate screening
+- SynScan / buyGate screening
 - Hera prompts, memory, tools, Academy lessons
 - Owner Alexus credentials remain outside member sessions
 
@@ -35,7 +35,7 @@ See `Documents/SyNexus-Complete-Backup/backups/pre-titan-trading-gateway-*`.
 
 - Platform secrets stay server-side (`credentials.ts` reports presence only)
 - Wallet connect ≠ trading authorization (`memberAuth.ts`)
-- SyNScan/buyGate runs before simulate buys (`synScanGate.ts` / Alexis screen)
+- SynScan/buyGate runs before simulate buys (`synScanGate.ts` / Alexis screen)
 - Live execution requires `TITAN_GATEWAY_LIVE_ENABLED` + `ALEXIS_LIVE_TRADING_ENABLED` + owner arming
 - Integration changes: isolated sandbox test → owner approve → still no auto live deploy
 - Emergency stop / revoke / expired auth suspend trading independently of the AI
