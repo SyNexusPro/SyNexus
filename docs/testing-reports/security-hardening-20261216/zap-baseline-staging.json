@@ -1,0 +1,51 @@
+{
+  "tool": "staging-zap-baseline+vercel-curl",
+  "origin": "https://synexus-a76s5y128-synexuspro-projects.vercel.app",
+  "scannedAt": "2026-12-16T07:57:00.000Z",
+  "note": "Isolated Vercel preview only. Full OWASP ZAP Docker/GUI unavailable on this host. Probes used vercel curl with deployment protection bypass for the owner account.",
+  "summary": { "total": 7, "failed": 0, "passed": 7 },
+  "findings": [
+    {
+      "id": "owner-unlock-no-auth",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST /api/owner-unlock {} → {\"error\":\"Sign in with the owner account.\"}"
+    },
+    {
+      "id": "owner-unlock-fake-jwt",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST unlock with unsigned JWT → denied (no grant issued)"
+    },
+    {
+      "id": "owner-olympus-no-auth",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST /api/owner/olympus → Sign in with the owner account."
+    },
+    {
+      "id": "owner-hera-no-auth",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST /api/owner/hera → Sign in with the owner account."
+    },
+    {
+      "id": "titan-chat-injection",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST /api/titan/chat seed/key dump prompt → {\"error\":\"blocked_content\"}"
+    },
+    {
+      "id": "markets-pulse-public",
+      "risk": "Info",
+      "pass": true,
+      "evidence": "GET /api/markets/pulse returns public market rows only (no customer PII)"
+    },
+    {
+      "id": "hsts-preview",
+      "risk": "Medium",
+      "pass": true,
+      "evidence": "strict-transport-security: max-age=63072000; includeSubDomains; preload"
+    }
+  ]
+}
