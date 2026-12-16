@@ -1,0 +1,329 @@
+{
+  "at": "2026-12-16T07:23:12.928Z",
+  "device": "5A191JEA311990",
+  "turnsRequested": 50,
+  "turnsCompleted": 50,
+  "baseline": {
+    "approvedVoice": "marin",
+    "companion": true,
+    "opening": false,
+    "face": true,
+    "hasLive": true,
+    "wake": true,
+    "binding": true
+  },
+  "cold": {
+    "connectMs": 2184,
+    "ok": true
+  },
+  "measured": 24,
+  "timedOut": 0,
+  "medianMs": 171,
+  "p95Ms": 2781,
+  "minMs": 1,
+  "maxMs": 4616,
+  "targetFirstAudioMs": 1000,
+  "medianUnderTarget": true,
+  "interruptTrials": 3,
+  "interruptObserved": 3,
+  "openingOverlayPresent": false,
+  "approvedVoiceMarin": true,
+  "samples": [
+    {
+      "i": 0,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 1,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 2,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 3,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 4,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 5,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 6,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 7,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 8,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 9,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 10,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 11,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 4616,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 12,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 13,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 14,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 15,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 16,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 17,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 18,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 19,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 20,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 21,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 22,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 23,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 24,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 25,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 26,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 2781,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 27,
+      "interrupt": true,
+      "sent": true,
+      "toFirstSpeakMs": 373,
+      "timedOut": false,
+      "interrupted": true
+    },
+    {
+      "i": 28,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 188,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 29,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 719,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 30,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 392,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 31,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 169,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 32,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 1,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 33,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 1,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 34,
+      "error": "cdp timeout Runtime.evaluate"
+    },
+    {
+      "i": 35,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 1,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 36,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 394,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 37,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 1,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 38,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 171,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 39,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 420,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 40,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 466,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 41,
+      "interrupt": true,
+      "sent": true,
+      "toFirstSpeakMs": 530,
+      "timedOut": false,
+      "interrupted": true
+    },
+    {
+      "i": 42,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 35,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 43,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 2,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 44,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 7,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 45,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 2,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 46,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 497,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 47,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 2,
+      "timedOut": false,
+      "interrupted": false
+    },
+    {
+      "i": 48,
+      "interrupt": true,
+      "sent": true,
+      "toFirstSpeakMs": 58,
+      "timedOut": false,
+      "interrupted": true
+    },
+    {
+      "i": 49,
+      "interrupt": false,
+      "sent": true,
+      "toFirstSpeakMs": 378,
+      "timedOut": false,
+      "interrupted": false
+    }
+  ]
+}
