@@ -274,7 +274,7 @@ export function controlAlexisSession(
 
 /**
  * Risk screen before any trade path:
- * Myrmidon orchestration → deterministic customer risk engine → SyNScan/buyGate.
+ * Myrmidon orchestration → deterministic customer risk engine → SynScan/buyGate.
  * Member sessions stay isolated. Live never claimed complete here.
  */
 export async function screenAlexisTrade(
@@ -438,8 +438,8 @@ export async function screenAlexisTrade(
   const detail = !postVeto.allowed
     ? `Security veto: ${postVeto.detail}`
     : passed
-      ? `SyNScan pipeline cleared this mint for paper/approval (${screening.note})`
-      : `SyNScan blocked this mint: ${screening.note}`;
+      ? `SynScan pipeline cleared this mint for paper/approval (${screening.note})`
+      : `SynScan blocked this mint: ${screening.note}`;
 
   session.lastRiskScreen = { at: nowIso(), mint, passed, detail };
   session.updatedAt = nowIso();

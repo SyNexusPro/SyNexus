@@ -30,7 +30,7 @@ const BOARD_MS = 25_000;
 /**
  * Ordered Pulse board: top 100 by market cap.
  * Rank + minute prices come from `/api/markets/pulse` (CoinGecko + Binance + Jupiter).
- * Live Solana tape overlays matching symbols without changing the SyNScan pool.
+ * Live Solana tape overlays matching symbols without changing the SynScan pool.
  */
 export function usePulseBoard(enabled: boolean): {
   rows: PulseRow[];

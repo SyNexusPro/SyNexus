@@ -4,7 +4,7 @@ import { assessEvmToken, screenFromGoPlusEvm } from "./evmBuyGate.js";
 
 const CONTRACT = "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48";
 
-describe("SyNScan EVM GoPlus screen", () => {
+describe("SynScan EVM GoPlus screen", () => {
   test("never clears on missing GoPlus payload", () => {
     const screen = screenFromGoPlusEvm(CONTRACT, null, "t", "eth-mainnet");
     assert.equal(screen.allowed, false);

@@ -67,7 +67,7 @@ export function BottomNav() {
         <span className="bottom-nav__icon" aria-hidden>
           ◎
         </span>
-        SyNScan
+        SynScan
       </NavLink>
       <NavLink to="/hub" className={linkClass} onClick={closeSheet} data-tour="nav-hub">
         <span className="bottom-nav__icon" aria-hidden>

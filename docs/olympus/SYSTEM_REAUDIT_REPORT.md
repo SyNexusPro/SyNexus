@@ -145,9 +145,9 @@ Regression after fixes: `test:olympus-phase4` 31/31 · `test:phase1` wire/awaken
 
 | Feature | Class | Evidence | Notes |
 |---|---|---|---|
-| SyNScan (not “SyncScan”) | **PASS** | HomeFeed `#synscan`, ShouldIBuy, buyGate/intel | Advisory; LOCKED framing on home |
+| SynScan (not “SyncScan”) | **PASS** | HomeFeed `#synscan`, ShouldIBuy, buyGate/intel | Advisory; LOCKED framing on home |
 | Discovery / charts | **PASS** (code) / **UNVERIFIED** (live keys) | Markets, TokenDetail, TitanMarketChart | Needs Birdeye/RPC keys at runtime |
-| Scam / risk warnings | **WARNING** | SyNScan + community shield + SecurityBot | Advisory; not full forensics |
+| Scam / risk warnings | **WARNING** | SynScan + community shield + SecurityBot | Advisory; not full forensics |
 | WalletConnect / noncustodial | **WARNING** | ConnectWallet, Reown AppKit | Needs `VITE_WALLETCONNECT_PROJECT_ID`; custodial Syn Wallet “coming soon” |
 | Cryptocurrency Academy | **PASS** | `/academy`, awakening registry, academy migration | Remote progress needs DB apply |
 | Hera onboarding / tutorials | **PASS** | Walkthrough, tour, awakening in AppShell | |

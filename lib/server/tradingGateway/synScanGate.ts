@@ -1,5 +1,5 @@
 /**
- * SyNScan / buyGate hook for the Titan AI Trading Gateway execution pipeline.
+ * SynScan / buyGate hook for the Titan AI Trading Gateway execution pipeline.
  * Screens tokens before simulate or any future live path.
  * Solana: GoPlus via buyGate + DexScreener market cross-check (never clearance).
  * EVM: GoPlus token_security (Alchemy metadata never clears).
@@ -52,7 +52,7 @@ export async function screenGatewayMint(
       listed: screen.listed,
       priceUsd: screen.priceUsd ?? (dex.pair?.priceUsd != null ? Number(dex.pair.priceUsd) : null),
       reasons: screen.reasons.length ? screen.reasons : screen.allowed ? [] : ["evm_not_cleared"],
-      note: `SyNScan EVM GoPlus screen. ${screen.note} Alchemy metadata assist (never a clearance): ${assist.note} DexScreener cross-check (never a clearance): ${dex.summary} No live trading.`,
+      note: `SynScan EVM GoPlus screen. ${screen.note} Alchemy metadata assist (never a clearance): ${assist.note} DexScreener cross-check (never a clearance): ${dex.summary} No live trading.`,
       pipeline: "titan-trading-gateway",
       synScan: true,
       alchemyAssist: assist.note,

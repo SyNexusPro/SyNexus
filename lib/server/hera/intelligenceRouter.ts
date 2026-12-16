@@ -212,7 +212,8 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
       return `Resolved ${resolved.symbol || "token"} ${resolved.address}. ${resolved.note} ${cross} ${gecko}`;
     })());
   }
-  if (/\b(sync ?scan|synscan|syncscan)\b/i.test(query) && !plan.market && !plan.sentinels) {
+  // Accept common misspellings (SyncScan / CynScan) but product name remains SynScan.
+  if (/\b((sync|cyn|syn)[ _-]?scan|synscan|syncscan|cynscan)\b/i.test(query) && !plan.market && !plan.sentinels) {
     jobs.push(runners.sentinelStatus());
   }
   if (plan.memory && query.trim().length >= 3) {

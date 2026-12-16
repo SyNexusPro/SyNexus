@@ -1,5 +1,5 @@
 /**
- * Alchemy → Hera / Alexis / SyNScan briefing helpers (read-only, multi-network).
+ * Alchemy → Hera / Alexis / SynScan briefing helpers (read-only, multi-network).
  * Solana wallet intel stays on Helius as primary.
  */
 import {
@@ -229,7 +229,7 @@ export async function buildAlchemyWalletBrief(input: {
           `recentTransfers=${portfolio.transfers.length}`,
           portfolio.transfers[0]?.hash ? `latestTx=${portfolio.transfers[0].hash}` : "latestTx=none",
           `nftsSample=${nfts.length}`,
-          "Snapshot only — not advice. Solana SyNScan/GoPlus remains the Solana buy screen. No signing or live trading.",
+          "Snapshot only — not advice. Solana SynScan/GoPlus remains the Solana buy screen. No signing or live trading.",
         ].join(" "),
       ),
     };
@@ -250,7 +250,7 @@ export async function buildAlchemyWalletBrief(input: {
   }
 }
 
-/** SyNScan-adjacent EVM token metadata assist (does not replace GoPlus Solana buyGate). */
+/** SynScan-adjacent EVM token metadata assist (does not replace GoPlus Solana buyGate). */
 export async function alchemyEvmTokenAssist(input: {
   contractAddress: string;
   network?: AlchemyNetworkId;
@@ -266,7 +266,7 @@ export async function alchemyEvmTokenAssist(input: {
   if (def.family !== "evm") {
     return {
       ok: false,
-      note: "Alchemy EVM assist skipped — use Helius + SyNScan/GoPlus for Solana; UTXO has no ERC metadata.",
+      note: "Alchemy EVM assist skipped — use Helius + SynScan/GoPlus for Solana; UTXO has no ERC metadata.",
     };
   }
   try {

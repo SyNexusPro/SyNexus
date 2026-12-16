@@ -1,5 +1,5 @@
 /**
- * Authenticated GoPlus access for SyNScan, Hera, and Alexis.
+ * Authenticated GoPlus access for SynScan, Hera, and Alexis.
  * Uses the app key and secret to mint a short-lived access token.
  * Never logs or returns credential values.
  */

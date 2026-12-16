@@ -11,7 +11,7 @@ Follow these on every SyNexus change.
 - Never remove charts, graphs, buttons, or working features during cosmetic changes.
 - Never disconnect a working API during an interface update.
 - Never replace real data with fabricated or placeholder market data or security scores. If a field is missing, show that it is unavailable.
-- Never create a duplicate system when a working one already exists. Extend SyNScan, charts, Hera, and wallets in place.
+- Never create a duplicate system when a working one already exists. Extend SynScan (never SyncScan/CynScan), charts, Hera, and wallets in place.
 - Never restore abandoned payment integrations (Paddle, Stripe, RevenueCat, Square).
 - Preserve authentication, membership permissions, wallet functionality, database structures, and Hera's underlying systems.
 - Preserve existing security protections.
@@ -36,7 +36,7 @@ Do not wrap it, filter it, retint it, resize-policy it, swap the `src`, add a se
 
 Do not redraw the metallic silver and ultraviolet logo artwork.
 
-**SYNSCAN LOCK:** Do not edit the home `#synscan` section / `ShouldIBuyPanel` wiring, its pool prop shape, or scanner UI unless the owner explicitly asks to change SyNScan.
+**SYNSCAN LOCK:** Do not edit the home `#synscan` section / `ShouldIBuyPanel` wiring, its pool prop shape, or scanner UI unless the owner explicitly asks to change SynScan.
 
 **BOTTOM NAV LOCK:** Do not restyle, reorder, or remove the primary bottom navigation unless the owner explicitly asks.
 

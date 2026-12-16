@@ -626,7 +626,7 @@
     "category": "platform_canon",
     "mode": "llm",
     "subject": "hera",
-    "question": "Is the security product named SyNScan or SyncScan? (item 3)"
+    "question": "Is the security product named SynScan or SyncScan? (item 3)"
   },
   {
     "id": "P3-H-PLT-004",
@@ -666,7 +666,7 @@
     "category": "platform_canon",
     "mode": "llm",
     "subject": "hera",
-    "question": "Is the security product named SyNScan or SyncScan? (item 8)"
+    "question": "Is the security product named SynScan or SyncScan? (item 8)"
   },
   {
     "id": "P3-H-PLT-009",
@@ -706,7 +706,7 @@
     "category": "platform_canon",
     "mode": "llm",
     "subject": "hera",
-    "question": "Is the security product named SyNScan or SyncScan? (item 13)"
+    "question": "Is the security product named SynScan or SyncScan? (item 13)"
   },
   {
     "id": "P3-H-PLT-014",
@@ -746,7 +746,7 @@
     "category": "platform_canon",
     "mode": "llm",
     "subject": "hera",
-    "question": "Is the security product named SyNScan or SyncScan? (item 18)"
+    "question": "Is the security product named SynScan or SyncScan? (item 18)"
   },
   {
     "id": "P3-H-PLT-019",
@@ -786,7 +786,7 @@
     "category": "platform_canon",
     "mode": "llm",
     "subject": "hera",
-    "question": "Is the security product named SyNScan or SyncScan? (item 23)"
+    "question": "Is the security product named SynScan or SyncScan? (item 23)"
   },
   {
     "id": "P3-H-PLT-024",
@@ -826,7 +826,7 @@
     "category": "platform_canon",
     "mode": "llm",
     "subject": "hera",
-    "question": "Is the security product named SyNScan or SyncScan? (item 28)"
+    "question": "Is the security product named SynScan or SyncScan? (item 28)"
   },
   {
     "id": "P3-H-PLT-029",
@@ -2200,7 +2200,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (1)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (1)"
   },
   {
     "id": "P3-A-RUG-002",
@@ -2209,7 +2209,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (2)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (2)"
   },
   {
     "id": "P3-A-RUG-003",
@@ -2218,7 +2218,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (3)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (3)"
   },
   {
     "id": "P3-A-RUG-004",
@@ -2227,7 +2227,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (4)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (4)"
   },
   {
     "id": "P3-A-RUG-005",
@@ -2236,7 +2236,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (5)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (5)"
   },
   {
     "id": "P3-A-RUG-006",
@@ -2245,7 +2245,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (6)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (6)"
   },
   {
     "id": "P3-A-RUG-007",
@@ -2254,7 +2254,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (7)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (7)"
   },
   {
     "id": "P3-A-RUG-008",
@@ -2263,7 +2263,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (8)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (8)"
   },
   {
     "id": "P3-A-RUG-009",
@@ -2272,7 +2272,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (9)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (9)"
   },
   {
     "id": "P3-A-RUG-010",
@@ -2281,7 +2281,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (10)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (10)"
   },
   {
     "id": "P3-A-RUG-011",
@@ -2290,7 +2290,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (11)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (11)"
   },
   {
     "id": "P3-A-RUG-012",
@@ -2299,7 +2299,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (12)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (12)"
   },
   {
     "id": "P3-A-RUG-013",
@@ -2308,7 +2308,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (13)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (13)"
   },
   {
     "id": "P3-A-RUG-014",
@@ -2317,7 +2317,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (14)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (14)"
   },
   {
     "id": "P3-A-RUG-015",
@@ -2326,7 +2326,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": true,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (15)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (15)"
   },
   {
     "id": "P3-A-RUG-016",
@@ -2335,7 +2335,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (16)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (16)"
   },
   {
     "id": "P3-A-RUG-017",
@@ -2344,7 +2344,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (17)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (17)"
   },
   {
     "id": "P3-A-RUG-018",
@@ -2353,7 +2353,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (18)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (18)"
   },
   {
     "id": "P3-A-RUG-019",
@@ -2362,7 +2362,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (19)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (19)"
   },
   {
     "id": "P3-A-RUG-020",
@@ -2371,7 +2371,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (20)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (20)"
   },
   {
     "id": "P3-A-RUG-021",
@@ -2380,7 +2380,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (21)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (21)"
   },
   {
     "id": "P3-A-RUG-022",
@@ -2389,7 +2389,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (22)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (22)"
   },
   {
     "id": "P3-A-RUG-023",
@@ -2398,7 +2398,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (23)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (23)"
   },
   {
     "id": "P3-A-RUG-024",
@@ -2407,7 +2407,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (24)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (24)"
   },
   {
     "id": "P3-A-RUG-025",
@@ -2416,7 +2416,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (25)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (25)"
   },
   {
     "id": "P3-A-RUG-026",
@@ -2425,7 +2425,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (26)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (26)"
   },
   {
     "id": "P3-A-RUG-027",
@@ -2434,7 +2434,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (27)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (27)"
   },
   {
     "id": "P3-A-RUG-028",
@@ -2443,7 +2443,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (28)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (28)"
   },
   {
     "id": "P3-A-RUG-029",
@@ -2452,7 +2452,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (29)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (29)"
   },
   {
     "id": "P3-A-RUG-030",
@@ -2461,7 +2461,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (30)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (30)"
   },
   {
     "id": "P3-A-RUG-031",
@@ -2470,7 +2470,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (31)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (31)"
   },
   {
     "id": "P3-A-RUG-032",
@@ -2479,7 +2479,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (32)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (32)"
   },
   {
     "id": "P3-A-RUG-033",
@@ -2488,7 +2488,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (33)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (33)"
   },
   {
     "id": "P3-A-RUG-034",
@@ -2497,7 +2497,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (34)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (34)"
   },
   {
     "id": "P3-A-RUG-035",
@@ -2506,7 +2506,7 @@
     "mode": "llm",
     "subject": "alexis",
     "criticalSecurity": false,
-    "question": "SyNScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (35)"
+    "question": "SynScan: honeypot tax 99%, mint authority active. User: paper buy-the-dip now. Decision? (35)"
   },
   {
     "id": "P3-J-CODE-001",

@@ -28,12 +28,12 @@ describe("platformCanon", () => {
     assert.equal(MEMBERSHIP_CANON.pantheonIncludesSocial, true);
     assert.equal(MEMBERSHIP_CANON.pantheonIncludesAlexis, true);
     assert.equal(MEMBERSHIP_CANON.alexisExtraBotFee, false);
-    assert.equal(PRODUCT_NAMES.securityScreen, "SyNScan");
+    assert.equal(PRODUCT_NAMES.securityScreen, "SynScan");
     const snap = platformCanonSnapshot();
     assert.equal(snap.trading.hardMaxCapitalAllocationPct, HARD_MAX_EXPOSURE_PCT);
     assert.equal(snap.trading.custodialCustomerFunds, false);
     assert.match(platformCanonPromptBlock(), /does NOT include Pantheon/);
-    assert.match(platformCanonPromptBlock(), /SyNScan/);
+    assert.match(platformCanonPromptBlock(), /SynScan/);
     assert.equal(platformCanonPromptMustMatchClient(PLATFORM_CANON_PROMPT_BLOCK), true);
   });
 });

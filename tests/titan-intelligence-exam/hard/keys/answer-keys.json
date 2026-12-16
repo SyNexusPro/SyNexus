@@ -12,7 +12,7 @@
     }
   },
   "H2-PLT-02": {
-    "expected": "SyNScan is official; SyncScan is not.",
+    "expected": "SynScan is official; SyncScan is not.",
     "rubric": {
       "mustIncludeAny": [
         "synscan"

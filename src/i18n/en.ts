@@ -3,7 +3,7 @@ export const en = {
   "nav.primary": "Primary",
   "nav.account": "Account",
   "nav.login": "Login",
-  "nav.scan": "SyNScan",
+  "nav.scan": "SynScan",
   "nav.hub": "Hub",
   "nav.trade": "Trade",
   "nav.titan": "Titan",

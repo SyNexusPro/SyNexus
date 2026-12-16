@@ -24,7 +24,7 @@ export const SYNEXUS_PRO_OFFER_SHORT =
 
 /** Next Level–scoped bullets. Pantheon extras (social, Alexis) are not included here. */
 export const SYNEXUS_PRO_FEATURES = [
-  "Hera conversation, market discovery, and token security checks (SyNScan)",
+  "Hera conversation, market discovery, and token security checks (SynScan)",
   "Connect any Solana wallet via WalletConnect",
   "Read-only holdings and advisory token-risk analysis",
   "Does not include Pantheon social network or Alexis (those require Pantheon)",

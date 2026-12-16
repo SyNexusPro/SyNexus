@@ -28,7 +28,7 @@ type Props = {
   poolTokens?: Token[];
   /** Deep link: /?scan=BONK auto-runs once on load */
   initialScan?: string;
-  /** Homepage SyNScan presentation. Uses the same scan path. */
+  /** Homepage SynScan presentation. Uses the same scan path. */
   synscan?: boolean;
 };
 
@@ -46,7 +46,7 @@ function moneyOrUnavailable(value: number | undefined): string {
   return value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: value >= 1 ? 2 : 6 });
 }
 
-function SyNScanFacts({ token }: { token: Token }) {
+function SynScanFacts({ token }: { token: Token }) {
   const card = buildTradeScorecard(token);
   const contract =
     token.riskyMintOrFreezeAuthorityActive == null
@@ -150,7 +150,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
         const security = assist.security;
         const symbol = assist.token?.symbol ? ` Symbol ${assist.token.symbol}.` : "";
         if (!assist.ok && !security) {
-          setEvmAssist(assist.note || assist.error || "EVM SyNScan unavailable.");
+          setEvmAssist(assist.note || assist.error || "EVM SynScan unavailable.");
           return;
         }
         const flags = security?.reasons?.length ? ` Flags: ${security.reasons.join(", ")}.` : "";
@@ -160,7 +160,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
             : `GoPlus did not clear this token${flags}`
           : "GoPlus screen unavailable";
         setEvmAssist(
-          `SyNScan EVM: ${gate}. ${security?.note || ""} ${symbol} Alchemy metadata is assist-only and never a safety clearance. classifiedSafe=false. No live trading.`,
+          `SynScan EVM: ${gate}. ${security?.note || ""} ${symbol} Alchemy metadata is assist-only and never a safety clearance. classifiedSafe=false. No live trading.`,
         );
         return;
       }
@@ -293,7 +293,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
       {error ? <p className="should-i-buy__error">{error}</p> : null}
       {evmAssist ? (
         <div className="should-i-buy__result" role="status">
-          <p className="should-i-buy__eyebrow">SyNScan · Alchemy EVM assist</p>
+          <p className="should-i-buy__eyebrow">SynScan · Alchemy EVM assist</p>
           <p className="should-i-buy__verdict-copy">{evmAssist}</p>
           <p className="should-i-buy__lede">Not a security clearance. Live trading stays off.</p>
         </div>
@@ -349,7 +349,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
           <ScanHealthPanel token={result.token} />
 
           <p className="should-i-buy__explanation">{result.explanation}</p>
-          {synscan ? <SyNScanFacts token={result.token} /> : null}
+          {synscan ? <SynScanFacts token={result.token} /> : null}
           {synscan && goPlusNote ? <p className="should-i-buy__explanation">{goPlusNote}</p> : null}
           {synscan ? (
             <button

@@ -188,7 +188,7 @@ async function fetchSecurityNote(
       ]);
       const unavailable = screen.reasons.includes("screening_unavailable");
       const note = [
-        unavailable ? `[UNAVAILABLE] Security specialist GoPlus/SyNScan note.` : `[LIVE] Security specialist GoPlus/SyNScan note.`,
+        unavailable ? `[UNAVAILABLE] Security specialist GoPlus/SynScan note.` : `[LIVE] Security specialist GoPlus/SynScan note.`,
         `asOf=${screen.checkedAt}`,
         `mint=${mint}`,
         `allowedBuy=${screen.allowed}`,

@@ -1,5 +1,5 @@
 /**
- * Browser client for Titan Alchemy wallet/SyNScan assist.
+ * Browser client for Titan Alchemy wallet/SynScan assist.
  * Never sends or stores ALCHEMY_API_KEY — server proxy only.
  */
 

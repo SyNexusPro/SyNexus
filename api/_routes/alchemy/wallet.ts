@@ -1,7 +1,7 @@
 /**
  * GET /api/alchemy/wallet — Titan multi-chain Token API + history (read-only).
  * ALCHEMY_API_KEY never leaves the server. Rate-limited. No signing / live trading.
- * Used by wallet dashboard + SyNScan EVM metadata assist.
+ * Used by wallet dashboard + SynScan EVM metadata assist.
  */
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { useApiRoute, type ConnectHandler, type ViteDevServer } from "../viteDevServer.js";
@@ -99,7 +99,7 @@ export async function handleAlchemyWallet(
             ok: true,
             view: "synscan",
             network: "solana",
-            product: "SyNScan",
+            product: "SynScan",
             security: {
               provider: "goplus",
               allowed: security.allowed,
@@ -109,7 +109,7 @@ export async function handleAlchemyWallet(
               note: security.note,
             },
             metadataAssist: null,
-            note: `SyNScan Solana GoPlus screen: ${security.note} classifiedSafe=false. No live trading.`,
+            note: `SynScan Solana GoPlus screen: ${security.note} classifiedSafe=false. No live trading.`,
             token: null,
             clearance: false,
             classifiedSafe: false,
@@ -119,7 +119,7 @@ export async function handleAlchemyWallet(
         }
         send(res, 400, {
           error: "contract_required",
-          note: "SyNScan needs a Solana mint or a 0x contract. A missing record is not a safety clearance.",
+          note: "SynScan needs a Solana mint or a 0x contract. A missing record is not a safety clearance.",
         });
         return;
       }
@@ -132,7 +132,7 @@ export async function handleAlchemyWallet(
         ok: true,
         view: "synscan",
         network,
-        product: "SyNScan",
+        product: "SynScan",
         security: {
           provider: "goplus",
           allowed: security.allowed,

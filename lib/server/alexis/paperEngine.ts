@@ -219,7 +219,7 @@ export async function executePaperTrade(input: {
       simulatedPriceUsd: screen.priceUsd,
       status: "skipped",
       note: gate.allowed
-        ? `SyNScan blocked paper buy: ${screen.note}`
+        ? `SynScan blocked paper buy: ${screen.note}`
         : `Security veto: ${gate.detail}`,
     };
     await appendAlexisAudit(input.env, { userId: input.userId, kind: "skipped", payload: { ...fill, veto: gate } as unknown as Record<string, unknown> });
@@ -234,7 +234,7 @@ export async function executePaperTrade(input: {
     amountSol: deskAmountSol,
     simulatedPriceUsd: screen.priceUsd,
     status: "paper_fill",
-    note: `Paper fill only. Simulated entry cost includes estimated fees ${market.networkFeeSol + market.tradingFeeSol} SOL and slippage ${market.slippageBps} bps against measured liquidity $${market.liquidityUsd}. PnL is not claimed until an exit price is observed. ${copyNote} ${promoteNote} ${market.note} ${lockdown.note} SyNScan: ${screen.note}`,
+    note: `Paper fill only. Simulated entry cost includes estimated fees ${market.networkFeeSol + market.tradingFeeSol} SOL and slippage ${market.slippageBps} bps against measured liquidity $${market.liquidityUsd}. PnL is not claimed until an exit price is observed. ${copyNote} ${promoteNote} ${market.note} ${lockdown.note} SynScan: ${screen.note}`,
   };
   await appendAlexisAudit(input.env, { userId: input.userId, kind: "paper", payload: fill as unknown as Record<string, unknown> });
   return fill;

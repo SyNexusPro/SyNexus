@@ -220,7 +220,7 @@ export function ConnectWallet() {
             {" · "}
             <Link to="/trust">Trust</Link>
             {" · "}
-            <Link to="/">SyNScan</Link>
+            <Link to="/">SynScan</Link>
             {isTradingEnabled() ? (
               <>
                 {" · "}
