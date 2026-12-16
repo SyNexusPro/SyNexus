@@ -1,0 +1,28 @@
+# Free GitHub Dependabot — keep npm and GitHub Actions patched.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 8
+    labels:
+      - dependencies
+      - security
+    ignore:
+      # Major wallet / Capacitor bumps need owner-authorized regression passes.
+      - dependency-name: "@reown/appkit*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@capacitor/*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 4
+    labels:
+      - dependencies
+      - ci

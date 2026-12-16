@@ -12,6 +12,7 @@ import {
   isMfaPolicyExemptEmail,
   MFA_SETUP_PATH,
   MFA_VERIFY_PATH,
+  ownerGrantBypassesInteractiveMfa,
   resolveMfaContinue,
 } from "./mfa";
 
@@ -46,10 +47,10 @@ export function AuthGuard({ children, requireAal2 = false }: Props) {
     async function decide(user: User | null, id: number) {
       if (!alive || id !== decisionId) return;
       if (!hasSupabaseEnv) {
-        setState(hasStoredOwnerGrant() ? "ok" : "signin");
+        setState(ownerGrantBypassesInteractiveMfa() || hasStoredOwnerGrant() ? "ok" : "signin");
         return;
       }
-      if (hasStoredOwnerGrant()) {
+      if (ownerGrantBypassesInteractiveMfa()) {
         setState("ok");
         return;
       }

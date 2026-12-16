@@ -1,4 +1,11 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import {
+  clientKeyFromRequest,
+  isAuthSensitiveRoute,
+  ruleForRoute,
+  takeApiRateLimit,
+} from "../lib/server/apiRateLimit.js";
+import { applySecurityHeaders } from "../lib/server/httpSecurityHeaders.js";
 
 type ApiHandler = (
   req: IncomingMessage,
@@ -151,7 +158,22 @@ export const config = {
 };
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  applySecurityHeaders(res);
   const route = resolveRoute(req);
+
+  if (isAuthSensitiveRoute(route) || route.startsWith("/api/")) {
+    const rule = ruleForRoute(route);
+    const key = `${route}:${clientKeyFromRequest(req)}`;
+    const limited = takeApiRateLimit(key, rule);
+    if (!limited.ok) {
+      res.statusCode = 429;
+      res.setHeader("Content-Type", "application/json");
+      res.setHeader("Retry-After", String(limited.retryAfterSec));
+      res.end(JSON.stringify({ error: "Too many requests. Try again shortly." }));
+      return;
+    }
+  }
+
   const load = loaders[route];
   if (!load) {
     res.statusCode = 404;

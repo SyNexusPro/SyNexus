@@ -62,3 +62,18 @@ create policy "profiles_update_own"
   on public.profiles for update
   using (auth.uid() = id and public.jwt_aal() = 'aal2')
   with check (auth.uid() = id and public.jwt_aal() = 'aal2');
+
+-- Security audit log: users read only their own rows; never store secrets in event payloads.
+do $$
+begin
+  if to_regclass('public.security_events') is not null then
+    execute 'alter table public.security_events enable row level security';
+    execute 'drop policy if exists "security_events_select_own" on public.security_events';
+    execute 'create policy "security_events_select_own" on public.security_events for select using (auth.uid() = user_id)';
+    execute 'drop policy if exists "security_events_insert_own" on public.security_events';
+    execute 'create policy "security_events_insert_own" on public.security_events for insert with check (auth.uid() = user_id)';
+  end if;
+end $$;
+
+-- Owner/admin privileged desks require authenticator AAL2 in app + owner unlock.
+-- Phone MFA remains valid for customer accounts. Companion uses device-bound grant.

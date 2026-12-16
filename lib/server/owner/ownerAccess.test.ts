@@ -58,13 +58,33 @@ describe("owner unlock", () => {
 
   test("the owner session receives a signed grant", async () => {
     const result = await handleOwnerUnlock({}, env, "Bearer owner-token", {
-      verifyAccessToken: async () => ({ ok: true, email: "owner@synexus.pro", userId: "user-1" }),
+      verifyAccessToken: async () => ({
+        ok: true,
+        email: "owner@synexus.pro",
+        userId: "user-1",
+        aal: "aal2",
+      }),
       verifyPassword: async () => ({ ok: false, status: 401, error: "no" }),
     });
     assert.equal(result.statusCode, 200);
     assert.equal(result.body.ok, true);
     assert.equal(typeof result.body.grant, "string");
     assert.equal(verifyOwnerGrant(result.body.grant!, env), "owner@synexus.pro");
+  });
+
+  test("aal1 owner session cannot unlock without authenticator step-up", async () => {
+    const result = await handleOwnerUnlock({}, env, "Bearer owner-token", {
+      verifyAccessToken: async () => ({
+        ok: true,
+        email: "owner@synexus.pro",
+        userId: "user-1",
+        aal: "aal1",
+      }),
+      verifyPassword: async () => ({ ok: false, status: 401, error: "no" }),
+    });
+    assert.equal(result.statusCode, 401);
+    assert.equal(result.body.grant, undefined);
+    assert.match(result.body.error || "", /authenticator/i);
   });
 });
 

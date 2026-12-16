@@ -100,6 +100,7 @@ export async function signUpWithEmail(
   email: string,
   password: string,
   normalizedUsername?: string,
+  captchaToken?: string,
 ) {
   const normalizedEmail = email.trim().toLowerCase();
   const authGuard = guardAuthAttempt("sign_up", normalizedEmail, password);
@@ -117,6 +118,7 @@ export async function signUpWithEmail(
     options: {
       emailRedirectTo: emailAuthRedirectUrl(SIGNUP_CONFIRM_REDIRECT),
       ...(normalizedUsername ? { data: { username: normalizedUsername } } : {}),
+      ...(captchaToken ? { captchaToken } : {}),
     },
   }), "Sign-up");
   if (error) throwIfStructuralDbFailure(error);
@@ -143,7 +145,7 @@ export async function resendSignupVerificationEmail(email: string) {
   return data;
 }
 
-export async function signInWithEmail(email: string, password: string) {
+export async function signInWithEmail(email: string, password: string, captchaToken?: string) {
   const authGuard = isAlwaysOnLoginEmail(email)
     ? { allowed: true as const }
     : guardAuthAttempt("sign_in", email, password);
@@ -152,7 +154,13 @@ export async function signInWithEmail(email: string, password: string) {
   }
   if (!supabase) throw new Error("Supabase env vars are missing.");
   const { data, error } = await withAuthTimeout(
-    supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password }),
+    supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+      ...(captchaToken
+        ? { options: { captchaToken } }
+        : {}),
+    }),
     "Sign-in",
   );
   if (error) throwIfStructuralDbFailure(error);

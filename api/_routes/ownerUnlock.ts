@@ -1,16 +1,19 @@
-import { signOwnerGrant } from "../../lib/server/ownerGrant.js";
+import { signOwnerGrant, verifyOwnerGrant } from "../../lib/server/ownerGrant.js";
 import {
+  emailsMatch,
   ownerFromAccessToken,
   ownerFromPassword,
   type OwnerCheck,
   type OwnerEnv,
 } from "../../lib/server/ownerSession.js";
+import { verifyTurnstileToken } from "../../lib/server/turnstile.js";
 import { useApiRoute, type ConnectHandler, type ViteDevServer } from "./viteDevServer.js";
 
 type UnlockPayload = {
   email?: string;
   password?: string;
   grant?: string;
+  turnstileToken?: string;
 };
 
 type JsonBody = {
@@ -58,10 +61,19 @@ export async function handleOwnerUnlock(
   env: OwnerEnv,
   authorization?: string | null,
   deps: OwnerUnlockDeps = defaultDeps,
+  remoteip?: string | null,
 ): Promise<{ statusCode: number; body: JsonBody }> {
   const token = bearerFrom(authorization);
   const email = payload.email?.trim() ?? "";
   const password = payload.password ?? "";
+
+  // Bot check on password/email unlock only — bearer refresh / companion must stay low-latency.
+  if (!token && (email || password)) {
+    const turnstile = await verifyTurnstileToken(payload.turnstileToken, env, remoteip);
+    if (!turnstile.ok) {
+      return { statusCode: 403, body: { error: turnstile.error } };
+    }
+  }
 
   let check: OwnerCheck | null = null;
   if (token) check = await deps.verifyAccessToken(token, env);
@@ -70,6 +82,19 @@ export async function handleOwnerUnlock(
 
   if (check && !check.ok) return { statusCode: check.status, body: { error: check.error } };
   if (!check) return { statusCode: 401, body: { error: "Sign in with the owner account." } };
+
+  // Existing signed grants may refresh without interactive aal2 (companion / cold start).
+  // First-time unlock still requires authenticator aal2.
+  const priorGrantEmail = payload.grant ? verifyOwnerGrant(payload.grant, env) : null;
+  const refreshingTrustedGrant = Boolean(
+    priorGrantEmail && check.ok && emailsMatch(priorGrantEmail, check.email),
+  );
+  if (check.ok && !refreshingTrustedGrant && (check.aal ?? "aal1") !== "aal2") {
+    return {
+      statusCode: 401,
+      body: { error: "Confirm your authenticator code, then unlock owner access again." },
+    };
+  }
 
   const issued = issueGrant(check.email, env);
   if (!issued) {
@@ -82,8 +107,18 @@ export async function handleOwnerUnlock(
   };
 }
 
+function remoteIpFrom(
+  headers?: { [key: string]: string | string[] | undefined },
+): string | null {
+  const forwarded = headers?.["x-forwarded-for"];
+  const raw = Array.isArray(forwarded) ? forwarded[0] : forwarded;
+  if (typeof raw === "string" && raw.trim()) return raw.split(",")[0]?.trim() || null;
+  const real = headers?.["x-real-ip"];
+  return typeof real === "string" ? real.trim() : null;
+}
+
 async function respondJson(
-  req: NodeJS.ReadableStream & { headers?: { authorization?: string | string[] } },
+  req: NodeJS.ReadableStream & { headers?: { authorization?: string | string[]; [key: string]: string | string[] | undefined } },
   res: { statusCode: number; setHeader: (k: string, v: string) => void; end: (b: string) => void },
   env: OwnerEnv,
 ) {
@@ -92,7 +127,7 @@ async function respondJson(
     const authorization = Array.isArray(rawAuth) ? rawAuth[0] : rawAuth;
     const raw = await readRequestBody(req);
     const payload = (raw.trim() ? JSON.parse(raw) : {}) as UnlockPayload;
-    const result = await handleOwnerUnlock(payload, env, authorization);
+    const result = await handleOwnerUnlock(payload, env, authorization, defaultDeps, remoteIpFrom(req.headers));
     res.statusCode = result.statusCode;
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify(result.body));
@@ -118,7 +153,7 @@ export function configureOwnerUnlockApi(server: ViteDevServer, env: OwnerEnv) {
 type ServerlessRequest = NodeJS.ReadableStream & {
   method?: string;
   body?: unknown;
-  headers?: { authorization?: string | string[] };
+  headers?: { authorization?: string | string[]; [key: string]: string | string[] | undefined };
 };
 
 type ServerlessResponse = {
@@ -168,6 +203,12 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
 
   const rawAuth = req.headers?.authorization;
   const authorization = Array.isArray(rawAuth) ? rawAuth[0] : rawAuth;
-  const result = await handleOwnerUnlock(payload, process.env, authorization);
+  const result = await handleOwnerUnlock(
+    payload,
+    process.env,
+    authorization,
+    defaultDeps,
+    remoteIpFrom(req.headers),
+  );
   sendUnlockResult(res, result);
 }
