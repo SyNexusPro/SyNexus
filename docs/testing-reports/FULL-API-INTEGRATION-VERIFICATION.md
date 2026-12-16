@@ -87,7 +87,7 @@ Notes:
 ## 5. Hera
 - Cross-verify module: Dex LIVE, Helius LIVE, RugCheck LIVE, Birdeye QUOTA, Nansen/Flux NOT_CONFIGURED
 - Unavailable providers reported as NOT_CONFIGURED / QUOTA — no fabricated intel
-- SyNScan/SyncScan: RugCheck advisory + Alchemy metadata assist paths present
+- SynScan: RugCheck advisory + Alchemy metadata assist paths present
 
 ## 6. Alexis
 - Lockdown tests: **10/10 PASS** — hardOff=true, mayExecute=false

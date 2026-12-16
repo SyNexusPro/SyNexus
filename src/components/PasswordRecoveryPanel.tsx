@@ -17,7 +17,10 @@ import {
   updatePassword,
   verifyPasswordRecoveryCode,
 } from "../lib/supabaseData";
+import { assertTurnstilePassed } from "../security/assertTurnstile";
+import { turnstileEnabled } from "../security/turnstileClient";
 import { withTimeout } from "../lib/withTimeout";
+import { TurnstileField } from "./TurnstileField";
 
 type Step = "request" | "code" | "done";
 type Tone = "info" | "success" | "error";
@@ -38,6 +41,8 @@ export function PasswordRecoveryPanel({ initialEmail = "", onFinished, onCancel 
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: Tone; text: string } | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const submitting = useRef(false);
 
   const trimmedEmail = normalizeRecoveryEmail(email);
@@ -58,11 +63,16 @@ export function PasswordRecoveryPanel({ initialEmail = "", onFinished, onCancel 
     setBusy(true);
     setMessage({ tone: "info", text: "Sending your recovery code…" });
     try {
-      await withTimeout(requestPasswordReset(trimmedEmail));
+      const captchaToken = await assertTurnstilePassed(turnstileToken);
+      await withTimeout(requestPasswordReset(trimmedEmail, captchaToken));
+      setTurnstileToken("");
+      setTurnstileReset((n) => n + 1);
       setStep("code");
       setMessage({ tone: "success", text: passwordRecoveryInboxMessage(trimmedEmail) });
     } catch (err) {
       console.error("PASSWORD RECOVERY ERROR:", err);
+      setTurnstileToken("");
+      setTurnstileReset((n) => n + 1);
       setMessage({ tone: "error", text: describeAuthError(err) });
     } finally {
       submitting.current = false;
@@ -165,6 +175,14 @@ export function PasswordRecoveryPanel({ initialEmail = "", onFinished, onCancel 
               onChange={(event) => setEmail(event.target.value)}
             />
           </label>
+          {turnstileEnabled() ? (
+            <TurnstileField
+              disabled={busy}
+              resetKey={turnstileReset}
+              onToken={setTurnstileToken}
+              onExpire={() => setTurnstileToken("")}
+            />
+          ) : null}
           <button type="submit" className="operator-link__submit" disabled={busy || !trimmedEmail}>
             {busy ? "Sending…" : "Email my recovery code"}
           </button>

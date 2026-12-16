@@ -33,9 +33,9 @@ type PatienceProfile = {
 };
 
 const PROFILES: Record<HeraPatience, PatienceProfile> = {
-  quick: { finishedMs: 280, unfinishedMs: 850, recorderMs: 360, liveTurnMs: 240 },
-  // Tighter natural turn gap — less dead air between conversational turns on mobile.
-  natural: { finishedMs: 300, unfinishedMs: 820, recorderMs: 400, liveTurnMs: 320 },
+  quick: { finishedMs: 380, unfinishedMs: 1100, recorderMs: 480, liveTurnMs: 420 },
+  // Natural waits through a normal thinking pause. The 1.18 tune (300ms) cut people off mid-thought.
+  natural: { finishedMs: 750, unfinishedMs: 1700, recorderMs: 900, liveTurnMs: 800 },
   patient: { finishedMs: 1400, unfinishedMs: 2800, recorderMs: 1600, liveTurnMs: 1200 },
 };
 
@@ -132,7 +132,7 @@ export type VadEagerness = "low" | "medium" | "high" | "auto";
 
 /**
  * Semantic turn detection. Quick answers as soon as the thought is complete.
- * Natural lets the model wait through a real pause. Patient waits longer.
+ * Natural waits through a real pause (medium). Patient waits longest (low).
  * An env override still wins.
  */
 export function vadEagernessForPatience(patience?: string | null, forced?: string | null): VadEagerness {
@@ -140,8 +140,9 @@ export function vadEagernessForPatience(patience?: string | null, forced?: strin
   if (override === "low" || override === "medium" || override === "high" || override === "auto") return override;
   const chosen = normalizeHeraPatience(patience) ?? HERA_DEFAULT_PATIENCE;
   if (chosen === "patient") return "low";
-  // Natural/quick lean high so semantic_vad commits sooner (less mobile dead air).
-  return "high";
+  // Only Quick answers eagerly. Natural must let the speaker finish before she replies.
+  if (chosen === "quick") return "high";
+  return "medium";
 }
 
 export type NoiseCalibration = {

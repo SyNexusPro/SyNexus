@@ -11,18 +11,17 @@ as $$
 $$;
 
 -- ── security_events columns + RLS ───────────────────────────────────────────
-alter table if exists public.security_events
-  add column if not exists success boolean;
-alter table if exists public.security_events
-  add column if not exists device_description text;
-
-comment on column public.security_events.success is 'Outcome only — never store codes, tokens, or biometrics';
-comment on column public.security_events.device_description is 'Coarse device label (Android/Web). No fingerprint data.';
-
 do $$
 begin
   if to_regclass('public.security_events') is not null then
+    execute 'alter table public.security_events add column if not exists success boolean';
+    execute 'alter table public.security_events add column if not exists device_description text';
+    execute $c$comment on column public.security_events.success is 'Outcome only — never store codes, tokens, or biometrics'$c$;
+    execute $c$comment on column public.security_events.device_description is 'Coarse device label (Android/Web). No fingerprint data.'$c$;
     execute 'alter table public.security_events enable row level security';
+    -- Drop legacy permissive policies (Postgres ORs policies; keep only hardened set).
+    execute 'drop policy if exists "Users insert own security events" on public.security_events';
+    execute 'drop policy if exists "Users read own security events" on public.security_events';
     execute 'drop policy if exists "security_events_select_own" on public.security_events';
     execute 'create policy "security_events_select_own" on public.security_events for select using (auth.uid() = user_id)';
     execute 'drop policy if exists "security_events_insert_own" on public.security_events';
@@ -30,6 +29,8 @@ begin
     execute 'drop policy if exists "security_events_update_own" on public.security_events';
     execute 'drop policy if exists "security_events_delete_own" on public.security_events';
     -- No client update/delete of audit rows.
+    execute 'drop policy if exists "security_events_no_client_mutate" on public.security_events';
+    execute 'drop policy if exists "security_events_no_client_delete" on public.security_events';
     execute 'create policy "security_events_no_client_mutate" on public.security_events for update using (false)';
     execute 'create policy "security_events_no_client_delete" on public.security_events for delete using (false)';
   end if;

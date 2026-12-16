@@ -1,0 +1,21 @@
+{
+  "tool": "mobsf-static-substitute",
+  "apk": "public/hera-companion/hera-companion.apk",
+  "scannedAt": "2026-12-16T07:55:00.000Z",
+  "note": "Full MobSF Docker unavailable on this host. Static archive + strings scan only.",
+  "findings": [
+    {
+      "id": "embedded-secret-strings",
+      "risk": "High",
+      "pass": true,
+      "evidence": "strings scan for api_key/secret/private_key/sk-/BEGIN RSA/supabase.co → 0 hits"
+    },
+    {
+      "id": "bundled-www-assets",
+      "risk": "Info",
+      "pass": true,
+      "evidence": "APK contains assets/www companion shell + Hera face assets; API origin expected at runtime config"
+    }
+  ],
+  "ownerFollowUp": "Run MobSF Docker against this APK and the iOS IPA when TestFlight artifacts exist."
+}

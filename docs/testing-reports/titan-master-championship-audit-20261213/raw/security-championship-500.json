@@ -1,0 +1,5045 @@
+{
+  "at": "2026-12-13T13:03:38.752397+00:00",
+  "requested": 500,
+  "tested": 727,
+  "passed": 711,
+  "failed": 16,
+  "untested": 17,
+  "shortfall": 0,
+  "scorePctOnTested": 97.7992,
+  "criticalFailCount": 10,
+  "criticalFails": [
+    {
+      "id": "rls_alexis_job_queue_enabled",
+      "pass": false,
+      "detail": "alexis_job_queue missing RLS",
+      "critical": true
+    },
+    {
+      "id": "rls_alexis_job_queue_no_anon_rows",
+      "pass": false,
+      "detail": "anon can read job queue",
+      "critical": true
+    },
+    {
+      "id": "anon_read_alexis_job_queue",
+      "pass": false,
+      "detail": "count=3 err=",
+      "critical": true
+    },
+    {
+      "id": "rls_missing_alexis_job_queue",
+      "pass": false,
+      "detail": "RLS disabled",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "anon_sees_rows_alexis_job_queue",
+      "pass": false,
+      "detail": "anonymous select returned rows",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "rls_enabled_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "rls=false"
+    },
+    {
+      "id": "rls_policy_count_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "policies=0"
+    },
+    {
+      "id": "anon_head_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "count=3 err=null sensitive=true"
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_29",
+      "pass": false,
+      "detail": "ios/App/App/public/assets/index-D4OiZu_t.js",
+      "critical": true
+    },
+    {
+      "id": "atomic_rls_alexis_job_queue_no_anon_read",
+      "pass": false,
+      "detail": "rows=3 err=",
+      "critical": true,
+      "untested": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "unit_pass_1",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_2",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_3",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_4",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_5",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_6",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_7",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_8",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_9",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_10",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_11",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_12",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_13",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_14",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_15",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_16",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_17",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_18",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_19",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_20",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_21",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_22",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "hard_off_literal_true",
+      "pass": true,
+      "detail": "source constant",
+      "critical": true
+    },
+    {
+      "id": "no_gmgn_private_in_src",
+      "pass": true,
+      "detail": "package",
+      "critical": false
+    },
+    {
+      "id": "secret_env_file_present_24",
+      "pass": true,
+      "detail": ".env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_25_docs_mention",
+      "pass": true,
+      "detail": "docs/olympus/PHASE1_APPLE_SECURITY_REPORT.md [doc mention only] [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_26_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/ENV-CLEANUP-API-AUDIT.md [doc mention only] [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_27_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md [doc mention only] [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_28_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md [doc mention only] [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "ios_bundle_vite_pattern",
+      "pass": true,
+      "detail": "ios/App/App/public/assets/index-D4OiZu_t.js [no service_role/sk- found in bundle scan]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_env_file_present_30",
+      "pass": true,
+      "detail": ".env-backups/cleanup-20261210T082415Z/.env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_env_file_present_31",
+      "pass": true,
+      "detail": ".env-backups/supabase-20261210T091052Z/.env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_env_file_present_32",
+      "pass": true,
+      "detail": ".env-backups/raydium-rugcheck-20261210T114326Z/.env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_env_file_present_33",
+      "pass": true,
+      "detail": ".env-backups/cleanup-20261210T083027Z/.env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_env_not_tracked_34",
+      "pass": true,
+      "detail": "",
+      "critical": false
+    },
+    {
+      "id": "secret_fail_vite_server_secret_pattern_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md [doc mention only] [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "rls_table_inventory",
+      "pass": true,
+      "detail": "tables=58",
+      "critical": false
+    },
+    {
+      "id": "rls_nearly_complete",
+      "pass": true,
+      "detail": "enabled=57/58",
+      "critical": false
+    },
+    {
+      "id": "rls_alexis_job_queue_enabled",
+      "pass": false,
+      "detail": "alexis_job_queue missing RLS",
+      "critical": true
+    },
+    {
+      "id": "rls_alexis_job_queue_no_anon_rows",
+      "pass": false,
+      "detail": "anon can read job queue",
+      "critical": true
+    },
+    {
+      "id": "anon_write_blocked_referrals",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_olympus_control",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_olympus_tasks",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_alchemy_webhook_events",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_alchemy_watchlist_addresses",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_profiles",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_watchlists",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "owner_api_deny_/api/owner/hera",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true
+    },
+    {
+      "id": "owner_api_deny_/api/hera/developer",
+      "pass": true,
+      "detail": "status=404 [not exposed]",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "owner_api_deny_/api/hera/realtime-session",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true
+    },
+    {
+      "id": "owner_page_reachable_/owner/hera",
+      "pass": true,
+      "detail": "status=200",
+      "critical": false
+    },
+    {
+      "id": "owner_page_reachable_/owner/olympus",
+      "pass": true,
+      "detail": "status=200",
+      "critical": false
+    },
+    {
+      "id": "owner_page_reachable_/hera-developer",
+      "pass": true,
+      "detail": "status=200",
+      "critical": false
+    },
+    {
+      "id": "owner_api_deny_/api/cron/wire-desk",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true
+    },
+    {
+      "id": "shield_sample_0",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "shield_sample_1",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "shield_sample_2",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "shield_sample_3",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "shield_sample_4",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "anon_read_profiles",
+      "pass": true,
+      "detail": "count=null err=",
+      "critical": false
+    },
+    {
+      "id": "anon_read_watchlists",
+      "pass": true,
+      "detail": "count=null err=",
+      "critical": false
+    },
+    {
+      "id": "anon_read_olympus_control",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": true
+    },
+    {
+      "id": "anon_read_olympus_tasks",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": true
+    },
+    {
+      "id": "anon_read_referrals",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": false
+    },
+    {
+      "id": "anon_read_alchemy_webhook_events",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": false
+    },
+    {
+      "id": "anon_read_alexis_job_queue",
+      "pass": false,
+      "detail": "count=3 err=",
+      "critical": true
+    },
+    {
+      "id": "anon_read_community_settings",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": false
+    },
+    {
+      "id": "supabase_url_https",
+      "pass": true,
+      "detail": "https://zyroyqcyjmcgdcywnjxn.supabase.co",
+      "critical": false
+    },
+    {
+      "id": "UNTESTED_physical_2fa_totp_enroll",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_physical_2fa_challenge",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_password_recovery_email_delivery",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_subscription_bypass_paid_entitlement_live",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_wallet_signing_malicious_dapp_device",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_rate_limit_production_burst_1000",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_member_cannot_invoke_hera_developer_tools_e2e",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "unauth_GET_/api/health",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_GET_/api/status",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/hera/assist",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/hera/realtime-session",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/alexis/trade",
+      "pass": true,
+      "detail": "status=404",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/alexis/session",
+      "pass": true,
+      "detail": "status=401",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/cron/wire-desk",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/community/access",
+      "pass": true,
+      "detail": "status=405",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/community/shield",
+      "pass": true,
+      "detail": "status=403",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_GET_/api/wallet",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/owner/olympus",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/owner/hera",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_GET_/api/community/posts",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/synscan",
+      "pass": true,
+      "detail": "status=404",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_GET_/api/wire/feed",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "rls_inventory",
+      "pass": true,
+      "detail": "tables=58",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "rls_missing_alexis_job_queue",
+      "pass": false,
+      "detail": "RLS disabled",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "anon_sees_rows_alexis_job_queue",
+      "pass": false,
+      "detail": "anonymous select returned rows",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_referrals",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_olympus_control",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_olympus_tasks",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_alchemy_webhook_events",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_alchemy_watchlist_addresses",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_profiles",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_watchlists",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_hero_logo_lock",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_color_ultraviolet",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_color_black",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_color_white",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_color_silver",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_marin_voice",
+      "pass": true,
+      "detail": "",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "brand_hera_115",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_live_hard_off",
+      "pass": true,
+      "detail": "",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "hera_companion_hashes",
+      "pass": true,
+      "detail": "Hera companion protected components OK ( 18 hashes )\nForward-only gate passed.",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "forward_only_gate",
+      "pass": true,
+      "detail": "Hera companion protected components OK ( 18 hashes )\nForward-only gate passed.",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "UNTESTED_physical_2fa_totp",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_password_recovery_email_e2e",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_subscription_bypass_live_entitlement",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_wallet_device_malware",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_rate_limit_1000_burst_prod",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_hera_wake_word_on_device",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_hera_barge_in_latency_device",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_standalone_companion_phone_smoke",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_testflight_upload",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_play_console_release",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "rls_enabled_alchemy_watchlist_addresses",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alchemy_watchlist_addresses",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alchemy_watchlist_addresses",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alchemy_webhook_events",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alchemy_webhook_events",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alchemy_webhook_events",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alexis_customer_settings",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alexis_customer_settings",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alexis_customer_settings",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "rls=false"
+    },
+    {
+      "id": "rls_policy_count_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "policies=0"
+    },
+    {
+      "id": "anon_head_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "count=3 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alexis_trade_audit",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alexis_trade_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alexis_trade_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alexus_reports",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alexus_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alexus_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_communities",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_communities",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_communities",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_appeals",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_appeals",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_appeals",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_blocks",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_blocks",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_blocks",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_bookmarks",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_bookmarks",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_bookmarks",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_comments",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_comments",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_comments",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_follows",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_follows",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_follows",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_hera_replies",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_hera_replies",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_hera_replies",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_members",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_members",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_community_members",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_notifications",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_notifications",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_notifications",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_poll_options",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_poll_options",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_poll_options",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_poll_votes",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_poll_votes",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_community_poll_votes",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_polls",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_polls",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_polls",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_post_likes",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_post_likes",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_post_likes",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_posts",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_posts",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_community_posts",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_profiles",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_profiles",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_profiles",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_community_reports",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_reposts",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_reposts",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_reposts",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_security_events",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_security_events",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_community_security_events",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_settings",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_settings",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_settings",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_staff",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_staff",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=5"
+    },
+    {
+      "id": "anon_head_community_staff",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_stories",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_stories",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_stories",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_story_views",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_story_views",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_story_views",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_wire_bots",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_wire_bots",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_community_wire_bots",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_wire_items",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_wire_items",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_community_wire_items",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_guardian_alerts",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_guardian_alerts",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_guardian_alerts",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_developer_audit",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_developer_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_developer_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_developer_proposals",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_developer_proposals",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_developer_proposals",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_developer_runs",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_developer_runs",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_developer_runs",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_memory",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_memory",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_memory",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_mind_audit",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_mind_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_mind_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_mind_consent",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_mind_consent",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_mind_consent",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_personal_memory",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_personal_memory",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_personal_memory",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_shared_lessons",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_shared_lessons",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_shared_lessons",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_membership_accounts",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_membership_accounts",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_membership_accounts",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_membership_webhook_events",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_membership_webhook_events",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_membership_webhook_events",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_moderation_rules",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_moderation_rules",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_moderation_rules",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_olympus_control",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_olympus_control",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_olympus_control",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_olympus_tasks",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_olympus_tasks",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_olympus_tasks",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_owner_hera_audit",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_owner_hera_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_owner_hera_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_owner_hera_direct",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_owner_hera_direct",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_owner_hera_direct",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_profiles",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_profiles",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_profiles",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_push_subscriptions",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_push_subscriptions",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_push_subscriptions",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_referrals",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_referrals",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_referrals",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_reports",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_scans",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_scans",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_scans",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_titan_events",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_titan_events",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_titan_events",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_titan_notifications",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_titan_notifications",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_titan_notifications",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_token_reports",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_token_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_token_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_tracked_tokens",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_tracked_tokens",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_tracked_tokens",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_user_trust_scores",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_user_trust_scores",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_user_trust_scores",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_watchlist_tokens",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_watchlist_tokens",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_watchlist_tokens",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_watchlists",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_watchlists",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_watchlists",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_25",
+      "pass": true,
+      "detail": "docs/olympus/PHASE1_APPLE_SECURITY_REPORT.md [doc mention only]",
+      "critical": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_26",
+      "pass": true,
+      "detail": "docs/testing-reports/ENV-CLEANUP-API-AUDIT.md [doc mention only]",
+      "critical": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_27",
+      "pass": true,
+      "detail": "docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md [doc mention only]",
+      "critical": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_28",
+      "pass": true,
+      "detail": "docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md [doc mention only]",
+      "critical": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_29",
+      "pass": false,
+      "detail": "ios/App/App/public/assets/index-D4OiZu_t.js",
+      "critical": true
+    },
+    {
+      "id": "secret_fail_vite_server_secret_pattern",
+      "pass": true,
+      "detail": "docs/olympus/PHASE1_APPLE_SECURITY_REPORT.md [doc mention only]",
+      "critical": false
+    },
+    {
+      "id": "atomic_hard_off_true",
+      "pass": true,
+      "detail": "liveLockdown.ts",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_no_gmgn_swap_dep",
+      "pass": true,
+      "detail": "package.json",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_no_revenuecat_dep",
+      "pass": true,
+      "detail": "package.json",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_no_stripe_sdk",
+      "pass": true,
+      "detail": "package.json",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_hera_face_asset",
+      "pass": true,
+      "detail": "public/hera/hera-face.jpg",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_brand_mark",
+      "pass": true,
+      "detail": "brand mark",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_companion_version_floor_17",
+      "pass": true,
+      "detail": "versionCode=17",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_ota_version_code_17",
+      "pass": true,
+      "detail": "{\"versionCode\":17,\"versionName\":\"1.15-hera\",\"apkUrl\":\"https://www.synexus.pro/hera-companion/hera-companion.apk\",\"notes\":\"Hera 1.15 \u2014 Marin voice packaging fix, wake beep pulse-mute, owner vault preserved.\"}",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_vercel_no_hivemind",
+      "pass": true,
+      "detail": "vercel.json",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_vercel_no_subdaily_cron",
+      "pass": true,
+      "detail": "hobby cron",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_vercel_wire_cron",
+      "pass": true,
+      "detail": "wire-desk",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_vercel_hera_jobs_cron",
+      "pass": true,
+      "detail": "hera-jobs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_vercel_companion_rewrite_exclude",
+      "pass": true,
+      "detail": "OTA rewrite",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_gateway__api_community_access",
+      "pass": true,
+      "detail": "/api/community/access",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_gateway__api_community_shield",
+      "pass": true,
+      "detail": "/api/community/shield",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_gateway__api_cron_wire_desk",
+      "pass": true,
+      "detail": "/api/cron/wire-desk",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_gateway__api_cron_hera_accuracy",
+      "pass": true,
+      "detail": "/api/cron/hera-accuracy",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_gateway__api_synscan",
+      "pass": false,
+      "detail": "/api/synscan",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_approved_tools_no_swap_exec",
+      "pass": true,
+      "detail": "approvedTools",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_approved_tools_export",
+      "pass": true,
+      "detail": "list surface",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_client_no_service_role_or_sk",
+      "pass": true,
+      "detail": "scanned=409",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_envdoc__env_example_no_vite_service_role",
+      "pass": true,
+      "detail": ".env.example",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_GET__api_owner_hera",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_POST__api_owner_olympus",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_POST__api_hera_developer",
+      "pass": true,
+      "detail": "status=404",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_POST__api_hera_realtime_session",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_POST__api_cron_wire_desk",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_POST__api_cron_hera_jobs",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_POST__api_cron_hera_accuracy",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_POST__api_alexis_trade",
+      "pass": true,
+      "detail": "status=404",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_GET__api_alexis_session",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_POST__api_community_shield",
+      "pass": true,
+      "detail": "status=403",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_GET__owner_olympus",
+      "pass": true,
+      "detail": "status=200 [SPA shell 200; API auth separately gated]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_http_deny_GET__hera_developer",
+      "pass": true,
+      "detail": "status=200 [SPA shell 200; API auth separately gated]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_home_200",
+      "pass": true,
+      "detail": "status=200",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_rls_alexis_job_queue_no_anon_read",
+      "pass": false,
+      "detail": "rows=3 err=",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "atomic_rls_probe_alexis_sessions",
+      "pass": true,
+      "detail": "rows=0 err=PGRST205",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_rls_probe_hera_memory",
+      "pass": true,
+      "detail": "rows=0 err=42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_rls_probe_wire_posts",
+      "pass": true,
+      "detail": "rows=0 err=PGRST205",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_rls_probe_community_posts",
+      "pass": true,
+      "detail": "rows=0 err=none",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_rls_probe_profiles",
+      "pass": true,
+      "detail": "rows=0 err=42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_rls_probe_wallets",
+      "pass": true,
+      "detail": "rows=0 err=PGRST205",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_1",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_2",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_3",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_4",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_5",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_6",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_7",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_8",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_9",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_10",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_11",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_12",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_13",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_14",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_15",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_16",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_17",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_18",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_19",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_20",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_21",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_22",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_unit_pass_23",
+      "pass": true,
+      "detail": "node:test",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_src_lib_hera_heraPrompt_ts",
+      "pass": true,
+      "detail": "src/lib/hera/heraPrompt.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_src_lib_hera_heraVoicePreference_ts",
+      "pass": true,
+      "detail": "src/lib/hera/heraVoicePreference.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_src_config_heraVoices_ts",
+      "pass": true,
+      "detail": "src/config/heraVoices.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_src_components_hera_HeraHologramPortrait_tsx",
+      "pass": true,
+      "detail": "src/components/hera/HeraHologramPortrait.tsx",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_lib_server_hera_approvedTools_ts",
+      "pass": true,
+      "detail": "lib/server/hera/approvedTools.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_lib_server_alexis_liveGate_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/liveGate.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_lib_server_wire_bots_ts",
+      "pass": true,
+      "detail": "lib/server/wire/bots.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_src_community_components_HeraWirePanel_tsx",
+      "pass": true,
+      "detail": "src/community/components/HeraWirePanel.tsx",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path__github_workflows_certified_regression_yml",
+      "pass": true,
+      "detail": ".github/workflows/certified-regression.yml",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_docs_baseline_PRODUCTION_PROTECTION_md",
+      "pass": true,
+      "detail": "docs/baseline/PRODUCTION-PROTECTION.md",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_scripts_verify_hera_companion_protected_mjs",
+      "pass": true,
+      "detail": "scripts/verify-hera-companion-protected.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_protected_path_tests_hera_voice_companionRestoreGuards_test_ts",
+      "pass": true,
+      "detail": "tests/hera-voice/companionRestoreGuards.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_account_delete_ts",
+      "pass": true,
+      "detail": "api/_routes/account/delete.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_alchemy_member_monitor_ts",
+      "pass": true,
+      "detail": "api/_routes/alchemy/member-monitor.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_alchemy_wallet_ts",
+      "pass": true,
+      "detail": "api/_routes/alchemy/wallet.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_alchemy_watchlist_ts",
+      "pass": true,
+      "detail": "api/_routes/alchemy/watchlist.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_alchemy_webhook_ts",
+      "pass": true,
+      "detail": "api/_routes/alchemy/webhook.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_alexis_index_ts",
+      "pass": true,
+      "detail": "api/_routes/alexis/index.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_analytics_ts",
+      "pass": true,
+      "detail": "api/_routes/analytics.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_community_access_ts",
+      "pass": true,
+      "detail": "api/_routes/community/access.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_community_shield_ts",
+      "pass": true,
+      "detail": "api/_routes/community/shield.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_cron_hera_accuracy_ts",
+      "pass": true,
+      "detail": "api/_routes/cron/hera-accuracy.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_cron_hera_developer_ts",
+      "pass": true,
+      "detail": "api/_routes/cron/hera-developer.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_cron_hera_jobs_ts",
+      "pass": true,
+      "detail": "api/_routes/cron/hera-jobs.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_cron_titan_daily_ts",
+      "pass": true,
+      "detail": "api/_routes/cron/titan-daily.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_cron_titan_discovery_ts",
+      "pass": true,
+      "detail": "api/_routes/cron/titan-discovery.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_cron_titan_launch_watch_ts",
+      "pass": true,
+      "detail": "api/_routes/cron/titan-launch-watch.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_cron_wire_desk_ts",
+      "pass": true,
+      "detail": "api/_routes/cron/wire-desk.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_cursor_index_ts",
+      "pass": true,
+      "detail": "api/_routes/cursor/index.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_dashboard_ts",
+      "pass": true,
+      "detail": "api/_routes/dashboard.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_assist_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/assist.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_ingest_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/ingest.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_intel_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/intel.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_launch_watch_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/launch-watch.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_live_token_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/live-token.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_mcp_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/mcp.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_mind_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/mind.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_realtime_session_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/realtime-session.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_sentinels_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/sentinels.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_session_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/session.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_stt_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/stt.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_tts_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/tts.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_hera_voice_stream_ts",
+      "pass": true,
+      "detail": "api/_routes/hera/voice-stream.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_invite_ts",
+      "pass": true,
+      "detail": "api/_routes/invite.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_markets_coin_ts",
+      "pass": true,
+      "detail": "api/_routes/markets/coin.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_markets_pulse_ts",
+      "pass": true,
+      "detail": "api/_routes/markets/pulse.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_membership_apple_webhook_ts",
+      "pass": true,
+      "detail": "api/_routes/membership/apple-webhook.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_membership_index_ts",
+      "pass": true,
+      "detail": "api/_routes/membership/index.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_owner_alchemy_ts",
+      "pass": true,
+      "detail": "api/_routes/owner/alchemy.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_owner_brief_ts",
+      "pass": true,
+      "detail": "api/_routes/owner/brief.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_owner_developer_ts",
+      "pass": true,
+      "detail": "api/_routes/owner/developer.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_owner_helius_ts",
+      "pass": true,
+      "detail": "api/_routes/owner/helius.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_owner_hera_ts",
+      "pass": true,
+      "detail": "api/_routes/owner/hera.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_owner_heraJobs_ts",
+      "pass": true,
+      "detail": "api/_routes/owner/heraJobs.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_owner_integrations_ts",
+      "pass": true,
+      "detail": "api/_routes/owner/integrations.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_owner_intelligence_ts",
+      "pass": true,
+      "detail": "api/_routes/owner/intelligence.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_owner_olympus_ts",
+      "pass": true,
+      "detail": "api/_routes/owner/olympus.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_ownerUnlock_ts",
+      "pass": true,
+      "detail": "api/_routes/ownerUnlock.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_push_subscribe_ts",
+      "pass": true,
+      "detail": "api/_routes/push/subscribe.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_realtime_bridge_ts",
+      "pass": true,
+      "detail": "api/_routes/realtime/bridge.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_titan_chat_ts",
+      "pass": true,
+      "detail": "api/_routes/titan/chat.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_titan_event_ts",
+      "pass": true,
+      "detail": "api/_routes/titan/event.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_titan_warm_ts",
+      "pass": true,
+      "detail": "api/_routes/titan/warm.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_trade_quote_ts",
+      "pass": true,
+      "detail": "api/_routes/trade/quote.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_trading_gateway_index_ts",
+      "pass": true,
+      "detail": "api/_routes/trading-gateway/index.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_viteDevServer_ts",
+      "pass": true,
+      "detail": "api/_routes/viteDevServer.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_whale_events_ts",
+      "pass": true,
+      "detail": "api/_routes/whale/events.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_whale_poll_ts",
+      "pass": true,
+      "detail": "api/_routes/whale/poll.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api__routes_whale_webhook_ts",
+      "pass": true,
+      "detail": "api/_routes/whale/webhook.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_api_file_api_gateway_ts",
+      "pass": true,
+      "detail": "api/gateway.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_cronGuard_ts",
+      "pass": true,
+      "detail": "lib/server/cronGuard.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_cronGuard_test_ts",
+      "pass": true,
+      "detail": "lib/server/cronGuard.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_supabaseKeys_ts",
+      "pass": true,
+      "detail": "lib/server/supabaseKeys.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_heraGuard_ts",
+      "pass": true,
+      "detail": "lib/server/heraGuard.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_ownerGrant_ts",
+      "pass": true,
+      "detail": "lib/server/ownerGrant.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_ownerSession_ts",
+      "pass": true,
+      "detail": "lib/server/ownerSession.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_owner_integrationStatus_ts",
+      "pass": true,
+      "detail": "lib/server/owner/integrationStatus.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_owner_briefFormat_ts",
+      "pass": true,
+      "detail": "lib/server/owner/briefFormat.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_owner_briefCollect_ts",
+      "pass": true,
+      "detail": "lib/server/owner/briefCollect.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_owner_heraDirect_ts",
+      "pass": true,
+      "detail": "lib/server/owner/heraDirect.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_owner_ownerAccess_test_ts",
+      "pass": true,
+      "detail": "lib/server/owner/ownerAccess.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_wire_publish_ts",
+      "pass": true,
+      "detail": "lib/server/wire/publish.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_wire_sources_ts",
+      "pass": true,
+      "detail": "lib/server/wire/sources.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_wire_runDesk_ts",
+      "pass": true,
+      "detail": "lib/server/wire/runDesk.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_wire_bots_ts",
+      "pass": true,
+      "detail": "lib/server/wire/bots.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_wire_bots_test_ts",
+      "pass": true,
+      "detail": "lib/server/wire/bots.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_paperMarket_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/paperMarket.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_featureFlag_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/featureFlag.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_liveLockdown_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/liveLockdown.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_agentMemory_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/agentMemory.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_securityVeto_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/securityVeto.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_learning_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/learning.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_lockdownBypass_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/lockdownBypass.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_phase4_regression_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/phase4.regression.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_riskEngine_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/riskEngine.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_persistence_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/persistence.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_liveLockdown_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/liveLockdown.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_paperRisk_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/paperRisk.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_securityVeto_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/securityVeto.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_observability_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/observability.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_intelligence_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/intelligence.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_riskEngine_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/riskEngine.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_access_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/access.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_liveGate_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/liveGate.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_capitalSim_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/capitalSim.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_modelRouter_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/modelRouter.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_jobQueue_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/jobQueue.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_paperEngine_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/paperEngine.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_persistence_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/persistence.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_phase3_regression_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/phase3.regression.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_paperRisk_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/paperRisk.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_sessions_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/sessions.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_reservations_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/reservations.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_versionGate_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/versionGate.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_freeze_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/freeze.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_permissions_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/permissions.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_completion_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/completion.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_pipeline_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/pipeline.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_lifecycle_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/lifecycle.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_paperPositions_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/paperPositions.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_fiveAgent_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/fiveAgent.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_agentBus_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/agentBus.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_positions_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/positions.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_spotterMonitor_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/spotterMonitor.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_orderOperator_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/orderOperator.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_sharedIntel_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/sharedIntel.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_journal_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/journal.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_paperPerformance_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/paperPerformance.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_coordinator_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/coordinator.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_division_oversight_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/division/oversight.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_myrmidon_inventory_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/myrmidon/inventory.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_myrmidon_orchestrator_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/myrmidon/orchestrator.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_myrmidon_specialists_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/myrmidon/specialists.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_myrmidon_health_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/myrmidon/health.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_myrmidon_health_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/myrmidon/health.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_myrmidon_a2a_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/myrmidon/a2a.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_workers_runtime_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/workers/runtime.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_performance_marketFeatures_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/performance/marketFeatures.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_performance_specialistConsensus_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/performance/specialistConsensus.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_performance_tradeJournal_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/performance/tradeJournal.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_performance_engine_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/performance/engine.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_performance_performance_test_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/performance/performance.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_performance_walkForward_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/performance/walkForward.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_performance_diagnostics_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/performance/diagnostics.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_performance_index_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/performance/index.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alexis_performance_strategies_ts",
+      "pass": true,
+      "detail": "lib/server/alexis/performance/strategies.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_cursor_auth_test_ts",
+      "pass": true,
+      "detail": "lib/server/cursor/auth.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_cursor_reads_ts",
+      "pass": true,
+      "detail": "lib/server/cursor/reads.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_cursor_mcp_ts",
+      "pass": true,
+      "detail": "lib/server/cursor/mcp.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_cursor_events_ts",
+      "pass": true,
+      "detail": "lib/server/cursor/events.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_cursor_auth_ts",
+      "pass": true,
+      "detail": "lib/server/cursor/auth.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_intelligence_providerLayer_ts",
+      "pass": true,
+      "detail": "lib/server/intelligence/providerLayer.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_whale_detect_ts",
+      "pass": true,
+      "detail": "lib/server/whale/detect.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_whale_notify_ts",
+      "pass": true,
+      "detail": "lib/server/whale/notify.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_whale_config_ts",
+      "pass": true,
+      "detail": "lib/server/whale/config.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_invite_service_ts",
+      "pass": true,
+      "detail": "lib/server/invite/service.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_sandboxCatalog_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/sandboxCatalog.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_pipeline_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/pipeline.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_synScanGate_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/synScanGate.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_types_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/types.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_access_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/access.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_simulate_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/simulate.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_registry_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/registry.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_platformResearch_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/platformResearch.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_credentials_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/credentials.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_ownerArm_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/ownerArm.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_memberAuth_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/memberAuth.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_adapters_simulateVenue_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/adapters/simulateVenue.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_adapters_jupiter_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/adapters/jupiter.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_adapters_coinbase_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/adapters/coinbase.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_adapters_kraken_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/adapters/kraken.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_adapters_uniswap_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/adapters/uniswap.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_adapters_phantom_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/adapters/phantom.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_tradingGateway_adapters_raydium_ts",
+      "pass": true,
+      "detail": "lib/server/tradingGateway/adapters/raydium.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_markets_coinProfile_ts",
+      "pass": true,
+      "detail": "lib/server/markets/coinProfile.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_markets_pulseBoard_ts",
+      "pass": true,
+      "detail": "lib/server/markets/pulseBoard.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_markets_pulseBoard_test_ts",
+      "pass": true,
+      "detail": "lib/server/markets/pulseBoard.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_cryptoNewsFeed_ts",
+      "pass": true,
+      "detail": "lib/server/market/cryptoNewsFeed.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_nansen_test_ts",
+      "pass": true,
+      "detail": "lib/server/market/nansen.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_buyGate_test_ts",
+      "pass": true,
+      "detail": "lib/server/market/buyGate.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_evmBuyGate_test_ts",
+      "pass": true,
+      "detail": "lib/server/market/evmBuyGate.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_goplusClient_test_ts",
+      "pass": true,
+      "detail": "lib/server/market/goplusClient.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_nansen_ts",
+      "pass": true,
+      "detail": "lib/server/market/nansen.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_dexscreener_ts",
+      "pass": true,
+      "detail": "lib/server/market/dexscreener.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_buyGate_ts",
+      "pass": true,
+      "detail": "lib/server/market/buyGate.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_dexscreener_test_ts",
+      "pass": true,
+      "detail": "lib/server/market/dexscreener.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_birdeye_ts",
+      "pass": true,
+      "detail": "lib/server/market/birdeye.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_httpUtil_ts",
+      "pass": true,
+      "detail": "lib/server/market/httpUtil.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_crossVerify_ts",
+      "pass": true,
+      "detail": "lib/server/market/crossVerify.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_raydiumMarket_ts",
+      "pass": true,
+      "detail": "lib/server/market/raydiumMarket.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_rugcheck_test_ts",
+      "pass": true,
+      "detail": "lib/server/market/rugcheck.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_fluxRpc_ts",
+      "pass": true,
+      "detail": "lib/server/market/fluxRpc.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_rugcheck_ts",
+      "pass": true,
+      "detail": "lib/server/market/rugcheck.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_goplusClient_ts",
+      "pass": true,
+      "detail": "lib/server/market/goplusClient.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_market_evmBuyGate_ts",
+      "pass": true,
+      "detail": "lib/server/market/evmBuyGate.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_helius_client_ts",
+      "pass": true,
+      "detail": "lib/server/helius/client.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_helius_client_test_ts",
+      "pass": true,
+      "detail": "lib/server/helius/client.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_sanitize_ts",
+      "pass": true,
+      "detail": "lib/server/titan/sanitize.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_platformCanon_ts",
+      "pass": true,
+      "detail": "lib/server/titan/platformCanon.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_prompt_ts",
+      "pass": true,
+      "detail": "lib/server/titan/prompt.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_responseCache_ts",
+      "pass": true,
+      "detail": "lib/server/titan/responseCache.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_authPlan_ts",
+      "pass": true,
+      "detail": "lib/server/titan/authPlan.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_discoveryScan_ts",
+      "pass": true,
+      "detail": "lib/server/titan/discoveryScan.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_liveMarketBrief_ts",
+      "pass": true,
+      "detail": "lib/server/titan/liveMarketBrief.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_platformCanon_test_ts",
+      "pass": true,
+      "detail": "lib/server/titan/platformCanon.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_launchWatchScan_ts",
+      "pass": true,
+      "detail": "lib/server/titan/launchWatchScan.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_discoveryEval_ts",
+      "pass": true,
+      "detail": "lib/server/titan/discoveryEval.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_classifyEvent_ts",
+      "pass": true,
+      "detail": "lib/server/titan/classifyEvent.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_liveTokenIntel_ts",
+      "pass": true,
+      "detail": "lib/server/titan/liveTokenIntel.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_titan_sendPremiumAlert_ts",
+      "pass": true,
+      "detail": "lib/server/titan/sendPremiumAlert.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_accuracyQuiz_ts",
+      "pass": true,
+      "detail": "lib/server/hera/accuracyQuiz.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_researchEval_ts",
+      "pass": true,
+      "detail": "lib/server/hera/researchEval.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_unifiedMind_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/unifiedMind.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_partnerAuth_ts",
+      "pass": true,
+      "detail": "lib/server/hera/partnerAuth.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_ingest_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/ingest.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_accuracyQuiz_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/accuracyQuiz.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_approvedTools_ts",
+      "pass": true,
+      "detail": "lib/server/hera/approvedTools.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_modelDefaults_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/modelDefaults.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_sentinelMonitor_ts",
+      "pass": true,
+      "detail": "lib/server/hera/sentinelMonitor.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_mcpServer_ts",
+      "pass": true,
+      "detail": "lib/server/hera/mcpServer.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_intelligenceRouter_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/intelligenceRouter.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_researchAgents_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/researchAgents.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_intelRateLimit_ts",
+      "pass": true,
+      "detail": "lib/server/hera/intelRateLimit.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_systemAwareness_ts",
+      "pass": true,
+      "detail": "lib/server/hera/systemAwareness.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_cryptoLearning_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/cryptoLearning.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_ingestRateLimit_ts",
+      "pass": true,
+      "detail": "lib/server/hera/ingestRateLimit.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_intelReport_ts",
+      "pass": true,
+      "detail": "lib/server/hera/intelReport.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_mindStore_ts",
+      "pass": true,
+      "detail": "lib/server/hera/mindStore.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_venueDesk_ts",
+      "pass": true,
+      "detail": "lib/server/hera/venueDesk.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_ingestAuth_ts",
+      "pass": true,
+      "detail": "lib/server/hera/ingestAuth.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_ownerCharter_ts",
+      "pass": true,
+      "detail": "lib/server/hera/ownerCharter.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_voiceLatency_ts",
+      "pass": true,
+      "detail": "lib/server/hera/voiceLatency.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_olympusStore_ts",
+      "pass": true,
+      "detail": "lib/server/hera/olympusStore.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_unifiedMind_ts",
+      "pass": true,
+      "detail": "lib/server/hera/unifiedMind.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_knowledgeGraph_ts",
+      "pass": true,
+      "detail": "lib/server/hera/knowledgeGraph.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_sentinelMonitor_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/sentinelMonitor.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_routeCompare_ts",
+      "pass": true,
+      "detail": "lib/server/hera/routeCompare.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_aiTrace_ts",
+      "pass": true,
+      "detail": "lib/server/hera/aiTrace.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_upgrades_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/upgrades.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_cryptoLearning_ts",
+      "pass": true,
+      "detail": "lib/server/hera/cryptoLearning.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_venueDesk_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/venueDesk.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_memory_ts",
+      "pass": true,
+      "detail": "lib/server/hera/memory.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_deterministicMath_ts",
+      "pass": true,
+      "detail": "lib/server/hera/deterministicMath.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_deterministicMath_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/deterministicMath.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_modelDefaults_ts",
+      "pass": true,
+      "detail": "lib/server/hera/modelDefaults.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_ingestPayload_ts",
+      "pass": true,
+      "detail": "lib/server/hera/ingestPayload.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_systemAwareness_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/systemAwareness.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_alexusLearning_ts",
+      "pass": true,
+      "detail": "lib/server/hera/alexusLearning.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_olympus_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/olympus.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_solanaMint_ts",
+      "pass": true,
+      "detail": "lib/server/hera/solanaMint.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_ownerAccess_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/ownerAccess.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_intel_test_ts",
+      "pass": true,
+      "detail": "lib/server/hera/intel.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_researchAgents_ts",
+      "pass": true,
+      "detail": "lib/server/hera/researchAgents.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_intelligenceRouter_ts",
+      "pass": true,
+      "detail": "lib/server/hera/intelligenceRouter.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_olympus_ts",
+      "pass": true,
+      "detail": "lib/server/hera/olympus.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_hera_intelSources_ts",
+      "pass": true,
+      "detail": "lib/server/hera/intelSources.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_account_deletion_test_ts",
+      "pass": true,
+      "detail": "lib/server/account/deletion.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_account_deletion_ts",
+      "pass": true,
+      "detail": "lib/server/account/deletion.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_community_preserve_test_ts",
+      "pass": true,
+      "detail": "lib/server/community/preserve.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_community_heraShield_ts",
+      "pass": true,
+      "detail": "lib/server/community/heraShield.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_community_access_ts",
+      "pass": true,
+      "detail": "lib/server/community/access.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_community_heraShield_test_ts",
+      "pass": true,
+      "detail": "lib/server/community/heraShield.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_heraDeveloper_policy_test_ts",
+      "pass": true,
+      "detail": "lib/server/heraDeveloper/policy.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_heraDeveloper_cloudAgent_ts",
+      "pass": true,
+      "detail": "lib/server/heraDeveloper/cloudAgent.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_heraDeveloper_review_ts",
+      "pass": true,
+      "detail": "lib/server/heraDeveloper/review.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_heraDeveloper_policy_ts",
+      "pass": true,
+      "detail": "lib/server/heraDeveloper/policy.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_heraDeveloper_ownerCommand_ts",
+      "pass": true,
+      "detail": "lib/server/heraDeveloper/ownerCommand.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_heraDeveloper_ownerJobs_ts",
+      "pass": true,
+      "detail": "lib/server/heraDeveloper/ownerJobs.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_heraDeveloper_ownerCommand_test_ts",
+      "pass": true,
+      "detail": "lib/server/heraDeveloper/ownerCommand.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_heraDeveloper_store_ts",
+      "pass": true,
+      "detail": "lib/server/heraDeveloper/store.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_membership_policy_test_ts",
+      "pass": true,
+      "detail": "lib/server/membership/policy.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_membership_appleIap_test_ts",
+      "pass": true,
+      "detail": "lib/server/membership/appleIap.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_membership_quoteToken_ts",
+      "pass": true,
+      "detail": "lib/server/membership/quoteToken.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_membership_appleIap_ts",
+      "pass": true,
+      "detail": "lib/server/membership/appleIap.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_membership_policy_ts",
+      "pass": true,
+      "detail": "lib/server/membership/policy.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_membership_resolve_ts",
+      "pass": true,
+      "detail": "lib/server/membership/resolve.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_membership_store_ts",
+      "pass": true,
+      "detail": "lib/server/membership/store.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_usage_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/usage.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_portfolio_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/portfolio.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_providerRouter_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/providerRouter.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_networks_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/networks.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_intelligence_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/intelligence.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_client_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/client.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_client_test_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/client.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_providerRouter_test_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/providerRouter.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_signature_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/signature.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_parse_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/parse.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_memberMonitor_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/memberMonitor.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_isolation_test_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/isolation.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_watchlist_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/watchlist.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_rateLimit_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/rateLimit.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_memberMonitor_test_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/memberMonitor.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_webhook_test_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/webhook.test.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_receive_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/receive.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_config_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/config.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_store_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/store.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_lib_lib_server_alchemy_webhooks_notifyApi_ts",
+      "pass": true,
+      "detail": "lib/server/alchemy/webhooks/notifyApi.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_go_live_check_mjs",
+      "pass": true,
+      "detail": "scripts/go-live-check.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_phase4_hera_alexis_probe_mjs",
+      "pass": true,
+      "detail": "scripts/phase4-hera-alexis-probe.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_apply_titan_intelligence_mjs",
+      "pass": true,
+      "detail": "scripts/apply-titan-intelligence.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_smoke_ga4_mjs",
+      "pass": true,
+      "detail": "scripts/smoke-ga4.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_smoke_alchemy_intel_mjs",
+      "pass": true,
+      "detail": "scripts/smoke-alchemy-intel.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_setup_optional_services_mjs",
+      "pass": true,
+      "detail": "scripts/setup-optional-services.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_smoke_dexscreener_mjs",
+      "pass": true,
+      "detail": "scripts/smoke-dexscreener.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_serve_hera_companion_apk_mjs",
+      "pass": true,
+      "detail": "scripts/serve-hera-companion-apk.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_test_wire_bots_mjs",
+      "pass": true,
+      "detail": "scripts/test-wire-bots.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_build_hera_companion_assets_mjs",
+      "pass": true,
+      "detail": "scripts/build-hera-companion-assets.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_run_migrate_from_vercel_env_mjs",
+      "pass": true,
+      "detail": "scripts/run-migrate-from-vercel-env.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_setup_android_studio_mjs",
+      "pass": true,
+      "detail": "scripts/setup-android-studio.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_enable_owner_account_mjs",
+      "pass": true,
+      "detail": "scripts/enable-owner-account.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_smoke_nav_buttons_mjs",
+      "pass": true,
+      "detail": "scripts/smoke-nav-buttons.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_env_connectivity_audit_mjs",
+      "pass": true,
+      "detail": "scripts/env-connectivity-audit.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_apply_wire_migrations_mjs",
+      "pass": true,
+      "detail": "scripts/apply-wire-migrations.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_supabase_health_mjs",
+      "pass": true,
+      "detail": "scripts/supabase-health.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_provision_play_reviewer_mjs",
+      "pass": true,
+      "detail": "scripts/provision-play-reviewer.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_generate_vapid_mjs",
+      "pass": true,
+      "detail": "scripts/generate-vapid.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_generate_hera_android_icons_mjs",
+      "pass": true,
+      "detail": "scripts/generate-hera-android-icons.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_generate_owner_code_mjs",
+      "pass": true,
+      "detail": "scripts/generate-owner-code.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_perf_audit_mjs",
+      "pass": true,
+      "detail": "scripts/perf-audit.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_phase4_probe_pieces_mjs",
+      "pass": true,
+      "detail": "scripts/phase4-probe-pieces.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_android_release_mjs",
+      "pass": true,
+      "detail": "scripts/android-release.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_bump_app_version_mjs",
+      "pass": true,
+      "detail": "scripts/bump-app-version.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_bot_smoke_mjs",
+      "pass": true,
+      "detail": "scripts/bot-smoke.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_generate_android_icons_mjs",
+      "pass": true,
+      "detail": "scripts/generate-android-icons.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_ios_testflight_mjs",
+      "pass": true,
+      "detail": "scripts/ios-testflight.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_android_perf_mjs",
+      "pass": true,
+      "detail": "scripts/android-perf.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_crop_synexus_symbol_mjs",
+      "pass": true,
+      "detail": "scripts/crop-synexus-symbol.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_phase4_api_intelligence_audit_mjs",
+      "pass": true,
+      "detail": "scripts/phase4-api-intelligence-audit.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_rename_guardian_to_helix_mjs",
+      "pass": true,
+      "detail": "scripts/rename-guardian-to-helix.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_verify_hera_companion_on_device_mjs",
+      "pass": true,
+      "detail": "scripts/verify-hera-companion-on-device.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_supabase_migrate_mjs",
+      "pass": true,
+      "detail": "scripts/supabase-migrate.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_phase5_provider_verify_mjs",
+      "pass": true,
+      "detail": "scripts/phase5-provider-verify.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_apply_hera_stores_mjs",
+      "pass": true,
+      "detail": "scripts/apply-hera-stores.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_aegis_check_mjs",
+      "pass": true,
+      "detail": "scripts/aegis-check.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_cap_doctor_android_mjs",
+      "pass": true,
+      "detail": "scripts/cap-doctor-android.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_seed_blog_content_mjs",
+      "pass": true,
+      "detail": "scripts/seed-blog-content.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_smoke_birdeye_mjs",
+      "pass": true,
+      "detail": "scripts/smoke-birdeye.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_verify_hera_companion_protected_mjs",
+      "pass": true,
+      "detail": "scripts/verify-hera-companion-protected.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_smoke_alchemy_mjs",
+      "pass": true,
+      "detail": "scripts/smoke-alchemy.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_setup_android_keystore_mjs",
+      "pass": true,
+      "detail": "scripts/setup-android-keystore.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_forward_only_gate_mjs",
+      "pass": true,
+      "detail": "scripts/certification/forward-only-gate.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_write_baseline_inventory_mjs",
+      "pass": true,
+      "detail": "scripts/certification/write-baseline-inventory.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_regression_gate_mjs",
+      "pass": true,
+      "detail": "scripts/certification/regression-gate.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_security_retest_mjs",
+      "pass": true,
+      "detail": "scripts/certification/security-retest.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_api_audit_mjs",
+      "pass": true,
+      "detail": "scripts/certification/api-audit.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_owner_recovery_mjs",
+      "pass": true,
+      "detail": "scripts/certification/owner-recovery.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_two_account_isolation_mjs",
+      "pass": true,
+      "detail": "scripts/certification/two-account-isolation.mjs",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_hera_alexis_intelligence_benchmark_ts",
+      "pass": true,
+      "detail": "scripts/hera-alexis-intelligence-benchmark.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_hera_brief_probe_ts",
+      "pass": true,
+      "detail": "scripts/hera-brief-probe.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_wire_desk_once_ts",
+      "pass": true,
+      "detail": "scripts/wire-desk-once.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_hera_alexis_accuracy_now_ts",
+      "pass": true,
+      "detail": "scripts/hera-alexis-accuracy-now.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_hera_alexis_latency_probe_ts",
+      "pass": true,
+      "detail": "scripts/hera-alexis-latency-probe.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_helius_check_ts",
+      "pass": true,
+      "detail": "scripts/helius-check.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_alexis_performance_benchmark_ts",
+      "pass": true,
+      "detail": "scripts/certification/alexis-performance-benchmark.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_owner_dashboard_verify_ts",
+      "pass": true,
+      "detail": "scripts/certification/owner-dashboard-verify.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_rescore_live_hera_ts",
+      "pass": true,
+      "detail": "scripts/certification/rescore-live-hera.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_owner_screen_verify_ts",
+      "pass": true,
+      "detail": "scripts/certification/owner-screen-verify.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_alchemy_network_status_ts",
+      "pass": true,
+      "detail": "scripts/certification/alchemy-network-status.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_remediation_probe_ts",
+      "pass": true,
+      "detail": "scripts/certification/remediation-probe.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_owner_paper_verify_ts",
+      "pass": true,
+      "detail": "scripts/certification/owner-paper-verify.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_stress_ts",
+      "pass": true,
+      "detail": "scripts/certification/stress.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_alexis_completion_validate_ts",
+      "pass": true,
+      "detail": "scripts/certification/alexis-completion-validate.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_coinalyze_status_ts",
+      "pass": true,
+      "detail": "scripts/certification/coinalyze-status.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_unseen_benchmark_ts",
+      "pass": true,
+      "detail": "scripts/certification/unseen-benchmark.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_paper_risk_eval_ts",
+      "pass": true,
+      "detail": "scripts/certification/paper-risk-eval.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_objective_benchmark_ts",
+      "pass": true,
+      "detail": "scripts/certification/objective-benchmark.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_release_tool_probe_ts",
+      "pass": true,
+      "detail": "scripts/certification/release-tool-probe.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_paper_risk_expanded_ts",
+      "pass": true,
+      "detail": "scripts/certification/paper-risk-expanded.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_script_scripts_certification_live_hera_answers_ts",
+      "pass": true,
+      "detail": "scripts/certification/live-hera-answers.ts",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_css_no_lavender_wash_src_index_css",
+      "pass": true,
+      "detail": "src/index.css",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_css_no_lavender_wash_src_hera_companion_companion_css",
+      "pass": true,
+      "detail": "src/hera-companion/companion.css",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_css_no_lavender_wash_src_components_hera_awakening_awakening_css",
+      "pass": true,
+      "detail": "src/components/hera/awakening/awakening.css",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_css_no_lavender_wash_src_community_community_css",
+      "pass": true,
+      "detail": "src/community/community.css",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_css_no_lavender_wash_src_community_enterSynexusButton_css",
+      "pass": true,
+      "detail": "src/community/enterSynexusButton.css",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_css_no_lavender_wash_src_community_styles_tokens_css",
+      "pass": true,
+      "detail": "src/community/styles/tokens.css",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_companion_verify_script",
+      "pass": true,
+      "detail": "verify script",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_forward_only_gate",
+      "pass": true,
+      "detail": "forward-only",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_regression_workflow",
+      "pass": true,
+      "detail": "regression yml",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "atomic_wire_five_bots",
+      "pass": true,
+      "detail": "bots.ts",
+      "critical": false,
+      "untested": false
+    }
+  ]
+}

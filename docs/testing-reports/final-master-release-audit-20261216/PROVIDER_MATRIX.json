@@ -1,0 +1,149 @@
+{
+  "probedAt": "2026-12-16T11:31:14.945Z",
+  "results": [
+    {
+      "name": "config_presence",
+      "helius": true,
+      "birdeye": true,
+      "pyth": true,
+      "jupiter": true,
+      "nansen": true,
+      "arkham": true,
+      "santiment": true,
+      "goplus": true,
+      "alchemySolUrl": true,
+      "turnstileSite": true,
+      "turnstileSecret": true,
+      "openai": true,
+      "supabase": true
+    },
+    {
+      "name": "dexscreener",
+      "status": 200,
+      "ms": 208,
+      "ok": true,
+      "bytes": 41236,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "coingecko",
+      "status": 200,
+      "ms": 169,
+      "ok": true,
+      "bytes": 34,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "geckoterminal",
+      "status": 200,
+      "ms": 202,
+      "ok": true,
+      "bytes": 32446,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "rugcheck",
+      "status": 200,
+      "ms": 465,
+      "ok": true,
+      "bytes": 135,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "goplus",
+      "status": 200,
+      "ms": 631,
+      "ok": true,
+      "bytes": 7868,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "raydium",
+      "status": 200,
+      "ms": 303,
+      "ok": true,
+      "bytes": 2419,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "jupiter_lite",
+      "status": 200,
+      "ms": 256,
+      "ok": true,
+      "bytes": 1019,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "jupiter_keyed",
+      "status": 200,
+      "ms": 564,
+      "ok": true,
+      "bytes": 1013,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "helius_rpc",
+      "status": 429,
+      "ms": 680,
+      "ok": false,
+      "bytes": 17,
+      "verdict": "FAILED"
+    },
+    {
+      "name": "birdeye",
+      "status": 200,
+      "ms": 669,
+      "ok": true,
+      "bytes": 9957,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "pyth_douro_bearer",
+      "status": 200,
+      "ms": 746,
+      "ok": true,
+      "bytes": 161,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "alchemy_sol",
+      "status": 200,
+      "ms": 366,
+      "ok": true,
+      "bytes": 39,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "nansen",
+      "status": 403,
+      "ms": 365,
+      "ok": false,
+      "bytes": 341,
+      "verdict": "AUTH_FAIL"
+    },
+    {
+      "name": "arkham",
+      "status": 200,
+      "ms": 189,
+      "ok": true,
+      "bytes": 237,
+      "verdict": "WORKING"
+    },
+    {
+      "name": "santiment",
+      "status": 429,
+      "ms": 240,
+      "ok": false,
+      "bytes": 63,
+      "verdict": "FAILED"
+    },
+    {
+      "name": "turnstile_prod",
+      "status": 403,
+      "ms": 751,
+      "ok": false,
+      "bytes": 54,
+      "verdict": "WORKING"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-12-16T11:32:50.863Z",
+  "total": 1000,
+  "suites": {
+    "hera": 731,
+    "alexis": 235,
+    "joint": 20,
+    "adversarial": 14
+  },
+  "cryptoishApprox": 321,
+  "composition": {
+    "championshipHera": 550,
+    "alexis": 200,
+    "adversarialSecurity": 100,
+    "crypto": 100,
+    "filler": 50
+  },
+  "method": "Fixed-order selection from existing public banks. No prior-fail filtering. Keys merged from source key files.",
+  "keyFingerprint": "47b29ac348666f28"
+}

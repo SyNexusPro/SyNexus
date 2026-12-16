@@ -10,8 +10,13 @@ export type TurnstileResult = { ok: true; skipped?: boolean } | { ok: false; err
 
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
+/** Server-only secret. Never read VITE_* — those are bundled into the browser. */
+export function turnstileSecretFromEnv(env: TurnstileEnv): string {
+  return (env.TURNSTILE_SECRET_KEY || "").trim();
+}
+
 export function turnstileConfigured(env: TurnstileEnv): boolean {
-  return Boolean((env.TURNSTILE_SECRET_KEY || "").trim());
+  return Boolean(turnstileSecretFromEnv(env));
 }
 
 export async function verifyTurnstileToken(
@@ -19,7 +24,11 @@ export async function verifyTurnstileToken(
   env: TurnstileEnv,
   remoteip?: string | null,
 ): Promise<TurnstileResult> {
-  const secret = (env.TURNSTILE_SECRET_KEY || "").trim();
+  if ((env.VITE_TURNSTILE_SECRET_KEY || "").trim()) {
+    return { ok: false, error: "Misconfigured bot protection. Remove VITE_TURNSTILE_SECRET_KEY." };
+  }
+
+  const secret = turnstileSecretFromEnv(env);
   if (!secret) {
     return { ok: true, skipped: true };
   }

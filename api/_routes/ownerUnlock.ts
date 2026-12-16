@@ -73,6 +73,16 @@ export async function handleOwnerUnlock(
     if (!turnstile.ok) {
       return { statusCode: 403, body: { error: turnstile.error } };
     }
+    // Fail closed in production when TURNSTILE_SECRET_KEY is missing (same as /api/auth/turnstile).
+    if (
+      turnstile.skipped &&
+      (env.VERCEL_ENV === "production" || env.NODE_ENV === "production")
+    ) {
+      return {
+        statusCode: 503,
+        body: { error: "Bot protection is not configured on this server." },
+      };
+    }
   }
 
   let check: OwnerCheck | null = null;

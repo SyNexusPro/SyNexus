@@ -94,6 +94,7 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/invite": () => import("./_routes/invite.js"),
   "/api/ownerUnlock": () => import("./_routes/ownerUnlock.js"),
   "/api/owner-unlock": () => import("./_routes/ownerUnlock.js"),
+  "/api/auth/turnstile": () => import("./_routes/auth/turnstile.js"),
   "/api/owner/brief": () => import("./_routes/owner/brief.js"),
   "/api/owner/helius": () => import("./_routes/owner/helius.js"),
   "/api/owner/alchemy": () => import("./_routes/owner/alchemy.js"),

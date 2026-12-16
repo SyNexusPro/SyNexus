@@ -1,0 +1,120 @@
+ M .github/dependabot.yml
+ M .github/workflows/certified-regression.yml
+ M api/_routes/ownerUnlock.ts
+ M api/gateway.ts
+ M docs/testing-reports/ALCHEMY-TOKEN-API-INTEGRATION.md
+ M docs/testing-reports/ENV-CONSOLIDATION-REPORT.md
+ M docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md
+ M docs/testing-reports/security-hardening-20261216/MIGRATION_RUNBOOK.md
+ M docs/testing-reports/security-hardening-20261216/zap-baseline-staging.json
+ M docs/testing-reports/synscan-naming-guard/REPORT.json
+ M docs/testing-reports/titan-pro-final-integration-20261214/alexis-paper-24h/STATUS.md
+ M docs/testing-reports/titan-pro-final-integration-20261214/alexis-paper-24h/SUMMARY.json
+ M lib/server/apiRateLimit.ts
+ M lib/server/security/ownerMfaBypass.test.ts
+ M lib/server/turnstile.ts
+ M package-lock.json
+ M package.json
+ M public/hera-companion/update.json
+ M releases/hera-companion/update.json
+ M scripts/alexis-paper-24h-run.mjs
+ M src/components/PasswordRecoveryPanel.tsx
+ M src/components/PulseOperatorLink.tsx
+ M src/components/QuickOperatorLogin.tsx
+ M src/index.css
+ M src/lib/alwaysOnSignIn.ts
+ M src/lib/ownerAccess.ts
+ M src/lib/supabaseData.ts
+ M src/pages/Pulse.tsx
+ M src/vite-env.d.ts
+ M supabase/migrations/20261216_mfa_aal2_rls_hardening.sql
+ M tests/hera-voice/companionRestoreGuards.test.ts
+ M tests/titan-intelligence-exam/runner/runExam.ts
+ M tsconfig.tsbuildinfo
+ M vite.config.ts
+?? EXECUTIVE_SUMMARY_FINAL_MASTER_AUDIT.md
+?? FINAL_MASTER_RELEASE_AUDIT.md
+?? api/_routes/auth/
+?? docs/testing-reports/final-master-release-audit-20261216/
+?? docs/testing-reports/security-hardening-20261216/TURNSTILE_ENV.md
+?? docs/testing-reports/security-hardening-20261216/TURNSTILE_VERIFY_20261216.md
+?? docs/testing-reports/titan-master-championship-audit-20261213/CHECKPOINT.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/GITHUB_VERCEL_DEPLOYMENT_RECONCILIATION.md
+?? docs/testing-reports/titan-master-championship-audit-20261213/RECONCILE_CHECKPOINT.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/RECONCILE_COMPLETE.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/RELEASE_CANDIDATE_FOR_OWNER_APPROVAL.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/SCORECARD.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/TITAN_AI_MASTER_AUDIT_REPORT.md
+?? docs/testing-reports/titan-master-championship-audit-20261213/evidence/alexis-performance/
+?? docs/testing-reports/titan-master-championship-audit-20261213/evidence/championship-hera-600/
+?? docs/testing-reports/titan-master-championship-audit-20261213/evidence/phase1-exam/
+?? docs/testing-reports/titan-master-championship-audit-20261213/evidence/phase3-exam/
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/alexis-1000-intraday.err
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/alexis-1000-intraday.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/alexis-1000-paper.err
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/alexis-1000-paper.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/alexis-performance.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/alexis-v2-benchmark.run.log
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/api-audit.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/app-http-smoke.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/app-surface-static.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/branding-locks.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/championship-hera-600.run.log
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/crypto-100-probe-retest.err
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/crypto-100-probe-retest.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/crypto-100-probe.err
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/crypto-100-probe.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/crypto-cross-provider.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/forward-protected.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/hera-companion-guards.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/hera-failure-root-cause.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/hera-failures-extracted.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/holdout-hera-40.run.log
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/load-progressive-preview.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/load-progressive.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/master-exec-unit-guards.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/mobile-release-blockers.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/mobile-release-static.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/paper-risk-expanded.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/post-merge-prod-health.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/regression-gate.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/regression-incident-prod-health.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/release-tool-probe.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/route-inventory.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/runExam-phase1.log
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/runExam-phase3.log
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/scorecard-partial.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/secret-exposure-static.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-500-units.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-500.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-500.run.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-atomic-expand.run.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-atomic-units.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-championship-500.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-expand-rerun.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-expanded.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-merged.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-reconcile-units.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-retest.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-rls-matrix.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-unit.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/security-units-expanded.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/vercel-production-branch.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/vite-dev.log
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/wire-250-probe.err
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/wire-250-probe.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/wire-feeds-retest.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/wire-rss-expand.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/wire-security-units.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/wire-sources-probe.json
+?? docs/testing-reports/titan-master-championship-audit-20261213/raw/wire-sources-probe.run.txt
+?? docs/testing-reports/titan-master-championship-audit-20261213/scripts/
+?? docs/testing-reports/titan-pro-final-integration-20261214/alexis-paper-24h-PRESERVED-interrupted-20261216/
+?? docs/testing-reports/titan-pro-final-integration-20261214/alexis-paper-24h/cycles.jsonl
+?? docs/testing-reports/titan-pro-final-integration-20261214/alexis-paper-24h/runner.log
+?? docs/testing-reports/titan-pro-final-integration-20261214/exams/
+?? docs/testing-reports/titan-pro-final-integration-20261214/system-check-20261214-134918/
+?? lib/server/security/turnstileApi.test.ts
+?? src/components/TurnstileField.tsx
+?? src/security/assertTurnstile.ts
+?? tests/titan-intelligence-exam/final-1000/

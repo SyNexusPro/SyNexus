@@ -32,8 +32,8 @@ describe("Hera Android companion shell", () => {
   it("bumps companion version forward from the verified floor", () => {
     const gradle = read("hera-android/app/build.gradle");
     const code = Number((gradle.match(/versionCode\s+(\d+)/) || [])[1] || 0);
-    assert.ok(code >= 17, `versionCode ${code} must be >= 17`);
-    assert.match(gradle, /versionName "1\.15-hera"/);
+    assert.ok(code >= 20, `versionCode ${code} must be >= 20`);
+    assert.match(gradle, /versionName "1\.(1[8-9]|[2-9]\d)-hera"/);
     assert.match(gradle, /applicationId "com\.titanai\.hera"/);
     assert.match(gradle, /androidx\.webkit:webkit/);
   });

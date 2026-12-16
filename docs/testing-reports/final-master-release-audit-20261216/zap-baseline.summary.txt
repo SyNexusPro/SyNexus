@@ -1,0 +1,8 @@
+{
+  "total": 10,
+  "failed": 1,
+  "passed": 9
+}
+Wrote /Users/chrisdebates/SyNexus/docs/testing-reports/security-hardening-20261216/zap-baseline-staging.json
+Failed checks:
+- [Medium] header-x-content-type-options: x-content-type-options=(missing)

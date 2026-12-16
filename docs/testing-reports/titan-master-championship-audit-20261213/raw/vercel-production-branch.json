@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-13T12:48:39Z",
+  "project": "synexus",
+  "productionBranch": "main",
+  "repo": "SyNexusPro/SyNexus",
+  "autoAssignCustomDomains": true,
+  "gitForkProtection": true,
+  "note": "Merging into main WILL trigger production deployment. Tip must remain a forward-only supersets of live SHA 2183d8f.",
+  "doNotRedeploy": [
+    "430170b",
+    "ca48d2b"
+  ]
+}

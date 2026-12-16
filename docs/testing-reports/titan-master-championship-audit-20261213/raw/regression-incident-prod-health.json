@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-13T14:37:41.295049+00:00",
+  "allOk": true,
+  "paths": [
+    {
+      "path": "/",
+      "status": 200,
+      "ok": true,
+      "ms": 339,
+      "bytes": 2048
+    },
+    {
+      "path": "/hera/hera-face.jpg",
+      "status": 200,
+      "ok": true,
+      "ms": 231,
+      "bytes": 2048
+    },
+    {
+      "path": "/synexus-brand-mark.png",
+      "status": 200,
+      "ok": true,
+      "ms": 221,
+      "bytes": 2048
+    },
+    {
+      "path": "/hera-companion/update.json",
+      "status": 200,
+      "ok": true,
+      "ms": 240,
+      "bytes": 227
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "ok": true,
+      "ms": 232,
+      "bytes": 591
+    }
+  ],
+  "companion": {
+    "versionCode": 17,
+    "versionName": "1.15-hera",
+    "apkUrl": "https://www.synexus.pro/hera-companion/hera-companion.apk",
+    "notes": "Hera 1.15 \u2014 Marin voice packaging fix, wake beep pulse-mute, owner vault preserved."
+  }
+}

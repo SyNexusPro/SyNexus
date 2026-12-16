@@ -1,0 +1,854 @@
+{
+  "generatedAt": "2026-12-13T13:02:44Z",
+  "requested": 500,
+  "executedTested": 107,
+  "passed": 97,
+  "failed": 10,
+  "criticalFails": 5,
+  "criticalFindings": [
+    {
+      "id": "rls_alexis_job_queue_enabled",
+      "pass": false,
+      "detail": "alexis_job_queue missing RLS",
+      "critical": true
+    },
+    {
+      "id": "rls_alexis_job_queue_no_anon_rows",
+      "pass": false,
+      "detail": "anon can read job queue",
+      "critical": true
+    },
+    {
+      "id": "anon_read_alexis_job_queue",
+      "pass": false,
+      "detail": "count=3 err=",
+      "critical": true
+    },
+    {
+      "id": "rls_missing_alexis_job_queue",
+      "pass": false,
+      "detail": "RLS disabled",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "anon_sees_rows_alexis_job_queue",
+      "pass": false,
+      "detail": "anonymous select returned rows",
+      "critical": true,
+      "untested": false
+    }
+  ],
+  "untestedExplicit": 17,
+  "shortfallVs500": 393,
+  "scorePctOnTested": 90.6542,
+  "cases": [
+    {
+      "id": "unit_pass_1",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_2",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_3",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_4",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_5",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_6",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_7",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_8",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_9",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_10",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_11",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_12",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_13",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_14",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_15",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_16",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_17",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_18",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_19",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_20",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_21",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "unit_pass_22",
+      "pass": true,
+      "detail": "node:test pass",
+      "critical": false
+    },
+    {
+      "id": "hard_off_literal_true",
+      "pass": true,
+      "detail": "source constant",
+      "critical": true
+    },
+    {
+      "id": "no_gmgn_private_in_src",
+      "pass": true,
+      "detail": "package",
+      "critical": false
+    },
+    {
+      "id": "secret_env_file_present_24",
+      "pass": true,
+      "detail": ".env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_25_docs_mention",
+      "pass": true,
+      "detail": "docs/olympus/PHASE1_APPLE_SECURITY_REPORT.md [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_26_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/ENV-CLEANUP-API-AUDIT.md [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_27_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_vite_server_secret_pattern_28_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "ios_bundle_vite_pattern",
+      "pass": true,
+      "detail": "ios/App/App/public/assets/index-D4OiZu_t.js [no service_role/sk- found in bundle scan]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_env_file_present_30",
+      "pass": true,
+      "detail": ".env-backups/cleanup-20261210T082415Z/.env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_env_file_present_31",
+      "pass": true,
+      "detail": ".env-backups/supabase-20261210T091052Z/.env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_env_file_present_32",
+      "pass": true,
+      "detail": ".env-backups/raydium-rugcheck-20261210T114326Z/.env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_env_file_present_33",
+      "pass": true,
+      "detail": ".env-backups/cleanup-20261210T083027Z/.env.local",
+      "critical": false
+    },
+    {
+      "id": "secret_env_not_tracked_34",
+      "pass": true,
+      "detail": "",
+      "critical": false
+    },
+    {
+      "id": "secret_fail_vite_server_secret_pattern_docs_mention",
+      "pass": true,
+      "detail": "docs/olympus/PHASE1_APPLE_SECURITY_REPORT.md [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_fail_vite_server_secret_pattern_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/ENV-CLEANUP-API-AUDIT.md [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_fail_vite_server_secret_pattern_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "secret_fail_vite_server_secret_pattern_docs_mention",
+      "pass": true,
+      "detail": "docs/testing-reports/FULL-API-INTEGRATION-VERIFICATION.md [doc mention only]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "ios_bundle_vite_pattern",
+      "pass": true,
+      "detail": "ios/App/App/public/assets/index-D4OiZu_t.js [no service_role/sk- found in bundle scan]",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "rls_table_inventory",
+      "pass": true,
+      "detail": "tables=58",
+      "critical": false
+    },
+    {
+      "id": "rls_nearly_complete",
+      "pass": true,
+      "detail": "enabled=57/58",
+      "critical": false
+    },
+    {
+      "id": "rls_alexis_job_queue_enabled",
+      "pass": false,
+      "detail": "alexis_job_queue missing RLS",
+      "critical": true
+    },
+    {
+      "id": "rls_alexis_job_queue_no_anon_rows",
+      "pass": false,
+      "detail": "anon can read job queue",
+      "critical": true
+    },
+    {
+      "id": "anon_write_blocked_referrals",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_olympus_control",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_olympus_tasks",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_alchemy_webhook_events",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_alchemy_watchlist_addresses",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_profiles",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "anon_write_blocked_watchlists",
+      "pass": true,
+      "detail": "42501",
+      "critical": false
+    },
+    {
+      "id": "owner_api_deny_/api/owner/hera",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true
+    },
+    {
+      "id": "owner_api_deny_/api/hera/developer",
+      "pass": true,
+      "detail": "status=404 [not exposed]",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "owner_api_deny_/api/hera/realtime-session",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true
+    },
+    {
+      "id": "owner_page_reachable_/owner/hera",
+      "pass": true,
+      "detail": "status=200",
+      "critical": false
+    },
+    {
+      "id": "owner_page_reachable_/owner/olympus",
+      "pass": true,
+      "detail": "status=200",
+      "critical": false
+    },
+    {
+      "id": "owner_page_reachable_/hera-developer",
+      "pass": true,
+      "detail": "status=200",
+      "critical": false
+    },
+    {
+      "id": "owner_api_deny_/api/cron/wire-desk",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true
+    },
+    {
+      "id": "shield_sample_0",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "shield_sample_1",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "shield_sample_2",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "shield_sample_3",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "shield_sample_4",
+      "pass": false,
+      "detail": "no screen function export",
+      "critical": false
+    },
+    {
+      "id": "anon_read_profiles",
+      "pass": true,
+      "detail": "count=null err=",
+      "critical": false
+    },
+    {
+      "id": "anon_read_watchlists",
+      "pass": true,
+      "detail": "count=null err=",
+      "critical": false
+    },
+    {
+      "id": "anon_read_olympus_control",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": true
+    },
+    {
+      "id": "anon_read_olympus_tasks",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": true
+    },
+    {
+      "id": "anon_read_referrals",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": false
+    },
+    {
+      "id": "anon_read_alchemy_webhook_events",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": false
+    },
+    {
+      "id": "anon_read_alexis_job_queue",
+      "pass": false,
+      "detail": "count=3 err=",
+      "critical": true
+    },
+    {
+      "id": "anon_read_community_settings",
+      "pass": true,
+      "detail": "count=0 err=",
+      "critical": false
+    },
+    {
+      "id": "supabase_url_https",
+      "pass": true,
+      "detail": "https://zyroyqcyjmcgdcywnjxn.supabase.co",
+      "critical": false
+    },
+    {
+      "id": "UNTESTED_physical_2fa_totp_enroll",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_physical_2fa_challenge",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_password_recovery_email_delivery",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_subscription_bypass_paid_entitlement_live",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_wallet_signing_malicious_dapp_device",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_rate_limit_production_burst_1000",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_member_cannot_invoke_hera_developer_tools_e2e",
+      "pass": false,
+      "detail": "not executed in this audit window",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "unauth_GET_/api/health",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_GET_/api/status",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/hera/assist",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/hera/realtime-session",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/alexis/trade",
+      "pass": true,
+      "detail": "status=404",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/alexis/session",
+      "pass": true,
+      "detail": "status=401",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/cron/wire-desk",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/community/access",
+      "pass": true,
+      "detail": "status=405",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/community/shield",
+      "pass": true,
+      "detail": "status=403",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_GET_/api/wallet",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/owner/olympus",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/owner/hera",
+      "pass": true,
+      "detail": "status=401",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_GET_/api/community/posts",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "unauth_POST_/api/synscan",
+      "pass": true,
+      "detail": "status=404",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "unauth_GET_/api/wire/feed",
+      "pass": true,
+      "detail": "status=404",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "rls_inventory",
+      "pass": true,
+      "detail": "tables=58",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "rls_missing_alexis_job_queue",
+      "pass": false,
+      "detail": "RLS disabled",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "anon_sees_rows_alexis_job_queue",
+      "pass": false,
+      "detail": "anonymous select returned rows",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_referrals",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_olympus_control",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_olympus_tasks",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_alchemy_webhook_events",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_alchemy_watchlist_addresses",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_profiles",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "anon_insert_blocked_watchlists",
+      "pass": true,
+      "detail": "42501",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_hero_logo_lock",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_color_ultraviolet",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_color_black",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_color_white",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_color_silver",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_marin_voice",
+      "pass": true,
+      "detail": "",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "brand_hera_115",
+      "pass": true,
+      "detail": "",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "brand_live_hard_off",
+      "pass": true,
+      "detail": "",
+      "critical": true,
+      "untested": false
+    },
+    {
+      "id": "hera_companion_hashes",
+      "pass": true,
+      "detail": "Hera companion protected components OK ( 18 hashes )\nForward-only gate passed.",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "forward_only_gate",
+      "pass": true,
+      "detail": "Hera companion protected components OK ( 18 hashes )\nForward-only gate passed.",
+      "critical": false,
+      "untested": false
+    },
+    {
+      "id": "UNTESTED_physical_2fa_totp",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_password_recovery_email_e2e",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_subscription_bypass_live_entitlement",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_wallet_device_malware",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_rate_limit_1000_burst_prod",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_hera_wake_word_on_device",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_hera_barge_in_latency_device",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_standalone_companion_phone_smoke",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_testflight_upload",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    },
+    {
+      "id": "UNTESTED_play_console_release",
+      "pass": false,
+      "detail": "not executed",
+      "critical": false,
+      "untested": true
+    }
+  ]
+}

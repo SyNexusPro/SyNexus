@@ -3,8 +3,8 @@
   "supabaseUrl": "https://zyroyqcyjmcgdcywnjxn.supabase.co",
   "supabaseAnonKey": "sb_publishable_dqXl24Q5Z9XWXgA7kQ3IGg_LVzlJ21S",
   "updateManifestUrl": "https://www.synexus.pro/hera-companion/update.json",
-  "versionCode": 18,
-  "versionName": "1.16-hera",
+  "versionCode": 21,
+  "versionName": "1.19-hera",
   "standalone": true,
   "requiresUsb": false,
   "requiresLocalDevServer": false

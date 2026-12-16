@@ -1,0 +1,10 @@
+{
+  "createdAt": "2026-12-13T12:25:21Z",
+  "gitHead": "6e6d9b1033277651c2608249a292e349dfb40c91",
+  "branch": "chore/hivemind-decommission",
+  "checkpointBranch": "checkpoint/titan-master-audit-20261213-062511",
+  "checkpointTag": "checkpoint/titan-master-audit-20261213-062511",
+  "productionModify": false,
+  "liveTrading": false,
+  "note": "Recovery checkpoint before championship audit. Do not force-push or delete."
+}

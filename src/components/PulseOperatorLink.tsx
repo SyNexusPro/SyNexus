@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { BiometricSupport } from "../lib/biometricLogin";
 import { isGooglePlayReviewEmail } from "../config/googlePlayReview";
@@ -45,6 +45,8 @@ type PulseOperatorLinkProps = {
   ownerUnlocked?: boolean;
   variant?: "default" | "oracle";
   initialMode?: "return" | "link";
+  /** Cloudflare Turnstile widget when site key is configured. */
+  turnstileSlot?: ReactNode;
 };
 
 function maskEmail(email: string): string {
@@ -97,6 +99,7 @@ export function PulseOperatorLink({
   onContinueToSignIn,
   onOauthError,
   ownerUnlocked = false,
+  turnstileSlot,
   variant = "default",
   initialMode,
 }: PulseOperatorLinkProps) {
@@ -449,6 +452,7 @@ export function PulseOperatorLink({
             <LanguagePicker embedded />
           </label>
         ) : null}
+        {turnstileSlot}
       <button
         type="submit"
         className="operator-link__submit"

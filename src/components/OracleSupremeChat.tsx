@@ -151,7 +151,11 @@ export function OracleSupremeChat({
     },
   });
   const liveVoice = screenMode && realtime.connected;
-  const textTalk = screenMode && !liveVoice;
+  // Fallback STT only after the live session is permanently unavailable.
+  // While WebRTC is still connecting, a second recognizer fights it for the
+  // mic on Android WebView — that race stalled getUserMedia for seconds and
+  // made Hera appear unable to talk. One mic owner at a time.
+  const textTalk = screenMode && !liveVoice && realtime.unavailable;
 
   const voiceOut = useHeraVoiceOutput({ ensureEnabled: voiceMode && !liveVoice });
   const voiceIn = useHeraVoiceInput({

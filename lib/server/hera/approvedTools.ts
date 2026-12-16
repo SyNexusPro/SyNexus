@@ -27,6 +27,9 @@ import { fetchCoinalyzeAssetBrief, fetchCoinalyzeMajorsBrief } from "../market/c
 import { fetchSantimentMetricBrief } from "../market/santiment.js";
 import { fetchArkhamAddressBrief, fetchArkhamSearchBrief } from "../market/arkham.js";
 import { parseSolanaMint } from "./solanaMint.js";
+import { investigateSyNexus } from "./systemAwareness.js";
+import { listOwnerJobs } from "../heraDeveloper/ownerJobs.js";
+import { listDeveloperProposals } from "../heraDeveloper/store.js";
 import { heraAlexisOversightText } from "../alexis/division/oversight.js";
 import { buildAlexisBriefing } from "../alexis/intelligence.js";
 
@@ -58,6 +61,8 @@ export type ApprovedRunners = {
   santimentOnchain: (args: { asset?: string; metric?: string }) => Promise<string>;
   arkhamIntel: (args: { address?: string; query?: string; chain?: string }) => Promise<string>;
   alexisOversight: () => Promise<string>;
+  developerStatus: () => Promise<string>;
+  systemInvestigation: (query: string) => Promise<string>;
 };
 
 const APPROVED = [
@@ -124,6 +129,16 @@ const APPROVED = [
     name: "alexis_oversight",
     description:
       "Read-only Alexis operational intelligence for Hera: monitoring, detections, risk, paper performance, and API state from recorded system data. Never trades.",
+  },
+  {
+    name: "developer_status",
+    description:
+      "Read-only Hera Developer status: owner development jobs and change proposals awaiting approval. Approval never deploys; protected paths stay blocked. Never trades.",
+  },
+  {
+    name: "system_investigation",
+    description:
+      "Read-only self-diagnosis of the running SyNexus system: branch, integrations present/missing, agents, open assignments, remembered owner decisions. No secrets, no changes, never trades.",
   },
 ] as const;
 
@@ -205,6 +220,23 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
       const briefing = await buildAlexisBriefing({ question: "Alexis operational status", env });
       return `${heraAlexisOversightText(env)} ${briefing.heraLiaison} Risk: ${briefing.riskSummary}. Simulation only.`;
     },
+    developerStatus: async () => {
+      const { halted, jobs } = listOwnerJobs();
+      const open = jobs.filter((job) => !["completed", "cancelled", "failed"].includes(job.status));
+      const proposals = await listDeveloperProposals(env).catch(() => null);
+      const pending = (proposals ?? []).filter((proposal) => proposal.status === "proposed");
+      return [
+        `Hera Developer status: emergency stop ${halted ? "ACTIVE" : "off"}.`,
+        open.length
+          ? `Open jobs: ${open.slice(0, 8).map((job) => `${job.kind}=${job.status}`).join(", ")}.`
+          : "No open development jobs.",
+        proposals
+          ? `Change proposals: ${proposals.length} total, ${pending.length} awaiting owner approval${pending.length ? `: ${pending.slice(0, 5).map((proposal) => proposal.title).join("; ")}` : ""}.`
+          : "Change proposals: UNAVAILABLE (store not reachable). Do not invent proposals.",
+        "She may diagnose, propose, and prepare work in a protected worktree. Merging, deploying, deleting, security changes, and live trading stay owner-gated or blocked.",
+      ].join(" ");
+    },
+    systemInvestigation: async (query) => investigateSyNexus(query || "system health", env),
     defillamaTvl: async (query) => {
       const q = (query || "solana").trim() || "solana";
       const brief = await fetchDefiLlamaProtocolBrief(q, env);
@@ -347,6 +379,14 @@ export async function callApprovedTool(
     return { ok: true, text: await runners.alchemyWatchlist({ action, address, network }) };
   }
   if (name === "alexis_oversight") return { ok: true, text: await runners.alexisOversight() };
+  if (name === "developer_status") return { ok: true, text: await runners.developerStatus() };
+  if (name === "system_investigation") {
+    const query =
+      (typeof record.query === "string" && record.query.trim()) ||
+      (typeof record.question === "string" && record.question.trim()) ||
+      "system health";
+    return { ok: true, text: await runners.systemInvestigation(query) };
+  }
   if (name === "market_cross_verify") {
     const address = typeof record.address === "string" ? record.address.trim() : "";
     const chainId = typeof record.chainId === "string" ? record.chainId.trim() : undefined;

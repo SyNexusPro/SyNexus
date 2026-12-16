@@ -20,3 +20,10 @@
 
 - Service role bypasses RLS (server only) — never expose service role to clients.
 - Phone MFA remains valid for customers; privileged desks require TOTP AAL2 in app + unlock.
+
+## Applied (2026-12-16)
+
+- Production DB: `20261216_mfa_aal2_rls_hardening.sql` recorded in `synexus_private.schema_migrations`.
+- Ensured `public.security_events` base table exists first.
+- Dropped legacy OR-permissive `Users * security events` policies; hardened own-row set remains.
+- Validated: `jwt_aal()` present; AAL2 write policies on watchlists / watchlist_tokens / profiles updates.

@@ -1,0 +1,31 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+PASS               dexscreener                     180ms  HTTP 200
+FAIL               rugcheck                      20001ms  HTTP ERR
+FAIL               helius                          159ms  HTTP 429
+PASS               alchemy_eth                     329ms  HTTP 200
+PASS               alchemy_bnb                     456ms  HTTP 200
+PASS               alchemy_solana                  255ms  HTTP 200
+PASS               alchemy_base                    235ms  HTTP 200
+PASS               alchemy_polygon                 280ms  HTTP 200
+PASS               alchemy_arbitrum                236ms  HTTP 200
+PASS               alchemy_avalanche               254ms  HTTP 200
+PASS               alchemy_bitcoin                 256ms  HTTP 200
+DISABLED           alchemy_bitcoin_cash              0ms  ALCHEMY_BITCOIN_CASH_DISABLED=true
+PASS               birdeye                         203ms  HTTP 200
+PASS               flux                            466ms  HTTP 200
+PASS               jupiter                         167ms  HTTP 200
+PASS               coingecko                       163ms  HTTP 200 key=set
+PASS               raydium                         319ms  HTTP 200
+PASS               goplus                          339ms  HTTP 200
+FAIL               nansen                          391ms  HTTP 404
+PASS               supabase                        275ms  HTTP 200
+PASS               openai                          573ms  HTTP 200
+FAIL               cryptocompare_news              163ms  HTTP 401
+PASS               coindesk_rss                    207ms  HTTP 200
+PASS               cointelegraph_rss               179ms  HTTP 200
+PASS               wikipedia                       166ms  HTTP 200
+SET                walletconnect                     0ms  project id presence only; no session created
+KNOWLEDGE_ONLY     gmgn                              0ms  no runtime API configured
+NOT_CONFIGURED     elevenlabs                        0ms  ELEVENLABS_API_KEY empty; OpenAI TTS remains the fallback
+ARCHIVED           revenuecat                        0ms  subscription provider archive flags recorded without printing keys
+SUMMARY {"PASS":20,"FAIL":4,"DISABLED":1,"SET":1,"KNOWLEDGE_ONLY":1,"NOT_CONFIGURED":1,"ARCHIVED":1}

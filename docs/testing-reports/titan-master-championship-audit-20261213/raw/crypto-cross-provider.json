@@ -1,0 +1,384 @@
+{
+  "generatedAt": "2026-12-13T12:31:00Z",
+  "compared": 25,
+  "consistentWithin5pct": 5,
+  "coingeckoMissing": 20,
+  "note": "Only DexScreener vs CoinGecko simple token price. Missing CG listing marked unsupported, not invented.",
+  "rows": [
+    {
+      "symbol": "SOL",
+      "address": "So11111111111111111111111111111111111111112",
+      "dexPrice": 57.23,
+      "cgPrice": 57.26,
+      "relDiff": 0.0005242005940940265,
+      "consistent": true,
+      "cgAvailable": true,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": 200
+    },
+    {
+      "symbol": "USDC",
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "dexPrice": 1.00034,
+      "cgPrice": 0.999783,
+      "relDiff": 0.0005568106843673448,
+      "consistent": true,
+      "cgAvailable": true,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": 200
+    },
+    {
+      "symbol": "USDC  ",
+      "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "dexPrice": 1.0001,
+      "cgPrice": 0.999561,
+      "relDiff": 0.0005389461053894172,
+      "consistent": true,
+      "cgAvailable": true,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": 200
+    },
+    {
+      "symbol": "mSOL",
+      "address": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+      "dexPrice": 81.47,
+      "cgPrice": 81.39,
+      "relDiff": 0.0009819565484227113,
+      "consistent": true,
+      "cgAvailable": true,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": 200
+    },
+    {
+      "symbol": "JitoSOL",
+      "address": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "dexPrice": 75.32,
+      "cgPrice": 75.29,
+      "relDiff": 0.0003983005841740166,
+      "consistent": true,
+      "cgAvailable": true,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": 200
+    },
+    {
+      "symbol": "Bonk",
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "dexPrice": 1.874e-06,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "$WIF",
+      "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "dexPrice": 0.1133,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "POPCAT",
+      "address": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "dexPrice": 0.02427,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "MEW",
+      "address": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+      "dexPrice": 0.0002556,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "JUP",
+      "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "dexPrice": 0.2019,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "PYTH",
+      "address": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "dexPrice": 0.04126,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "RAY",
+      "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "dexPrice": 1.1,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "ORCA",
+      "address": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "dexPrice": 1.023,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "RENDER",
+      "address": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "dexPrice": 1.053,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "TNSR",
+      "address": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+      "dexPrice": 0.01651,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "JTO",
+      "address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "dexPrice": 0.1558,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "BOME",
+      "address": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "dexPrice": 0.0004183,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "FWOG",
+      "address": "A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
+      "dexPrice": 0.002618,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "Pnut ",
+      "address": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+      "dexPrice": 0.02262,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "GOAT",
+      "address": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+      "dexPrice": 0.01006,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "ai16z",
+      "address": "HeLp6NuQkmYB4pYWo2zYs22mESHXPQYzXbB8n4V98jwC",
+      "dexPrice": 0.0002049,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "GIGA",
+      "address": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+      "dexPrice": 0.001335,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "CRAP",
+      "address": "98nFrkJZYBLW6g6HJJEKdLoj7tZWsCVdKcf6D74wpump",
+      "dexPrice": 4.472e-05,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "hacked",
+      "address": "FK7bc3fR8UL8uogN2u8J9yEpEbQJKR7yKsp3G8rvpump",
+      "dexPrice": 0.0001651,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    },
+    {
+      "symbol": "MORPH",
+      "address": "797qSCYL7HCUkNkHEAQqLLHZzp9BsY6KP438YkEGEWwe",
+      "dexPrice": 4.441e-05,
+      "cgPrice": null,
+      "relDiff": null,
+      "consistent": null,
+      "cgAvailable": false,
+      "unsupportedIfMissing": [
+        "holder_concentration",
+        "security",
+        "rug"
+      ],
+      "http": "ERR"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "completedAt": "2026-12-13T13:06:03.715003+00:00",
+  "checkpoint": "checkpoint/pre-reconcile-prod-20261213-124414",
+  "productionBefore": "2183d8f (dpl_D7QbvAp9oSqbMujPNNqnKjtTpZ8Z)",
+  "pr4": {
+    "state": "MERGED",
+    "mergeCommit": "a189e9ea7f5e0a9b84cfba409488a112c4f4e750",
+    "url": "https://github.com/SyNexusPro/SyNexus/pull/4"
+  },
+  "tipIncluded": true,
+  "regressionCheck": "success on 4edd9d6 before merge",
+  "productionAfter": {
+    "deploymentId": "dpl_JA6H2h1D5hnm6mpL6L2SGQ61rkXm",
+    "readyState": "READY",
+    "aliases": [
+      "https://www.synexus.pro",
+      "https://synexus.pro"
+    ],
+    "health": {
+      "checkedAt": "2026-12-13T13:01:46.032799+00:00",
+      "deploymentId": "dpl_JA6H2h1D5hnm6mpL6L2SGQ61rkXm",
+      "mergeCommit": "a189e9ea7f5e0a9b84cfba409488a112c4f4e750",
+      "productionBranch": "main",
+      "aliases": [
+        "https://www.synexus.pro",
+        "https://synexus.pro"
+      ],
+      "paths": [
+        {
+          "path": "/",
+          "status": 200,
+          "ms": 273,
+          "bytes": 4096,
+          "ctype": "text/html; charset=utf-8",
+          "ok": true
+        },
+        {
+          "path": "/hera/hera-face.jpg",
+          "status": 200,
+          "ms": 291,
+          "bytes": 4096,
+          "ctype": "image/jpeg",
+          "ok": true
+        },
+        {
+          "path": "/synexus-brand-mark.png",
+          "status": 200,
+          "ms": 264,
+          "bytes": 4096,
+          "ctype": "image/png",
+          "ok": true
+        },
+        {
+          "path": "/hera-companion/update.json",
+          "status": 200,
+          "ms": 310,
+          "bytes": 227,
+          "ctype": "application/json; charset=utf-8",
+          "ok": true
+        },
+        {
+          "path": "/manifest.webmanifest",
+          "status": 200,
+          "ms": 314,
+          "bytes": 591,
+          "ctype": "application/manifest+json; charset=utf-8",
+          "ok": true
+        }
+      ],
+      "companionUpdate": {
+        "versionCode": 17,
+        "versionName": "1.15-hera",
+        "apkUrl": "https://www.synexus.pro/hera-companion/hera-companion.apk",
+        "notes": "Hera 1.15 \u2014 Marin voice packaging fix, wake beep pulse-mute, owner vault preserved."
+      },
+      "brandHints": {
+        "hasBrandMark": false,
+        "hasHeraFaceRef": true,
+        "htmlBytes": 7808
+      },
+      "allCriticalOk": true
+    }
+  },
+  "vercelProductionBranch": "main",
+  "branchProtection": {
+    "main": {
+      "requiredChecks": [
+        "regression"
+      ],
+      "strict": true,
+      "enforceAdmins": true,
+      "allowForcePushes": false,
+      "allowDeletions": false,
+      "requiredReviews": 1
+    },
+    "baseline": {
+      "requiredChecks": [
+        "regression"
+      ],
+      "enforceAdmins": true,
+      "allowForcePushes": false,
+      "requiredReviews": 1
+    }
+  },
+  "preserved": {
+    "heraCompanion": "1.15-hera / versionCode 17",
+    "marinVoice": true,
+    "brandUltraviolet": true,
+    "liveTradingHardOff": true,
+    "theWire": true,
+    "alexisPaperOnly": true
+  },
+  "notDone": [
+    "Did not redeploy failed Hobby cron baseline commits",
+    "Did not enable live trading",
+    "Did not add paid SDKs",
+    "Did not migrate/fix alexis_job_queue RLS (owner DB approval required)"
+  ]
+}

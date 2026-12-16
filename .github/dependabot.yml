@@ -6,6 +6,9 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Delay PRs for newly published versions to reduce supply-chain risk.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 8
     labels:
       - dependencies
@@ -22,6 +25,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 4
     labels:
       - dependencies

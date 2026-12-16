@@ -1,0 +1,59 @@
+{
+  "tableCount": 58,
+  "rlsEnabled": 57,
+  "withoutRls": [
+    "alexis_job_queue"
+  ],
+  "withoutPolicy": [
+    "alexis_job_queue"
+  ],
+  "policyCount": 109,
+  "anonymousTablesWithRows": [
+    "alexis_job_queue"
+  ],
+  "anonymousWrites": [
+    {
+      "table": "referrals",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "olympus_control",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "olympus_tasks",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "alchemy_webhook_events",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "alchemy_watchlist_addresses",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "profiles",
+      "anonInsertRejected": true,
+      "code": "42501"
+    },
+    {
+      "table": "watchlists",
+      "anonInsertRejected": true,
+      "code": "42501"
+    }
+  ],
+  "readableAnonymous": [
+    {
+      "table": "alexis_job_queue",
+      "anonCount": 3,
+      "anonError": null,
+      "anonSeesRows": true
+    }
+  ]
+}

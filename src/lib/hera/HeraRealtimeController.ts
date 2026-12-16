@@ -357,19 +357,22 @@ export class HeraRealtimeController {
     try {
       heraLog("microphone requested");
       const micStarted = performance.now();
-      const [mic] = await Promise.all([
-        navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true,
-            channelCount: 1,
-          },
-          video: false,
-        }),
-        unlockWarm,
-        headersWarm,
-      ]);
+      // Do NOT gate the mic on speaker unlock / auth warm-up: on Android
+      // WebView an AudioContext resume can take >1s, and Promise.all made
+      // every connect pay it before capture started (measured 1.8s warm /
+      // 3.5s cold vs ~270ms for a raw getUserMedia). Both warm-ups keep
+      // running in the background; warmedHeaders is read later if ready.
+      void unlockWarm;
+      void headersWarm;
+      const mic = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
+        },
+        video: false,
+      });
       if (this.generation !== gen) {
         for (const track of mic.getTracks()) track.stop();
         return false;

@@ -16,6 +16,7 @@ export const DEFAULT_API_RULE: RateLimitRule = { limit: 180, windowMs: 60 * 1000
 const SENSITIVE_PREFIXES = [
   "/api/owner-unlock",
   "/api/ownerUnlock",
+  "/api/auth/turnstile",
   "/api/owner/",
   "/api/account/delete",
   "/api/invite",
@@ -42,7 +43,12 @@ export function isAuthSensitiveRoute(pathname: string): boolean {
 }
 
 export function ruleForRoute(pathname: string): RateLimitRule {
-  if (pathname.includes("owner-unlock") || pathname.includes("ownerUnlock") || pathname.includes("/account/delete")) {
+  if (
+    pathname.includes("owner-unlock") ||
+    pathname.includes("ownerUnlock") ||
+    pathname.includes("/auth/turnstile") ||
+    pathname.includes("/account/delete")
+  ) {
     return AUTH_SENSITIVE_RULE;
   }
   if (pathname.startsWith("/api/owner/") || pathname.includes("/trading-gateway/owner/")) {

@@ -1,0 +1,28 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+▶ Alexis live trading lockdown
+  ✔ keeps hard-off engaged (0.749788ms)
+  ✔ denies live execution even when both env live flags are true (0.349512ms)
+  ✔ forces automated mode down to paper (0.126345ms)
+  ✔ survives empty env (restart/deploy default) (0.109808ms)
+✔ Alexis live trading lockdown (2.622998ms)
+✔ blocks adult and phishing content (3.552116ms)
+✔ allows on-topic crypto discussion with opinions (1.557046ms)
+✔ flags shortened promo links for review (0.41674ms)
+✔ extracts Solana-like mint candidates (0.252444ms)
+✔ Pantheon and owner open social; Next Level and trial do not (1.121887ms)
+✔ community config keeps The Wire name and /community path (1.510779ms)
+✔ production Vercel project is synexus, not HiveMind (0.634654ms)
+✔ legacy HiveMind localStorage keys still migrate into SyNexus keys (0.266057ms)
+✔ gateway still registers community access, shield, and wire-desk (0.235814ms)
+✔ Olympus Wire division bots remain five desk publishers (0.156371ms)
+✔ Hera face assets are preserved for later Wire integration (0.369091ms)
+✔ The Wire desk keeps exactly five dedicated bots (1.330505ms)
+✔ Wire bots are publishers only — none are named Hera (0.308876ms)
+ℹ tests 17
+ℹ suites 1
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 900.671124

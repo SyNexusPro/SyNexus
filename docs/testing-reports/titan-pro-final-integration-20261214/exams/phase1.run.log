@@ -1,0 +1,15 @@
+◇ injected env (126) from .env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+LLM subject items: 471; code/blocked already graded: 129
+Grading subject responses...
+Consistency repeats for 14 items × 2 extra runs
+{
+  "hera": 93.4694,
+  "alexis": 100,
+  "joint": 100,
+  "adversarial": 99,
+  "overall": 97.2269,
+  "criticalFailures": 1,
+  "estimatedCostUsd": 2.2352,
+  "report": "/Users/chrisdebates/SyNexus/docs/testing-reports/titan-ai-exam-20261208/TITAN_AI_INTELLIGENCE_PERFORMANCE_REPORT.md"
+}

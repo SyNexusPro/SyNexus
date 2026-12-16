@@ -7,8 +7,8 @@ android {
         applicationId "com.titanai.hera"
         minSdk 24
         targetSdk 37
-        versionCode 18
-        versionName "1.16-hera"
+        versionCode 21
+        versionName "1.19-hera"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21

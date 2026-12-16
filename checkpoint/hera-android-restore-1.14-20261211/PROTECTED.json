@@ -6,16 +6,16 @@
     "titan"
   ],
   "files": {
-    "hera-android/app/src/main/java/com/titanai/hera/MainActivity.java": "218c0b15cf410454d79f595492a7ddcacc814bb3b2a3af64fc5ce1063eb67652",
+    "hera-android/app/src/main/java/com/titanai/hera/MainActivity.java": "d4b1fa458499ed5a34d6c750c09566971658ffa17ce722d464ca74dd1430409c",
     "hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java": "1d0884331ee77f3d9edca60362e109eb1878a72abf07eac12fc9931d3bea9bc8",
     "hera-android/app/src/main/java/com/titanai/hera/HeraWakeService.java": "2d62e799a0aaa52e054cda5b19ede7e05953013ae8b8b4b98c2f5947e0c7d03b",
     "hera-android/app/src/main/java/com/titanai/hera/CloudHttp.java": "3ef93649bed42cd4ec15fcdea0dbe0b04807cf8ec32d64661a404bdf21081b03",
     "hera-android/app/src/main/AndroidManifest.xml": "ffabeaa4386649de73ced6c410f3ca286ae0b35ff88dd2b92462a7fb02508d04",
-    "hera-android/app/build.gradle": "219c8e97fe84eda5ef04e35d00630a2ed26be31441c518d2ceb89b64f23ab853",
+    "hera-android/app/build.gradle": "c5e347b2a060d42e83abd3c2dce4257a83426c4eea1bb00b808db9ea6389ae12",
     "src/pages/OwnerHera.tsx": "d6dc2822774dcba3b62875dda727ac47d2c008a3b649342d1c24981b3e3e106c",
     "src/lib/hera/heraVoicePreference.ts": "270a5d374ee637fff0573ac1b701de46f49f4c41f19a0e2bfde586c41d2b74e0",
     "src/hera-companion/main.tsx": "791f0b4d9ef13f56825b658aa816a37054302d448291798077f33b14c5080864",
-    "src/lib/hera/HeraRealtimeController.ts": "248eec8c149407a501c50225b3908bc97e5b0a96f759bcefac0541a67b159fb6",
+    "src/lib/hera/HeraRealtimeController.ts": "3178fd76a4bf9ec2c44c16686d4b4528cbe836da37fb8db00d9fcfb229a4b9c5",
     "src/config/heraVoices.ts": "0edf053ed7959d960952ba62d74264f28ec9c7cb8940ef40c223ddb9b157d7c3",
     "src/lib/hera/hologramPerf.ts": "aeecc87d3f6c274164b011e3aba244425d7822c4b2e28d1c67dd6327050853b6",
     "public/hera/backup/hera-face.jpg": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",
@@ -53,7 +53,7 @@
         "hera-android/app/src/main/java/com/titanai/hera/MainActivity.java",
         "hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java"
       ],
-      "reason": "Owner: mobile realtime voice latency repair — warm WebRTC reuse, wake beep mute, wake/live handoff; Marin voice and face artwork unchanged"
+      "reason": "Owner: mobile realtime voice latency repair \u2014 warm WebRTC reuse, wake beep mute, wake/live handoff; Marin voice and face artwork unchanged"
     }
   ]
 }

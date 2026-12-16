@@ -22,10 +22,11 @@ export type AlwaysOnSignInResult = {
 export async function signInAlwaysOnAccount(
   email: string,
   password: string,
+  captchaToken?: string,
 ): Promise<AlwaysOnSignInResult> {
   const trimmed = email.trim();
   const ownerPromise = Promise.race([
-    unlockOwnerAccess(trimmed, password),
+    unlockOwnerAccess(trimmed, password, captchaToken),
     new Promise<{ ok: false; message: string }>((resolve) => {
       setTimeout(() => resolve({ ok: false, message: "" }), 8_000);
     }),
@@ -38,7 +39,7 @@ export async function signInAlwaysOnAccount(
     if (!hasSupabaseEnv) return { user, session, error };
 
     try {
-      const result = await signInWithEmail(trimmed, password);
+      const result = await signInWithEmail(trimmed, password, captchaToken);
       user = result.user ?? result.session?.user ?? null;
       session = result.session ?? null;
       if (user && !isEmailVerified(user) && !isAlwaysOnLoginEmail(trimmed)) {

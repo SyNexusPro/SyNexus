@@ -9,7 +9,11 @@ import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = join(root, "docs/testing-reports/titan-pro-final-integration-20261214/alexis-paper-24h");
+const outDir = process.env.ALEXIS_PAPER_24H_OUT_DIR
+  ? (process.env.ALEXIS_PAPER_24H_OUT_DIR.startsWith("/")
+      ? process.env.ALEXIS_PAPER_24H_OUT_DIR
+      : join(root, process.env.ALEXIS_PAPER_24H_OUT_DIR))
+  : join(root, "docs/testing-reports/titan-pro-final-integration-20261214/alexis-paper-24h");
 mkdirSync(outDir, { recursive: true });
 
 const DURATION_MS = Number(process.env.ALEXIS_PAPER_24H_MS || 24 * 60 * 60 * 1000);

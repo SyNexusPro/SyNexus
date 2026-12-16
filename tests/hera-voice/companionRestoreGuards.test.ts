@@ -69,7 +69,7 @@ describe("Hera companion restore guards (Marin + Titan wake + no TTS swap)", () 
   it("version floor advances for the restore APK", () => {
     const gradle = read("hera-android/app/build.gradle");
     const code = Number((gradle.match(/versionCode\s+(\d+)/) || [])[1] || 0);
-    assert.ok(code >= 17, `versionCode ${code} must be >= 17`);
-    assert.match(gradle, /versionName "1\.15-hera"/);
+    assert.ok(code >= 21, `versionCode ${code} must be >= 20`);
+    assert.match(gradle, /versionName "1\.19-hera"/);
   });
 });

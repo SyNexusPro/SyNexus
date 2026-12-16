@@ -86,4 +86,19 @@ describe("owner/admin MFA — API bypass prevention", () => {
     assert.equal(result.statusCode, 403);
     assert.match(result.body.error || "", /security check/i);
   });
+
+  test("password unlock fails closed in production when turnstile secret is missing", async () => {
+    const result = await handleOwnerUnlock(
+      { email: "owner@synexus.pro", password: "x" },
+      { ...env, VERCEL_ENV: "production" },
+      null,
+      {
+        verifyAccessToken: async () => ({ ok: false, status: 401, error: "no" }),
+        verifyPassword: async () => ({ ok: true, email: "owner@synexus.pro", userId: "o", aal: "aal2" }),
+      },
+    );
+    assert.equal(result.statusCode, 503);
+    assert.match(result.body.error || "", /bot protection/i);
+    assert.equal(result.body.grant, undefined);
+  });
 });

@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 import { configureOwnerUnlockApi } from "./api/_routes/ownerUnlock";
+import { configureAuthTurnstileApi } from "./api/_routes/auth/turnstile";
 import { configureOwnerBriefApi } from "./api/_routes/owner/brief";
 import { configureOwnerHeliusApi } from "./api/_routes/owner/helius";
 import { configureOwnerAlchemyApi } from "./api/_routes/owner/alchemy";
@@ -160,6 +161,7 @@ export default defineConfig(({ mode }) => {
           configureTradingGatewayApi(server, env);
           configureTradeApi(server, env);
           configureOwnerUnlockApi(server, env);
+          configureAuthTurnstileApi(server, env);
           configureOwnerBriefApi(server, env);
           configureOwnerHeliusApi(server, env);
           configureOwnerAlchemyApi(server, env);

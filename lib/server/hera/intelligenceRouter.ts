@@ -144,6 +144,9 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
   if (plan.findings) jobs.push(collectHeraFindings(env).catch(() => "Proactive findings: UNAVAILABLE."));
   if (plan.external) jobs.push(researchExternalTopic(query).catch(() => "External research: UNAVAILABLE."));
   if (plan.news) jobs.push(newsHeadlines().catch(() => "News feed: UNAVAILABLE."));
+  if (/\b(developer status|development jobs?|change proposals?|pending proposals?|what are you (?:building|developing)|self[- ]?(?:improve|upgrade|develop))\b/i.test(query)) {
+    jobs.push(runners.developerStatus().catch(() => "Developer status: UNAVAILABLE. Do not invent jobs or proposals."));
+  }
   if (plan.sentinels || /\bsentinel status\b/i.test(query)) jobs.push(runners.sentinelStatus());
   if (plan.gateway) jobs.push(runners.gatewayStatus().then((text) => text.replace(/\s+/g, " ").slice(0, 280)));
   if (plan.alexus) jobs.push(runners.alexusLearning());

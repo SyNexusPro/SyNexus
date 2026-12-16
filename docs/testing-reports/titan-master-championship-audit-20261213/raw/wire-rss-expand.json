@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-13T12:30:25Z",
+  "requested": 250,
+  "feedsProbed": [
+    {
+      "id": "feed_fetch_coindesk",
+      "pass": false,
+      "status": 429,
+      "ms": 232
+    },
+    {
+      "id": "feed_fetch_cointelegraph",
+      "pass": true,
+      "status": 200,
+      "ms": 186
+    },
+    {
+      "id": "feed_fetch_bbc_world",
+      "pass": true,
+      "status": 200,
+      "ms": 173
+    },
+    {
+      "id": "feed_fetch_reuters_world",
+      "pass": false,
+      "status": 404,
+      "ms": 750
+    }
+  ],
+  "articlesHarvested": 59,
+  "uniqueArticles": 59,
+  "atomicTests": 250,
+  "passed": 252,
+  "failed": 2,
+  "duplicateTitles": 0,
+  "linksOk": 50,
+  "linksFail": 0,
+  "untestedShortfall": 0,
+  "sample": [
+    {
+      "title": "Sports betting reportedly linked to increases in US bankruptcy, suicide",
+      "link": "https://cointelegraph.com/news/sports-betting-reportedly-linked-to-increases-in-us-bankruptcy-suicide?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "pubDate": "Sun, 13 Dec 2026 12:15:00 +0000",
+      "description": "\u201cFor the average citizen, online sports betting is inescapable,\u201d the report said.",
+      "source": "cointelegraph"
+    },
+    {
+      "title": "Australian PM to discuss wave of cyberattacks with AI chiefs at G-20",
+      "link": "https://cointelegraph.com/news/australian-pm-to-discuss-wave-of-cyberattacks-with-ai-chiefs-at-g-20?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "pubDate": "Sun, 13 Dec 2026 10:11:00 +0000",
+      "description": "Blockchain security platform Immunefi said crypto hacks almost tripled during the first 11 months of 2026.",
+      "source": "cointelegraph"
+    },
+    {
+      "title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
+      "link": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "pubDate": "Sun, 13 Dec 2026 07:07:00 +0000",
+      "description": "The protocol asked for 90% of the stolen funds within 48 hours after an attacker manipulated hyloSOL pricing and hit its earn pool.",
+      "source": "cointelegraph"
+    },
+    {
+      "title": "Here\u2019s what happened in crypto today",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "pubDate": "Sat, 12 Dec 2026 13:19:00 +0000",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "source": "cointelegraph"
+    },
+    {
+      "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
+      "link": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "pubDate": "Sat, 12 Dec 2026 12:02:00 +0000",
+      "description": "Crypto comes with mathematical proofs and guarantees that fiat currencies can\u2019t provide, he said.",
+      "source": "cointelegraph"
+    },
+    {
+      "title": "Scaramucci says Bitcoin\u2019s price may drop into the low-$30,000 range: Report",
+      "link": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "pubDate": "Sat, 12 Dec 2026 09:13:00 +0000",
+      "description": "As Bitcoin faces a crisis, a post-quantum and post-AI upgrade is being explored.",
+      "source": "cointelegraph"
+    },
+    {
+      "title": "ECB considering adaptable digital euro protected by \u2018cryptoagility,\u2019 report says",
+      "link": "https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "pubDate": "Sat, 12 Dec 2026 06:44:00 +0000",
+      "description": "Board looking at architecture that allows changing the cryptography algorithms frequently and easily.",
+      "source": "cointelegraph"
+    },
+    {
+      "title": "US lawmaker moves to block CFTC\u2019s prediction market framework",
+      "link": "https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "pubDate": "Fri, 11 Dec 2026 21:52:25 +0000",
+      "description": "Rep. Dina Titus is seeking to overturn the CFTC\u2019s entire event contracts rule, arguing that it undermines state and tribal authority over sports betting.",
+      "source": "cointelegraph"
+    }
+  ],
+  "note": "Validates upstream Wire news providers used by desk collectors. Not a substitute for published SyNexus Wire DB posts."
+}

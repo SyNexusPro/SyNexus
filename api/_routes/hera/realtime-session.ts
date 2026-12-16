@@ -208,7 +208,7 @@ async function createLiveSession(
         body: JSON.stringify({
           session: {
             model,
-            instructions: `${liveInstructions(mind)}\n\nAnswer-first: the first spoken sentence must answer their exact ask. No warm-up, no filler, no session-context recap, no tool narration. Answer a simple question yourself, out loud, right away. Ask the client for help only when you need a live price, stored research, Alexus paper lessons, or a route quote. Do not announce that you are asking for help. Stay silent while waiting on a tool, then speak the answer.`,
+            instructions: `${liveInstructions(mind)}\n\nListening first: never start speaking while they are talking or while a pause could be a thought still forming. Wait until the thought is clearly finished, and if they resume, stop and keep listening. Then answer-first: the first spoken sentence must answer their exact ask. No warm-up, no filler, no session-context recap, no tool narration. Answer a simple question yourself, out loud, once they have finished. Ask the client for help only when you need a live price, stored research, Alexus paper lessons, or a route quote. Do not announce that you are asking for help. Stay silent while waiting on a tool, then speak the answer.`,
             audio: { output: { voice } },
             delegation: { type: "client", acknowledgement_delay_ms: 100 },
           },
@@ -401,8 +401,33 @@ export async function handleHeraRealtimeSession(req: IncomingMessage, res: Serve
         mindPromise,
         new Promise<string>((resolve) => setTimeout(() => resolve(""), 450)),
       ]);
-      const live = await createLiveSession(key, sdp, voice, mind);
-      if (live) {
+      // Race Live vs Realtime on the same offer and take the first success.
+      // Sequential fallback stacked a 1.6s Live timeout on top of a 5s
+      // Realtime attempt — the main server-side cold-open delay on phones.
+      type Winner =
+        | { mode: "live"; live: NonNullable<Awaited<ReturnType<typeof createLiveSession>>> }
+        | { mode: "realtime"; realtime: NonNullable<Awaited<ReturnType<typeof createRealtimeCall>>> };
+      const winner = await new Promise<Winner | null>((resolve) => {
+        let settled = false;
+        let pending = 2;
+        const done = (value: Winner | null) => {
+          if (settled) return;
+          if (value) {
+            settled = true;
+            resolve(value);
+          } else if (--pending === 0) {
+            resolve(null);
+          }
+        };
+        createLiveSession(key, sdp, voice, mind)
+          .then((live) => done(live ? { mode: "live", live } : null))
+          .catch(() => done(null));
+        createRealtimeCall(key, sdp, voice, requestedPatience, mind)
+          .then((realtime) => done(realtime ? { mode: "realtime", realtime } : null))
+          .catch(() => done(null));
+      });
+      if (winner?.mode === "live") {
+        const { live } = winner;
         sendJson(res, 200, {
           mode: "live",
           model: live.model,
@@ -412,8 +437,8 @@ export async function handleHeraRealtimeSession(req: IncomingMessage, res: Serve
         });
         return;
       }
-      const realtime = await createRealtimeCall(key, sdp, voice, requestedPatience, mind);
-      if (realtime) {
+      if (winner?.mode === "realtime") {
+        const { realtime } = winner;
         sendJson(res, 200, {
           mode: "realtime",
           model: realtime.model,

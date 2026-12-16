@@ -11761,6 +11761,17 @@ html:has(.app-shell--home) #root {
   color: #b8f4ff;
 }
 
+.turnstile-field {
+  width: 100%;
+  margin: 0.35rem 0 0.15rem;
+}
+
+.turnstile-field__widget {
+  min-height: 65px;
+  display: flex;
+  justify-content: center;
+}
+
 .quick-login__submit {
   border: 1px solid rgba(139, 0, 255, 0.5);
   border-radius: var(--radius-md);
