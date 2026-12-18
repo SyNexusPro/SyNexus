@@ -6,10 +6,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const OUT = join(process.cwd(), "docs/testing-reports/alexis-risk-opt-20261216/data");
+// Fixed, non-overlapping historical cross-check. Never overwrite the prior risk study.
+const entryStudy = process.argv[2] === "--entry-2025";
+const OUT = join(process.cwd(), "docs/testing-reports/alexis-risk-opt-20261216", entryStudy ? "entry-2025" : "data");
 mkdirSync(OUT, { recursive: true });
-const pages = Number(process.argv[2] || 30);
-const PRODUCTS = ["SOL", "BTC", "ETH", "LINK", "AVAX", "DOGE", "ADA", "XRP", "LTC", "DOT", "BONK", "UNI"];
+const pages = entryStudy ? 30 : Number(process.argv[2] || 30);
+const PRODUCTS = entryStudy ? ["SOL", "BTC", "ETH"] : ["SOL", "BTC", "ETH", "LINK", "AVAX", "DOGE", "ADA", "XRP", "LTC", "DOT", "BONK", "UNI"];
 const G = 3600;
 
 async function page(product, endSec) {
@@ -27,13 +29,14 @@ async function page(product, endSec) {
 const summary = {};
 for (const sym of PRODUCTS) {
   const byT = new Map();
-  const end = Math.floor(Date.now() / 1000);
+  const end = entryStudy ? Date.parse("2025-12-30T00:00:00Z") / 1000 : Math.floor(Date.now() / 1000);
   try {
     for (let p = 0; p < pages; p += 1) {
       const rows = await page(sym, end - p * G * 280);
       if (!Array.isArray(rows) || rows.length === 0) break;
       for (const row of rows) {
         if (!Array.isArray(row) || row.length < 6) continue;
+        if (entryStudy && (row[0] >= end || row[0] < end - G * 280 * pages)) continue;
         byT.set(row[0], { t: row[0], o: row[3], h: row[2], l: row[1], c: row[4], v: row[5] });
       }
       await new Promise((x) => setTimeout(x, 150));
@@ -49,3 +52,4 @@ for (const sym of PRODUCTS) {
   console.log(sym, summary[sym]);
 }
 writeFileSync(join(OUT, "_manifest.json"), JSON.stringify({ source: "Coinbase Exchange public candles", granularity: "1h", fetchedAt: new Date().toISOString(), summary }, null, 2));
+if (entryStudy && PRODUCTS.some(sym => !summary[sym]?.bars)) process.exitCode = 1;

@@ -13,6 +13,7 @@
  */
 import { evaluateImprovedPaper } from "./engine.js";
 import { computeMarketFeatures } from "./marketFeatures.js";
+import { entryEvidence, type EntryEvidence } from "./entryEvidence.js";
 import type { AssetStrategy, Candle } from "./strategies.js";
 
 export const RISK_GUARD_ENV = "ALEXIS_RISK_GUARD";
@@ -56,6 +57,41 @@ export const VALIDATED_RISK_STACK: AssetStrategy = {
   cooldownBars: 72,
 };
 
+/**
+ * Adjusted paper risk stack (isolated experimental preset — not live trading):
+ * 1. Volatility-adjusted ATR stop clamped 4%-6% + dynamic breakeven ratchet at +2.5% net (+0.2% net floor)
+ * 2. Earlier net-profit trail arming at +4% net, retaining 65% of peak open net profit (no upside cap)
+ * 3. Regime & confluence entry filter (bull-only, 4x higher-TF trend, min ATR 0.8%, volume >= 1.2x, 4x edge)
+ * 4. Fixed-fractional (0.8% risk/trade) + volatility-targeted sizing (5%-30%, strictly <= 50% Aegis hard cap)
+ */
+export const ADJUSTED_PAPER_RISK_STACK: AssetStrategy = {
+  ...VALIDATED_RISK_STACK,
+  exposurePct: 30,
+  stopLossPct: 6,
+  volStopAtrMult: 2.2,
+  volStopMinPct: 4,
+  volStopMaxPct: 6,
+  breakevenArmPct: 2.5,
+  breakevenFloorPct: 0.2,
+  netTrailArmPct: 4,
+  netTrailRetain: 0.65,
+  allowSidewaysEntries: false,
+  allowVolatileEntries: false,
+  higherTfBars: 4,
+  minAtrPct: 0.008,
+  maxAtrPct: 0.06,
+  minVolumeRatio: 1.2,
+  minMomentumPct: 0.015,
+  minEdgeMultiple: 4,
+  confirmExitBars: 4,
+  disableTrendExit: false,
+  cooldownBars: 48,
+  riskPerTradePct: 0.8,
+  targetVolAtrPct: 0.016,
+  minExposurePct: 5,
+  version: "risk-guard-v2-dynamic-stop-vol-sized",
+};
+
 export const FEATURE_PARAMS = { fastWindow: 14, trendWindow: 48, momentumWindow: 8, atrWindow: 14, volumeWindow: 24, higherTfBars: 0 };
 
 export function riskGuardEnabled(env: Record<string, string | undefined> = process.env): boolean {
@@ -85,13 +121,18 @@ export type EntryDecision = {
   roundTripCostPct: number;
   /** Volatility context for this asset (ATR% of price). The validated stop stays 12%; ATR is reported, not used to tighten. */
   barsUsed: number;
+  evidence?: EntryEvidence;
 };
 
 /**
  * Would the validated stack open a position on the last CLOSED bar? Replays the study engine on the
  * recent window and reads the final bar's decision. Fails closed: too little data blocks the entry.
  */
-export function entryDecision(candles: Candle[], strategy: AssetStrategy = VALIDATED_RISK_STACK): EntryDecision {
+export function entryDecision(
+  candles: Candle[],
+  strategy: AssetStrategy = VALIDATED_RISK_STACK,
+  measuredAtSec?: number,
+): EntryDecision {
   const cost = roundTripCostPct(strategy);
   const base = { roundTripCostPct: cost, barsUsed: candles.length } as const;
   if (candles.length < 160) {
@@ -105,10 +146,17 @@ export function entryDecision(candles: Candle[], strategy: AssetStrategy = VALID
   const regime = classifyRegime(window.slice(0, last));
   // Strategy state must not depend on the window start: tradeFrom=last means the engine is flat and
   // evaluates only the final bar's entry rules (desk-level cooldown is applied separately).
-  const stats = evaluateImprovedPaper(window, { ...strategy, cooldownBars: 0 }, { useConsensus: false, learnOnline: false, tradeFrom: last });
+  const stats = evaluateImprovedPaper(window, { ...strategy, cooldownBars: 0 }, {
+    useConsensus: false, learnOnline: false, tradeFrom: last,
+  });
   const finalAction = stats.journal.filter((j) => j.barIndex === last).map((j) => j.action + ":" + j.reason);
   const entered = stats.journal.some((j) => j.barIndex === last && j.action === "enter");
   if (entered) {
+    if (measuredAtSec != null) {
+      const evidence = entryEvidence(window, strategy, measuredAtSec);
+      return { ...base, allow: evidence.allow, reason: evidence.allow ? evidence.reason : `blocked:${evidence.reason}`,
+        regime, atrPct, expectedMovePct, evidence };
+    }
     return { ...base, allow: true, reason: "validated_stack_entry", regime, atrPct, expectedMovePct };
   }
   const rejection = stats.journal.find((j) => j.barIndex === last && j.action === "reject");

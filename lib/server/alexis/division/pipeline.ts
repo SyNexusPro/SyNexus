@@ -4,7 +4,7 @@
  * Risk Manager sizes and reserves, Order Operator simulates only.
  * No role signs. Live submission stays blocked.
  */
-import { evaluateTradeRisk, HARD_MAX_EXPOSURE_PCT, OWNER_DEFAULT_EXPOSURE_PCT, type CustomerTradingRules } from "../riskEngine.js";
+import { DEFAULT_CUSTOMER_RULES, evaluateTradeRisk, HARD_MAX_EXPOSURE_PCT, OWNER_DEFAULT_EXPOSURE_PCT, type CustomerTradingRules } from "../riskEngine.js";
 import { ALEXIS_LIVE_EXECUTION_HARD_OFF } from "../liveLockdown.js";
 import { appendJournal } from "./journal.js";
 import { freezeNewSubmissions, newSubmissionsAllowed } from "./freeze.js";
@@ -369,7 +369,7 @@ export function reviewTradeTicket(input: TradeTicketInput): TradeTicket {
     return reject(ticket, "Wallet balance conflicts with internal accounting.", "FROZEN");
   }
   const risk = evaluateTradeRisk({
-    rules: input.rules,
+    rules: { ...DEFAULT_CUSTOMER_RULES, ...input.rules },
     walletSol: input.walletSol,
     openPositions: input.openPositions,
     openNotionalSol: input.openNotionalSol,

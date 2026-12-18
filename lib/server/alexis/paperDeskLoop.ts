@@ -16,6 +16,7 @@ import {
   protectPaperPosition,
 } from "./division/paperPositions.js";
 import { readSharedSnapshot } from "./division/sharedIntel.js";
+import { NET_PROFIT_TRAIL } from "./division/netProfitTrail.js";
 import { applyPromotedPaperRules, PROMOTED_PAPER_ASSETS, resolvePaperAsset } from "./promotedPaperPolicy.js";
 import {
   ALEXIS_PAPER_DAILY_PROFIT_TARGET,
@@ -65,7 +66,9 @@ export type PaperExitRecord = {
   grossChangePct: number | null;
   roundTripCostPct: number;
   netPnlPct: number | null;
+  peakNetPct: number;
   feesSol: number | null;
+  slippageSol: number;
   win: boolean | null;
   holdMs: number | null;
   regime: string;
@@ -318,10 +321,10 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
               : null;
         // Reject absurd marks (e.g. entry fallback of $1 vs SOL ~$55) — do not invent wins.
         const saneMark = changePct != null && Math.abs(changePct) <= 80;
-        const costPct = roundTripCostPct(VALIDATED_RISK_STACK);
+        const costPct = position.netTrailCostPct ?? roundTripCostPct(VALIDATED_RISK_STACK);
         // Guard on: a win is a win AFTER round-trip fees and slippage (owner rule: after-fee PnL).
         const netPct = saneMark && changePct != null ? changePct - costPct : null;
-        const effectivePct = guardOn ? netPct : changePct;
+        const effectivePct = guardOn || position.netTrailCostPct != null ? netPct : changePct;
         const pnlPct = saneMark && effectivePct != null ? effectivePct / 100 : null;
         const win = !saneMark || effectivePct == null ? null : effectivePct > 0;
         const exitAsset = resolvePaperAsset(position.mint);
@@ -350,8 +353,10 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
           amountSol: position.amountSol,
           grossChangePct: changePct != null ? Number(changePct.toFixed(4)) : null,
           roundTripCostPct: costPct,
-          netPnlPct: netPct != null ? Number(netPct.toFixed(4)) : null,
-          feesSol: Number(((position.amountSol * costPct) / 100).toFixed(6)),
+          netPnlPct: netPct,
+          peakNetPct: (position.peakPriceUsd / position.entryPriceUsd - 1) * 100 - costPct,
+          feesSol: position.amountSol * 2 * VALIDATED_RISK_STACK.feeRate,
+          slippageSol: position.amountSol * 2 * VALIDATED_RISK_STACK.slippageRate,
           win: netPct != null ? netPct > 0 : null,
           holdMs: Date.now() - Date.parse(position.openedAt),
           regime,
@@ -478,10 +483,16 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
             blockGuard("hourly candles unavailable (fail closed)");
             continue;
           }
-          const decision = entryDecision(candles);
+          // Optional owner-paper experiment. It can veto a guarded entry, never bypass
+          // the shared opportunity checks, change protection or promote an asset.
+          const measured = session.scope === "owner" && env.ALEXIS_PAPER_ENTRY_EVIDENCE === "1";
+          const decision = entryDecision(candles, VALIDATED_RISK_STACK, measured ? Date.now() / 1000 : undefined);
           if (!decision.allow) {
+            const evidence = decision.evidence;
             blockGuard(
-              `${decision.reason}; regime=${decision.regime ?? "n/a"} atr=${decision.atrPct != null ? (decision.atrPct * 100).toFixed(2) + "%" : "n/a"} expectedMove=${decision.expectedMovePct != null ? decision.expectedMovePct.toFixed(2) + "%" : "n/a"} vs roundTripCost=${decision.roundTripCostPct.toFixed(2)}%`,
+              evidence
+                ? `${decision.reason}; ${evidence.observations} prior windows, ${evidence.positive} positive, mean net ${evidence.meanNetPct?.toFixed(3) ?? "n/a"}%`
+                : `${decision.reason}; regime=${decision.regime ?? "n/a"} atr=${decision.atrPct != null ? (decision.atrPct * 100).toFixed(2) + "%" : "n/a"} rangeProxy=${decision.expectedMovePct != null ? decision.expectedMovePct.toFixed(2) + "%" : "n/a"} vs roundTripCost=${decision.roundTripCostPct.toFixed(2)}%`,
             );
             continue;
           }
@@ -575,7 +586,7 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
           await recordPaperLesson({
             env,
             userId: session.userId,
-            topic: `${item.symbol || item.mint} pipeline`,
+            topic: `${item.symbol} pipeline`,
             lesson: coordinated.reason,
             source: "skip",
             agentId: "spotter-researcher",
@@ -624,6 +635,7 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
             continue;
           }
           paperFills += 1;
+          const netTrail = guardOn && env.ALEXIS_PAPER_NET_TRAIL === "1" && session.scope === "owner";
           openPaperPosition({
             id: fill.id,
             decisionId,
@@ -633,7 +645,10 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
             entryPriceUsd,
             liquidityUsd:
               snap.sources.map((s) => s.liquidityUsd).find((p) => typeof p === "number" && p > 0) ?? null,
-            stopLossPct: session.customerRules.stopLossPct,
+            stopLossPct: netTrail
+              ? Math.min(session.customerRules.stopLossPct, NET_PROFIT_TRAIL.stopPct)
+              : session.customerRules.stopLossPct,
+            netTrailCostPct: netTrail ? roundTripCostPct(VALIDATED_RISK_STACK) : undefined,
             // No hard upside cap — Spartan exits on measured stop / peak giveback / security only.
             takeProfitPct: session.customerRules.takeProfitPct,
             trailGivebackPct: 10,
@@ -650,7 +665,7 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
           await recordPaperLesson({
             env,
             userId: session.userId,
-            topic: `${item.symbol || item.mint} paper fill`,
+            topic: `${item.symbol} paper fill`,
             lesson: `Paper fill ${fill.amountSol} SOL @ $${entryPriceUsd} · knowledge exits only (no upside cap) · ${fill.note.slice(0, 120)}`,
             source: "paper_fill",
             agentId: "vanguard",
@@ -670,7 +685,7 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
           await recordPaperLesson({
             env,
             userId: session.userId,
-            topic: `${item.symbol || item.mint} skip`,
+            topic: `${item.symbol} skip`,
             lesson: fill.note.slice(0, 200),
             source: fill.status === "skipped" ? "veto" : "skip",
             agentId: "aegis",

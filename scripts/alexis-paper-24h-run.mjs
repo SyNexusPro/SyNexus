@@ -46,6 +46,21 @@ async function load(rel) {
   return import(pathToFileURL(join(root, rel)).href);
 }
 
+const trial = process.env.ALEXIS_PAPER_NET_TRAIL === "1";
+const measuredEntry = process.env.ALEXIS_PAPER_ENTRY_EVIDENCE === "1";
+if (measuredEntry && !trial) throw new Error("Entry study requires an isolated net-trail trial.");
+const { NET_PROFIT_TRAIL } = await load("lib/server/alexis/division/netProfitTrail.ts");
+const { riskGuardEnabled, roundTripCostPct } = await load("lib/server/alexis/performance/riskGuard.ts");
+if (trial && (!riskGuardEnabled(process.env) || !process.env.ALEXIS_PAPER_24H_OUT_DIR ||
+  ["STARTED.json", "cycles.jsonl", "exits.jsonl"].some((name) => existsSync(join(outDir, name))))) {
+  throw new Error("Net trail requires the risk guard and a new, separate evaluation directory.");
+}
+const profitTrail = trial ? { ...NET_PROFIT_TRAIL, roundTripCostPct: roundTripCostPct() } : null;
+if (trial) {
+  // Keep the experiment's audit and learning records out of shared customer storage.
+  for (const key of ["SUPABASE_DB_URL", "POSTGRES_URL", "DATABASE_URL"]) process.env[key] = "";
+}
+const { describeBook, closedBook } = await load("scripts/alexis-risk-opt/closed-book.ts");
 const startedAt = Date.now();
 const endsAt = startedAt + DURATION_MS;
 const cyclesPath = join(outDir, "cycles.jsonl");
@@ -57,16 +72,17 @@ async function estimateSolUsd() {
     const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd", {
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) return 140;
+    if (!res.ok) return null;
     const json = await res.json();
     const px = Number(json?.solana?.usd);
-    return Number.isFinite(px) && px > 1 ? px : 140;
+    return Number.isFinite(px) && px > 1 ? px : null;
   } catch {
-    return 140;
+    return null;
   }
 }
 
 const solUsd = await estimateSolUsd();
+if (solUsd == null) throw new Error("No measured SOL/USD price available to size the paper book.");
 const budgetSol = Math.max(0.5, Math.round((BUDGET_USD / solUsd) * 1000) / 1000);
 
 writeFileSync(
@@ -76,6 +92,8 @@ writeFileSync(
       startedAt: new Date(startedAt).toISOString(),
       endsAt: new Date(endsAt).toISOString(),
       intervalMs: INTERVAL_MS,
+      profitTrail,
+      measuredEntry,
       budgetUsd: BUDGET_USD,
       solUsd,
       budgetSol,
@@ -89,6 +107,7 @@ writeFileSync(
     null,
     2,
   ),
+  { flag: trial ? "wx" : "w" },
 );
 
 const {
@@ -181,6 +200,8 @@ function writeStatus(extra = {}) {
     `**Ends:** ${new Date(endsAt).toISOString()}`,
     `**Updated:** ${new Date().toISOString()}`,
     `**Live trading:** OFF (hard-off)`,
+    ...(measuredEntry ? ["**Entry study:** require positive after-cost follow-through on at least eight prior non-overlapping 12-hour observations."] : []),
+    ...(profitTrail ? [`**Additional net trail:** arm at +${profitTrail.armPct}%, retain ${profitTrail.retain * 100}% of peak net gain; ${profitTrail.stopPct}% stop. No guaranteed fill.`] : []),
     `**Copy trading:** OFF (policy)`,
     `**Futures execution:** OFF (Coinalyze = funding/OI intel only)`,
     `**Paper book:** ~$${BUDGET_USD} (≈ ${budgetSol} SOL @ $${solUsd})`,
@@ -230,6 +251,7 @@ function writeStatus(extra = {}) {
     `- Blocked regimes: ${(teamLearningSnapshot().blockedRegimes || []).join(", ") || "none yet"}`,
     `- Specialist accuracy keys: ${Object.keys(teamLearningSnapshot().specialistAccuracy || {}).join(", ") || "n/a"}`,
     ``,
+    ...(trial ? ["## Graduated net trail — realized paper results", "", describeBook(listPaperExitLedger(), budgetSol), ""] : []),
     extra.note ? `## Note\n\n${extra.note}\n` : "",
   ].join("\n");
   writeFileSync(statusPath, body);
@@ -242,6 +264,9 @@ function writeStatus(extra = {}) {
         startedAt: new Date(startedAt).toISOString(),
         endsAt: new Date(endsAt).toISOString(),
         updatedAt: new Date().toISOString(),
+        profitTrail,
+        measuredEntry,
+        closedBook: closedBook(listPaperExitLedger(), budgetSol),
         budgetUsd: BUDGET_USD,
         budgetSol,
         solUsd,

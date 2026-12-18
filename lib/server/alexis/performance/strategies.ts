@@ -63,6 +63,22 @@ export type AssetStrategy = {
   forceExitAfterBars?: number;
   /** Specialist weighting: "assumed" (legacy default priors) or "verified" (measured lift only). */
   specialistWeighting?: "assumed" | "verified";
+  // ---- Dynamic stop, net-trail, and volatility-targeted sizing extensions (paper only) ----
+  /** Once net unrealized gain >= breakevenArmPct, ratchet stop floor up to breakevenFloorPct (net %). */
+  breakevenArmPct?: number;
+  breakevenFloorPct?: number;
+  /** Override net-profit trail arming threshold (% net after estimated round-trip costs). */
+  netTrailArmPct?: number;
+  /** Override net-profit trail retention fraction (0..1, e.g. 0.65 retains 65% of peak open net profit). */
+  netTrailRetain?: number;
+  /** Fixed-fractional risk budget per trade (% of equity risked to initial stop), strictly <= 50% Aegis cap. */
+  riskPerTradePct?: number;
+  /** Volatility-targeting ATR% reference (e.g. 0.015 = 1.5% hourly ATR); scales size inversely to ATR. */
+  targetVolAtrPct?: number;
+  /** Minimum exposure % floor when dynamic sizing is enabled. */
+  minExposurePct?: number;
+  /** When true, rely on stops + dynamic breakeven + profit trail instead of fast-SMA streak trend exit. */
+  disableTrendExit?: boolean;
 };
 
 export const BASELINE_STRATEGY: AssetStrategy = {
