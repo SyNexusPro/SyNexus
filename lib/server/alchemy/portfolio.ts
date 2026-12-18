@@ -69,7 +69,7 @@ export async function buildAlchemyPortfolio(input: {
       transfers: [],
       cached: false,
       freshness: "UNAVAILABLE",
-      note: "Solana portfolios stay on Helius (primary). Use Helius/owner Solana paths — Alchemy Solana is secondary only.",
+      note: "Solana portfolios are not served here. Helius is disabled for now; use the owner Solana paths — Alchemy Solana is fallback only.",
       liveTrading: false,
       noncustodial: true,
     };
@@ -193,7 +193,7 @@ export async function buildAlchemyPortfolio(input: {
       transfers,
       cached: wallet.cached,
       freshness: wallet.cached ? "CACHED" : "LIVE",
-      note: `Alchemy ${def.label} Token API portfolio. Noncustodial read-only. Solana remains Helius-primary.`,
+      note: `Alchemy ${def.label} Token API portfolio. Noncustodial read-only. Helius is disabled for now.`,
       liveTrading: false,
       noncustodial: true,
     };

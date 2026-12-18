@@ -1,9 +1,16 @@
 /**
  * Server-only Helius connection. The API key stays in this module.
  * Browser wallets keep their own public RPC and never import this file.
+ *
+ * Helius is DISABLED for now (owner decision, 2026-12-17). While disabled: no Helius key
+ * is read, no Helius endpoint or websocket is built, and nothing is sent to Helius.
+ * Solana reads use the existing Flux / Alchemy / public RPC fallback chain.
+ * Re-enable only with explicit owner approval.
  */
+export const HELIUS_DISABLED = true;
+
 import type { HeraIntelEnv } from "../hera/partnerAuth.js";
-import { cacheGetJson, cacheSetJson } from "../market/httpUtil.js";
+import { cacheGetJson, cacheSetJson, dedupeInFlight, getProviderBreaker } from "../market/httpUtil.js";
 import { fluxAuthHeaders, fluxRpcEndpoint } from "../market/fluxRpc.js";
 
 const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
@@ -46,6 +53,7 @@ export type HeliusNewToken = {
 type FetchLike = typeof fetch;
 
 function keyFrom(env: HeraIntelEnv): string {
+  if (HELIUS_DISABLED) return "";
   const key = env.HELIUS_API_KEY;
   return typeof key === "string" ? key.trim() : "";
 }
@@ -57,7 +65,12 @@ export function heliusConfigured(env: HeraIntelEnv): boolean {
 export function redactHelius(text: string, env?: HeraIntelEnv): string {
   const key = env ? keyFrom(env) : "";
   let out = text.replace(/api-key=[^&\s"'<>]+/gi, "api-key=redacted");
+  out = out.replace(/api_key=[^&\s"'<>]+/gi, "api_key=redacted");
   if (key.length > 0) out = out.split(key).join("redacted");
+  if (env) {
+    const shyftKey = typeof env.SHYFT_API_KEY === "string" ? env.SHYFT_API_KEY.trim() : "";
+    if (shyftKey.length >= 8) out = out.split(shyftKey).join("redacted");
+  }
   return out;
 }
 
@@ -67,6 +80,7 @@ export function isSolanaAddress(value: string): boolean {
 
 /** HTTP RPC for server calls. Never send this string to a browser. */
 export function heliusHttpEndpoint(env: HeraIntelEnv): string | null {
+  if (HELIUS_DISABLED) return null;
   const explicit = typeof env.HELIUS_RPC_URL === "string" ? env.HELIUS_RPC_URL.trim() : "";
   if (explicit.startsWith("https://") && /helius/i.test(explicit)) return explicit;
   const key = keyFrom(env);
@@ -76,6 +90,7 @@ export function heliusHttpEndpoint(env: HeraIntelEnv): string | null {
 
 /** Dev-server websocket. Production browsers do not open this socket. */
 export function heliusWsEndpoint(env: HeraIntelEnv): string | null {
+  if (HELIUS_DISABLED) return null;
   const explicit = typeof env.HELIUS_WS_URL === "string" ? env.HELIUS_WS_URL.trim() : "";
   if (explicit) return explicit;
   const key = keyFrom(env);
@@ -158,20 +173,69 @@ async function postRpc(
   return { ok: true, result: payload.result };
 }
 
+/**
+ * Shyft Solana RPC (server-only). SHYFT_RPC_URL is used when it points at Shyft over HTTPS;
+ * otherwise SHYFT_API_KEY builds the standard Shyft RPC URL. Never return this string to a browser.
+ */
+export function shyftRpcEndpoint(env: HeraIntelEnv): string | null {
+  const explicit = typeof env.SHYFT_RPC_URL === "string" ? env.SHYFT_RPC_URL.trim() : "";
+  if (explicit.startsWith("https://") && /shyft/i.test(explicit)) return explicit;
+  const key = typeof env.SHYFT_API_KEY === "string" ? env.SHYFT_API_KEY.trim() : "";
+  if (key.length < 8 || key === "[SENSITIVE]") return null;
+  return `https://rpc.shyft.to?api_key=${encodeURIComponent(key)}`;
+}
+
+export type ShyftProbe = {
+  configured: boolean;
+  ok: boolean;
+  slot: number | null;
+  reason: "ready" | "not_configured" | "unreachable";
+};
+
+/** Read-only Shyft health: one getSlot. Never returns the endpoint, key, or raw upstream error text. */
+export async function probeShyft(env: HeraIntelEnv, fetchImpl: FetchLike = fetch): Promise<ShyftProbe> {
+  const endpoint = shyftRpcEndpoint(env);
+  if (!endpoint) return { configured: false, ok: false, slot: null, reason: "not_configured" };
+  const attempt = await postRpc(
+    endpoint,
+    "getSlot",
+    [],
+    fetchImpl,
+    { accept: "application/json", "content-type": "application/json" },
+  );
+  if (!attempt.ok || typeof attempt.result !== "number" || !Number.isFinite(attempt.result)) {
+    return { configured: true, ok: false, slot: null, reason: "unreachable" };
+  }
+  return { configured: true, ok: true, slot: attempt.result, reason: "ready" };
+}
+
 function fallbackTargets(env: HeraIntelEnv): Array<{ url: string; headers: Record<string, string> }> {
   const headers = { accept: "application/json", "content-type": "application/json" };
   const targets: Array<{ url: string; headers: Record<string, string> }> = [];
+  const shyft = shyftRpcEndpoint(env);
+  if (shyft) targets.push({ url: shyft, headers });
   const flux = fluxRpcEndpoint(env);
   if (flux) targets.push({ url: flux, headers: { ...headers, ...fluxAuthHeaders(env) } });
-  const alchemy = typeof env.ALCHEMY_SOLANA_RPC_URL === "string" ? env.ALCHEMY_SOLANA_RPC_URL.trim() : "";
-  if (alchemy.startsWith("https://")) targets.push({ url: alchemy, headers });
+  const alchemyExplicit = typeof env.ALCHEMY_SOLANA_RPC_URL === "string" ? env.ALCHEMY_SOLANA_RPC_URL.trim() : "";
+  if (alchemyExplicit.startsWith("https://")) {
+    targets.push({ url: alchemyExplicit, headers });
+  } else {
+    const alchemyKey = typeof env.ALCHEMY_API_KEY === "string" ? env.ALCHEMY_API_KEY.trim() : "";
+    if (alchemyKey.length > 8 && alchemyKey !== "[SENSITIVE]") {
+      targets.push({ url: `https://solana-mainnet.g.alchemy.com/v2/${encodeURIComponent(alchemyKey)}`, headers });
+    }
+  }
   const explicit = typeof env.SOLANA_RPC_URL === "string" ? env.SOLANA_RPC_URL.trim() : "";
   if (explicit.startsWith("https://") && !/helius-rpc\.com/i.test(explicit)) targets.push({ url: explicit, headers });
   targets.push({ url: "https://api.mainnet-beta.solana.com", headers });
   return targets;
 }
 
-/** Standard Solana JSON-RPC with Helius first, then cache, pacing, and compatible fallbacks. */
+export function heliusQuotaSnapshot() {
+  return getProviderBreaker("helius").snapshot();
+}
+
+/** Standard Solana JSON-RPC with Helius first, then cache, deduplication, pacing, circuit breaker, and compatible fallbacks. */
 export async function solanaJsonRpc(
   env: HeraIntelEnv,
   method: string,
@@ -188,49 +252,64 @@ export async function solanaJsonRpc(
     }
   }
 
-  const endpoint = heliusHttpEndpoint(env);
-  const headers = { accept: "application/json", "content-type": "application/json" };
-  let lastMessage = "helius_unreachable";
+  const runRpc = async (): Promise<unknown> => {
+    const breaker = getProviderBreaker("helius");
+    const endpoint = heliusHttpEndpoint(env);
+    const headers = { accept: "application/json", "content-type": "application/json" };
+    let lastMessage = HELIUS_DISABLED ? "solana_rpc_unavailable" : "helius_unreachable";
 
-  if (endpoint && (!live || Date.now() >= heliusCoolUntil)) {
-    if (live) await paceHelius();
-    const primary = await postRpc(endpoint, method, params, fetchImpl, headers);
-    if (primary.ok) {
-      lastRpcSource = "helius";
-      if (live) cacheSetJson(cacheKey, primary.result);
-      return primary.result;
-    }
-    lastMessage = primary.message;
-    if (primary.quota) heliusCoolUntil = Date.now() + HELIUS_COOLDOWN_MS;
-    if (!STANDARD_RPC.has(method)) throw new Error(redactHelius(lastMessage, env));
-  } else if (!endpoint && !STANDARD_RPC.has(method)) {
-    throw new Error("helius_not_configured");
-  } else if (endpoint) {
-    lastMessage = "helius_quota_cooldown";
-  }
-
-  if (STANDARD_RPC.has(method)) {
-    for (const target of fallbackTargets(env)) {
-      const nextMethod = method === "getHealth" ? "getHealth" : method;
-      const attempt = await postRpc(target.url, nextMethod, method === "getHealth" ? [] : params, fetchImpl, target.headers);
-      if (attempt.ok) {
-        lastRpcSource = "fallback";
-        if (live) cacheSetJson(cacheKey, attempt.result);
-        return attempt.result;
-      }
-      if (method === "getHealth") {
-        const slot = await postRpc(target.url, "getSlot", [], fetchImpl, target.headers);
-        if (slot.ok) {
-          lastRpcSource = "fallback";
-          if (live) cacheSetJson(cacheKey, "ok");
-          return "ok";
+    if (endpoint && (!live || (!breaker.isOpen() && Date.now() >= heliusCoolUntil))) {
+      if (live) await paceHelius();
+      const primary = await postRpc(endpoint, method, params, fetchImpl, headers);
+      if (primary.ok) {
+        lastRpcSource = "helius";
+        if (live) {
+          breaker.recordSuccess(200);
+          cacheSetJson(cacheKey, primary.result);
         }
+        return primary.result;
       }
-      lastMessage = attempt.message;
+      lastMessage = primary.message;
+      if (primary.quota) {
+        heliusCoolUntil = Date.now() + HELIUS_COOLDOWN_MS;
+        breaker.recordQuotaOrRestricted(primary.status || 429, primary.message, HELIUS_COOLDOWN_MS);
+      } else {
+        breaker.recordFailure(primary.status, primary.message, 3, 60_000);
+      }
+      if (!STANDARD_RPC.has(method)) throw new Error(redactHelius(lastMessage, env));
+    } else if (!endpoint && !STANDARD_RPC.has(method)) {
+      throw new Error("helius_not_configured");
+    } else if (endpoint) {
+      lastMessage = `helius_quota_cooldown (${breaker.remainingCooldownSec()}s)`;
     }
-  }
 
-  throw new Error(redactHelius(lastMessage, env));
+    if (STANDARD_RPC.has(method)) {
+      for (const target of fallbackTargets(env)) {
+        const nextMethod = method === "getHealth" ? "getHealth" : method;
+        const attempt = await postRpc(target.url, nextMethod, method === "getHealth" ? [] : params, fetchImpl, target.headers);
+        if (attempt.ok) {
+          lastRpcSource = "fallback";
+          breaker.recordFallback();
+          if (live) cacheSetJson(cacheKey, attempt.result);
+          return attempt.result;
+        }
+        if (method === "getHealth") {
+          const slot = await postRpc(target.url, "getSlot", [], fetchImpl, target.headers);
+          if (slot.ok) {
+            lastRpcSource = "fallback";
+            breaker.recordFallback();
+            if (live) cacheSetJson(cacheKey, "ok");
+            return "ok";
+          }
+        }
+        lastMessage = attempt.message;
+      }
+    }
+
+    throw new Error(redactHelius(lastMessage, env));
+  };
+
+  return live ? dedupeInFlight(cacheKey, runRpc) : runRpc();
 }
 
 async function rpc(

@@ -19,6 +19,7 @@ export type ProviderHealth = {
 
 const UPSTREAM: Record<string, string> = {
   Helius: "helius",
+  "Shyft Solana RPC (fallback)": "shyft",
   Alchemy: "alchemy",
   Jupiter: "jupiter",
   "Raydium API v3": "raydium",

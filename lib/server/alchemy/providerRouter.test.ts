@@ -5,14 +5,14 @@ import { redactAlchemy, resetAlchemyClientState, getTokenBalances } from "./clie
 import { buildAlchemyPortfolio } from "./portfolio.js";
 
 describe("alchemy provider router + portfolio", () => {
-  test("keeps Solana on Helius when configured", () => {
+  test("Helius disabled: Solana routes to Alchemy fallback even with a Helius key set", () => {
     const plan = selectChainProvider({
       network: "solana-mainnet",
       env: { HELIUS_API_KEY: "h".repeat(32), ALCHEMY_SOLANA_RPC_URL: "https://solana-mainnet.g.alchemy.com/v2/x" },
     });
-    assert.equal(plan.primary, "helius");
-    assert.equal(plan.secondary, "alchemy");
-    assert.equal(plan.realtime, "helius_whale");
+    assert.equal(plan.primary, "alchemy");
+    assert.equal(plan.secondary, null);
+    assert.equal(plan.realtime, "none");
     assert.equal(plan.liveTrading, false);
   });
 

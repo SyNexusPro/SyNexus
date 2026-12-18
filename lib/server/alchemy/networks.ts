@@ -146,7 +146,7 @@ export const ALCHEMY_NETWORKS: readonly AlchemyNetworkDef[] = [
       securityAssist: false,
       probeMethod: "getSlot",
     },
-    priorityNote: "Helius is primary Solana. Alchemy Solana is secondary failover/prep only.",
+    priorityNote: "Helius is disabled for now. Alchemy Solana is the keyed fallback read path.",
   },
   {
     id: "bitcoin-mainnet",

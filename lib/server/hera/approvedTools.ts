@@ -83,7 +83,7 @@ const APPROVED = [
   {
     name: "alchemy_intel",
     description:
-      "Read-only Alchemy multi-chain wallet/token intel (ETH/Base/Polygon/BNB/Avalanche/Arbitrum + BTC/BCH). Solana stays on Helius. Testnets labeled. Never trades. No Optimism.",
+      "Read-only Alchemy multi-chain wallet/token intel (ETH/Base/Polygon/BNB/Avalanche/Arbitrum + BTC/BCH). Solana reads use the fallback RPC chain (Shyft first; Helius disabled for now). Testnets labeled. Never trades. No Optimism.",
   },
   {
     name: "alchemy_watchlist",
@@ -98,7 +98,7 @@ const APPROVED = [
   {
     name: "market_cross_verify",
     description:
-      "Read-only cross-provider Solana intel: DexScreener + Helius + Birdeye + RugCheck + DefiLlama + Nansen/Flux when keyed. Never clearance. Never trades.",
+      "Read-only cross-provider Solana intel: DexScreener + Birdeye + RugCheck + DefiLlama + Nansen/Flux/Alchemy when keyed (Helius disabled for now). Never clearance. Never trades.",
   },
   {
     name: "defillama_tvl",

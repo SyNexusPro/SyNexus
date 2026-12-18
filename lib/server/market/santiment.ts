@@ -4,10 +4,19 @@
  * Auth: prefer `X-Api-Key` (verified live); fall back to official `Authorization: Apikey …`.
  * Fail-soft. Never invent metrics. Never a trade signal.
  */
-import { cacheGetJson, cacheSetJson, fetchWithRetry, sleep } from "./httpUtil.js";
+import {
+  cacheGetJson,
+  cacheGetStaleJson,
+  cacheSetJson,
+  dedupeInFlight,
+  fetchWithRetry,
+  getProviderBreaker,
+  sleep,
+} from "./httpUtil.js";
 
 const CACHE_TTL_MS = 120_000;
-const RATE_LIMIT_COOLDOWN_MS = 90_000;
+const STALE_FALLBACK_MAX_MS = 30 * 60_000;
+const RATE_LIMIT_COOLDOWN_MS = 120_000;
 export const DEFAULT_SANTIMENT_API_URL = "https://api.santiment.net/graphql";
 const SANTIMENT_UA = "SyNexusTitan/1.0 (+https://synexus.pro; intelligence)";
 
@@ -20,7 +29,7 @@ export type SantimentMetricPoint = {
 
 export type SantimentBrief = {
   ok: boolean;
-  freshness: "LIVE" | "CACHED" | "UNAVAILABLE" | "NOT_CONFIGURED";
+  freshness: "LIVE" | "CACHED" | "STALE" | "UNAVAILABLE" | "NOT_CONFIGURED";
   provider: "santiment";
   slug: SantimentSlug | string;
   metric: string;
@@ -102,9 +111,43 @@ function santimentAuthHeaders(key: string, mode: "x-api-key" | "authorization"):
 }
 
 async function paceSantiment(): Promise<void> {
-  const wait = Math.max(0, lastSantimentAt + 350 - Date.now(), santimentCoolUntil - Date.now());
+  // Pace normal requests at 350ms spacing; NEVER sleep through a 429 circuit cooldown.
+  const wait = Math.max(0, lastSantimentAt + 350 - Date.now());
   if (wait > 0) await sleep(wait);
   lastSantimentAt = Date.now();
+}
+
+export function santimentQuotaSnapshot() {
+  return getProviderBreaker("santiment").snapshot();
+}
+
+function staleOrUnavailableSantiment(
+  cacheKey: string,
+  slug: string,
+  metric: string,
+  reason: string,
+): SantimentBrief {
+  const stale = cacheGetStaleJson<SantimentBrief>(cacheKey, STALE_FALLBACK_MAX_MS);
+  if (stale && stale.payload.ok) {
+    const mins = Math.max(1, Math.round(stale.ageMs / 60_000));
+    return {
+      ...stale.payload,
+      freshness: "STALE",
+      summary: `Santiment STALE (${mins}m old, ${reason}) ${slug} ${metric}=${stale.payload.latest?.toLocaleString("en-US") ?? "n/a"} as of ${stale.payload.asOf ?? "unknown"}. Do not extrapolate stale metrics.`,
+    };
+  }
+  return {
+    ok: false,
+    freshness: "UNAVAILABLE",
+    provider: "santiment",
+    slug,
+    metric,
+    latest: null,
+    asOf: null,
+    points: 0,
+    summary: `Santiment: UNAVAILABLE (${reason}). Use compatible free fallbacks (DefiLlama TVL / Alternative.me Fear & Greed) instead; never invent ${metric} for ${slug}.`,
+    liveTrading: false,
+  };
 }
 
 export async function fetchSantimentMetricBrief(
@@ -156,100 +199,83 @@ export async function fetchSantimentMetricBrief(
     }
   }`;
 
-  try {
-    const key = apiKey(env)!;
-    const live = fetchImpl === fetch;
-    if (live) await paceSantiment();
-
-    const modes: Array<"x-api-key" | "authorization"> = ["x-api-key", "authorization"];
-    let lastStatus = 0;
-    let json: unknown = null;
-    for (const mode of modes) {
-      if (live && Date.now() < santimentCoolUntil && mode === "authorization") continue;
-      const res = await fetchWithRetry(
-        santimentApiUrl(env),
-        {
-          method: "POST",
-          headers: santimentAuthHeaders(key, mode),
-          body: JSON.stringify({ query }),
-          timeoutMs: 12_000,
-          retries: mode === "x-api-key" ? 1 : 0,
-          retryOn: [408, 425, 500, 502, 503, 504],
-        },
-        fetchImpl,
-      );
-      lastStatus = res.status;
-      if (res.status === 429) {
-        santimentCoolUntil = Date.now() + RATE_LIMIT_COOLDOWN_MS;
-        continue;
-      }
-      if (!res.ok) continue;
-      json = await res.json().catch(() => null);
-      break;
-    }
-
-    if (!json) {
-      return {
-        ok: false,
-        freshness: "UNAVAILABLE",
-        provider: "santiment",
-        slug,
-        metric,
-        latest: null,
-        asOf: null,
-        points: 0,
-        summary: `Santiment: UNAVAILABLE (HTTP ${lastStatus || "n/a"}). Do not invent ${metric} for ${slug}.`,
-        liveTrading: false,
-      };
-    }
-    const points = parsePoints(json);
-    const latestPoint = points.length ? points[points.length - 1]! : null;
-    if (!latestPoint) {
-      const errors =
-        json && typeof json === "object" && Array.isArray((json as { errors?: unknown }).errors)
-          ? (json as { errors: Array<{ message?: string }> }).errors.map((e) => e.message || "error").join("; ")
-          : "";
-      return {
-        ok: false,
-        freshness: "UNAVAILABLE",
-        provider: "santiment",
-        slug,
-        metric,
-        latest: null,
-        asOf: null,
-        points: 0,
-        summary: `Santiment: UNAVAILABLE for ${slug}/${metric}${errors ? ` (${errors.slice(0, 160)})` : ""}. Do not invent on-chain metrics.`,
-        liveTrading: false,
-      };
-    }
-    const brief: SantimentBrief = {
-      ok: true,
-      freshness: "LIVE",
-      provider: "santiment",
-      slug,
-      metric,
-      latest: latestPoint.value,
-      asOf: latestPoint.datetime,
-      points: points.length,
-      summary: `Santiment LIVE ${slug} ${metric}=${latestPoint.value.toLocaleString("en-US")} as of ${latestPoint.datetime} (${points.length} daily points). On-chain context only — not a buy/sell signal. No live trading.`,
-      liveTrading: false,
-    };
-    cacheSetJson(cacheKey, brief);
-    return brief;
-  } catch {
-    return {
-      ok: false,
-      freshness: "UNAVAILABLE",
-      provider: "santiment",
-      slug,
-      metric,
-      latest: null,
-      asOf: null,
-      points: 0,
-      summary: `Santiment: UNAVAILABLE (request failed) for ${slug}/${metric}. Do not invent on-chain metrics.`,
-      liveTrading: false,
-    };
+  const breaker = getProviderBreaker("santiment");
+  const live = fetchImpl === fetch;
+  if (live && (breaker.isOpen() || Date.now() < santimentCoolUntil)) {
+    const secs = Math.max(breaker.remainingCooldownSec(), Math.ceil((santimentCoolUntil - Date.now()) / 1000));
+    return staleOrUnavailableSantiment(cacheKey, slug, metric, `HTTP 429 cooldown ${Math.max(1, secs)}s`);
   }
+
+  const runFetch = async (): Promise<SantimentBrief> => {
+    try {
+      const key = apiKey(env)!;
+      if (live) await paceSantiment();
+
+      const modes: Array<"x-api-key" | "authorization"> = ["x-api-key", "authorization"];
+      let lastStatus = 0;
+      let json: unknown = null;
+      for (const mode of modes) {
+        if (live && (breaker.isOpen() || Date.now() < santimentCoolUntil) && mode === "authorization") continue;
+        const res = await fetchWithRetry(
+          santimentApiUrl(env),
+          {
+            method: "POST",
+            headers: santimentAuthHeaders(key, mode),
+            body: JSON.stringify({ query }),
+            timeoutMs: 12_000,
+            retries: mode === "x-api-key" ? 1 : 0,
+            retryOn: [408, 425, 500, 502, 503, 504],
+          },
+          fetchImpl,
+        );
+        lastStatus = res.status;
+        if (res.status === 429) {
+          santimentCoolUntil = Date.now() + RATE_LIMIT_COOLDOWN_MS;
+          breaker.recordQuotaOrRestricted(429, "santiment_rate_limited", RATE_LIMIT_COOLDOWN_MS);
+          break;
+        }
+        if (!res.ok) {
+          breaker.recordFailure(res.status, `HTTP ${res.status}`, 3, 60_000);
+          continue;
+        }
+        json = await res.json().catch(() => null);
+        break;
+      }
+
+      if (!json) {
+        return staleOrUnavailableSantiment(cacheKey, slug, metric, `HTTP ${lastStatus || "n/a"}`);
+      }
+      const points = parsePoints(json);
+      const latestPoint = points.length ? points[points.length - 1]! : null;
+      if (!latestPoint) {
+        const errors =
+          json && typeof json === "object" && Array.isArray((json as { errors?: unknown }).errors)
+            ? (json as { errors: Array<{ message?: string }> }).errors.map((e) => e.message || "error").join("; ")
+            : "";
+        return staleOrUnavailableSantiment(cacheKey, slug, metric, errors ? errors.slice(0, 120) : "empty_series");
+      }
+      breaker.recordSuccess(200);
+      const brief: SantimentBrief = {
+        ok: true,
+        freshness: "LIVE",
+        provider: "santiment",
+        slug,
+        metric,
+        latest: latestPoint.value,
+        asOf: latestPoint.datetime,
+        points: points.length,
+        summary: `Santiment LIVE ${slug} ${metric}=${latestPoint.value.toLocaleString("en-US")} as of ${latestPoint.datetime} (${points.length} daily points). On-chain context only — not a buy/sell signal. No live trading.`,
+        liveTrading: false,
+      };
+      cacheSetJson(cacheKey, brief);
+      return brief;
+    } catch {
+      breaker.recordFailure(0, "request_failed", 3, 60_000);
+      return staleOrUnavailableSantiment(cacheKey, slug, metric, "request_failed");
+    }
+  };
+
+  return live ? dedupeInFlight(cacheKey, runFetch) : runFetch();
 }
 
 /** Compact majors brief for venue desk / Alexis. */
@@ -260,8 +286,14 @@ export async function fetchSantimentMajorsBrief(
   if (!santimentConfigured(env)) {
     return "Santiment: NOT_CONFIGURED. Do not invent active-address metrics.";
   }
-  // Sequential to stay under SanAPI free-tier rate limits.
+  // Sequential to stay under SanAPI free-tier rate limits; short-circuit immediately on 429 cooldown.
   const btc = await fetchSantimentMetricBrief({ asset: "BTC", metric: "daily_active_addresses" }, env, fetchImpl);
+  if (!btc.ok && getProviderBreaker("santiment").isOpen()) {
+    return [
+      "Santiment daily active addresses: UNAVAILABLE (HTTP 429 cooldown active — short-circuited remaining assets).",
+      "Compatible live fallbacks: DefiLlama TVL + Alternative.me Fear & Greed. Never invent metrics.",
+    ].join("\n");
+  }
   const eth = await fetchSantimentMetricBrief({ asset: "ETH", metric: "daily_active_addresses" }, env, fetchImpl);
   const sol = await fetchSantimentMetricBrief({ asset: "SOL", metric: "daily_active_addresses" }, env, fetchImpl);
   return [

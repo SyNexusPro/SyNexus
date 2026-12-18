@@ -45,7 +45,7 @@ function looksSolana(address: string): boolean {
 /**
  * On member wallet connect: persist binding + add public EVM address to all configured
  * shared Address Activity webhooks (batch Notify API). Solana addresses are persisted
- * only (Helius remains primary realtime path).
+ * only (Helius is disabled for now; no Helius realtime path is active).
  */
 export async function onMemberWalletConnect(input: {
   env: Record<string, string | undefined>;
@@ -163,7 +163,7 @@ export async function onMemberWalletConnect(input: {
       networksSynced: [],
       persisted: true,
       errors: [],
-      note: "Solana member wallet recorded. Set ALCHEMY_ADDRESS_WEBHOOK_ID_SOLANA_MAINNET to enable Alchemy realtime; Helius remains RPC/intel failover.",
+      note: "Solana member wallet recorded. Set ALCHEMY_ADDRESS_WEBHOOK_ID_SOLANA_MAINNET to enable Alchemy realtime; Helius is disabled for now; Alchemy/Flux/public RPC cover Solana reads.",
       liveTrading: false,
       scalableSharedWebhooks: true,
     };

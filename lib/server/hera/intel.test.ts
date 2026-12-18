@@ -296,15 +296,24 @@ describe("mint account readings", () => {
     assert.equal(JSON.stringify(await loadSecurityReading(WSOL, {})).includes("not_configured"), true);
   });
 
-  test("uses Helius for mint reads when no explicit rpc is set", async () => {
+  test("Helius is disabled for mint reads: a Helius key alone sends no request", async () => {
+    let calls = 0;
+    const reading = await loadSecurityReading(WSOL, { HELIUS_API_KEY: "fixture-helius-key" }, async () => {
+      calls += 1;
+      return new Response(JSON.stringify({ result: { value: null } }), { status: 200 });
+    });
+    assert.equal(calls, 0);
+    assert.equal(JSON.stringify(reading).includes("fixture-helius-key"), false);
+    assert.equal(JSON.stringify(reading).includes("not_configured"), true);
+  });
+
+  test("mint reads use keyed Alchemy Solana when Helius is disabled", async () => {
     let host = "";
-    const reading = await loadSecurityReading(WSOL, { HELIUS_API_KEY: "fixture-helius-key" }, async (input) => {
+    await loadSecurityReading(WSOL, { ALCHEMY_API_KEY: "alchemy-fixture-key-1234" }, async (input) => {
       host = new URL(String(input)).hostname;
       return new Response(JSON.stringify({ result: { value: null } }), { status: 200 });
     });
-    assert.equal(host, "mainnet.helius-rpc.com");
-    assert.equal(reading.status, "not_found");
-    assert.equal(JSON.stringify(reading).includes("fixture-helius-key"), false);
+    assert.equal(host, "solana-mainnet.g.alchemy.com");
   });
 
   test("an explicit rpc stays ahead of Helius", async () => {

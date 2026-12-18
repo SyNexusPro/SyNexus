@@ -89,7 +89,7 @@ export async function handleOwnerAlchemy(
             "synscan_evm_metadata_assist",
             "wallet_dashboard_proxy",
           ],
-          note: "Read-only. Helius remains primary Solana. Secrets are never returned. No live trading.",
+          note: "Read-only. Helius is disabled for now; Solana reads use fallback RPCs. Secrets are never returned. No live trading.",
         },
       };
     }
@@ -97,7 +97,7 @@ export async function handleOwnerAlchemy(
       if (network === "solana-mainnet") {
         return {
           statusCode: 400,
-          body: { error: "Use /api/owner/helius for Solana wallets. Alchemy Solana is secondary prep only." },
+          body: { error: "Solana wallet reads are not served by this Alchemy route. Helius is disabled for now; Alchemy Solana is fallback only." },
         };
       }
       if (network === "bitcoin-mainnet" || network === "bitcoin-cash-mainnet") {

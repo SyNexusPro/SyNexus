@@ -69,7 +69,7 @@ export const ADDRESS_ACTIVITY_NETWORKS: readonly WebhookNetworkSupport[] = [
     network: "solana-mainnet",
     addressActivitySupported: true,
     envWebhookId: "ALCHEMY_ADDRESS_WEBHOOK_ID_SOLANA_MAINNET",
-    note: "Solana Mainnet — Alchemy webhook when ID+signing key set; Helius remains intelligence/RPC failover primary",
+    note: "Solana Mainnet — Alchemy webhook when ID+signing key set; Helius is disabled for now, Alchemy/Flux/public RPC carry Solana reads",
   },
   {
     network: "bitcoin-mainnet",

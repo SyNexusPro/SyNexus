@@ -10,7 +10,7 @@ const PLATFORM_KEYS: Array<{ key: string; purpose: string }> = [
   { key: "ALCHEMY_API_KEY", purpose: "Alchemy app key for multi-chain read-only intelligence" },
   { key: "ALCHEMY_ETH_RPC_URL", purpose: "Ethereum Mainnet Alchemy RPC" },
   { key: "ALCHEMY_BASE_RPC_URL", purpose: "Base Mainnet Alchemy RPC" },
-  { key: "ALCHEMY_SOLANA_RPC_URL", purpose: "Alchemy Solana RPC (secondary; Helius primary)" },
+  { key: "ALCHEMY_SOLANA_RPC_URL", purpose: "Alchemy Solana RPC (fallback; Helius disabled for now)" },
   { key: "ALCHEMY_POLYGON_RPC_URL", purpose: "Polygon Mainnet Alchemy RPC" },
   { key: "ALCHEMY_BNB_RPC_URL", purpose: "BNB Smart Chain Alchemy RPC" },
   { key: "ALCHEMY_AVALANCHE_RPC_URL", purpose: "Avalanche C-Chain Alchemy RPC" },
