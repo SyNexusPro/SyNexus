@@ -1,6 +1,7 @@
 /**
  * Cross-verify market + risk readings across SyNexus providers.
- * DexScreener + Helius + Birdeye + RugCheck (+ Nansen/Flux when keyed).
+ * DexScreener + Shyft/Solana RPC + Birdeye + RugCheck + Raydium + DefiLlama (+ Flux when keyed).
+ * Helius & Nansen stay disabled when their kill switches are on.
  * Advisory only — never clears SynScan / buyGate and never trades.
  */
 import { buildDexMarketBrief, type DexMarketBrief } from "./dexscreener.js";
@@ -10,7 +11,7 @@ import { fetchRaydiumMarket, type RaydiumMarketSnapshot } from "./raydiumMarket.
 import { fetchNansenTokenBrief, fetchNansenWhoBoughtSoldBrief, type NansenBrief } from "./nansen.js";
 import { probeFluxHealth, type FluxHealth } from "./fluxRpc.js";
 import { fetchDefiLlamaProtocolBrief, type DefiLlamaProtocolBrief } from "./defillama.js";
-import { heliusConfigured, lastSolanaRpcSource, solanaJsonRpc } from "../helius/client.js";
+import { heliusConfigured, lastSolanaRpcSource, shyftRpcEndpoint, solanaJsonRpc } from "../helius/client.js";
 import { selectChainProvider } from "../alchemy/providerRouter.js";
 
 export type CrossVerifyResult = {
@@ -20,6 +21,7 @@ export type CrossVerifyResult = {
   providers: {
     dexscreener: "LIVE" | "UNAVAILABLE";
     helius: "LIVE" | "UNAVAILABLE" | "NOT_CONFIGURED" | "SKIPPED";
+    solanaRpc: "LIVE" | "UNAVAILABLE" | "SKIPPED";
     birdeye: "LIVE" | "UNAVAILABLE" | "NOT_CONFIGURED" | "SKIPPED" | "QUOTA";
     rugcheck: "LIVE" | "UNAVAILABLE" | "SKIPPED";
     raydium: "LIVE" | "UNAVAILABLE" | "SKIPPED";
@@ -34,34 +36,48 @@ export type CrossVerifyResult = {
   flux: FluxHealth | null;
   defillama: DefiLlamaProtocolBrief | null;
   heliusNote: string;
+  solanaRpcNote: string;
   birdeyeNote: string;
   agreement: "aligned" | "partial" | "unavailable" | "conflict";
   summary: string;
   liveTrading: false;
 };
 
-async function probeHeliusMint(
+async function probeSolanaMint(
   mint: string,
   env: Record<string, string | undefined>,
   fetchImpl: typeof fetch,
-): Promise<{ status: CrossVerifyResult["providers"]["helius"]; note: string }> {
-  if (!heliusConfigured(env)) {
-    return { status: "NOT_CONFIGURED", note: "Helius key absent — skipped." };
-  }
+): Promise<{
+  heliusStatus: CrossVerifyResult["providers"]["helius"];
+  heliusNote: string;
+  solanaRpcStatus: CrossVerifyResult["providers"]["solanaRpc"];
+  solanaRpcNote: string;
+}> {
+  const heliusOn = heliusConfigured(env);
+  const preferredLabel = heliusOn ? "Helius" : shyftRpcEndpoint(env) ? "Shyft" : "Solana RPC fallback";
   try {
     const result = (await solanaJsonRpc(env, "getAccountInfo", [mint, { encoding: "base64" }], fetchImpl)) as {
       value?: unknown;
     } | null;
     const source = lastSolanaRpcSource();
-    const via = source === "fallback" ? "Solana fallback" : source === "cache" ? "cached Solana read" : "Helius";
-    if (!result || result.value == null) {
-      return { status: "LIVE", note: `${via}: account not found (mint may be inactive).` };
-    }
-    return { status: "LIVE", note: `${via}: account present on Solana.` };
-  } catch (err) {
+    const via = source === "cache" ? `cached ${preferredLabel}` : source === "fallback" ? preferredLabel : "Helius";
+    const note =
+      !result || result.value == null
+        ? `${via}: account not found (mint may be inactive).`
+        : `${via}: account present on Solana.`;
     return {
-      status: "UNAVAILABLE",
-      note: `Helius unreachable: ${err instanceof Error ? err.message : "error"}`,
+      heliusStatus: heliusOn ? "LIVE" : "NOT_CONFIGURED",
+      heliusNote: heliusOn ? note : "Helius disabled — Solana RPC verified via Shyft/Flux/Alchemy fallback.",
+      solanaRpcStatus: "LIVE",
+      solanaRpcNote: note,
+    };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "error";
+    return {
+      heliusStatus: heliusOn ? "UNAVAILABLE" : "NOT_CONFIGURED",
+      heliusNote: heliusOn ? `Helius unreachable: ${msg}` : "Helius disabled.",
+      solanaRpcStatus: "UNAVAILABLE",
+      solanaRpcNote: `Solana RPC unreachable: ${msg}`,
     };
   }
 }
@@ -89,6 +105,10 @@ export async function crossVerifyTokenMarket(input: {
     status: "SKIPPED" as CrossVerifyResult["providers"]["helius"],
     note: "Helius probe skipped (non-Solana).",
   };
+  let solanaRpc = {
+    status: "SKIPPED" as CrossVerifyResult["providers"]["solanaRpc"],
+    note: "Solana RPC probe skipped (non-Solana).",
+  };
   let birdeyeNote = "Birdeye probe skipped (non-Solana).";
   let birdeyeStatus: CrossVerifyResult["providers"]["birdeye"] = "SKIPPED";
   let birdeyePrice: number | null = null;
@@ -99,8 +119,8 @@ export async function crossVerifyTokenMarket(input: {
   let defillama: DefiLlamaProtocolBrief | null = null;
 
   if (chainId === "solana") {
-    const [h, b, r, n, f, ry, dl] = await Promise.all([
-      probeHeliusMint(address, env, fetchImpl),
+    const [sol, b, r, n, f, ry, dl] = await Promise.all([
+      probeSolanaMint(address, env, fetchImpl),
       fetchBirdeyePriceUsd(address, env, fetchImpl),
       fetchRugcheckSummary(address, env, fetchImpl),
       fetchNansenTokenBrief(address, env, fetchImpl),
@@ -109,7 +129,8 @@ export async function crossVerifyTokenMarket(input: {
       fetchDefiLlamaProtocolBrief("solana", env, fetchImpl),
     ]);
     raydium = ry;
-    helius = h;
+    helius = { status: sol.heliusStatus, note: sol.heliusNote };
+    solanaRpc = { status: sol.solanaRpcStatus, note: sol.solanaRpcNote };
     birdeyeStatus = b.freshness === "CACHED" ? "LIVE" : b.freshness;
     birdeyeNote = b.summary;
     birdeyePrice = b.priceUsd;
@@ -141,14 +162,15 @@ export async function crossVerifyTokenMarket(input: {
   if (dex.ok && birdeyePrice != null && dexPrice != null && dexPrice > 0 && birdeyePrice > 0) {
     const ratio = Math.abs(dexPrice - birdeyePrice) / Math.max(dexPrice, birdeyePrice);
     agreement = ratio <= 0.15 ? "aligned" : "conflict";
-  } else if (dex.ok || (rug && rug.ok) || helius.status === "LIVE") {
+  } else if (dex.ok || (rug && rug.ok) || solanaRpc.status === "LIVE") {
     agreement = "partial";
   }
 
   const summary = [
     `Cross-verify ${address} on ${chainId} via route primary=${route.primary} market=${route.marketData} cross=${route.marketCrossCheck}.`,
     `DexScreener=${dex.ok ? dex.freshness : "UNAVAILABLE"}`,
-    `Helius=${helius.status}${helius.note.startsWith("Solana fallback") ? " via Solana fallback" : helius.note.startsWith("cached Solana read") ? " via cache" : ""}`,
+    `SolanaRPC=${solanaRpc.status}`,
+    `Helius=${helius.status}`,
     `Birdeye=${birdeyeStatus}`,
     `RugCheck=${rug?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED"}`,
     `Raydium=${raydium?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED"}`,
@@ -157,7 +179,7 @@ export async function crossVerifyTokenMarket(input: {
     `DefiLlama=${defillama?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED"}`,
     `agreement=${agreement}`,
     dex.summary,
-    helius.note,
+    solanaRpc.note,
     birdeyeNote,
     rug?.summary || "",
     raydium?.summary || "",
@@ -170,12 +192,13 @@ export async function crossVerifyTokenMarket(input: {
     .join(" ");
 
   return {
-    ok: Boolean(dex.ok || helius.status === "LIVE" || birdeyeStatus === "LIVE" || rug?.ok),
+    ok: Boolean(dex.ok || solanaRpc.status === "LIVE" || birdeyeStatus === "LIVE" || rug?.ok),
     address,
     chainId,
     providers: {
       dexscreener: dex.ok ? "LIVE" : "UNAVAILABLE",
       helius: helius.status,
+      solanaRpc: solanaRpc.status,
       birdeye: birdeyeStatus,
       rugcheck: rug?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED",
       raydium: raydium?.ok ? "LIVE" : chainId === "solana" ? "UNAVAILABLE" : "SKIPPED",
@@ -190,6 +213,7 @@ export async function crossVerifyTokenMarket(input: {
     flux,
     defillama,
     heliusNote: helius.note,
+    solanaRpcNote: solanaRpc.note,
     birdeyeNote,
     agreement,
     summary,

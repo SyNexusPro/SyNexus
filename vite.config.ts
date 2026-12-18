@@ -28,6 +28,7 @@ import { configureTitanDailyApi } from "./api/_routes/cron/titan-daily";
 import { configureTitanDiscoveryApi } from "./api/_routes/cron/titan-discovery";
 import { configureTitanLaunchWatchApi } from "./api/_routes/cron/titan-launch-watch";
 import { configureWireDeskCron } from "./api/_routes/cron/wire-desk";
+import { configureWireNewsApi } from "./api/_routes/wire/news";
 import { configureInviteApi } from "./api/_routes/invite";
 import { configureHeraSttApi } from "./api/_routes/hera/stt";
 import { configureHeraTtsApi } from "./api/_routes/hera/tts";
@@ -188,6 +189,7 @@ export default defineConfig(({ mode }) => {
           configureTitanDiscoveryApi(server, env);
           configureTitanLaunchWatchApi(server, env);
           configureWireDeskCron(server, env);
+          configureWireNewsApi(server, env);
           configureInviteApi(server, env);
           configureHeraSttApi(server, env);
           configureHeraTtsApi(server, env);

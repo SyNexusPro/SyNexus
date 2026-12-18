@@ -19,6 +19,7 @@ export type ProviderHealth = {
 
 const UPSTREAM: Record<string, string> = {
   Helius: "helius",
+  "Helius (disabled for now)": "helius",
   "Shyft Solana RPC (fallback)": "shyft",
   Alchemy: "alchemy",
   Jupiter: "jupiter",
@@ -28,6 +29,7 @@ const UPSTREAM: Record<string, string> = {
   "RugCheck (Solana risk; public endpoints work without key)": "rugcheck",
   CoinGecko: "coingecko",
   "Nansen (smart money / TGM read-only)": "nansen",
+  "Nansen (disabled for now)": "nansen",
   "DefiLlama (public TVL API base)": "defillama",
   "Pyth (DouroLabs oracle gateway)": "pyth",
   "Coinalyze (funding / open interest)": "coinalyze",
@@ -112,7 +114,39 @@ export async function probeProviders(env: Env, fetchImpl: typeof fetch = fetch):
   add("dexscreener", "https://api.dexscreener.com/latest/dex/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263");
   add("raydium", "https://api-v3.raydium.io/mint/price?mints=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263");
   add("rugcheck", "https://api.rugcheck.xyz/v1/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/report/summary");
-  add("coingecko", "https://api.coingecko.com/api/v3/ping");
+  {
+    const cgKey = (env.COINGECKO_API_KEY || "").trim();
+    const cgPro = (env.COINGECKO_API_PLAN || "").trim().toLowerCase() === "pro";
+    const cgUrl = cgKey && cgPro ? "https://pro-api.coingecko.com/api/v3/ping" : "https://api.coingecko.com/api/v3/ping";
+    jobs.push(
+      (async () => {
+        const checkedAt = new Date().toISOString();
+        const headers: Record<string, string> = { accept: "application/json" };
+        if (cgKey && cgPro) headers["x-cg-pro-api-key"] = cgKey;
+        else if (cgKey) headers["x-cg-demo-api-key"] = cgKey;
+        try {
+          const res = await fetchImpl(cgUrl, { method: "GET", headers, signal: AbortSignal.timeout(8000) });
+          return {
+            id: "CoinGecko",
+            upstream: "coingecko",
+            configured: true,
+            status: res.status === 429 ? ("quota" as const) : res.ok ? ("live" as const) : ("unavailable" as const),
+            checkedAt,
+            detail: `HTTP ${res.status} from coingecko.`,
+          };
+        } catch {
+          return {
+            id: "CoinGecko",
+            upstream: "coingecko",
+            configured: true,
+            status: "unavailable" as const,
+            checkedAt,
+            detail: "Request failed before a verified response.",
+          };
+        }
+      })(),
+    );
+  }
   {
     const { defillamaApiBase } = await import("../market/defillama.js");
     add("defillama", `${defillamaApiBase(env)}/v2/chains`);
@@ -237,6 +271,91 @@ export async function probeProviders(env: Env, fetchImpl: typeof fetch = fetch):
         checkedAt: new Date().toISOString(),
         detail: "ARKHAM_API_KEY is absent. Entity labels were not claimed.",
       }),
+    );
+  }
+  if (byUpstream.get("shyft")?.configured) {
+    jobs.push(
+      (async () => {
+        const { probeShyft } = await import("../helius/client.js");
+        const probe = await probeShyft(env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "Shyft Solana RPC (fallback)",
+          upstream: "shyft",
+          configured: probe.configured,
+          status: probe.ok ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: probe.ok ? `Shyft slot=${probe.slot}` : `Shyft ${probe.reason}`,
+        };
+      })(),
+    );
+  }
+  if (byUpstream.get("flux")?.configured) {
+    jobs.push(
+      (async () => {
+        const { probeFluxHealth } = await import("../market/fluxRpc.js");
+        const probe = await probeFluxHealth(env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "FluxRPC Solana",
+          upstream: "flux",
+          configured: true,
+          status: probe.ok ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: probe.summary.slice(0, 180),
+        };
+      })(),
+    );
+  }
+  if (byUpstream.get("birdeye")?.configured) {
+    jobs.push(
+      (async () => {
+        const { fetchBirdeyePriceUsd } = await import("../market/birdeye.js");
+        const brief = await fetchBirdeyePriceUsd("So11111111111111111111111111111111111111112", env, fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "Birdeye",
+          upstream: "birdeye",
+          configured: true,
+          status: brief.ok ? ("live" as const) : brief.freshness === "QUOTA" ? ("quota" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: brief.summary.slice(0, 180),
+        };
+      })(),
+    );
+  }
+  if (byUpstream.get("alchemy")?.configured) {
+    jobs.push(
+      (async () => {
+        const { probeAlchemy } = await import("../alchemy/client.js");
+        const probe = await probeAlchemy(env, "eth-mainnet", fetchImpl);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "Alchemy",
+          upstream: "alchemy",
+          configured: true,
+          status: probe.ok ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: probe.ok ? `Alchemy eth-mainnet block=${probe.blockNumber}` : `Alchemy ${probe.reason}`,
+        };
+      })(),
+    );
+  }
+  if (byUpstream.get("goplus")?.configured) {
+    jobs.push(
+      (async () => {
+        const { assessSwap } = await import("../market/buyGate.js");
+        const screen = await assessSwap("DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", fetchImpl, new Date(), env);
+        const checkedAt = new Date().toISOString();
+        return {
+          id: "GoPlus",
+          upstream: "goplus",
+          configured: true,
+          status: screen.note.includes("GoPlus") ? ("live" as const) : ("unavailable" as const),
+          checkedAt,
+          detail: screen.note.slice(0, 180),
+        };
+      })(),
     );
   }
   if (byUpstream.get("jupiter")?.configured) add("jupiter", "https://api.jup.ag/tokens/v2/search?query=SOL");

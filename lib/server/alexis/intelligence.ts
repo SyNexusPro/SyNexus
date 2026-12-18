@@ -113,6 +113,14 @@ export async function buildAlexisBriefing(input: {
   let derivativesNote = "";
   let onchainNote = "";
   let arkhamNote = "";
+  let newsRiskNote = "";
+  try {
+    const { buildAlexisNewsRiskBrief } = await import("../market/cryptoNewsFeed.js");
+    const newsBrief = await buildAlexisNewsRiskBrief({ env, fetchImpl: input.fetchImpl });
+    newsRiskNote = newsBrief.summary;
+  } catch {
+    newsRiskNote = "Wire/News risk feed: UNAVAILABLE. Do not invent breaking news.";
+  }
   try {
     const { fetchCoinalyzeMajorsBrief, coinalyzeConfigured } = await import("../market/coinalyze.js");
     if (coinalyzeConfigured(env)) {
@@ -164,7 +172,7 @@ export async function buildAlexisBriefing(input: {
     lead: "Hera",
     simulationOnly: true,
     lockdown,
-    market: [research.brief, crossNote, alchemyNote, derivativesNote, onchainNote, arkhamNote].filter(Boolean).join("\n"),
+    market: [research.brief, crossNote, alchemyNote, derivativesNote, onchainNote, arkhamNote, newsRiskNote].filter(Boolean).join("\n"),
     security: securityExtra,
     history: alchemyNote
       ? `Paper desk retains customer-isolated audit rows when Supabase is connected. EVM history sample via Alchemy (read-only).`

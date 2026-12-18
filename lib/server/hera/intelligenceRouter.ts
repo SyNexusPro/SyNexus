@@ -32,7 +32,7 @@ export function planHeraResearch(query: string): ResearchPlan {
   const lower = query.toLowerCase();
   const mint = /\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/.test(query);
   const market = mint || /\b(price|token|coin|mint|liquidity|holders?|safe|risk|rug|security|scan|market|volume|chart|bonk|solana|bitcoin|btc|eth)\b/.test(lower);
-  const news = /\b(news|headlines?|wire|social|trending)\b/.test(lower);
+  const news = /\b(news|headlines?|wire|social|trending|breaking|exploit|hack|world news|macro news)\b/.test(lower);
   return {
     market: market && !/\b(bitcoin|btc|ethereum|eth)\b/.test(lower) && !(needsExternalResearch(query) && !mint && !/\b(price|token|mint|liquidity)\b/.test(lower)),
     news,
@@ -117,9 +117,41 @@ async function coinGeckoPrice(address: string, env: Env = {}): Promise<string> {
   return `CoinGecko USD price: ${price}.`;
 }
 
-async function newsHeadlines(): Promise<string> {
+async function newsHeadlines(env: Env = {}): Promise<string> {
   const { fetchCryptoHeadlines, formatCryptoHeadlines } = await import("../market/cryptoNewsFeed.js");
-  return formatCryptoHeadlines(await fetchCryptoHeadlines());
+  const live = formatCryptoHeadlines(await fetchCryptoHeadlines(fetch, env));
+  try {
+    const { supabaseAdminFromEnv } = await import("../titan/authPlan.js");
+    const admin = supabaseAdminFromEnv(env);
+    if (admin) {
+      const { data } = await admin
+        .from("community_wire_items")
+        .select("bot_slug, body, created_at")
+        .eq("status", "published")
+        .order("created_at", { ascending: false })
+        .limit(4);
+      if (Array.isArray(data) && data.length) {
+        const nowMs = Date.now();
+        const freshWire = data.filter((row: { created_at?: string }) => {
+          const ms = row.created_at ? Date.parse(row.created_at) : NaN;
+          return Number.isFinite(ms) && nowMs - ms <= 7 * 24 * 60 * 60_000;
+        });
+        if (freshWire.length) {
+          const wirePosts = freshWire
+            .map((row: { bot_slug?: string; body?: string; created_at?: string }) =>
+              `[${row.bot_slug ?? "wire"} · ${row.created_at ?? "unknown"}] ${String(row.body ?? "").slice(0, 140)}`,
+            )
+            .join(" | ");
+          return `${live} Fresh Wire desk DB posts: ${wirePosts}`;
+        }
+        const latestDbAt = (data[0] as { created_at?: string })?.created_at ?? "unknown";
+        return `${live} Note: community_wire_items DB latest row is outdated (${latestDbAt}); cite today's LIVE RSS headlines above, not outdated DB rows.`;
+      }
+    }
+  } catch {
+    /* live RSS feed remains available even when Supabase is absent */
+  }
+  return live;
 }
 
 function compact(text: string, limit: number): string {
@@ -143,7 +175,48 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
   }
   if (plan.findings) jobs.push(collectHeraFindings(env).catch(() => "Proactive findings: UNAVAILABLE."));
   if (plan.external) jobs.push(researchExternalTopic(query).catch(() => "External research: UNAVAILABLE."));
-  if (plan.news) jobs.push(newsHeadlines().catch(() => "News feed: UNAVAILABLE."));
+  if (/\b(helius|nansen|shyft)\b/i.test(query)) {
+    jobs.push(
+      (async () => {
+        const { HELIUS_DISABLED, probeShyft } = await import("../helius/client.js");
+        const { NANSEN_DISABLED } = await import("../market/nansen.js");
+        const notes: string[] = [];
+        if (/\bhelius\b/i.test(query)) {
+          notes.push(
+            HELIUS_DISABLED
+              ? "Helius is DISABLED for now (NOT_CONFIGURED; zero requests sent). Do not invent Helius slots or data."
+              : "Helius status depends on live RPC probe.",
+          );
+        }
+        if (/\bnansen\b/i.test(query)) {
+          notes.push(
+            NANSEN_DISABLED
+              ? "Nansen is DISABLED for now (NOT_CONFIGURED; zero requests sent). Do not invent Nansen smart-money scores or flows."
+              : "Nansen status depends on live probe.",
+          );
+        }
+        if (/\b(shyft|helius)\b/i.test(query)) {
+          const shyft = await probeShyft(env).catch(() => null);
+          notes.push(
+            shyft?.ok
+              ? `Shyft Solana RPC is LIVE (slot=${shyft.slot}, as of ${new Date().toISOString()}) as the active replacement Solana RPC.`
+              : "Shyft Solana RPC is unavailable right now.",
+          );
+        }
+        return notes.join(" ");
+      })(),
+    );
+  }
+  if (plan.news) jobs.push(newsHeadlines(env).catch(() => "News feed: UNAVAILABLE."));
+  if (/\b(sentiment|fear\s*(?:&|and)?\s*greed|market mood)\b/i.test(query)) {
+    jobs.push(
+      (async () => {
+        const { fetchFearGreedBrief } = await import("../market/fearGreed.js");
+        const fg = await fetchFearGreedBrief(fetch);
+        return fg.summary;
+      })().catch(() => "Fear & Greed sentiment: UNAVAILABLE. Do not invent sentiment."),
+    );
+  }
   if (/\b(developer status|development jobs?|change proposals?|pending proposals?|what are you (?:building|developing)|self[- ]?(?:improve|upgrade|develop))\b/i.test(query)) {
     jobs.push(runners.developerStatus().catch(() => "Developer status: UNAVAILABLE. Do not invent jobs or proposals."));
   }

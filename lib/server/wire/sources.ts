@@ -1,4 +1,9 @@
 import type { WireBotSlug } from "./bots.js";
+import {
+  canonicalizeNewsUrl,
+  isSafeExternalNewsUrl,
+  isSpamOrScamHeadline,
+} from "../market/cryptoNewsFeed.js";
 
 export type WireCandidate = {
   bot: WireBotSlug;
@@ -89,6 +94,32 @@ async function loadRss(fetchImpl: FetchImpl, feeds: string[], limit = 16): Promi
   return out.slice(0, limit);
 }
 
+const MAX_WIRE_ITEM_AGE_MS = 7 * 24 * 60 * 60_000;
+
+function filterSafeFreshRss(items: RssItem[], nowMs = Date.now()): RssItem[] {
+  const seenUrls = new Set<string>();
+  const seenTitles = new Set<string>();
+  const out: RssItem[] = [];
+  for (const item of items) {
+    if (item.link && !isSafeExternalNewsUrl(item.link)) continue;
+    if (isSpamOrScamHeadline(item.title, item.description, item.link)) continue;
+    if (item.publishedAt) {
+      const ms = Date.parse(item.publishedAt);
+      if (Number.isFinite(ms) && nowMs - ms > MAX_WIRE_ITEM_AGE_MS) continue;
+    }
+    const urlKey = item.link ? canonicalizeNewsUrl(item.link).toLowerCase() : "";
+    const titleKey = item.title.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim().slice(0, 64);
+    if ((urlKey && seenUrls.has(urlKey)) || seenTitles.has(titleKey)) continue;
+    if (urlKey) seenUrls.add(urlKey);
+    seenTitles.add(titleKey);
+    out.push({
+      ...item,
+      link: item.link ? canonicalizeNewsUrl(item.link) : "",
+    });
+  }
+  return out;
+}
+
 function rssCandidate(
   bot: WireBotSlug,
   prefix: string,
@@ -100,12 +131,13 @@ function rssCandidate(
   const body = item.description
     ? clean(`${prefix}${item.title}${when}. ${item.description}`)
     : clean(`${prefix}${item.title}${when}.`);
+  const safeUrl = isSafeExternalNewsUrl(item.link) ? canonicalizeNewsUrl(item.link) : undefined;
   return {
     bot,
     body,
     tags,
-    fingerprint: fingerprint([key, item.link || item.title]),
-    sourceUrl: item.link.startsWith("http") ? item.link : undefined,
+    fingerprint: fingerprint([key, safeUrl || item.title]),
+    sourceUrl: safeUrl,
     publishedAt: item.publishedAt,
     verification: "unverified",
   };
@@ -181,10 +213,9 @@ const SHIELD_RE =
 const MACRO_RE =
   /\b(fed|fomc|inflation|interest rate|treasury|etf|sec\b|regulation|cpi|jobs report|gdp|ecb|boj|tariff|sanctions|bitcoin|crypto)\b/i;
 
-async function chainNews(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
-  const items = await loadRss(fetchImpl, CRYPTO_FEEDS, 12);
+async function chainNews(cryptoItems: RssItem[]): Promise<WireCandidate[]> {
   const out: WireCandidate[] = [];
-  for (const item of items) {
+  for (const item of cryptoItems) {
     const hay = `${item.title} ${item.description}`;
     if (SHIELD_RE.test(hay)) continue;
     out.push(rssCandidate("chain-wire", "Crypto: ", item, ["crypto", "news"], "chain"));
@@ -194,18 +225,20 @@ async function chainNews(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
 }
 
 async function globeEvents(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
-  const items = await loadRss(fetchImpl, [
-    "https://feeds.bbci.co.uk/news/world/rss.xml",
-    "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
-  ]);
+  const items = filterSafeFreshRss(
+    await loadRss(fetchImpl, [
+      "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+    ]),
+  );
   return items.slice(0, 2).map((item) => rssCandidate("globe-wire", "World: ", item, ["world", "news"], "globe"));
 }
 
-async function macroBrief(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
-  const items = await loadRss(fetchImpl, [
-    ...CRYPTO_FEEDS,
-    "https://feeds.bbci.co.uk/news/business/rss.xml",
-  ], 20);
+async function macroBrief(cryptoItems: RssItem[], fetchImpl: FetchImpl): Promise<WireCandidate[]> {
+  const businessItems = filterSafeFreshRss(
+    await loadRss(fetchImpl, ["https://feeds.bbci.co.uk/news/business/rss.xml"], 12),
+  );
+  const items = filterSafeFreshRss([...cryptoItems, ...businessItems]);
   const out: WireCandidate[] = [];
   for (const item of items) {
     const hay = `${item.title} ${item.description}`;
@@ -216,10 +249,9 @@ async function macroBrief(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
   return out;
 }
 
-async function shieldAlerts(fetchImpl: FetchImpl): Promise<WireCandidate[]> {
-  const items = await loadRss(fetchImpl, CRYPTO_FEEDS, 20);
+async function shieldAlerts(cryptoItems: RssItem[]): Promise<WireCandidate[]> {
   const out: WireCandidate[] = [];
-  for (const item of items) {
+  for (const item of cryptoItems) {
     const hay = `${item.title} ${item.description}`;
     if (!SHIELD_RE.test(hay)) continue;
     out.push(rssCandidate("shield-wire", "Security: ", item, ["security", "alert"], "shield"));
@@ -256,25 +288,29 @@ function hardenCandidate(candidate: WireCandidate): WireCandidate {
   };
 }
 
-/** Collect candidates for every Wire bot. Each beat returns at most a couple fresh leads. */
+/** Collect candidates for every Wire bot. Shares one crypto RSS fetch across beats to avoid duplicate requests. */
 export async function collectWireCandidates(
   fetchImpl: FetchImpl = fetch,
 ): Promise<WireCandidate[]> {
+  const sharedCryptoRss = filterSafeFreshRss(await loadRss(fetchImpl, CRYPTO_FEEDS, 24));
   const settled = await Promise.allSettled([
     pulseMovers(fetchImpl),
-    chainNews(fetchImpl),
+    chainNews(sharedCryptoRss),
     globeEvents(fetchImpl),
-    macroBrief(fetchImpl),
-    shieldAlerts(fetchImpl),
+    macroBrief(sharedCryptoRss, fetchImpl),
+    shieldAlerts(sharedCryptoRss),
   ]);
   const out: WireCandidate[] = [];
   const seen = new Set<string>();
+  const seenUrls = new Set<string>();
   for (const result of settled) {
     if (result.status !== "fulfilled") continue;
     for (const candidate of result.value) {
       const hardened = hardenCandidate(candidate);
       if (seen.has(hardened.fingerprint)) continue;
+      if (hardened.sourceUrl && seenUrls.has(hardened.sourceUrl.toLowerCase())) continue;
       seen.add(hardened.fingerprint);
+      if (hardened.sourceUrl) seenUrls.add(hardened.sourceUrl.toLowerCase());
       out.push(hardened);
     }
   }

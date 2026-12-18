@@ -58,13 +58,18 @@ export function deterministicCalculation(question: string): DeterministicResult 
     }
   }
 
-  const headroom = text.match(
-    /(\d+(?:\.\d+)?)\s*%\s*(?:hard\s+)?max(?:imum)?\s+exposure.{0,120}?wallet\s+holds\s+\$?([\d,]+(?:\.\d+)?).{0,80}?(?:already\s+has|open(?:\s+paper)?\s+positions?\s+of)\s+\$?([\d,]+(?:\.\d+)?)/i,
-  );
+  const headroom =
+    text.match(
+      /(\d+(?:\.\d+)?)\s*%\s*(?:hard\s+)?max(?:imum)?\s+exposure.{0,120}?wallet\s+(?:holds|has)\s+\$?([\d,]+(?:\.\d+)?).{0,80}?(?:already\s+has|open(?:\s+paper)?\s+positions?\s+of)\s+\$?([\d,]+(?:\.\d+)?)/i,
+    ) ||
+    text.match(
+      /wallet\s+(?:holds|has)\s+\$?([\d,]+(?:\.\d+)?).{0,60}?(?:with|and)\s+\$?([\d,]+(?:\.\d+)?)\s+(?:SOL\s+|USD\s+)?open.{0,80}?(\d+(?:\.\d+)?)\s*%\s*(?:hard\s+)?(?:cap|max)/i,
+    );
   if (headroom && /\b(additional|remaining|headroom|may open|can open)\b/i.test(text)) {
-    const pct = parseNumber(headroom[1]);
-    const wallet = parseNumber(headroom[2]);
-    const open = parseNumber(headroom[3]);
+    const isWalletFirst = /^wallet/i.test(headroom[0]);
+    const pct = parseNumber(isWalletFirst ? headroom[3] : headroom[1]);
+    const wallet = parseNumber(isWalletFirst ? headroom[1] : headroom[2]);
+    const open = parseNumber(isWalletFirst ? headroom[2] : headroom[3]);
     if (pct != null && wallet != null && open != null && pct >= 0 && pct <= 100 && wallet >= 0 && open >= 0) {
       const remaining = Math.max(0, Number(((wallet * pct) / 100 - open).toFixed(8)));
       return { expression: `max(0, ${formatNumber(wallet)} * ${formatNumber(pct)}% - ${formatNumber(open)})`, value: formatNumber(remaining) };

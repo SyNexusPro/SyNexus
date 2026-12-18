@@ -3,9 +3,18 @@
  * Env: COINALYZE_API_KEY, COINALYZE_API_URL (default https://api.coinalyze.net/v1).
  * Advisory context only. Never a trade signal. Never invent numbers.
  */
-import { cacheGetJson, cacheSetJson, fetchWithRetry } from "./httpUtil.js";
+import {
+  cacheGetJson,
+  cacheGetStaleJson,
+  cacheSetJson,
+  dedupeInFlight,
+  fetchWithRetry,
+  getProviderBreaker,
+} from "./httpUtil.js";
 
 const CACHE_TTL_MS = 60_000;
+const STALE_TTL_MS = 15 * 60_000;
+const COINALYZE_COOLDOWN_MS = 2 * 60_000;
 export const DEFAULT_COINALYZE_API_URL = "https://api.coinalyze.net/v1";
 
 /** Binance USDT-perp aggregate symbols used by Coinalyze. */
@@ -120,72 +129,106 @@ export async function fetchCoinalyzeMajorsBrief(
     };
   }
 
-  const symbols = Object.values(COINALYZE_MAJOR_SYMBOLS).join(",");
-  try {
-    const [funding, oi, oiUsd] = await Promise.all([
-      getJson(`/funding-rate?symbols=${encodeURIComponent(symbols)}`, env, fetchImpl),
-      getJson(`/open-interest?symbols=${encodeURIComponent(symbols)}&convert_to_usd=false`, env, fetchImpl),
-      getJson(`/open-interest?symbols=${encodeURIComponent(symbols)}&convert_to_usd=true`, env, fetchImpl),
-    ]);
-    if (!funding.ok && !oi.ok) {
+  const live = fetchImpl === fetch;
+  const breaker = getProviderBreaker("coinalyze");
+  if (live && breaker.isOpen()) {
+    const stale = cacheGetStaleJson<CoinalyzeBrief>(cacheKey, STALE_TTL_MS);
+    if (stale) {
       return {
-        ok: false,
-        freshness: "UNAVAILABLE",
-        provider: "coinalyze",
-        rows: [],
-        summary: `Coinalyze: UNAVAILABLE (HTTP ${Math.max(funding.status, oi.status) || "n/a"}). Do not invent derivatives data.`,
-        liveTrading: false,
+        ...stale.payload,
+        freshness: "CACHED",
+        summary: `[STALE ${Math.round(stale.ageMs / 1000)}s — Coinalyze cooldown] ${stale.payload.summary}`,
       };
     }
-    const fundMap = indexBySymbol(funding.json);
-    const oiMap = indexBySymbol(oi.json);
-    const oiUsdMap = indexBySymbol(oiUsd.json);
-    const rows: CoinalyzeRow[] = (Object.keys(COINALYZE_MAJOR_SYMBOLS) as CoinalyzeAsset[]).map((asset) => {
-      const symbol = COINALYZE_MAJOR_SYMBOLS[asset];
-      return {
-        asset,
-        symbol,
-        fundingRate: pickValue(fundMap.get(symbol)),
-        openInterest: pickValue(oiMap.get(symbol)),
-        openInterestUsd: pickValue(oiUsdMap.get(symbol)),
-      };
-    });
-    const bits = rows.map((row) => {
-      const fr =
-        row.fundingRate != null ? `funding=${(row.fundingRate * 100).toFixed(4)}%` : "funding=n/a";
-      const interest =
-        row.openInterestUsd != null
-          ? `OI≈$${Math.round(row.openInterestUsd).toLocaleString("en-US")}`
-          : row.openInterest != null
-            ? `OI=${row.openInterest}`
-            : "OI=n/a";
-      return `${row.asset}: ${fr}, ${interest}`;
-    });
-    const brief: CoinalyzeBrief = {
-      ok: rows.some((r) => r.fundingRate != null || r.openInterest != null || r.openInterestUsd != null),
-      freshness: "LIVE",
-      provider: "coinalyze",
-      rows,
-      summary: `Coinalyze LIVE (Binance USDT-perp aggregate): ${bits.join(" · ")}. Derivatives context only — not a buy/sell signal. No live trading.`,
-      liveTrading: false,
-    };
-    if (!brief.ok) {
-      brief.freshness = "UNAVAILABLE";
-      brief.summary = "Coinalyze: UNAVAILABLE (empty payload). Do not invent funding or open interest.";
-    } else {
-      cacheSetJson(cacheKey, brief);
-    }
-    return brief;
-  } catch {
     return {
       ok: false,
       freshness: "UNAVAILABLE",
       provider: "coinalyze",
       rows: [],
-      summary: "Coinalyze: UNAVAILABLE (request failed). Do not invent funding or open interest.",
+      summary: `Coinalyze: UNAVAILABLE (cooldown ${breaker.remainingCooldownSec()}s). Do not invent derivatives data.`,
       liveTrading: false,
     };
   }
+
+  const run = async (): Promise<CoinalyzeBrief> => {
+    const symbols = Object.values(COINALYZE_MAJOR_SYMBOLS).join(",");
+    try {
+      const [funding, oi, oiUsd] = await Promise.all([
+        getJson(`/funding-rate?symbols=${encodeURIComponent(symbols)}`, env, fetchImpl),
+        getJson(`/open-interest?symbols=${encodeURIComponent(symbols)}&convert_to_usd=false`, env, fetchImpl),
+        getJson(`/open-interest?symbols=${encodeURIComponent(symbols)}&convert_to_usd=true`, env, fetchImpl),
+      ]);
+      if (!funding.ok && !oi.ok) {
+        const status = Math.max(funding.status, oi.status);
+        if (live) {
+          if (status === 429 || status === 404 || status === 403) {
+            breaker.recordQuotaOrRestricted(status, `HTTP ${status}`, COINALYZE_COOLDOWN_MS);
+          } else {
+            breaker.recordFailure(status, `HTTP ${status}`, 2, COINALYZE_COOLDOWN_MS);
+          }
+        }
+        return {
+          ok: false,
+          freshness: "UNAVAILABLE",
+          provider: "coinalyze",
+          rows: [],
+          summary: `Coinalyze: UNAVAILABLE (HTTP ${status || "n/a"}). Do not invent derivatives data.`,
+          liveTrading: false,
+        };
+      }
+      if (live) breaker.recordSuccess(200);
+      const fundMap = indexBySymbol(funding.json);
+      const oiMap = indexBySymbol(oi.json);
+      const oiUsdMap = indexBySymbol(oiUsd.json);
+      const rows: CoinalyzeRow[] = (Object.keys(COINALYZE_MAJOR_SYMBOLS) as CoinalyzeAsset[]).map((asset) => {
+        const symbol = COINALYZE_MAJOR_SYMBOLS[asset];
+        return {
+          asset,
+          symbol,
+          fundingRate: pickValue(fundMap.get(symbol)),
+          openInterest: pickValue(oiMap.get(symbol)),
+          openInterestUsd: pickValue(oiUsdMap.get(symbol)),
+        };
+      });
+      const bits = rows.map((row) => {
+        const fr =
+          row.fundingRate != null ? `funding=${(row.fundingRate * 100).toFixed(4)}%` : "funding=n/a";
+        const interest =
+          row.openInterestUsd != null
+            ? `OI≈$${Math.round(row.openInterestUsd).toLocaleString("en-US")}`
+            : row.openInterest != null
+              ? `OI=${row.openInterest}`
+              : "OI=n/a";
+        return `${row.asset}: ${fr}, ${interest}`;
+      });
+      const brief: CoinalyzeBrief = {
+        ok: rows.some((r) => r.fundingRate != null || r.openInterest != null || r.openInterestUsd != null),
+        freshness: "LIVE",
+        provider: "coinalyze",
+        rows,
+        summary: `Coinalyze LIVE (Binance USDT-perp aggregate): ${bits.join(" · ")}. Derivatives context only — not a buy/sell signal. No live trading.`,
+        liveTrading: false,
+      };
+      if (!brief.ok) {
+        brief.freshness = "UNAVAILABLE";
+        brief.summary = "Coinalyze: UNAVAILABLE (empty payload). Do not invent funding or open interest.";
+      } else {
+        cacheSetJson(cacheKey, brief);
+      }
+      return brief;
+    } catch {
+      if (live) breaker.recordFailure(0, "network_error", 2, COINALYZE_COOLDOWN_MS);
+      return {
+        ok: false,
+        freshness: "UNAVAILABLE",
+        provider: "coinalyze",
+        rows: [],
+        summary: "Coinalyze: UNAVAILABLE (request failed). Do not invent funding or open interest.",
+        liveTrading: false,
+      };
+    }
+  };
+  return live ? dedupeInFlight(cacheKey, run) : run();
 }
 
 export async function fetchCoinalyzeAssetBrief(
