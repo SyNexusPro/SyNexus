@@ -286,6 +286,7 @@ export async function probeProviderHealth(
       primaryProvider: "helius",
       primaryStatus: statusOf("helius"),
       activeFallbacks: [
+        ...(statusOf("shyft") === "LIVE" ? ["shyft"] : []),
         ...(statusOf("flux") === "LIVE" ? ["flux"] : []),
         ...(env.ALCHEMY_API_KEY || env.ALCHEMY_SOLANA_RPC_URL ? ["alchemy_solana"] : []),
         "solana_public_rpc",
@@ -323,7 +324,13 @@ export async function probeProviderHealth(
       note:
         statusOf("santiment") === "LIVE"
           ? "Primary Santiment LIVE."
-          : "Santiment HTTP 429 rate-limited — NOT counted as passing; macro/TVL/sentiment covered by DefiLlama, Alternative.me & Coinalyze.",
+          : `Santiment HTTP 429 rate-limited — NOT counted as passing; macro/TVL/sentiment covered by ${
+              [
+                ...(statusOf("defillama") === "LIVE" ? ["DefiLlama"] : []),
+                ...(statusOf("alternative_me_fear_greed") === "LIVE" ? ["Alternative.me Fear & Greed"] : []),
+                ...(statusOf("coinalyze") === "LIVE" ? ["Coinalyze"] : []),
+              ].join(", ") || "fail-closed unavailable"
+            }.`,
     },
     {
       capability: "Spot & Paper Quote Pricing",
