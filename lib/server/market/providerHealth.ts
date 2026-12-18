@@ -308,7 +308,7 @@ export async function probeProviderHealth(
       note:
         statusOf("nansen") === "LIVE"
           ? "Primary Nansen LIVE."
-          : "Nansen HTTP 403 insufficient_credits — NOT counted as passing; token safety & market depth covered by RugCheck, GoPlus, Birdeye, DexScreener & GeckoTerminal.",
+          : "Nansen disabled for now — NOT counted as passing; token safety & market depth covered by RugCheck, GoPlus, Birdeye, DexScreener & GeckoTerminal.",
     },
     {
       capability: "On-Chain Activity & Market Sentiment",

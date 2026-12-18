@@ -20,9 +20,16 @@ export type NansenBrief = {
   liveTrading: false;
 };
 
+/**
+ * Nansen is DISABLED for now (owner decision, 2026-12-18). While true: no Nansen key is read,
+ * no request is sent, and every brief reports NOT_CONFIGURED. Re-enable only with owner approval.
+ */
+export const NANSEN_DISABLED = true;
+
 let nansenCreditsCoolUntil = 0;
 
 function apiKey(env: Record<string, string | undefined>): string | null {
+  if (NANSEN_DISABLED) return null;
   const key = (env.NANSEN_API_KEY || "").trim();
   return key.length > 8 && key !== "[SENSITIVE]" ? key : null;
 }

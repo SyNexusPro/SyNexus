@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { integrationPresence } from "../owner/integrationStatus.js";
 import { HELIUS_DISABLED } from "../helius/client.js";
+import { NANSEN_DISABLED } from "../market/nansen.js";
 import { existingAgents, workforceRoster } from "./olympus.js";
 import { listOwnerJobs } from "../heraDeveloper/ownerJobs.js";
 import { liveTradingMustStayDisabled } from "../heraDeveloper/ownerCommand.js";
@@ -125,7 +126,8 @@ export async function investigateSyNexus(query: string, env: Env): Promise<strin
 export async function collectHeraFindings(env: Env): Promise<string> {
   const investigation = await investigateSyNexus("system health and missing integrations", env);
   const findings: string[] = [];
-  if (!env.NANSEN_API_KEY?.trim()) findings.push("Nansen has no local key, so wallet-intelligence reads from Nansen stay unavailable.");
+  if (NANSEN_DISABLED) findings.push("Nansen is disabled for now, so smart-money reads stay unavailable without inventing data.");
+  else if (!env.NANSEN_API_KEY?.trim()) findings.push("Nansen has no local key, so wallet-intelligence reads from Nansen stay unavailable.");
   else findings.push("Nansen is keyed; if the plan is out of credits, smart-money reads stay RESTRICTED without inventing data.");
   if (HELIUS_DISABLED) findings.push("Helius is disabled for now. Solana reads use Shyft/Flux/Alchemy/public RPC fallbacks.");
   else if (!env.HELIUS_API_KEY?.trim()) findings.push("Helius has no local key.");

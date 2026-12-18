@@ -133,9 +133,9 @@ export function integrationPresence(env: Env): IntegrationRow[] {
       required: false,
     },
     {
-      service: "Nansen (smart money / TGM read-only)",
+      service: "Nansen (disabled for now)",
       variable: "NANSEN_API_KEY",
-      configured: present(env, "NANSEN_API_KEY"),
+      configured: false,
       required: false,
     },
     {

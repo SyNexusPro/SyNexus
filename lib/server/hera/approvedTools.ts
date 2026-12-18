@@ -98,7 +98,7 @@ const APPROVED = [
   {
     name: "market_cross_verify",
     description:
-      "Read-only cross-provider Solana intel: DexScreener + Birdeye + RugCheck + DefiLlama + Nansen/Flux/Alchemy when keyed (Helius disabled for now). Never clearance. Never trades.",
+      "Read-only cross-provider Solana intel: DexScreener + Birdeye + RugCheck + DefiLlama + Flux/Alchemy when keyed (Helius and Nansen disabled for now). Never clearance. Never trades.",
   },
   {
     name: "defillama_tvl",
