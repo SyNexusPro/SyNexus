@@ -1,0 +1,259 @@
+{
+  "generatedAt": "2026-12-18T03:17:12.027Z",
+  "providerHealth": {
+    "coreRows": [
+      {
+        "id": "helius",
+        "status": "DEGRADED",
+        "detail": "configured=true ok=true slot=482822030 reason=quota_fallback source=fallback",
+        "utilizedBy": [
+          "Hera market_cross_verify",
+          "Alexis spotter",
+          "Solana RPC failover"
+        ]
+      },
+      {
+        "id": "flux",
+        "status": "LIVE",
+        "detail": "[LIVE] FluxRPC Solana getSlot=482822032. Server-side only. No live trading.",
+        "utilizedBy": [
+          "Helius failover",
+          "crossVerify"
+        ]
+      },
+      {
+        "id": "rugcheck",
+        "status": "LIVE",
+        "detail": "[LIVE] RugCheck DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 score=101 scoreNorm=7 rugged=n/a risks=Mutable metadata(warn) Advisory only — never SynScan clearance. No live trading.",
+        "utilizedBy": [
+          "Hera market_cross_verify",
+          "SynScan/buyGate advisory"
+        ]
+      },
+      {
+        "id": "nansen",
+        "status": "DEGRADED",
+        "detail": "Nansen: RESTRICTED — API key authenticates but plan has insufficient credits (HTTP 403 insufficient_credits). Do not invent smart-money data. Owner: top up credits at https://app.nansen.ai → API / Billing (no auto-upgrade).",
+        "utilizedBy": [
+          "Hera market_cross_verify",
+          "Alexis briefing",
+          "Alexis spotter"
+        ]
+      },
+      {
+        "id": "jupiter_lite",
+        "status": "LIVE",
+        "detail": "HTTP 200 outAmount=55272",
+        "utilizedBy": [
+          "Hera route_compare",
+          "tradingGateway quote (paper)"
+        ]
+      },
+      {
+        "id": "alternative_me_fear_greed",
+        "status": "LIVE",
+        "detail": "Fear & Greed LIVE: 8 (Extreme Fear) as of 2026-12-17T00:00:00.000Z. Mood context only — not a buy/sell signal.",
+        "utilizedBy": [
+          "Hera venue_desk mood context"
+        ]
+      },
+      {
+        "id": "defillama",
+        "status": "LIVE",
+        "detail": "DefiLlama LIVE: chain Solana TVL ≈ $3,961,557,491 (advisory macro context, not token safety). base=https://api.llama.fi",
+        "utilizedBy": [
+          "Hera defillama_tvl tool",
+          "Hera market_cross_verify",
+          "Hera venue_desk",
+          "Alexis cross-verify briefing"
+        ]
+      },
+      {
+        "id": "pyth",
+        "status": "LIVE",
+        "detail": "Pyth LIVE Crypto.SOL/USD: $55.2556 (≈ -1.38% vs prior daily bar) as of 2026-12-18T00:00:00.000Z. Oracle history — not an order and not a safety clearance. base=https://pyth.dourolabs.app",
+        "utilizedBy": [
+          "Hera pyth_price",
+          "Hera venue_desk",
+          "Hera research majors"
+        ]
+      },
+      {
+        "id": "coinalyze",
+        "status": "LIVE",
+        "detail": "Coinalyze LIVE (Binance USDT-perp aggregate): BTC: funding=0.3652%, OI≈$4,998,222,540 · ETH: funding=1.0000%, OI≈$3,971,842,943 · SOL: funding=0.7835%, OI≈$513,727,082. Derivatives context only — not a buy/sell signal. No live trading. base=https://api.coinalyze.net/v1",
+        "utilizedBy": [
+          "Hera coinalyze_derivatives",
+          "Hera venue_desk",
+          "Alexis paper briefing"
+        ]
+      },
+      {
+        "id": "santiment",
+        "status": "DEGRADED",
+        "detail": "Santiment: UNAVAILABLE (HTTP 429). Use compatible free fallbacks (DefiLlama TVL / Alternative.me Fear & Greed) instead; never invent daily_active_addresses for bitcoin. base=https://api.santiment.net/graphql",
+        "utilizedBy": [
+          "Hera santiment_onchain",
+          "Hera venue_desk",
+          "Alexis paper briefing"
+        ]
+      },
+      {
+        "id": "arkham",
+        "status": "LIVE",
+        "detail": "[LIVE] Arkham search q=binance. entities=Binance(cex),Binance Pool(miner-validator),Binance Wallet(misc) addresses=TDqSquXBgU…:Hot Wallet,0x73D8bD54…:Proxy (EIP-1967 Transparent) tokens=bnbcat,beth Read-only attribution. No live trading. base=https://api.arkm.com",
+        "utilizedBy": [
+          "Hera arkham_intel",
+          "Alexis paper briefing",
+          "Alexis spotter"
+        ]
+      },
+      {
+        "id": "coinmetrics",
+        "status": "NOT_CONFIGURED",
+        "detail": "Not integrated — typically paid; no free commercial path approved.",
+        "utilizedBy": []
+      },
+      {
+        "id": "fred",
+        "status": "NOT_CONFIGURED",
+        "detail": "Not integrated — optional free FRED key not wired; macro Wire uses RSS instead.",
+        "utilizedBy": []
+      }
+    ],
+    "extraEndpoints": [
+      {
+        "id": "coingecko",
+        "status": "LIVE",
+        "http": 200,
+        "ms": 597
+      },
+      {
+        "id": "dexscreener",
+        "status": "LIVE",
+        "http": 200,
+        "ms": 370
+      },
+      {
+        "id": "geckoterminal",
+        "status": "LIVE",
+        "http": 200,
+        "ms": 594
+      },
+      {
+        "id": "goplus",
+        "status": "LIVE",
+        "http": 200,
+        "ms": 761
+      },
+      {
+        "id": "birdeye",
+        "status": "LIVE",
+        "http": 200,
+        "ms": 593
+      },
+      {
+        "id": "synexus_prod_health",
+        "status": "DEGRADED",
+        "http": 404,
+        "ms": 1496
+      },
+      {
+        "id": "synexus_prod_wire",
+        "status": "DEGRADED",
+        "http": 404,
+        "ms": 1718
+      },
+      {
+        "id": "synexus_prod_markets",
+        "status": "DEGRADED",
+        "http": 404,
+        "ms": 1579
+      }
+    ]
+  },
+  "functionalCoverage": [
+    {
+      "capability": "Solana JSON-RPC (slot/balances/accounts)",
+      "covered": true,
+      "primaryProvider": "helius",
+      "primaryStatus": "DEGRADED",
+      "activeFallbacks": [
+        "flux",
+        "alchemy_solana",
+        "solana_public_rpc"
+      ],
+      "note": "Helius quota-limited/degraded — NOT counted as passing; functional Solana RPC covered via Flux/Alchemy/public fallback."
+    },
+    {
+      "capability": "Smart-Money & Token Due-Diligence",
+      "covered": true,
+      "primaryProvider": "nansen",
+      "primaryStatus": "DEGRADED",
+      "activeFallbacks": [
+        "rugcheck",
+        "arkham",
+        "dexscreener_birdeye_geckoterminal"
+      ],
+      "note": "Nansen HTTP 403 insufficient_credits — NOT counted as passing; token safety & market depth covered by RugCheck, GoPlus, Birdeye, DexScreener & GeckoTerminal."
+    },
+    {
+      "capability": "On-Chain Activity & Market Sentiment",
+      "covered": true,
+      "primaryProvider": "santiment",
+      "primaryStatus": "DEGRADED",
+      "activeFallbacks": [
+        "defillama",
+        "alternative_me_fear_greed",
+        "coinalyze"
+      ],
+      "note": "Santiment HTTP 429 rate-limited — NOT counted as passing; macro/TVL/sentiment covered by DefiLlama, Alternative.me & Coinalyze."
+    },
+    {
+      "capability": "Spot & Paper Quote Pricing",
+      "covered": true,
+      "primaryProvider": "jupiter_lite",
+      "primaryStatus": "LIVE",
+      "activeFallbacks": [
+        "pyth",
+        "coingecko_dexscreener"
+      ],
+      "note": "Live spot/quote routing verified (paper-only; live execution hard-off)."
+    }
+  ],
+  "circuitBreakersAndQuotas": [
+    {
+      "provider": "helius",
+      "state": "OPEN",
+      "consecutiveFailures": 1,
+      "quotaHits": 1,
+      "successCount": 0,
+      "fallbackCount": 2,
+      "lastStatus": 429,
+      "lastError": "HTTP 429",
+      "openUntil": "2026-12-18T03:22:00.225Z"
+    },
+    {
+      "provider": "nansen",
+      "state": "OPEN",
+      "consecutiveFailures": 1,
+      "quotaHits": 1,
+      "successCount": 0,
+      "fallbackCount": 0,
+      "lastStatus": 403,
+      "lastError": "insufficient_credits",
+      "openUntil": "2026-12-18T03:32:02.816Z"
+    },
+    {
+      "provider": "santiment",
+      "state": "OPEN",
+      "consecutiveFailures": 1,
+      "quotaHits": 1,
+      "successCount": 0,
+      "fallbackCount": 0,
+      "lastStatus": 429,
+      "lastError": "santiment_rate_limited",
+      "openUntil": "2026-12-18T03:19:09.310Z"
+    }
+  ]
+}

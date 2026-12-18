@@ -181,7 +181,12 @@ function resolveChatEndpoint(
   body: TitanChatRequestBody,
 ): { primary: LlmEndpoint; fallback: LlmEndpoint | null } {
   const openai = resolveHeraOpenAi(env, body.plan) ?? resolveLlmConfig(env, body.plan, body.fastMode === true);
-  return { primary: openai, fallback: null };
+  // Resilient fallback if the configured tip model is unavailable or transiently fails; never called on normal success.
+  const fallback =
+    openai.apiKey && openai.model !== "gpt-4o"
+      ? { ...openai, model: "gpt-4o" }
+      : null;
+  return { primary: openai, fallback };
 }
 
 /** Grounded temperature: analytical/market turns stay sharp; open conversation stays warm. */

@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-18T03:22:51.961Z",
+  "environment": "macOS host -> live OpenAI API (physical iPhone mic/speaker audio route: UNTESTED)",
+  "realtimeConnection": {
+    "primary": {
+      "model": "gpt-realtime-2.1",
+      "voice": "marin",
+      "status": 200,
+      "ok": true,
+      "connectionMs": 994,
+      "error": null
+    },
+    "miniFallback": {
+      "model": "gpt-realtime-2.1-mini",
+      "voice": "marin",
+      "status": 200,
+      "ok": true,
+      "connectionMs": 218,
+      "error": null
+    }
+  },
+  "firstTokenStreaming": {
+    "gpt4o": {
+      "model": "gpt-4o",
+      "firstTokenMs": 924,
+      "totalMs": 938,
+      "preview": "Yes, I am online and ready."
+    },
+    "gpt54": {
+      "model": "gpt-5.4",
+      "firstTokenMs": 760,
+      "totalMs": 821,
+      "preview": "Online and ready."
+    }
+  },
+  "firstAudibleSpeechTts": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "status": 200,
+    "ok": true,
+    "firstAudibleByteMs": 1373,
+    "totalAudioMs": 1668,
+    "bytes": 48000
+  },
+  "interruptionAndRecovery": {
+    "interruptionCancelMs": 3,
+    "recoveryFirstTokenMs": 684,
+    "recoveryTotalMs": 754,
+    "reply": "Interrupted cleanly."
+  }
+}

@@ -26,6 +26,24 @@ type Incoming = IncomingMessage & { body?: unknown };
 
 let sessionEnv: Record<string, string | undefined> = process.env;
 
+/** Skip recently-rejected/unavailable models for 5 minutes to avoid wasting cold-open round-trips. */
+const unavailableModels = new Map<string, number>();
+const MODEL_COOLDOWN_MS = 5 * 60_000;
+
+function isModelCoolingDown(key: string): boolean {
+  const until = unavailableModels.get(key);
+  if (until == null) return false;
+  if (Date.now() >= until) {
+    unavailableModels.delete(key);
+    return false;
+  }
+  return true;
+}
+
+function markModelUnavailable(key: string): void {
+  unavailableModels.set(key, Date.now() + MODEL_COOLDOWN_MS);
+}
+
 function openaiRealtimeKey(): string {
   return sessionEnv.OPENAI_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim() || "";
 }
@@ -194,7 +212,7 @@ async function createLiveSession(
 ): Promise<{ sdp: string; sessionId: string; model: string; voice: string } | null> {
   const voice = voiceName(requestedVoice);
   // Prefer the tip Live model only on the hot path — sequential ladder was adding multi-second cold opens.
-  const models = liveModelCandidates().slice(0, 1);
+  const models = liveModelCandidates().slice(0, 1).filter((m) => !isModelCoolingDown(`live:${m}`));
   for (const model of models) {
     try {
       const upstream = await fetch("https://api.openai.com/v1/live/sessions", {
@@ -218,6 +236,7 @@ async function createLiveSession(
       const json = (await upstream.json()) as Record<string, unknown>;
       if (!upstream.ok) {
         console.error("[hera/realtime-session] live sessions failed", model, upstream.status, json);
+        if (upstream.status === 400 || upstream.status === 404) markModelUnavailable(`live:${model}`);
         // Hard fail → fall through to Realtime instead of burning another Live timeout.
         break;
       }
@@ -243,7 +262,9 @@ async function createRealtimeCall(
   mind?: string,
 ): Promise<{ sdp: string; model: string } | null> {
   // Tip + one fallback only — full ladder was stacking multi-second timeouts on cold open.
-  const models = realtimeModelCandidates().slice(0, 2);
+  const allCandidates = realtimeModelCandidates();
+  const healthy = allCandidates.filter((m) => !isModelCoolingDown(`rt:${m}`));
+  const models = (healthy.length ? healthy : allCandidates).slice(0, 2);
   for (const [index, model] of models.entries()) {
     try {
       const fd = new FormData();
@@ -261,6 +282,7 @@ async function createRealtimeCall(
       const body = await upstream.text();
       if (!upstream.ok) {
         console.error("[hera/realtime-session] realtime/calls failed", model, upstream.status, body.slice(0, 240));
+        if (upstream.status === 404 || /model_not_found|does not exist/i.test(body)) markModelUnavailable(`rt:${model}`);
         if (upstream.status === 401 || upstream.status === 403) break;
         continue;
       }

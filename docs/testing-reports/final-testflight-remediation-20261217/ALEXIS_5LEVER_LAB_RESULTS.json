@@ -1,0 +1,2747 @@
+{
+  "generatedAt": "2026-12-18T03:43:00.073Z",
+  "devvalAssetRanking": [
+    [
+      "DOT",
+      {
+        "trades": 38,
+        "wins": 12,
+        "netUsd": 3.23,
+        "feesUsd": 4.12,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "SOL",
+      {
+        "trades": 35,
+        "wins": 13,
+        "netUsd": 2.69,
+        "feesUsd": 3.64,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "XRP",
+      {
+        "trades": 32,
+        "wins": 14,
+        "netUsd": 0.83,
+        "feesUsd": 3.37,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "AVAX",
+      {
+        "trades": 40,
+        "wins": 12,
+        "netUsd": 0.4,
+        "feesUsd": 4.04,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "BTC",
+      {
+        "trades": 22,
+        "wins": 8,
+        "netUsd": -0.21,
+        "feesUsd": 2.27,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "LTC",
+      {
+        "trades": 31,
+        "wins": 8,
+        "netUsd": -0.77,
+        "feesUsd": 3.16,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "UNI",
+      {
+        "trades": 47,
+        "wins": 16,
+        "netUsd": -1.84,
+        "feesUsd": 4.63,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "DOGE",
+      {
+        "trades": 37,
+        "wins": 8,
+        "netUsd": -1.93,
+        "feesUsd": 3.74,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "ETH",
+      {
+        "trades": 36,
+        "wins": 11,
+        "netUsd": -3.21,
+        "feesUsd": 3.71,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "LINK",
+      {
+        "trades": 40,
+        "wins": 13,
+        "netUsd": -3.61,
+        "feesUsd": 4.08,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "ADA",
+      {
+        "trades": 38,
+        "wins": 9,
+        "netUsd": -7.91,
+        "feesUsd": 3.7,
+        "weightPct": 8.3
+      }
+    ],
+    [
+      "BONK",
+      {
+        "trades": 44,
+        "wins": 12,
+        "netUsd": -8.16,
+        "feesUsd": 4.27,
+        "weightPct": 8.3
+      }
+    ]
+  ],
+  "pruneWeights": {
+    "DOT": 8.23,
+    "SOL": 7.6899999999999995,
+    "XRP": 5.83,
+    "AVAX": 5.4,
+    "BTC": 4.79,
+    "LTC": 4.23,
+    "UNI": 3.16,
+    "DOGE": 3.0700000000000003
+  },
+  "top4Weights": {
+    "DOT": 1,
+    "SOL": 1,
+    "XRP": 1,
+    "AVAX": 1
+  },
+  "results": [
+    {
+      "id": "L0_CONTROL_8PCT",
+      "label": "Control: 8% stop + 5%/60% trail + 25% equal (12 assets)",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 440,
+        "wins": 136,
+        "losses": 304,
+        "winRatePct": 30.91,
+        "netUsd": -20.48,
+        "netReturnPct": -2.05,
+        "profitFactor": 0.838,
+        "avgWinUsd": 0.776,
+        "avgLossUsd": -0.415,
+        "expectancyUsd": -0.047,
+        "feesUsd": 44.77,
+        "realizedMaxDdPct": 5.8,
+        "byReason": {
+          "trend_4bars": {
+            "n": 392,
+            "netUsd": -65.42
+          },
+          "net_trail_5/60": {
+            "n": 45,
+            "netUsd": 44.49
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 3.91
+          },
+          "stop": {
+            "n": 2,
+            "netUsd": -3.44
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 153,
+        "wins": 40,
+        "losses": 113,
+        "winRatePct": 26.14,
+        "netUsd": -29.18,
+        "netReturnPct": -2.92,
+        "profitFactor": 0.443,
+        "avgWinUsd": 0.58,
+        "avgLossUsd": -0.463,
+        "expectancyUsd": -0.191,
+        "feesUsd": 15.69,
+        "realizedMaxDdPct": 3.84,
+        "byReason": {
+          "trend_4bars": {
+            "n": 137,
+            "netUsd": -41.55
+          },
+          "net_trail_5/60": {
+            "n": 15,
+            "netUsd": 14.06
+          },
+          "stop": {
+            "n": 1,
+            "netUsd": -1.71
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -4.38,
+          "feesUsd": 1.31,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 3,
+          "netUsd": 0.15,
+          "feesUsd": 0.52,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 10,
+          "wins": 2,
+          "netUsd": -1.63,
+          "feesUsd": 1.03,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -4.99,
+          "feesUsd": 1.41,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -6.24,
+          "feesUsd": 1.51,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -0.88,
+          "feesUsd": 1.46,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -2.51,
+          "feesUsd": 1.45,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 2,
+          "netUsd": -0.22,
+          "feesUsd": 0.94,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 5,
+          "netUsd": -0.85,
+          "feesUsd": 1.44,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -4.03,
+          "feesUsd": 1.75,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 13,
+          "wins": 5,
+          "netUsd": 1.59,
+          "feesUsd": 1.37,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -5.19,
+          "feesUsd": 1.49,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 145,
+        "wins": 31,
+        "losses": 114,
+        "winRatePct": 21.38,
+        "netUsd": -84.83,
+        "netReturnPct": -8.48,
+        "profitFactor": 0.591,
+        "avgWinUsd": 3.958,
+        "avgLossUsd": -1.82,
+        "expectancyUsd": -0.585,
+        "feesUsd": 57.79,
+        "realizedMaxDdPct": 8.48,
+        "byReason": {
+          "trend_4bars": {
+            "n": 136,
+            "netUsd": -92.05
+          },
+          "net_trail_5/60": {
+            "n": 7,
+            "netUsd": 20.49
+          },
+          "stop": {
+            "n": 2,
+            "netUsd": -13.3
+          }
+        }
+      }
+    },
+    {
+      "id": "L1a_STOP_4PCT",
+      "label": "Lever 1a: Tighten hard stop → 4%",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 441,
+        "wins": 134,
+        "losses": 307,
+        "winRatePct": 30.39,
+        "netUsd": -22.17,
+        "netReturnPct": -2.22,
+        "profitFactor": 0.826,
+        "avgWinUsd": 0.787,
+        "avgLossUsd": -0.416,
+        "expectancyUsd": -0.05,
+        "feesUsd": 44.88,
+        "realizedMaxDdPct": 5.93,
+        "byReason": {
+          "trend_4bars": {
+            "n": 367,
+            "netUsd": -43.67
+          },
+          "net_trail_5/60": {
+            "n": 44,
+            "netUsd": 44.19
+          },
+          "stop": {
+            "n": 29,
+            "netUsd": -26.51
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 3.89
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 153,
+        "wins": 38,
+        "losses": 115,
+        "winRatePct": 24.84,
+        "netUsd": -34.26,
+        "netReturnPct": -3.43,
+        "profitFactor": 0.384,
+        "avgWinUsd": 0.562,
+        "avgLossUsd": -0.484,
+        "expectancyUsd": -0.224,
+        "feesUsd": 15.62,
+        "realizedMaxDdPct": 4.26,
+        "byReason": {
+          "trend_4bars": {
+            "n": 114,
+            "netUsd": -22.42
+          },
+          "stop": {
+            "n": 26,
+            "netUsd": -24.09
+          },
+          "net_trail_5/60": {
+            "n": 13,
+            "netUsd": 12.22
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -4.21,
+          "feesUsd": 1.31,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 3,
+          "netUsd": 0.15,
+          "feesUsd": 0.52,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 10,
+          "wins": 2,
+          "netUsd": -1.94,
+          "feesUsd": 1.03,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -4.49,
+          "feesUsd": 1.41,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -6.27,
+          "feesUsd": 1.51,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -1.06,
+          "feesUsd": 1.46,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -2.64,
+          "feesUsd": 1.44,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 2,
+          "netUsd": -0.44,
+          "feesUsd": 0.94,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -2.57,
+          "feesUsd": 1.41,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -4.16,
+          "feesUsd": 1.75,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 13,
+          "wins": 4,
+          "netUsd": -0.72,
+          "feesUsd": 1.35,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -5.91,
+          "feesUsd": 1.48,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 147,
+        "wins": 33,
+        "losses": 114,
+        "winRatePct": 22.45,
+        "netUsd": -72.92,
+        "netReturnPct": -7.29,
+        "profitFactor": 0.637,
+        "avgWinUsd": 3.88,
+        "avgLossUsd": -1.763,
+        "expectancyUsd": -0.496,
+        "feesUsd": 59.02,
+        "realizedMaxDdPct": 7.29,
+        "byReason": {
+          "trend_4bars": {
+            "n": 119,
+            "netUsd": -16.59
+          },
+          "stop": {
+            "n": 21,
+            "netUsd": -76.51
+          },
+          "net_trail_5/60": {
+            "n": 7,
+            "netUsd": 20.23
+          }
+        }
+      }
+    },
+    {
+      "id": "L1b_STOP_5PCT",
+      "label": "Lever 1b: Tighten hard stop → 5%",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 440,
+        "wins": 134,
+        "losses": 306,
+        "winRatePct": 30.45,
+        "netUsd": -23.12,
+        "netReturnPct": -2.31,
+        "profitFactor": 0.82,
+        "avgWinUsd": 0.784,
+        "avgLossUsd": -0.419,
+        "expectancyUsd": -0.053,
+        "feesUsd": 44.75,
+        "realizedMaxDdPct": 5.82,
+        "byReason": {
+          "trend_4bars": {
+            "n": 381,
+            "netUsd": -55.64
+          },
+          "net_trail_5/60": {
+            "n": 44,
+            "netUsd": 44.17
+          },
+          "stop": {
+            "n": 14,
+            "netUsd": -15.54
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 3.91
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 153,
+        "wins": 40,
+        "losses": 113,
+        "winRatePct": 26.14,
+        "netUsd": -30.64,
+        "netReturnPct": -3.06,
+        "profitFactor": 0.431,
+        "avgWinUsd": 0.579,
+        "avgLossUsd": -0.476,
+        "expectancyUsd": -0.2,
+        "feesUsd": 15.67,
+        "realizedMaxDdPct": 3.98,
+        "byReason": {
+          "trend_4bars": {
+            "n": 125,
+            "netUsd": -30
+          },
+          "stop": {
+            "n": 13,
+            "netUsd": -14.71
+          },
+          "net_trail_5/60": {
+            "n": 15,
+            "netUsd": 14.05
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -4.29,
+          "feesUsd": 1.31,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 3,
+          "netUsd": 0.15,
+          "feesUsd": 0.52,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 10,
+          "wins": 2,
+          "netUsd": -2.35,
+          "feesUsd": 1.03,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -4.88,
+          "feesUsd": 1.41,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -6.27,
+          "feesUsd": 1.51,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -0.88,
+          "feesUsd": 1.46,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -2.83,
+          "feesUsd": 1.44,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 2,
+          "netUsd": -0.22,
+          "feesUsd": 0.94,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 5,
+          "netUsd": -0.85,
+          "feesUsd": 1.44,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -4.18,
+          "feesUsd": 1.75,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 13,
+          "wins": 5,
+          "netUsd": 1.52,
+          "feesUsd": 1.37,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -5.54,
+          "feesUsd": 1.49,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 147,
+        "wins": 32,
+        "losses": 115,
+        "winRatePct": 21.77,
+        "netUsd": -85.25,
+        "netReturnPct": -8.52,
+        "profitFactor": 0.592,
+        "avgWinUsd": 3.869,
+        "avgLossUsd": -1.818,
+        "expectancyUsd": -0.58,
+        "feesUsd": 58.45,
+        "realizedMaxDdPct": 8.52,
+        "byReason": {
+          "trend_4bars": {
+            "n": 126,
+            "netUsd": -43.7
+          },
+          "stop": {
+            "n": 14,
+            "netUsd": -61.95
+          },
+          "net_trail_5/60": {
+            "n": 7,
+            "netUsd": 20.4
+          }
+        }
+      }
+    },
+    {
+      "id": "L1c_STOP_6PCT",
+      "label": "Lever 1c: Tighten hard stop → 6%",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 440,
+        "wins": 136,
+        "losses": 304,
+        "winRatePct": 30.91,
+        "netUsd": -21.32,
+        "netReturnPct": -2.13,
+        "profitFactor": 0.832,
+        "avgWinUsd": 0.775,
+        "avgLossUsd": -0.417,
+        "expectancyUsd": -0.048,
+        "feesUsd": 44.72,
+        "realizedMaxDdPct": 5.8,
+        "byReason": {
+          "trend_4bars": {
+            "n": 386,
+            "netUsd": -59.25
+          },
+          "net_trail_5/60": {
+            "n": 45,
+            "netUsd": 44.44
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 3.91
+          },
+          "stop": {
+            "n": 8,
+            "netUsd": -10.4
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 153,
+        "wins": 40,
+        "losses": 113,
+        "winRatePct": 26.14,
+        "netUsd": -29.5,
+        "netReturnPct": -2.95,
+        "profitFactor": 0.44,
+        "avgWinUsd": 0.579,
+        "avgLossUsd": -0.466,
+        "expectancyUsd": -0.193,
+        "feesUsd": 15.68,
+        "realizedMaxDdPct": 3.87,
+        "byReason": {
+          "trend_4bars": {
+            "n": 133,
+            "netUsd": -36.85
+          },
+          "stop": {
+            "n": 5,
+            "netUsd": -6.7
+          },
+          "net_trail_5/60": {
+            "n": 15,
+            "netUsd": 14.05
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -4.49,
+          "feesUsd": 1.31,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 3,
+          "netUsd": 0.15,
+          "feesUsd": 0.52,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 10,
+          "wins": 2,
+          "netUsd": -1.63,
+          "feesUsd": 1.03,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -4.59,
+          "feesUsd": 1.41,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -6.4,
+          "feesUsd": 1.5,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -0.88,
+          "feesUsd": 1.46,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -2.67,
+          "feesUsd": 1.45,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 2,
+          "netUsd": -0.22,
+          "feesUsd": 0.94,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 5,
+          "netUsd": -0.85,
+          "feesUsd": 1.44,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -4.03,
+          "feesUsd": 1.75,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 13,
+          "wins": 5,
+          "netUsd": 1.31,
+          "feesUsd": 1.37,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -5.19,
+          "feesUsd": 1.49,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 145,
+        "wins": 31,
+        "losses": 114,
+        "winRatePct": 21.38,
+        "netUsd": -85.53,
+        "netReturnPct": -8.55,
+        "profitFactor": 0.588,
+        "avgWinUsd": 3.943,
+        "avgLossUsd": -1.822,
+        "expectancyUsd": -0.59,
+        "feesUsd": 57.62,
+        "realizedMaxDdPct": 8.55,
+        "byReason": {
+          "trend_4bars": {
+            "n": 129,
+            "netUsd": -59.01
+          },
+          "stop": {
+            "n": 9,
+            "netUsd": -46.94
+          },
+          "net_trail_5/60": {
+            "n": 7,
+            "netUsd": 20.42
+          }
+        }
+      }
+    },
+    {
+      "id": "L1d_ATR_STOP_2X",
+      "label": "Lever 1d: Volatility-adjusted ATR stop (2.0x ATR, 3–6%)",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 441,
+        "wins": 136,
+        "losses": 305,
+        "winRatePct": 30.84,
+        "netUsd": -18.16,
+        "netReturnPct": -1.82,
+        "profitFactor": 0.857,
+        "avgWinUsd": 0.802,
+        "avgLossUsd": -0.417,
+        "expectancyUsd": -0.041,
+        "feesUsd": 44.9,
+        "realizedMaxDdPct": 5.71,
+        "byReason": {
+          "trend_4bars": {
+            "n": 332,
+            "netUsd": -19.04
+          },
+          "stop": {
+            "n": 64,
+            "netUsd": -47.82
+          },
+          "net_trail_5/60": {
+            "n": 44,
+            "netUsd": 44.73
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 3.91
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 153,
+        "wins": 38,
+        "losses": 115,
+        "winRatePct": 24.84,
+        "netUsd": -31.47,
+        "netReturnPct": -3.15,
+        "profitFactor": 0.412,
+        "avgWinUsd": 0.581,
+        "avgLossUsd": -0.466,
+        "expectancyUsd": -0.206,
+        "feesUsd": 15.67,
+        "realizedMaxDdPct": 4.07,
+        "byReason": {
+          "trend_4bars": {
+            "n": 98,
+            "netUsd": -13.88
+          },
+          "stop": {
+            "n": 41,
+            "netUsd": -30.68
+          },
+          "net_trail_5/60": {
+            "n": 14,
+            "netUsd": 13.1
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -4.38,
+          "feesUsd": 1.31,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 3,
+          "netUsd": 0.15,
+          "feesUsd": 0.52,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 10,
+          "wins": 2,
+          "netUsd": -1.53,
+          "feesUsd": 1.03,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -4.48,
+          "feesUsd": 1.42,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 2,
+          "netUsd": -6.67,
+          "feesUsd": 1.5,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -0.81,
+          "feesUsd": 1.46,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -2.21,
+          "feesUsd": 1.45,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 2,
+          "netUsd": -0.28,
+          "feesUsd": 0.94,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 5,
+          "netUsd": -0.91,
+          "feesUsd": 1.44,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -3.64,
+          "feesUsd": 1.75,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 13,
+          "wins": 4,
+          "netUsd": -0.61,
+          "feesUsd": 1.35,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -6.1,
+          "feesUsd": 1.49,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 149,
+        "wins": 32,
+        "losses": 117,
+        "winRatePct": 21.48,
+        "netUsd": -81.67,
+        "netReturnPct": -8.17,
+        "profitFactor": 0.606,
+        "avgWinUsd": 3.933,
+        "avgLossUsd": -1.774,
+        "expectancyUsd": -0.548,
+        "feesUsd": 59.41,
+        "realizedMaxDdPct": 8.17,
+        "byReason": {
+          "trend_4bars": {
+            "n": 110,
+            "netUsd": 6.06
+          },
+          "stop": {
+            "n": 34,
+            "netUsd": -103.32
+          },
+          "net_trail_5/60": {
+            "n": 5,
+            "netUsd": 15.58
+          }
+        }
+      }
+    },
+    {
+      "id": "L1e_DYNAMIC_STOP",
+      "label": "Lever 1e: Dynamic stop (3.5% early → breakeven+0.3% at +3% net)",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 443,
+        "wins": 143,
+        "losses": 300,
+        "winRatePct": 32.28,
+        "netUsd": -17.75,
+        "netReturnPct": -1.78,
+        "profitFactor": 0.859,
+        "avgWinUsd": 0.755,
+        "avgLossUsd": -0.419,
+        "expectancyUsd": -0.04,
+        "feesUsd": 45.15,
+        "realizedMaxDdPct": 5.72,
+        "byReason": {
+          "trend_4bars": {
+            "n": 330,
+            "netUsd": -31.57
+          },
+          "stop": {
+            "n": 47,
+            "netUsd": -38.68
+          },
+          "net_trail_5/60": {
+            "n": 46,
+            "netUsd": 46.73
+          },
+          "dynamic_be_stop": {
+            "n": 19,
+            "netUsd": 1.92
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 3.89
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 153,
+        "wins": 41,
+        "losses": 112,
+        "winRatePct": 26.8,
+        "netUsd": -32.41,
+        "netReturnPct": -3.24,
+        "profitFactor": 0.403,
+        "avgWinUsd": 0.534,
+        "avgLossUsd": -0.485,
+        "expectancyUsd": -0.212,
+        "feesUsd": 15.64,
+        "realizedMaxDdPct": 4.05,
+        "byReason": {
+          "trend_4bars": {
+            "n": 92,
+            "netUsd": -18.71
+          },
+          "stop": {
+            "n": 34,
+            "netUsd": -27.91
+          },
+          "net_trail_5/60": {
+            "n": 14,
+            "netUsd": 12.89
+          },
+          "dynamic_be_stop": {
+            "n": 13,
+            "netUsd": 1.3
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -4.01,
+          "feesUsd": 1.31,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 4,
+          "netUsd": 0.39,
+          "feesUsd": 0.52,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 10,
+          "wins": 3,
+          "netUsd": -1.58,
+          "feesUsd": 1.03,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -3.81,
+          "feesUsd": 1.42,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 2,
+          "netUsd": -6.82,
+          "feesUsd": 1.5,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -1.02,
+          "feesUsd": 1.46,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -1.71,
+          "feesUsd": 1.45,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 3,
+          "netUsd": -0.32,
+          "feesUsd": 0.94,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -2.34,
+          "feesUsd": 1.42,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -3.99,
+          "feesUsd": 1.75,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 13,
+          "wins": 4,
+          "netUsd": -0.59,
+          "feesUsd": 1.35,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -6.62,
+          "feesUsd": 1.48,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 149,
+        "wins": 38,
+        "losses": 111,
+        "winRatePct": 25.5,
+        "netUsd": -74.68,
+        "netReturnPct": -7.47,
+        "profitFactor": 0.624,
+        "avgWinUsd": 3.256,
+        "avgLossUsd": -1.788,
+        "expectancyUsd": -0.501,
+        "feesUsd": 59.91,
+        "realizedMaxDdPct": 7.51,
+        "byReason": {
+          "dynamic_be_stop": {
+            "n": 10,
+            "netUsd": 3.98
+          },
+          "stop": {
+            "n": 26,
+            "netUsd": -83.8
+          },
+          "trend_4bars": {
+            "n": 108,
+            "netUsd": -11.33
+          },
+          "net_trail_5/60": {
+            "n": 5,
+            "netUsd": 16.45
+          }
+        }
+      }
+    },
+    {
+      "id": "L2a_TRAIL_4_60",
+      "label": "Lever 2a: Lower net trail → arm +4%, retain 60% (5% stop)",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 441,
+        "wins": 135,
+        "losses": 306,
+        "winRatePct": 30.61,
+        "netUsd": -22.55,
+        "netReturnPct": -2.25,
+        "profitFactor": 0.822,
+        "avgWinUsd": 0.773,
+        "avgLossUsd": -0.415,
+        "expectancyUsd": -0.051,
+        "feesUsd": 44.81,
+        "realizedMaxDdPct": 5.74,
+        "byReason": {
+          "trend_4bars": {
+            "n": 374,
+            "netUsd": -55.18
+          },
+          "net_trail_4/60": {
+            "n": 53,
+            "netUsd": 43.3
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 3.79
+          },
+          "stop": {
+            "n": 13,
+            "netUsd": -14.43
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 153,
+        "wins": 42,
+        "losses": 111,
+        "winRatePct": 27.45,
+        "netUsd": -27.94,
+        "netReturnPct": -2.79,
+        "profitFactor": 0.48,
+        "avgWinUsd": 0.613,
+        "avgLossUsd": -0.484,
+        "expectancyUsd": -0.183,
+        "feesUsd": 15.68,
+        "realizedMaxDdPct": 3.74,
+        "byReason": {
+          "trend_4bars": {
+            "n": 118,
+            "netUsd": -30.7
+          },
+          "stop": {
+            "n": 13,
+            "netUsd": -14.72
+          },
+          "net_trail_4/60": {
+            "n": 22,
+            "netUsd": 17.44
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -4.29,
+          "feesUsd": 1.31,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 3,
+          "netUsd": 0.15,
+          "feesUsd": 0.52,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 10,
+          "wins": 3,
+          "netUsd": -1.7,
+          "feesUsd": 1.03,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -4.88,
+          "feesUsd": 1.41,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -5.98,
+          "feesUsd": 1.51,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -0.88,
+          "feesUsd": 1.46,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -2.83,
+          "feesUsd": 1.44,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 3,
+          "netUsd": 0.47,
+          "feesUsd": 0.95,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 5,
+          "netUsd": -0.1,
+          "feesUsd": 1.45,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -4.18,
+          "feesUsd": 1.75,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 13,
+          "wins": 5,
+          "netUsd": 1.52,
+          "feesUsd": 1.37,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -5.22,
+          "feesUsd": 1.49,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 147,
+        "wins": 33,
+        "losses": 114,
+        "winRatePct": 22.45,
+        "netUsd": -81.07,
+        "netReturnPct": -8.11,
+        "profitFactor": 0.613,
+        "avgWinUsd": 3.892,
+        "avgLossUsd": -1.838,
+        "expectancyUsd": -0.551,
+        "feesUsd": 58.75,
+        "realizedMaxDdPct": 8.11,
+        "byReason": {
+          "trend_4bars": {
+            "n": 121,
+            "netUsd": -48.36
+          },
+          "stop": {
+            "n": 14,
+            "netUsd": -62.18
+          },
+          "net_trail_4/60": {
+            "n": 12,
+            "netUsd": 29.45
+          }
+        }
+      }
+    },
+    {
+      "id": "L2b_OPEN_PROFIT_TRAIL",
+      "label": "Lever 2b: Open-profit trail (arm +2.5% net, retain 60%, 5% stop)",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 450,
+        "wins": 142,
+        "losses": 308,
+        "winRatePct": 31.56,
+        "netUsd": -33.29,
+        "netReturnPct": -3.33,
+        "profitFactor": 0.746,
+        "avgWinUsd": 0.689,
+        "avgLossUsd": -0.426,
+        "expectancyUsd": -0.074,
+        "feesUsd": 45.57,
+        "realizedMaxDdPct": 5.66,
+        "byReason": {
+          "trend_4bars": {
+            "n": 345,
+            "netUsd": -71.36
+          },
+          "open_profit_trail_2.5/60": {
+            "n": 91,
+            "netUsd": 48.67
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 3.83
+          },
+          "stop": {
+            "n": 13,
+            "netUsd": -14.38
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 154,
+        "wins": 45,
+        "losses": 109,
+        "winRatePct": 29.22,
+        "netUsd": -25.01,
+        "netReturnPct": -2.5,
+        "profitFactor": 0.526,
+        "avgWinUsd": 0.616,
+        "avgLossUsd": -0.484,
+        "expectancyUsd": -0.162,
+        "feesUsd": 15.82,
+        "realizedMaxDdPct": 3.59,
+        "byReason": {
+          "open_profit_trail_2.5/60": {
+            "n": 36,
+            "netUsd": 20.78
+          },
+          "trend_4bars": {
+            "n": 106,
+            "netUsd": -32.2
+          },
+          "stop": {
+            "n": 12,
+            "netUsd": -13.6
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -4.09,
+          "feesUsd": 1.31,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 4,
+          "netUsd": 1.1,
+          "feesUsd": 0.53,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 10,
+          "wins": 3,
+          "netUsd": -1.52,
+          "feesUsd": 1.04,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -4.75,
+          "feesUsd": 1.52,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -5.82,
+          "feesUsd": 1.51,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -0.88,
+          "feesUsd": 1.46,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -1.38,
+          "feesUsd": 1.46,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 3,
+          "netUsd": 0.47,
+          "feesUsd": 0.95,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 5,
+          "netUsd": -0.87,
+          "feesUsd": 1.45,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -3.79,
+          "feesUsd": 1.75,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 13,
+          "wins": 6,
+          "netUsd": 1.48,
+          "feesUsd": 1.37,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -4.95,
+          "feesUsd": 1.49,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 147,
+        "wins": 41,
+        "losses": 106,
+        "winRatePct": 27.89,
+        "netUsd": -69.1,
+        "netReturnPct": -6.91,
+        "profitFactor": 0.663,
+        "avgWinUsd": 3.319,
+        "avgLossUsd": -1.936,
+        "expectancyUsd": -0.47,
+        "feesUsd": 59.35,
+        "realizedMaxDdPct": 6.96,
+        "byReason": {
+          "open_profit_trail_2.5/60": {
+            "n": 31,
+            "netUsd": 45.2
+          },
+          "stop": {
+            "n": 14,
+            "netUsd": -62.72
+          },
+          "trend_4bars": {
+            "n": 102,
+            "netUsd": -51.58
+          }
+        }
+      }
+    },
+    {
+      "id": "L3a_CAUSAL_PRUNE",
+      "label": "Lever 3a: Causal asset pruning (drop dev+val losers; unseen holdout)",
+      "causalWeightsUsed": {
+        "DOT": 8.23,
+        "SOL": 7.6899999999999995,
+        "XRP": 5.83,
+        "AVAX": 5.4,
+        "BTC": 4.79,
+        "LTC": 4.23,
+        "UNI": 3.16,
+        "DOGE": 3.0700000000000003
+      },
+      "devval2026": {
+        "trades": 283,
+        "wins": 91,
+        "losses": 192,
+        "winRatePct": 32.16,
+        "netUsd": -0.06,
+        "netReturnPct": -0.01,
+        "profitFactor": 0.999,
+        "avgWinUsd": 1.232,
+        "avgLossUsd": -0.584,
+        "expectancyUsd": 0,
+        "feesUsd": 43.5,
+        "realizedMaxDdPct": 4.74,
+        "byReason": {
+          "trend_4bars": {
+            "n": 241,
+            "netUsd": -39.03
+          },
+          "net_trail_4/60": {
+            "n": 34,
+            "netUsd": 43.64
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 5.79
+          },
+          "stop": {
+            "n": 7,
+            "netUsd": -10.54
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 102,
+        "wins": 28,
+        "losses": 74,
+        "winRatePct": 27.45,
+        "netUsd": -32.8,
+        "netReturnPct": -3.28,
+        "profitFactor": 0.409,
+        "avgWinUsd": 0.81,
+        "avgLossUsd": -0.75,
+        "expectancyUsd": -0.322,
+        "feesUsd": 15.83,
+        "realizedMaxDdPct": 4.09,
+        "byReason": {
+          "trend_4bars": {
+            "n": 82,
+            "netUsd": -36.41
+          },
+          "stop": {
+            "n": 6,
+            "netUsd": -12.12
+          },
+          "net_trail_4/60": {
+            "n": 14,
+            "netUsd": 15.66
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -9.33,
+          "feesUsd": 2.85,
+          "weightPct": 18.1
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 3,
+          "netUsd": 0.2,
+          "feesUsd": 0.71,
+          "weightPct": 11.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -9.15,
+          "feesUsd": 2.31,
+          "weightPct": 12.7
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -0.77,
+          "feesUsd": 1.27,
+          "weightPct": 7.2
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 3,
+          "netUsd": 0.78,
+          "feesUsd": 1.56,
+          "weightPct": 13.7
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 5,
+          "netUsd": -0.12,
+          "feesUsd": 1.73,
+          "weightPct": 10
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -9.75,
+          "feesUsd": 4.07,
+          "weightPct": 19.4
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -4.67,
+          "feesUsd": 1.33,
+          "weightPct": 7.5
+        }
+      },
+      "oos2025": {
+        "trades": 147,
+        "wins": 33,
+        "losses": 114,
+        "winRatePct": 22.45,
+        "netUsd": -81.07,
+        "netReturnPct": -8.11,
+        "profitFactor": 0.613,
+        "avgWinUsd": 3.892,
+        "avgLossUsd": -1.838,
+        "expectancyUsd": -0.551,
+        "feesUsd": 58.75,
+        "realizedMaxDdPct": 8.11,
+        "byReason": {
+          "trend_4bars": {
+            "n": 121,
+            "netUsd": -48.36
+          },
+          "stop": {
+            "n": 14,
+            "netUsd": -62.18
+          },
+          "net_trail_4/60": {
+            "n": 12,
+            "netUsd": 29.45
+          }
+        }
+      }
+    },
+    {
+      "id": "L3b_CAUSAL_TOP4",
+      "label": "Lever 3b: Causal Top-4 dev+val expectancy assets (unseen holdout)",
+      "causalWeightsUsed": {
+        "DOT": 1,
+        "SOL": 1,
+        "XRP": 1,
+        "AVAX": 1
+      },
+      "devval2026": {
+        "trades": 146,
+        "wins": 50,
+        "losses": 96,
+        "winRatePct": 34.25,
+        "netUsd": 2.48,
+        "netReturnPct": 0.25,
+        "profitFactor": 1.021,
+        "avgWinUsd": 2.392,
+        "avgLossUsd": -1.22,
+        "expectancyUsd": 0.017,
+        "feesUsd": 45.47,
+        "realizedMaxDdPct": 5.45,
+        "byReason": {
+          "trend_4bars": {
+            "n": 126,
+            "netUsd": -47.57
+          },
+          "net_trail_4/60": {
+            "n": 17,
+            "netUsd": 45.86
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 11.37
+          },
+          "stop": {
+            "n": 2,
+            "netUsd": -7.16
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 54,
+        "wins": 13,
+        "losses": 41,
+        "winRatePct": 24.07,
+        "netUsd": -41.96,
+        "netReturnPct": -4.2,
+        "profitFactor": 0.357,
+        "avgWinUsd": 1.792,
+        "avgLossUsd": -1.592,
+        "expectancyUsd": -0.777,
+        "feesUsd": 16.54,
+        "realizedMaxDdPct": 5.28,
+        "byReason": {
+          "trend_4bars": {
+            "n": 41,
+            "netUsd": -41.71
+          },
+          "stop": {
+            "n": 5,
+            "netUsd": -16.85
+          },
+          "net_trail_4/60": {
+            "n": 8,
+            "netUsd": 16.59
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -12.87,
+          "feesUsd": 3.93,
+          "weightPct": 25
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -17.95,
+          "feesUsd": 4.53,
+          "weightPct": 25
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 3,
+          "netUsd": 1.41,
+          "feesUsd": 2.84,
+          "weightPct": 25
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -12.55,
+          "feesUsd": 5.24,
+          "weightPct": 25
+        }
+      },
+      "oos2025": {
+        "trades": 147,
+        "wins": 33,
+        "losses": 114,
+        "winRatePct": 22.45,
+        "netUsd": -81.07,
+        "netReturnPct": -8.11,
+        "profitFactor": 0.613,
+        "avgWinUsd": 3.892,
+        "avgLossUsd": -1.838,
+        "expectancyUsd": -0.551,
+        "feesUsd": 58.75,
+        "realizedMaxDdPct": 8.11,
+        "byReason": {
+          "trend_4bars": {
+            "n": 121,
+            "netUsd": -48.36
+          },
+          "stop": {
+            "n": 14,
+            "netUsd": -62.18
+          },
+          "net_trail_4/60": {
+            "n": 12,
+            "netUsd": 29.45
+          }
+        }
+      }
+    },
+    {
+      "id": "L4a_TREND_CONFLUENCE",
+      "label": "Lever 4a: Bull-only + 96h trend + 1.2x vol + 4x edge + 6-bar exit",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 205,
+        "wins": 72,
+        "losses": 133,
+        "winRatePct": 35.12,
+        "netUsd": -6.72,
+        "netReturnPct": -0.67,
+        "profitFactor": 0.908,
+        "avgWinUsd": 0.922,
+        "avgLossUsd": -0.55,
+        "expectancyUsd": -0.033,
+        "feesUsd": 20.91,
+        "realizedMaxDdPct": 4.38,
+        "byReason": {
+          "trend_6bars": {
+            "n": 148,
+            "netUsd": -39.01
+          },
+          "stop": {
+            "n": 12,
+            "netUsd": -13.43
+          },
+          "net_trail_4/60": {
+            "n": 44,
+            "netUsd": 45.96
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": -0.2
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 71,
+        "wins": 11,
+        "losses": 60,
+        "winRatePct": 15.49,
+        "netUsd": -39.03,
+        "netReturnPct": -3.9,
+        "profitFactor": 0.113,
+        "avgWinUsd": 0.451,
+        "avgLossUsd": -0.733,
+        "expectancyUsd": -0.55,
+        "feesUsd": 7.2,
+        "realizedMaxDdPct": 4.22,
+        "byReason": {
+          "trend_6bars": {
+            "n": 46,
+            "netUsd": -22.51
+          },
+          "stop": {
+            "n": 18,
+            "netUsd": -20.21
+          },
+          "net_trail_4/60": {
+            "n": 6,
+            "netUsd": 4.5
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": -0.8
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 5,
+          "wins": 1,
+          "netUsd": -3.06,
+          "feesUsd": 0.51,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 3,
+          "wins": 0,
+          "netUsd": -1.84,
+          "feesUsd": 0.31,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 4,
+          "wins": 0,
+          "netUsd": -1.64,
+          "feesUsd": 0.41,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -3.76,
+          "feesUsd": 0.71,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -3.47,
+          "feesUsd": 0.72,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 3,
+          "wins": 1,
+          "netUsd": 0.01,
+          "feesUsd": 0.31,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 4,
+          "wins": 2,
+          "netUsd": -1.68,
+          "feesUsd": 0.41,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 6,
+          "wins": 1,
+          "netUsd": -3.61,
+          "feesUsd": 0.61,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 9,
+          "wins": 2,
+          "netUsd": -4.06,
+          "feesUsd": 0.91,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -3.76,
+          "feesUsd": 0.71,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -4.84,
+          "feesUsd": 0.71,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 9,
+          "wins": 0,
+          "netUsd": -7.29,
+          "feesUsd": 0.88,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 62,
+        "wins": 22,
+        "losses": 40,
+        "winRatePct": 35.48,
+        "netUsd": 9.61,
+        "netReturnPct": 0.96,
+        "profitFactor": 1.1,
+        "avgWinUsd": 4.822,
+        "avgLossUsd": -2.412,
+        "expectancyUsd": 0.155,
+        "feesUsd": 26.39,
+        "realizedMaxDdPct": 3.59,
+        "byReason": {
+          "trend_6bars": {
+            "n": 38,
+            "netUsd": 14.22
+          },
+          "stop": {
+            "n": 10,
+            "netUsd": -47.04
+          },
+          "net_trail_4/60": {
+            "n": 14,
+            "netUsd": 42.4
+          }
+        }
+      }
+    },
+    {
+      "id": "L4b_NO_WHIPSAW_EXIT",
+      "label": "Lever 4b: Bull+96h confluence + remove 4-bar fast-SMA whipsaw (stop+trail only)",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 185,
+        "wins": 76,
+        "losses": 109,
+        "winRatePct": 41.08,
+        "netUsd": -38.88,
+        "netReturnPct": -3.89,
+        "profitFactor": 0.669,
+        "avgWinUsd": 1.033,
+        "avgLossUsd": -1.077,
+        "expectancyUsd": -0.21,
+        "feesUsd": 18.35,
+        "realizedMaxDdPct": 6.8,
+        "byReason": {
+          "stop": {
+            "n": 106,
+            "netUsd": -116.25
+          },
+          "net_trail_4/60": {
+            "n": 75,
+            "netUsd": 75.24
+          },
+          "window_end": {
+            "n": 4,
+            "netUsd": 2.19
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 66,
+        "wins": 11,
+        "losses": 55,
+        "winRatePct": 16.67,
+        "netUsd": -51.81,
+        "netReturnPct": -5.18,
+        "profitFactor": 0.138,
+        "avgWinUsd": 0.753,
+        "avgLossUsd": -1.093,
+        "expectancyUsd": -0.785,
+        "feesUsd": 6.61,
+        "realizedMaxDdPct": 5.59,
+        "byReason": {
+          "net_trail_4/60": {
+            "n": 12,
+            "netUsd": 8.05
+          },
+          "stop": {
+            "n": 53,
+            "netUsd": -59.02
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": -0.82
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 4,
+          "wins": 1,
+          "netUsd": -2.58,
+          "feesUsd": 0.41,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 3,
+          "wins": 0,
+          "netUsd": -3.37,
+          "feesUsd": 0.3,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 4,
+          "wins": 0,
+          "netUsd": -4.47,
+          "feesUsd": 0.4,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 7,
+          "wins": 0,
+          "netUsd": -7.66,
+          "feesUsd": 0.68,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -5.57,
+          "feesUsd": 0.7,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 3,
+          "wins": 1,
+          "netUsd": -1.1,
+          "feesUsd": 0.31,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 4,
+          "wins": 2,
+          "netUsd": -1.26,
+          "feesUsd": 0.41,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 6,
+          "wins": 1,
+          "netUsd": -5.09,
+          "feesUsd": 0.6,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 7,
+          "wins": 3,
+          "netUsd": -1.88,
+          "feesUsd": 0.72,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 6,
+          "wins": 1,
+          "netUsd": -4.91,
+          "feesUsd": 0.59,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -6.03,
+          "feesUsd": 0.7,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 8,
+          "wins": 0,
+          "netUsd": -7.88,
+          "feesUsd": 0.78,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 56,
+        "wins": 24,
+        "losses": 32,
+        "winRatePct": 42.86,
+        "netUsd": -31.59,
+        "netReturnPct": -3.16,
+        "profitFactor": 0.782,
+        "avgWinUsd": 4.707,
+        "avgLossUsd": -4.517,
+        "expectancyUsd": -0.564,
+        "feesUsd": 23.01,
+        "realizedMaxDdPct": 5.17,
+        "byReason": {
+          "stop": {
+            "n": 32,
+            "netUsd": -144.56
+          },
+          "net_trail_4/60": {
+            "n": 24,
+            "netUsd": 112.99
+          }
+        }
+      }
+    },
+    {
+      "id": "L5_VOL_TARGET_SIZING",
+      "label": "Lever 5: Volatility-targeted sizing (1.25% risk/trade, capped ≤50% Aegis)",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 442,
+        "wins": 136,
+        "losses": 306,
+        "winRatePct": 30.77,
+        "netUsd": -32.11,
+        "netReturnPct": -3.21,
+        "profitFactor": 0.841,
+        "avgWinUsd": 1.247,
+        "avgLossUsd": -0.659,
+        "expectancyUsd": -0.073,
+        "feesUsd": 72.44,
+        "realizedMaxDdPct": 9.46,
+        "byReason": {
+          "trend_4bars": {
+            "n": 327,
+            "netUsd": -32.5
+          },
+          "stop": {
+            "n": 62,
+            "netUsd": -72.55
+          },
+          "net_trail_4/60": {
+            "n": 52,
+            "netUsd": 66.88
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": 6.06
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 153,
+        "wins": 40,
+        "losses": 113,
+        "winRatePct": 26.14,
+        "netUsd": -46.56,
+        "netReturnPct": -4.66,
+        "profitFactor": 0.454,
+        "avgWinUsd": 0.967,
+        "avgLossUsd": -0.754,
+        "expectancyUsd": -0.304,
+        "feesUsd": 25.16,
+        "realizedMaxDdPct": 6.09,
+        "byReason": {
+          "trend_4bars": {
+            "n": 91,
+            "netUsd": -23.39
+          },
+          "stop": {
+            "n": 41,
+            "netUsd": -48.52
+          },
+          "net_trail_4/60": {
+            "n": 21,
+            "netUsd": 25.32
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 13,
+          "wins": 2,
+          "netUsd": -7.17,
+          "feesUsd": 2.13,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 5,
+          "wins": 3,
+          "netUsd": 0.23,
+          "feesUsd": 0.84,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 10,
+          "wins": 3,
+          "netUsd": -1.48,
+          "feesUsd": 1.72,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -7.27,
+          "feesUsd": 2.31,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 15,
+          "wins": 2,
+          "netUsd": -10.35,
+          "feesUsd": 2.26,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 14,
+          "wins": 4,
+          "netUsd": -1.42,
+          "feesUsd": 2.4,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 14,
+          "wins": 3,
+          "netUsd": -3.77,
+          "feesUsd": 2.39,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 9,
+          "wins": 3,
+          "netUsd": 0.63,
+          "feesUsd": 1.58,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 14,
+          "wins": 5,
+          "netUsd": -0.84,
+          "feesUsd": 2.29,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 17,
+          "wins": 5,
+          "netUsd": -6.1,
+          "feesUsd": 2.76,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 13,
+          "wins": 4,
+          "netUsd": -0.32,
+          "feesUsd": 2.18,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 15,
+          "wins": 3,
+          "netUsd": -8.7,
+          "feesUsd": 2.3,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 149,
+        "wins": 33,
+        "losses": 116,
+        "winRatePct": 22.15,
+        "netUsd": -112.32,
+        "netReturnPct": -11.23,
+        "profitFactor": 0.658,
+        "avgWinUsd": 6.542,
+        "avgLossUsd": -2.829,
+        "expectancyUsd": -0.754,
+        "feesUsd": 96.2,
+        "realizedMaxDdPct": 11.29,
+        "byReason": {
+          "trend_4bars": {
+            "n": 105,
+            "netUsd": 8.3
+          },
+          "stop": {
+            "n": 34,
+            "netUsd": -161.23
+          },
+          "net_trail_4/60": {
+            "n": 10,
+            "netUsd": 40.65
+          }
+        }
+      }
+    },
+    {
+      "id": "L_COMBO_A",
+      "label": "COMBO A: ATR 2x stop (3-6%) + +4%/60% trail + Bull/96h confluence + Vol-target ≤50% + Causal prune",
+      "causalWeightsUsed": {
+        "DOT": 8.23,
+        "SOL": 7.6899999999999995,
+        "XRP": 5.83,
+        "AVAX": 5.4,
+        "BTC": 4.79,
+        "LTC": 4.23,
+        "UNI": 3.16,
+        "DOGE": 3.0700000000000003
+      },
+      "devval2026": {
+        "trades": 131,
+        "wins": 42,
+        "losses": 89,
+        "winRatePct": 32.06,
+        "netUsd": -26.8,
+        "netReturnPct": -2.68,
+        "profitFactor": 0.752,
+        "avgWinUsd": 1.931,
+        "avgLossUsd": -1.212,
+        "expectancyUsd": -0.205,
+        "feesUsd": 31.66,
+        "realizedMaxDdPct": 6.41,
+        "byReason": {
+          "stop": {
+            "n": 42,
+            "netUsd": -67.54
+          },
+          "trend_6bars": {
+            "n": 61,
+            "netUsd": -20.89
+          },
+          "net_trail_4/60": {
+            "n": 27,
+            "netUsd": 62.03
+          },
+          "window_end": {
+            "n": 1,
+            "netUsd": -0.4
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 49,
+        "wins": 7,
+        "losses": 42,
+        "winRatePct": 14.29,
+        "netUsd": -54.73,
+        "netReturnPct": -5.47,
+        "profitFactor": 0.114,
+        "avgWinUsd": 1.004,
+        "avgLossUsd": -1.47,
+        "expectancyUsd": -1.117,
+        "feesUsd": 11.75,
+        "realizedMaxDdPct": 5.77,
+        "byReason": {
+          "trend_6bars": {
+            "n": 16,
+            "netUsd": -12.6
+          },
+          "stop": {
+            "n": 29,
+            "netUsd": -48.26
+          },
+          "net_trail_4/60": {
+            "n": 4,
+            "netUsd": 6.13
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 5,
+          "wins": 1,
+          "netUsd": -8.77,
+          "feesUsd": 1.85,
+          "weightPct": 18.1
+        },
+        "BTC": {
+          "trades": 3,
+          "wins": 0,
+          "netUsd": -3.21,
+          "feesUsd": 0.69,
+          "weightPct": 11.3
+        },
+        "AVAX": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -9.38,
+          "feesUsd": 1.66,
+          "weightPct": 12.7
+        },
+        "DOGE": {
+          "trades": 3,
+          "wins": 1,
+          "netUsd": 0.61,
+          "feesUsd": 0.46,
+          "weightPct": 7.2
+        },
+        "XRP": {
+          "trades": 6,
+          "wins": 1,
+          "netUsd": -7.14,
+          "feesUsd": 1.68,
+          "weightPct": 13.7
+        },
+        "LTC": {
+          "trades": 9,
+          "wins": 2,
+          "netUsd": -7.3,
+          "feesUsd": 1.7,
+          "weightPct": 10
+        },
+        "DOT": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -10.92,
+          "feesUsd": 2.53,
+          "weightPct": 19.4
+        },
+        "UNI": {
+          "trades": 9,
+          "wins": 0,
+          "netUsd": -8.62,
+          "feesUsd": 1.18,
+          "weightPct": 7.5
+        }
+      },
+      "oos2025": {
+        "trades": 62,
+        "wins": 21,
+        "losses": 41,
+        "winRatePct": 33.87,
+        "netUsd": 28.01,
+        "netReturnPct": 2.8,
+        "profitFactor": 1.191,
+        "avgWinUsd": 8.302,
+        "avgLossUsd": -3.569,
+        "expectancyUsd": 0.452,
+        "feesUsd": 44.18,
+        "realizedMaxDdPct": 5.34,
+        "byReason": {
+          "trend_6bars": {
+            "n": 29,
+            "netUsd": 61.64
+          },
+          "stop": {
+            "n": 20,
+            "netUsd": -101.11
+          },
+          "net_trail_4/60": {
+            "n": 13,
+            "netUsd": 67.48
+          }
+        }
+      }
+    },
+    {
+      "id": "L_COMBO_B",
+      "label": "COMBO B: Dynamic stop (3.5%→BE) + +4%/60% trail + Bull/96h (no SMA whipsaw) + Vol-target ≤50%",
+      "causalWeightsUsed": "equal_12",
+      "devval2026": {
+        "trades": 201,
+        "wins": 78,
+        "losses": 123,
+        "winRatePct": 38.81,
+        "netUsd": -45.16,
+        "netReturnPct": -4.52,
+        "profitFactor": 0.674,
+        "avgWinUsd": 1.195,
+        "avgLossUsd": -1.125,
+        "expectancyUsd": -0.225,
+        "feesUsd": 28.39,
+        "realizedMaxDdPct": 8.34,
+        "byReason": {
+          "stop": {
+            "n": 121,
+            "netUsd": -137.21
+          },
+          "dynamic_be_stop": {
+            "n": 17,
+            "netUsd": 2.42
+          },
+          "net_trail_4/60": {
+            "n": 61,
+            "netUsd": 90.75
+          },
+          "window_end": {
+            "n": 2,
+            "netUsd": -1.22
+          }
+        }
+      },
+      "holdout2026": {
+        "trades": 68,
+        "wins": 9,
+        "losses": 59,
+        "winRatePct": 13.24,
+        "netUsd": -60.7,
+        "netReturnPct": -6.07,
+        "profitFactor": 0.108,
+        "avgWinUsd": 0.814,
+        "avgLossUsd": -1.153,
+        "expectancyUsd": -0.893,
+        "feesUsd": 9.73,
+        "realizedMaxDdPct": 6.51,
+        "byReason": {
+          "net_trail_4/60": {
+            "n": 6,
+            "netUsd": 6.89
+          },
+          "stop": {
+            "n": 59,
+            "netUsd": -68.06
+          },
+          "dynamic_be_stop": {
+            "n": 3,
+            "netUsd": 0.44
+          }
+        }
+      },
+      "holdoutByAsset": {
+        "SOL": {
+          "trades": 4,
+          "wins": 1,
+          "netUsd": -2.38,
+          "feesUsd": 0.59,
+          "weightPct": 8.3
+        },
+        "BTC": {
+          "trades": 3,
+          "wins": 0,
+          "netUsd": -3.5,
+          "feesUsd": 0.43,
+          "weightPct": 8.3
+        },
+        "ETH": {
+          "trades": 4,
+          "wins": 0,
+          "netUsd": -4.64,
+          "feesUsd": 0.57,
+          "weightPct": 8.3
+        },
+        "LINK": {
+          "trades": 7,
+          "wins": 0,
+          "netUsd": -7.95,
+          "feesUsd": 0.98,
+          "weightPct": 8.3
+        },
+        "AVAX": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -5.37,
+          "feesUsd": 1.02,
+          "weightPct": 8.3
+        },
+        "DOGE": {
+          "trades": 3,
+          "wins": 1,
+          "netUsd": -0.69,
+          "feesUsd": 0.45,
+          "weightPct": 8.3
+        },
+        "ADA": {
+          "trades": 4,
+          "wins": 2,
+          "netUsd": -1.46,
+          "feesUsd": 0.59,
+          "weightPct": 8.3
+        },
+        "XRP": {
+          "trades": 6,
+          "wins": 1,
+          "netUsd": -5.11,
+          "feesUsd": 0.87,
+          "weightPct": 8.3
+        },
+        "LTC": {
+          "trades": 8,
+          "wins": 2,
+          "netUsd": -6.59,
+          "feesUsd": 1.14,
+          "weightPct": 8.3
+        },
+        "DOT": {
+          "trades": 7,
+          "wins": 0,
+          "netUsd": -7.95,
+          "feesUsd": 0.98,
+          "weightPct": 8.3
+        },
+        "BONK": {
+          "trades": 7,
+          "wins": 1,
+          "netUsd": -6.03,
+          "feesUsd": 1.01,
+          "weightPct": 8.3
+        },
+        "UNI": {
+          "trades": 8,
+          "wins": 0,
+          "netUsd": -9.02,
+          "feesUsd": 1.11,
+          "weightPct": 8.3
+        }
+      },
+      "oos2025": {
+        "trades": 61,
+        "wins": 23,
+        "losses": 38,
+        "winRatePct": 37.7,
+        "netUsd": -30.7,
+        "netReturnPct": -3.07,
+        "profitFactor": 0.829,
+        "avgWinUsd": 6.485,
+        "avgLossUsd": -4.733,
+        "expectancyUsd": -0.503,
+        "feesUsd": 36.26,
+        "realizedMaxDdPct": 5.95,
+        "byReason": {
+          "dynamic_be_stop": {
+            "n": 4,
+            "netUsd": 2.45
+          },
+          "stop": {
+            "n": 38,
+            "netUsd": -179.85
+          },
+          "net_trail_4/60": {
+            "n": 19,
+            "netUsd": 146.69
+          }
+        }
+      }
+    }
+  ]
+}
