@@ -44,7 +44,7 @@ const env = {
 
 const url = env.VITE_SUPABASE_URL || env.SUPABASE_URL || "";
 const serviceKey =
-  [env.SUPABASE_SERVICE_ROLE_KEY, env.SUPABASE_SECRET_KEY].find(looksLikeApiKey) || "";
+  [env.SUPABASE_SECRET_KEY, env.SUPABASE_SERVICE_ROLE_KEY].find(looksLikeApiKey) || "";
 const email = (env.SYNEXUS_OWNER_EMAIL || "").trim().toLowerCase();
 const password = env.SYNEXUS_OWNER_PASSWORD || "";
 

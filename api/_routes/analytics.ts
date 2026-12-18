@@ -37,7 +37,7 @@ function isoDay(iso: string): string {
 async function buildAnalyticsSummary(days: number) {
   const admin = supabaseAdmin();
   if (!admin) {
-    throw new Error("Analytics requires SUPABASE_SERVICE_ROLE_KEY on the server.");
+    throw new Error("Analytics requires SUPABASE_SECRET_KEY (or legacy SUPABASE_SERVICE_ROLE_KEY) on the server.");
   }
 
   const since = new Date();

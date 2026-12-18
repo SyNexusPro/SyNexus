@@ -137,7 +137,7 @@ async function main() {
 
   // 4. Supabase Wire table freshness check
   const sbUrl = (env.SUPABASE_URL || env.VITE_SUPABASE_URL || "").trim();
-  const sbKey = (env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SECRET_KEY || "").trim();
+  const sbKey = (env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (sbUrl && sbKey) {
     const sb = createClient(sbUrl, sbKey, { auth: { persistSession: false } });
     const { data: wireRows, error: wireErr, count } = await sb

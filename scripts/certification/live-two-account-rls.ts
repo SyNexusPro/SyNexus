@@ -30,7 +30,7 @@ async function main() {
   const anon = [process.env.SUPABASE_ANON_KEY, process.env.VITE_SUPABASE_ANON_KEY].find(
     (v) => v && (v.startsWith("eyJ") || v.startsWith("sb_publishable_")),
   );
-  const service = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  const service = (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
   if (!url || !anon || !service) {
     throw new Error("Missing SUPABASE_URL, anon key, or SUPABASE_SERVICE_ROLE_KEY");
