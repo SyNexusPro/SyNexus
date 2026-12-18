@@ -12,9 +12,22 @@ export type MembershipSnapshot = {
   feeDisclosure: string;
   trialEndsAt: string | null;
   trialEligible?: boolean;
-  webCheckout: "disabled";
+  billingProvider?: "stripe" | "apple" | "complimentary" | null;
+  cancelAtPeriodEnd?: boolean;
+  currentPeriodEnd?: string | null;
+  webCheckout: "disabled" | "stripe_test" | "stripe_live";
   manageSubscription?: boolean;
   verification: "live" | "unavailable";
+};
+
+export type StripeBillingStatus = {
+  ok: boolean;
+  configured: boolean;
+  mode: "test" | "live" | "live_locked" | "unconfigured" | "invalid";
+  nextLevelPriceConfigured: boolean;
+  pantheonPriceConfigured: boolean;
+  webhookSecretConfigured: boolean;
+  missingCredentials: string[];
 };
 
 /** Restore a local mirror, or request the one-shot server complimentary Next Level grant. */
@@ -60,4 +73,66 @@ export async function refreshMembershipAfterRestore(): Promise<MembershipSnapsho
   const body = (await response.json().catch(() => null)) as MembershipSnapshot & { error?: string };
   if (!response.ok) throw new Error(body?.error || "Purchases could not be restored.");
   return body;
+}
+
+export async function fetchStripeBillingStatus(): Promise<StripeBillingStatus> {
+  const response = await fetch("/api/membership/stripe/status", { cache: "no-store" });
+  const body = (await response.json().catch(() => null)) as StripeBillingStatus | null;
+  if (!response.ok || !body) {
+    return {
+      ok: false,
+      configured: false,
+      mode: "unconfigured",
+      nextLevelPriceConfigured: false,
+      pantheonPriceConfigured: false,
+      webhookSecretConfigured: false,
+      missingCredentials: [],
+    };
+  }
+  return body;
+}
+
+export async function startStripeCheckout(
+  tier: "next_level" | "pantheon",
+  platform: "web" | "ios" | "android" = "web",
+): Promise<{ url: string; sessionId: string; trialApplied: boolean; mode: string }> {
+  const response = await fetch("/api/membership/stripe/checkout", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-synexus-platform": platform,
+      ...(await authHeaders()),
+    },
+    body: JSON.stringify({ tier }),
+  });
+  const body = (await response.json().catch(() => null)) as {
+    url?: string;
+    sessionId?: string;
+    trialApplied?: boolean;
+    mode?: string;
+    error?: string;
+    usePortal?: boolean;
+  } | null;
+  if (!response.ok || !body?.url || !body?.sessionId) {
+    throw new Error(body?.error || "Stripe Checkout could not be started.");
+  }
+  return {
+    url: body.url,
+    sessionId: body.sessionId,
+    trialApplied: Boolean(body.trialApplied),
+    mode: body.mode || "test",
+  };
+}
+
+export async function openStripeCustomerPortal(): Promise<{ url: string }> {
+  const response = await fetch("/api/membership/stripe/portal", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(await authHeaders()) },
+    body: "{}",
+  });
+  const body = (await response.json().catch(() => null)) as { url?: string; error?: string } | null;
+  if (!response.ok || !body?.url) {
+    throw new Error(body?.error || "Customer Portal could not be opened.");
+  }
+  return { url: body.url };
 }

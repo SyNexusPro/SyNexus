@@ -52,6 +52,7 @@ import { configureAlexisApi } from "./api/_routes/alexis/index";
 import { configureTradingGatewayApi } from "./api/_routes/trading-gateway/index";
 import { configureMembershipApi } from "./api/_routes/membership/index";
 import { configureAppleMembershipWebhook } from "./api/_routes/membership/apple-webhook";
+import { configureStripeMembershipApi } from "./api/_routes/membership/stripe";
 import { configureAccountDeleteApi } from "./api/_routes/account/delete";
 import { configureHeraSentinelsApi } from "./api/_routes/hera/sentinels";
 import { configureTradeApi } from "./api/_routes/trade/quote";
@@ -156,6 +157,7 @@ export default defineConfig(({ mode }) => {
           configureCommunityShieldApi(server, env);
           configureMembershipApi(server, env);
           configureAppleMembershipWebhook(server, env);
+          configureStripeMembershipApi(server, env);
           configureAccountDeleteApi(server, env);
           configureHeraSentinelsApi(server, env);
           configureAlexisApi(server, env);
