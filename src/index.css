@@ -11634,6 +11634,23 @@ html:has(.app-shell--home) #root {
   z-index: 9710;
   bottom: calc(12px + var(--safe-bottom));
   max-height: calc(100dvh - 20px - var(--safe-bottom));
+  background: #000000;
+  border: 1px solid rgba(139, 0, 255, 0.85);
+  box-shadow:
+    0 0 28px rgba(139, 0, 255, 0.38),
+    0 12px 48px rgba(0, 0, 0, 0.92);
+}
+
+.titan-sheet--login .titan-sheet__head {
+  background: #000000;
+  border-bottom: 1px solid rgba(139, 0, 255, 0.45);
+}
+
+.titan-sheet--login .auth-google,
+.titan-sheet--login .password-reveal__toggle {
+  background: #000000;
+  border: 1px solid rgba(139, 0, 255, 0.65);
+  box-shadow: 0 0 14px rgba(139, 0, 255, 0.24);
 }
 
 .titan-sheet__body .oracle-chat--overlay {
@@ -11677,21 +11694,25 @@ html:has(.app-shell--home) #root {
 }
 
 .quick-login__tab {
-  border: 1px solid rgba(139, 0, 255, 0.22);
+  border: 1px solid rgba(139, 0, 255, 0.55);
   border-radius: var(--radius-md);
   padding: 10px;
-  background: rgba(0, 0, 0, 0.25);
-  color: var(--text-muted);
+  background: #000000;
+  color: #C0C0C0;
   font: inherit;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 0 12px rgba(139, 0, 255, 0.2);
 }
 
 .quick-login__tab--active {
-  color: var(--text);
-  border-color: rgba(139, 0, 255, 0.55);
-  background: rgba(139, 0, 255, 0.12);
+  color: #FFFFFF;
+  border-color: #8B00FF;
+  background: #000000;
+  box-shadow:
+    0 0 18px rgba(139, 0, 255, 0.5),
+    inset 0 0 10px rgba(139, 0, 255, 0.2);
 }
 
 .quick-login__fields {
@@ -11703,17 +11724,26 @@ html:has(.app-shell--home) #root {
   display: grid;
   gap: 4px;
   font-size: 0.72rem;
-  color: var(--text-muted);
+  color: #C0C0C0;
 }
 
-.quick-login__field input {
+.quick-login__field input,
+.quick-login__field select {
   width: 100%;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(139, 0, 255, 0.25);
-  background: rgba(0, 0, 0, 0.35);
-  color: var(--text);
+  border: 1px solid rgba(139, 0, 255, 0.65);
+  background: #000000;
+  color: #FFFFFF;
   font: inherit;
+  box-shadow: 0 0 14px rgba(139, 0, 255, 0.24);
+}
+
+.quick-login__field input:focus,
+.quick-login__field select:focus {
+  outline: none;
+  border-color: #8B00FF;
+  box-shadow: 0 0 22px rgba(139, 0, 255, 0.55);
 }
 
 .quick-login__hint {
@@ -11780,14 +11810,23 @@ html:has(.app-shell--home) #root {
 }
 
 .quick-login__submit {
-  border: 1px solid rgba(139, 0, 255, 0.5);
+  border: 1px solid #8B00FF;
   border-radius: var(--radius-md);
   padding: 12px;
-  background: linear-gradient(180deg, rgba(139, 0, 255, 0.22), rgba(139, 0, 255, 0.1));
-  color: var(--text);
+  background: #000000;
+  color: #FFFFFF;
   font: inherit;
   font-weight: 800;
   cursor: pointer;
+  box-shadow:
+    0 0 18px rgba(139, 0, 255, 0.45),
+    inset 0 0 12px rgba(139, 0, 255, 0.2);
+}
+
+.quick-login__submit:hover:not(:disabled) {
+  box-shadow:
+    0 0 24px rgba(139, 0, 255, 0.68),
+    inset 0 0 14px rgba(139, 0, 255, 0.28);
 }
 
 .quick-login__submit:disabled {
