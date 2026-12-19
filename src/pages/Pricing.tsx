@@ -27,6 +27,19 @@ import {
   openAppleSubscriptionManagement,
 } from "../lib/iosSubscription";
 
+function renderTierTitle(name: string) {
+  const xIdx = name.search(/x/i);
+  const idx = xIdx >= 0 ? xIdx : name.search(/t/i);
+  if (idx < 0) return name;
+  return (
+    <>
+      {name.slice(0, idx)}
+      <span className="pulse-synexus-pro-promo__accent">{name[idx]}</span>
+      {name.slice(idx + 1)}
+    </>
+  );
+}
+
 export function Pricing() {
   const [tiers, setTiers] = useState<Tier[]>([]);
   const [tierError, setTierError] = useState<string | null>(null);
@@ -213,7 +226,7 @@ export function Pricing() {
           >
             <div className="pulse-synexus-pro-promo">
               <div className="pulse-synexus-pro-promo__honeycomb" aria-hidden />
-              <p className="pulse-synexus-pro-promo__label">{tier.name}</p>
+              <p className="pulse-synexus-pro-promo__label">{renderTierTitle(tier.name)}</p>
               <p className="pulse-synexus-pro-promo__price">
                 {formatted}
                 {tier.priceUsd[frequency] != null ? (

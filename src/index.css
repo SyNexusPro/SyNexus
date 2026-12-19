@@ -1505,10 +1505,10 @@ html:has(.app-shell--home) #root {
 }
 
 .pricing-page__sheet--featured {
-  outline: 1px solid var(--syn-purple-border);
-  border-color: var(--syn-purple-border) !important;
-  background: linear-gradient(145deg, #160a2c, #060817) !important;
-  box-shadow: var(--syn-purple-glow);
+  outline: 1px solid #8B00FF;
+  border-color: #8B00FF !important;
+  background: #000000 !important;
+  box-shadow: 0 0 26px rgba(139, 0, 255, 0.42);
 }
 
 .pulse-synexus-pro-promo__demo {
@@ -3501,23 +3501,21 @@ html:has(.app-shell--home) #root {
   position: relative;
   border-radius: 16px;
   padding: 20px 18px 18px;
-  border: 1px solid rgba(139, 0, 255, 0.35);
-  background:
-    radial-gradient(ellipse 100% 80% at 50% 0%, rgba(139, 0, 255, 0.12), transparent 55%),
-    linear-gradient(165deg, rgba(8, 22, 10, 0.98), rgba(2, 6, 4, 0.99));
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  background: #000000;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 0 40px rgba(80, 200, 100, 0.08);
+    0 0 22px rgba(139, 0, 255, 0.26),
+    inset 0 0 12px rgba(139, 0, 255, 0.08);
 }
 
 .pulse-synexus-pro-promo__honeycomb {
   position: absolute;
   inset: 0;
-  opacity: 0.18;
+  opacity: 0.14;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(139, 0, 255, 0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 0, 255, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(139, 0, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 0, 255, 0.14) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: linear-gradient(to bottom, black 0%, transparent 88%);
 }
@@ -3525,12 +3523,19 @@ html:has(.app-shell--home) #root {
 .pulse-synexus-pro-promo__label {
   position: relative;
   margin: 0;
-  font-size: 0.72rem;
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1.55rem;
   font-weight: 800;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
   text-transform: uppercase;
-  color: #baff2f;
-  text-shadow: 0 0 16px rgba(139, 0, 255, 0.45);
+  color: #FFFFFF;
+  text-shadow: 0 1px 0 rgba(192, 192, 192, 0.35), 0 0 18px rgba(139, 0, 255, 0.22);
+}
+
+.pulse-synexus-pro-promo__accent {
+  color: #8B00FF;
+  text-shadow: 0 0 16px rgba(139, 0, 255, 0.78), 0 0 28px rgba(139, 0, 255, 0.45);
 }
 
 .pulse-synexus-pro-promo__price {
@@ -3548,7 +3553,7 @@ html:has(.app-shell--home) #root {
   font-size: 1.02rem;
   font-weight: 750;
   line-height: 1.35;
-  color: #f2ffe8;
+  color: #FFFFFF;
 }
 
 .pulse-synexus-pro-promo__body {
@@ -3556,7 +3561,7 @@ html:has(.app-shell--home) #root {
   margin: 10px 0 0;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: rgba(200, 230, 210, 0.88);
+  color: #FFFFFF;
 }
 
 .pulse-synexus-pro-promo__bullets {
@@ -3567,7 +3572,7 @@ html:has(.app-shell--home) #root {
   gap: 6px;
   font-size: 0.8rem;
   line-height: 1.4;
-  color: rgba(220, 255, 215, 0.82);
+  color: #C0C0C0;
 }
 
 .pulse-synexus-pro-promo__bullets li {
@@ -3588,7 +3593,7 @@ html:has(.app-shell--home) #root {
   margin: 0;
   text-align: center;
   font-size: 0.92rem;
-  color: #c8ffc4;
+  color: #FFFFFF;
 }
 
 .pulse-synexus-pro-promo__disclaimer {
@@ -9458,7 +9463,12 @@ html:has(.app-shell--home) #root {
 
 .should-i-buy__title {
   margin: 0 0 8px;
-  font-size: 1.35rem;
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  text-transform: uppercase;
 }
 
 .should-i-buy__lede {
@@ -13119,13 +13129,22 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
 .synscan-title__ultra {
   color: #8B00FF;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.95),
+    0 0 18px rgba(139, 0, 255, 0.82),
+    0 0 32px rgba(139, 0, 255, 0.45);
 }
 
 .synscan-title__white {
-  color: #ffffff;
+  background: linear-gradient(180deg, #FFFFFF 0%, #C0C0C0 60%, #8A8A8A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #FFFFFF;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.95)) drop-shadow(0 0 10px rgba(192, 192, 192, 0.22));
 }
 
 .synscan-facts {
