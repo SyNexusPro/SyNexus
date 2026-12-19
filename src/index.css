@@ -11546,10 +11546,11 @@ html:has(.app-shell--home) #root {
 
 .titan-sheet__head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 14px 10px;
+  padding: 12px 14px 10px;
+  flex-shrink: 0;
   border-bottom: 1px solid rgba(139, 0, 255, 0.18);
 }
 
@@ -11558,6 +11559,12 @@ html:has(.app-shell--home) #root {
   align-items: center;
   gap: 10px;
   min-width: 0;
+}
+
+.titan-sheet__brand .synexus-symbol-box {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
 }
 
 .titan-sheet__title {
@@ -16116,8 +16123,8 @@ body {
 }
 
 .titan-ai-brand--auth {
-  width: min(100%, 320px);
-  margin: 0 auto 12px;
+  width: 100%;
+  margin: 0 auto 8px;
   background: transparent;
 }
 
@@ -16153,7 +16160,7 @@ body {
 }
 
 .quick-login__titan-brand {
-  margin: 0 0 10px;
+  margin: 0 auto 8px;
 }
 
 @media (max-width: 640px) {
