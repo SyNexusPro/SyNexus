@@ -233,7 +233,7 @@ const PANTHEON_ICONS = ["user-plus", "community", "bolt", "layers", "link"] as c
 export function Pricing() {
   const [tiers, setTiers] = useState<Tier[]>([]);
   const [tierError, setTierError] = useState<string | null>(null);
-  const [frequency, setFrequency] = useState<BillingFrequency>("month");
+  const frequency: BillingFrequency = "month";
   const [userId, setUserId] = useState(() => getOperatorAuthSnapshot().userId);
   const [membership, setMembership] = useState<MembershipSnapshot | null>(null);
   const [stripeStatus, setStripeStatus] = useState<StripeBillingStatus | null>(null);
@@ -624,21 +624,8 @@ export function Pricing() {
         {/* ── Functional Controls, Status & Verified Billing Disclosures ── */}
         <section className="syn-pricing__meta" aria-label="Billing options and terms">
           <div className="syn-pricing__controls">
-            <div className="syn-pricing__freq" role="group" aria-label="Billing frequency">
-              <button
-                type="button"
-                className={`syn-pricing__freq-btn${frequency === "month" ? " is-active" : ""}`}
-                onClick={() => setFrequency("month")}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                className={`syn-pricing__freq-btn${frequency === "year" ? " is-active" : ""}`}
-                onClick={() => setFrequency("year")}
-              >
-                Yearly
-              </button>
+            <div className="syn-pricing__freq" role="status" aria-label="Billing frequency">
+              <span className="syn-pricing__freq-btn is-active">Monthly Billing</span>
             </div>
 
             {!userId ? (

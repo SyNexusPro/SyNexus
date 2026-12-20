@@ -57,6 +57,16 @@ export function useHeraRealtime(options: Options) {
   }, []);
 
   useEffect(() => {
+    const onPageHide = () => heraLiveVoice.disconnect();
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      // Disconnect on real unmount (e.g. route exit) while letting StrictMode immediate remounts re-connect cleanly.
+      heraLiveVoice.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
     if (!live || unavailable) {
       heraLiveVoice.disconnect();
       if (!unavailable) {
