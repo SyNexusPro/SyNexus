@@ -1508,7 +1508,228 @@ html:has(.app-shell--home) #root {
   outline: 1px solid #8B00FF;
   border-color: #8B00FF !important;
   background: #000000 !important;
-  box-shadow: 0 0 26px rgba(139, 0, 255, 0.42);
+  box-shadow:
+    0 0 28px rgba(139, 0, 255, 0.45),
+    inset 0 0 32px rgba(139, 0, 255, 0.08);
+}
+
+.pricing-page .pulse-synexus-pro-promo__label {
+  color: #FFFFFF;
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pricing-page .pulse-synexus-pro-promo__price {
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pricing-page .pricing-page__signin {
+  color: #FFFFFF;
+  border: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(139, 0, 255, 0.72);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Pricing page: full-width futuristic desk — black field, UV grid, metallic title, white copy */
+.pricing-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+  color: #FFFFFF;
+  background: #000000;
+}
+
+.pricing-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(139, 0, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 0, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000000 0%, transparent 72%);
+}
+
+.pricing-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(139, 0, 255, 0.35);
+}
+
+.pricing-page .page__intro {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.pricing-page__eyebrow {
+  margin: 0 0 10px;
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #C0C0C0;
+}
+
+.pricing-page__title-rule {
+  width: min(220px, 55vw);
+  height: 2px;
+  margin: 0 auto 18px;
+  background: linear-gradient(90deg, transparent, #8B00FF 18%, #8B00FF 82%, transparent);
+  box-shadow: 0 0 18px rgba(139, 0, 255, 0.55);
+}
+
+.pricing-page__tier-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  background: rgba(0, 0, 0, 0.92);
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(139, 0, 255, 0.35);
+}
+
+.pricing-page__cta-wrap {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.pricing-page__cta {
+  border-color: rgba(139, 0, 255, 0.85);
+}
+
+.pricing-page__title {
+  margin: 0 0 14px;
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #FFFFFF 0%, #C0C0C0 55%, #8A8A8A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #FFFFFF;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.95)) drop-shadow(0 0 14px rgba(139, 0, 255, 0.55));
+}
+
+.pricing-page .page__lede,
+.pricing-page__per,
+.pricing-page__signin,
+.pricing-page__toggle-btn,
+.pricing-page__toggle-btn.is-active,
+.pricing-page .pulse-synexus-pro-promo__price,
+.pricing-page .pulse-synexus-pro-promo__body,
+.pricing-page .pulse-synexus-pro-promo__bullets,
+.pricing-page .pulse-synexus-pro-promo__bullets li,
+.pricing-page .pulse-synexus-pro-promo__disclaimer,
+.pricing-page .pulse-synexus-pro-promo__active,
+.pricing-page__links p,
+.pricing-page__links a {
+  color: #FFFFFF;
+}
+
+.pricing-page .page__lede {
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.pricing-page__toggle {
+  justify-content: center;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 0, 255, 0.55);
+  background: #000000;
+  box-shadow: 0 0 20px rgba(139, 0, 255, 0.18);
+}
+
+.pricing-page__toggle-btn {
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.pricing-page__toggle-btn.is-active {
+  background: #8B00FF;
+  color: #000000;
+  font-weight: 700;
+}
+
+.pricing-page__tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  align-items: stretch;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 720px) {
+  .pricing-page__tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pricing-page__tiers > .pricing-page__sheet {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 20px;
+  border: 1px solid rgba(192, 192, 192, 0.22);
+  background: #000000 !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 12px 40px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.pricing-page__tiers > .pricing-page__sheet > .pulse-synexus-pro-promo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.pricing-page__links {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.pricing-page__links > * {
+  max-width: 100%;
 }
 
 .pulse-synexus-pro-promo__demo {
@@ -15715,7 +15936,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
 .hera-walk-invite {
   position: fixed;
-  z-index: 80;
+  z-index: 10070;
   left: 16px;
   right: 16px;
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -15728,6 +15949,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   background: #000000;
   border: 0;
   backdrop-filter: blur(12px);
+  padding-top: 48px;
 }
 
 .hera-walk-invite__eyebrow {
@@ -15781,10 +16003,29 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .hera-walk {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: 10080;
   background: #05080e;
   color: #e8eef6;
   overflow: auto;
+  pointer-events: auto;
+}
+
+.hera-walk__close,
+.hera-walk-invite .hera-walk__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 .hera-walk__stage {
@@ -15876,6 +16117,9 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 8px;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
 }
 
 .hera-walk__nav {
@@ -15922,6 +16166,20 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
   .hera-walk-invite {
     bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hera-walk__panel {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hera-walk__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin-top: auto;
+    padding: 12px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, transparent 0%, #05080e 28%);
+    backdrop-filter: blur(8px);
   }
 }
 

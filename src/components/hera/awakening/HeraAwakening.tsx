@@ -24,6 +24,13 @@ import {
   type ExperienceLevel,
 } from "../../../lib/hera/awakening/types";
 import { fetchProfile, getCurrentUser } from "../../../lib/supabaseData";
+import {
+  HERA_ONBOARDING_RELEASE_EVENT,
+  HERA_WALKTHROUGH_OCCUPANCY_EVENT,
+  isHeraWalkthroughOccupyingUi,
+  queueHeraAwakeningAfterWalkthrough,
+  releaseHeraOnboardingOverlays,
+} from "../../../lib/heraOnboardingSequence";
 import "./awakening.css";
 
 type Phase = "closed" | "level" | "playing" | "paused";
@@ -79,26 +86,58 @@ export function HeraAwakening() {
     function onStart(event: Event) {
       const detail = (event as CustomEvent<{ lessonId?: string; playlist?: string[] }>).detail;
       const playlist = detail?.playlist ?? (detail?.lessonId ? [detail.lessonId] : [...FIRST_RUN_PLAYLIST]);
+      if (isHeraWalkthroughOccupyingUi()) {
+        queueHeraAwakeningAfterWalkthrough();
+        return;
+      }
       setCursor({ playlist, lessonIndex: 0, stepIndex: 0 });
       setAnswer(null);
       setPhase("level");
     }
+    function onOccupancy() {
+      if (!isHeraWalkthroughOccupyingUi()) return;
+      heraVoice.stop();
+      setSpeaking(false);
+      setPhase("closed");
+      setSpot(null);
+    }
+    function onRelease() {
+      heraVoice.stop();
+      setSpeaking(false);
+      setPhase("closed");
+      setSpot(null);
+    }
     window.addEventListener(HERA_AWAKENING_EVENT, onStart);
-    return () => window.removeEventListener(HERA_AWAKENING_EVENT, onStart);
+    window.addEventListener(HERA_WALKTHROUGH_OCCUPANCY_EVENT, onOccupancy);
+    window.addEventListener(HERA_ONBOARDING_RELEASE_EVENT, onRelease);
+    return () => {
+      window.removeEventListener(HERA_AWAKENING_EVENT, onStart);
+      window.removeEventListener(HERA_WALKTHROUGH_OCCUPANCY_EVENT, onOccupancy);
+      window.removeEventListener(HERA_ONBOARDING_RELEASE_EVENT, onRelease);
+    };
   }, []);
 
   useEffect(() => {
     if (phase === "closed") return;
-    void loadAwakeningProgress().then((loaded) => {
-      setProgress(loaded);
-      setLevelChoice(loaded.level);
-    });
+    void loadAwakeningProgress()
+      .then((loaded) => {
+        setProgress(loaded);
+        setLevelChoice(loaded.level);
+      })
+      .catch(() => {
+        releaseHeraOnboardingOverlays();
+        setPhase("closed");
+      });
     void (async () => {
-      const user = await getCurrentUser();
-      if (!user) return;
-      const profile = await fetchProfile(user.id);
-      const first = profile?.display_name?.trim().split(/\s+/)[0];
-      if (first) setName(first);
+      try {
+        const user = await getCurrentUser();
+        if (!user) return;
+        const profile = await fetchProfile(user.id);
+        const first = profile?.display_name?.trim().split(/\s+/)[0];
+        if (first) setName(first);
+      } catch {
+        /* name is optional; academy can continue */
+      }
     })();
   }, [phase]);
 
@@ -149,8 +188,22 @@ export function HeraAwakening() {
   function say(next: AwakeningStep | undefined, nextLevel = level) {
     if (!next || textOnly) return;
     heraVoice.stop();
-    void heraVoice.speak(spokenLine(next, nextLevel, name));
+    void heraVoice.speak(spokenLine(next, nextLevel, name)).catch(() => {
+      setSpeaking(false);
+    });
   }
+
+  useEffect(() => {
+    if (phase === "closed") return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase]);
 
   function begin(nextLevel: ExperienceLevel) {
     const next = {
@@ -164,7 +217,14 @@ export function HeraAwakening() {
   }
 
   async function continueLesson() {
-    if (!lesson || !step || !progress) return;
+    if (!lesson || !step) {
+      close();
+      return;
+    }
+    if (!progress) {
+      close();
+      return;
+    }
     heraVoice.stop();
     const nextStep = lesson.steps[cursor.stepIndex + 1];
     if (nextStep) {
@@ -245,6 +305,9 @@ export function HeraAwakening() {
       aria-modal="true"
       aria-label="CrYpt Academy"
     >
+      <button type="button" className="hera-awakening__close" aria-label="Close" onClick={close}>
+        ×
+      </button>
       {reduced ? null : <div className="hera-awakening__particles" aria-hidden />}
       {spot ? <div className="hera-awakening__spot" style={spot} aria-hidden /> : null}
       <div className={`hera-awakening__stage${guiding ? " hera-awakening__stage--dock" : ""}`}>

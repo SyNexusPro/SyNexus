@@ -46,15 +46,36 @@ export async function ensureComplimentaryNextLevel(userId: string): Promise<"res
   return "skipped";
 }
 
+const MEMBERSHIP_FETCH_TIMEOUT_MS = 15_000;
+
+async function fetchWithTimeout(
+  input: string,
+  init: RequestInit = {},
+  timeoutMs = MEMBERSHIP_FETCH_TIMEOUT_MS,
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = globalThis.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw new Error("Request timed out. Please check your connection and try again.");
+    }
+    throw error;
+  } finally {
+    globalThis.clearTimeout(timer);
+  }
+}
+
 export async function fetchMembership(): Promise<MembershipSnapshot> {
-  const response = await fetch("/api/membership", { headers: await authHeaders(), cache: "no-store" });
+  const response = await fetchWithTimeout("/api/membership", { headers: await authHeaders(), cache: "no-store" });
   const body = (await response.json().catch(() => null)) as MembershipSnapshot & { error?: string };
   if (!response.ok) throw new Error(body?.error || "Membership could not be verified.");
   return body;
 }
 
 export async function startComplimentaryTrial(): Promise<MembershipSnapshot> {
-  const response = await fetch("/api/membership/trial", {
+  const response = await fetchWithTimeout("/api/membership/trial", {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(await authHeaders()) },
     body: "{}",
@@ -65,7 +86,7 @@ export async function startComplimentaryTrial(): Promise<MembershipSnapshot> {
 }
 
 export async function refreshMembershipAfterRestore(): Promise<MembershipSnapshot> {
-  const response = await fetch("/api/membership/restore", {
+  const response = await fetchWithTimeout("/api/membership/restore", {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(await authHeaders()) },
     body: "{}",
@@ -76,7 +97,7 @@ export async function refreshMembershipAfterRestore(): Promise<MembershipSnapsho
 }
 
 export async function fetchStripeBillingStatus(): Promise<StripeBillingStatus> {
-  const response = await fetch("/api/membership/stripe/status", { cache: "no-store" });
+  const response = await fetchWithTimeout("/api/membership/stripe/status", { cache: "no-store" }, 10_000);
   const body = (await response.json().catch(() => null)) as StripeBillingStatus | null;
   if (!response.ok || !body) {
     return {
@@ -96,7 +117,7 @@ export async function startStripeCheckout(
   tier: "next_level" | "pantheon",
   platform: "web" | "ios" | "android" = "web",
 ): Promise<{ url: string; sessionId: string; trialApplied: boolean; mode: string }> {
-  const response = await fetch("/api/membership/stripe/checkout", {
+  const response = await fetchWithTimeout("/api/membership/stripe/checkout", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -125,7 +146,7 @@ export async function startStripeCheckout(
 }
 
 export async function openStripeCustomerPortal(): Promise<{ url: string }> {
-  const response = await fetch("/api/membership/stripe/portal", {
+  const response = await fetchWithTimeout("/api/membership/stripe/portal", {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(await authHeaders()) },
     body: "{}",

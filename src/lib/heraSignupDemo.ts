@@ -1,10 +1,12 @@
 import { markOnboardingTourComplete } from "./onboardingTour";
 import { hasHeraWalkthroughBeenShown, queueHeraWalkthroughInvite } from "./heraWalkthrough";
-import { HERA_AWAKENING_EVENT } from "./hera/awakening/types";
-import { FIRST_RUN_PLAYLIST } from "./hera/awakening/registry";
+import {
+  HERA_SIGNUP_DEMO_DONE_KEY,
+  HERA_SIGNUP_DEMO_PENDING_KEY,
+  queueHeraAwakeningAfterWalkthrough,
+} from "./heraOnboardingSequence";
 
-export const HERA_SIGNUP_DEMO_PENDING_KEY = "synexus_hera_signup_demo_pending";
-export const HERA_SIGNUP_DEMO_DONE_KEY = "synexus_hera_signup_demo_done";
+export { HERA_SIGNUP_DEMO_DONE_KEY, HERA_SIGNUP_DEMO_PENDING_KEY };
 export const HERA_SIGNUP_DEMO_EVENT = "synexus-hera-signup-demo";
 
 export function hasHeraSignupDemoBeenShown(): boolean {
@@ -25,16 +27,15 @@ export function markHeraSignupDemoComplete(): void {
   markOnboardingTourComplete();
 }
 
-/** After sign-up: offer Hera's full tour — never auto-hijack the screen. */
+/**
+ * After sign-up: Hera welcomes the customer, then the interactive walkthrough.
+ * CrYpt Academy waits until that walkthrough is finished, skipped, or closed.
+ */
 export function queueHeraSignupDemo(): boolean {
   if (hasHeraSignupDemoBeenShown()) return false;
   queueHeraWalkthroughInvite();
   markOnboardingTourComplete();
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(
-      new CustomEvent(HERA_AWAKENING_EVENT, { detail: { playlist: [...FIRST_RUN_PLAYLIST] } }),
-    );
-  }
+  queueHeraAwakeningAfterWalkthrough();
   return true;
 }
 

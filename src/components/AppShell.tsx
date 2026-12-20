@@ -15,6 +15,7 @@ import { WhaleAlertToaster } from "./WhaleAlertToaster";
 import { TitanLiveAlerts } from "./TitanLiveAlerts";
 import { HeraWalkthrough } from "./HeraWalkthrough";
 import { HeraAwakening } from "./hera/awakening/HeraAwakening";
+import { HeraOnboardingBoundary } from "./HeraOnboardingBoundary";
 import { OnboardingTour } from "./OnboardingTour";
 import { SynCommandNav } from "./SynCommandNav";
 import { SYNEXUS_VAULT_PATH, SYNEXUS_VAULT_PRODUCT_NAME } from "../config/walletComingSoon";
@@ -37,24 +38,26 @@ export function AppShell() {
 function AppShellFrame() {
   const { t } = useTranslation();
   const { isSimple } = useSynexusUIMode();
-  const isHome = useLocation().pathname === "/";
+  const pathname = useLocation().pathname;
+  const isHome = pathname === "/";
+  const isPricing = pathname === "/pricing";
   const heraOpen = useTitanChatOpen();
   const trading = isTradingEnabled();
   const ownerScreen = isOwnerScreen();
 
   return (
     <div
-      className={`app-shell syn-command-shell${isSimple ? " app-shell--easy" : " app-shell--advanced"}${isHome ? " app-shell--home" : ""}${heraOpen ? " app-shell--hera" : ""}`}
+      className={`app-shell syn-command-shell${isSimple ? " app-shell--easy" : " app-shell--advanced"}${isHome ? " app-shell--home" : ""}${isPricing ? " app-shell--pricing" : ""}${heraOpen ? " app-shell--hera" : ""}`}
     >
       <SecondFactorRedirect />
       <OwnerConversationSync />
       {ownerScreen ? null : <SynCommandNav />}
       <div className="app-shell__dashboard">
-        {!isHome && !ownerScreen ? <ProDemoBanner /> : null}
+        {!isHome && !isPricing && !ownerScreen ? <ProDemoBanner /> : null}
         {ownerScreen ? null : <WhaleAlertToaster />}
         {ownerScreen ? null : <TitanLiveAlerts />}
         <main className="app-main">
-          {!isHome && !ownerScreen ? (
+          {!isHome && !isPricing && !ownerScreen ? (
             <>
               <div className="app-mode-bar">
                 <UIModeToggle />
@@ -66,7 +69,7 @@ function AppShellFrame() {
             <Outlet />
           </RouteErrorBoundary>
         </main>
-        {isHome || ownerScreen ? null : (
+        {isHome || isPricing || ownerScreen ? null : (
           <footer className="app-footer">
             <div className="app-footer__brand">
               <TitanAiBrandSignature size="footer" title="Titan AI — Intelligence Beyond Limits" />
@@ -185,9 +188,11 @@ function AppShellFrame() {
         <>
           <TitanSheet />
           <HeraWakeWordHost />
-          <BottomNav />
-          <HeraWalkthrough />
-          <HeraAwakening />
+          {isPricing ? null : <BottomNav />}
+          <HeraOnboardingBoundary>
+            <HeraWalkthrough />
+            <HeraAwakening />
+          </HeraOnboardingBoundary>
           <OnboardingTour />
         </>
       )}
