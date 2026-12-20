@@ -632,15 +632,6 @@ export function Pricing() {
             </div>
             <div className="syn-pricing__strip-item">
               <span className="syn-pricing__strip-icon" aria-hidden="true">
-                <FeatureIcon kind="nocard" />
-              </span>
-              <div>
-                <p className="syn-pricing__strip-title">NO CARD REQUIRED</p>
-                <p className="syn-pricing__strip-sub">Complimentary Next Level trial</p>
-              </div>
-            </div>
-            <div className="syn-pricing__strip-item">
-              <span className="syn-pricing__strip-icon" aria-hidden="true">
                 <FeatureIcon kind="clock" />
               </span>
               <div>

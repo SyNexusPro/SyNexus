@@ -742,7 +742,7 @@
 
 .syn-pricing__strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   background:
     radial-gradient(ellipse 80% 120% at 50% 50%, rgba(139, 0, 255, 0.16), transparent 72%),
     #000000;

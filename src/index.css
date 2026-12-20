@@ -587,7 +587,7 @@ html.hera-mode #root {
   padding: 12px 14px;
   border: 1px solid rgba(139, 0, 255, 0.22);
   border-radius: 10px;
-  background: rgba(8, 16, 10, 0.72);
+  background: rgba(5, 5, 7, 0.72);
 }
 
 .trading-fee-disclosure--compact {
@@ -1117,7 +1117,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.48);
   border-radius: 10px;
   padding: 11px 16px;
-  background: linear-gradient(165deg, rgba(18, 32, 22, 0.96) 0%, rgba(5, 10, 7, 0.98) 100%);
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.96) 0%, rgba(5, 5, 7, 0.98) 100%);
   color: var(--text);
   font-size: 0.74rem;
   font-weight: 800;
@@ -1147,7 +1147,7 @@ html:has(.app-shell--home) #root {
 
 .landing-hero__actions--pro {
   border-color: rgba(139, 0, 255, 0.55) !important;
-  background: linear-gradient(165deg, rgba(5, 5, 7, 0.96) 0%, rgba(8, 18, 10, 0.98) 100%) !important;
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.96) 0%, rgba(5, 5, 7, 0.98) 100%) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 0 0 1px rgba(0, 0, 0, 0.45),
@@ -1163,7 +1163,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.95rem;
   color: #FFFFFF;
   cursor: pointer;
-  background: linear-gradient(165deg, rgba(12, 32, 28, 0.96), rgba(4, 12, 10, 0.98)) !important;
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.96), rgba(4, 12, 10, 0.98)) !important;
   box-shadow: 0 0 32px rgba(139, 0, 255, 0.12);
 }
 
@@ -1224,7 +1224,7 @@ html:has(.app-shell--home) #root {
   gap: 10px 16px;
   padding: 10px 16px;
   border-bottom: 1px solid rgba(139, 0, 255, 0.35);
-  background: linear-gradient(90deg, rgba(8, 24, 12, 0.98), rgba(4, 16, 20, 0.98));
+  background: linear-gradient(90deg, rgba(5, 5, 7, 0.98), rgba(4, 16, 20, 0.98));
   box-shadow: 0 4px 24px rgba(139, 0, 255, 0.1);
 }
 
@@ -1253,7 +1253,7 @@ html:has(.app-shell--home) #root {
   padding: 8px 14px;
   font-weight: 700;
   font-size: 0.82rem;
-  color: #0a1208;
+  color: #000000;
   background: linear-gradient(165deg, var(--syn-plasma), var(--syn-neon));
   cursor: pointer;
 }
@@ -1395,7 +1395,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.55);
   font-size: 0.84rem;
   font-weight: 700;
-  color: #0a1208;
+  color: #000000;
   text-decoration: none;
   background: linear-gradient(165deg, var(--syn-plasma), var(--syn-neon));
 }
@@ -1478,7 +1478,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.78rem;
   font-weight: 700;
   color: #FFFFFF;
-  background: rgba(8, 20, 16, 0.9);
+  background: rgba(5, 5, 7, 0.9);
   cursor: pointer;
 }
 
@@ -1771,7 +1771,7 @@ html:has(.app-shell--home) #root {
   border-color: rgba(255, 195, 77, 0.42);
   background:
     radial-gradient(circle at 0% 0%, rgba(255, 195, 77, 0.14), transparent 46%),
-    rgba(4, 14, 5, 0.84);
+    rgba(5, 5, 7, 0.84);
 }
 
 .landing-info-card--spotlight {
@@ -1781,7 +1781,7 @@ html:has(.app-shell--home) #root {
     var(--shadow-soft);
   background:
     radial-gradient(circle at 0% 0%, rgba(139, 0, 255, 0.2), transparent 48%),
-    rgba(4, 14, 5, 0.88);
+    rgba(5, 5, 7, 0.88);
 }
 
 .landing-info-card h2 {
@@ -1844,7 +1844,7 @@ html:has(.app-shell--home) #root {
   border-radius: var(--radius-lg);
   background:
     linear-gradient(180deg, rgba(139, 0, 255, 0.06), transparent 42%),
-    linear-gradient(160deg, rgba(6, 18, 8, 0.98), rgba(2, 5, 2, 0.96));
+    linear-gradient(160deg, rgba(5, 5, 7, 0.98), rgba(5, 5, 7, 0.96));
   box-shadow: var(--glow);
 }
 
@@ -2179,8 +2179,8 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.28);
   padding: 10px;
   background:
-    linear-gradient(160deg, rgba(139, 0, 255, 0.14), rgba(3, 10, 4, 0.85)),
-    rgba(6, 18, 7, 0.9);
+    linear-gradient(160deg, rgba(139, 0, 255, 0.14), rgba(5, 5, 7, 0.85)),
+    rgba(5, 5, 7, 0.9);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
@@ -2262,7 +2262,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid var(--border-strong);
   background:
     radial-gradient(circle at 10% 0%, rgba(139, 0, 255, 0.2), transparent 52%),
-    linear-gradient(170deg, rgba(139, 0, 255, 0.06), rgba(3, 10, 3, 0.9));
+    linear-gradient(170deg, rgba(139, 0, 255, 0.06), rgba(5, 5, 7, 0.9));
   box-shadow: var(--shadow);
   display: grid;
   gap: 12px;
@@ -2276,7 +2276,7 @@ html:has(.app-shell--home) #root {
 .price-card {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: rgba(7, 16, 7, 0.78);
+  background: rgba(5, 5, 7, 0.78);
   padding: 12px;
 }
 
@@ -2303,7 +2303,7 @@ html:has(.app-shell--home) #root {
 .monetization-roadmap {
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(5, 14, 5, 0.68);
+  background: rgba(5, 5, 7, 0.68);
   padding: 10px 12px;
 }
 
@@ -2326,7 +2326,7 @@ html:has(.app-shell--home) #root {
 .build-goal {
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(5, 14, 5, 0.68);
+  background: rgba(5, 5, 7, 0.68);
   padding: 10px 12px;
 }
 
@@ -2545,7 +2545,7 @@ html:has(.app-shell--home) #root {
   justify-content: center;
   border: 1px solid rgba(139, 0, 255, 0.42);
   border-radius: 10px;
-  background: linear-gradient(165deg, rgba(16, 28, 18, 0.96) 0%, rgba(5, 10, 7, 0.98) 100%);
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.96) 0%, rgba(5, 5, 7, 0.98) 100%);
   color: #FFFFFF;
   padding: 10px 12px;
   font-size: 0.72rem;
@@ -2824,7 +2824,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.4);
   border-radius: 999px;
   padding: 7px 12px;
-  background: rgba(4, 20, 5, 0.72);
+  background: rgba(5, 5, 7, 0.72);
   color: var(--text-muted);
   font: inherit;
   font-size: 0.78rem;
@@ -2847,7 +2847,7 @@ html:has(.app-shell--home) #root {
   background:
     linear-gradient(rgba(139, 0, 255, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(139, 0, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(139, 0, 255, 0.15), rgba(2, 5, 2, 0.9));
+    linear-gradient(180deg, rgba(139, 0, 255, 0.15), rgba(5, 5, 7, 0.9));
   background-size: 80px 46px, 80px 46px, auto;
   overflow: hidden;
 }
@@ -2882,7 +2882,7 @@ html:has(.app-shell--home) #root {
 
 .detail-chart__last-dot {
   fill: #FFFFFF;
-  stroke: rgba(2, 10, 3, 0.92);
+  stroke: rgba(5, 5, 7, 0.92);
   stroke-width: 5;
   filter: drop-shadow(0 0 12px rgba(139, 0, 255, 0.9));
 }
@@ -2895,7 +2895,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.34);
   border-radius: 12px;
   padding: 10px 12px;
-  background: rgba(1, 9, 2, 0.78);
+  background: rgba(5, 5, 7, 0.78);
   backdrop-filter: blur(10px);
 }
 
@@ -2947,7 +2947,7 @@ html:has(.app-shell--home) #root {
   padding: 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(7, 16, 7, 0.72);
+  background: rgba(5, 5, 7, 0.72);
 }
 
 .detail-metrics p {
@@ -2992,7 +2992,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.45);
   border-radius: 10px;
   padding: 10px 12px;
-  background: linear-gradient(165deg, rgba(16, 28, 18, 0.96) 0%, rgba(5, 10, 7, 0.98) 100%);
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.96) 0%, rgba(5, 5, 7, 0.98) 100%);
   color: #FFFFFF;
   font: inherit;
   font-size: 0.76rem;
@@ -3069,7 +3069,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.42);
   border-radius: 10px;
   padding: 10px 12px;
-  background: linear-gradient(165deg, rgba(14, 26, 16, 0.95) 0%, rgba(5, 10, 7, 0.97) 100%);
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.95) 0%, rgba(5, 5, 7, 0.97) 100%);
   font-weight: 650;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
@@ -3118,7 +3118,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 10px 12px;
-  background: rgba(5, 15, 5, 0.85);
+  background: rgba(5, 5, 7, 0.85);
   color: var(--text);
   font: inherit;
   resize: vertical;
@@ -3266,7 +3266,7 @@ html:has(.app-shell--home) #root {
   padding: 3px;
   border-radius: 999px;
   border: 1px solid rgba(139, 0, 255, 0.18);
-  background: rgba(2, 10, 3, 0.55);
+  background: rgba(5, 5, 7, 0.55);
 }
 
 .top-movers__tab {
@@ -3399,7 +3399,7 @@ html:has(.app-shell--home) #root {
   padding: 18px;
   background:
     radial-gradient(circle at 0% 0%, rgba(139, 0, 255, 0.12), transparent 42%),
-    rgba(4, 14, 5, 0.82);
+    rgba(5, 5, 7, 0.82);
   box-shadow: var(--shadow-soft);
 }
 
@@ -3413,7 +3413,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.46);
   border-radius: 12px;
   padding: 12px 14px;
-  background: rgba(2, 10, 3, 0.88);
+  background: rgba(5, 5, 7, 0.88);
   color: var(--text);
   font: inherit;
   box-shadow: inset 0 0 18px rgba(139, 0, 255, 0.08);
@@ -3435,7 +3435,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.32);
   border-radius: var(--radius-md);
   background:
-    linear-gradient(160deg, rgba(8, 18, 10, 0.96), rgba(3, 6, 4, 0.94));
+    linear-gradient(160deg, rgba(5, 5, 7, 0.96), rgba(3, 6, 4, 0.94));
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -3472,7 +3472,7 @@ html:has(.app-shell--home) #root {
   border-top: 1px solid rgba(139, 0, 255, 0.1);
   font-size: 0.62rem;
   line-height: 1.4;
-  color: rgba(160, 180, 165, 0.72);
+  color: rgba(192, 192, 192, 0.72);
 }
 
 .synexus-trade-panel__wallet-icon {
@@ -3499,7 +3499,7 @@ html:has(.app-shell--home) #root {
   padding: 16px;
   background:
     radial-gradient(circle at 0% 0%, rgba(139, 0, 255, 0.14), transparent 45%),
-    linear-gradient(160deg, rgba(5, 21, 6, 0.94), rgba(1, 5, 1, 0.92));
+    linear-gradient(160deg, rgba(5, 5, 7, 0.94), rgba(5, 5, 7, 0.92));
   box-shadow: var(--shadow-soft), var(--glow);
 }
 
@@ -3521,7 +3521,7 @@ html:has(.app-shell--home) #root {
 .detail-report {
   border: 1px solid rgba(139, 0, 255, 0.48);
   border-radius: 10px;
-  background: linear-gradient(165deg, rgba(16, 28, 18, 0.97) 0%, rgba(5, 10, 7, 0.98) 100%);
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.97) 0%, rgba(5, 5, 7, 0.98) 100%);
   color: #FFFFFF;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
@@ -3862,7 +3862,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.32);
   background:
     radial-gradient(ellipse 95% 80% at 50% 0%, rgba(139, 0, 255, 0.08), transparent 58%),
-    linear-gradient(168deg, #101310 0%, #0a0c0a 100%);
+    linear-gradient(168deg, #000000 0%, #0a0c0a 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
     0 6px 20px rgba(0, 0, 0, 0.35);
@@ -3896,7 +3896,7 @@ html:has(.app-shell--home) #root {
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid rgba(139, 0, 255, 0.45);
-  background: linear-gradient(165deg, rgba(22, 40, 26, 0.98) 0%, rgba(8, 14, 10, 1) 100%);
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.98) 0%, rgba(5, 5, 7, 1) 100%);
   color: #FFFFFF;
   font-family: inherit;
   font-size: 0.6rem;
@@ -3922,7 +3922,7 @@ html:has(.app-shell--home) #root {
   height: 28px;
   border: 1px solid rgba(139, 0, 255, 0.28);
   border-radius: 8px;
-  background: rgba(5, 10, 7, 0.92);
+  background: rgba(5, 5, 7, 0.92);
   color: #FFFFFF;
   font-size: 1.1rem;
   line-height: 1;
@@ -4088,7 +4088,7 @@ html:has(.app-shell--home) #root {
 
 .operator-link__tab--active {
   color: #FFFFFF;
-  background: linear-gradient(165deg, rgba(5, 5, 7, 0.95), rgba(8, 16, 10, 0.98));
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.95), rgba(5, 5, 7, 0.98));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
     0 0 20px rgba(139, 0, 255, 0.12);
@@ -4147,7 +4147,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.42);
   border-radius: 14px;
   padding: 13px 16px;
-  background: linear-gradient(165deg, rgba(18, 32, 22, 0.97), rgba(6, 10, 8, 0.98));
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.97), rgba(6, 10, 8, 0.98));
   color: var(--text);
   font: inherit;
   font-size: 0.78rem;
@@ -4300,7 +4300,7 @@ html:has(.app-shell--home) #root {
   padding: 3px;
   border-radius: 999px;
   border: 1px solid rgba(139, 0, 255, 0.16);
-  background: rgba(2, 10, 3, 0.45);
+  background: rgba(5, 5, 7, 0.45);
 }
 
 .operator-link__method-btn {
@@ -4339,8 +4339,8 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.22);
   border-radius: 8px;
   padding: 0 10px;
-  background: rgba(2, 10, 3, 0.55);
-  color: rgba(188, 230, 200, 0.82);
+  background: rgba(5, 5, 7, 0.55);
+  color: rgba(255, 255, 255, 0.82);
   font: inherit;
   font-size: 0.68rem;
   font-weight: 650;
@@ -4362,7 +4362,7 @@ html:has(.app-shell--home) #root {
 
 .password-reveal__btn:hover:not(:disabled) {
   border-color: rgba(139, 0, 255, 0.45);
-  color: #baff2f;
+  color: #FFFFFF;
 }
 
 .visually-hidden {
@@ -4432,7 +4432,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.22);
   border-radius: 8px;
   padding: 8px 10px;
-  background: rgba(2, 10, 3, 0.55);
+  background: rgba(5, 5, 7, 0.55);
   color: rgba(255, 255, 255, 0.82);
   font: inherit;
   font-size: 0.68rem;
@@ -4465,7 +4465,7 @@ html:has(.app-shell--home) #root {
   margin: 4px 0 0;
   font-size: 0.68rem;
   line-height: 1.4;
-  color: rgba(160, 180, 165, 0.78);
+  color: rgba(192, 192, 192, 0.78);
 }
 
 /* ----- Password recovery (emailed code) ----- */
@@ -4510,7 +4510,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.42);
   background:
     radial-gradient(circle at 50% 0%, rgba(139, 0, 255, 0.16), transparent 55%),
-    linear-gradient(165deg, rgba(6, 18, 8, 0.98), rgba(2, 6, 2, 0.99));
+    linear-gradient(165deg, rgba(5, 5, 7, 0.98), rgba(5, 5, 7, 0.99));
   box-shadow:
     var(--shadow),
     0 0 48px rgba(139, 0, 255, 0.12),
@@ -4845,7 +4845,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.36);
   border-radius: 10px;
   padding: 10px 12px;
-  background: rgba(4, 20, 5, 0.7);
+  background: rgba(5, 5, 7, 0.7);
   color: var(--text-muted);
   font-size: 0.84rem;
   line-height: 1.4;
@@ -4865,7 +4865,7 @@ html:has(.app-shell--home) #root {
   width: 100%;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
-  background: rgba(5, 15, 5, 0.8);
+  background: rgba(5, 5, 7, 0.8);
   color: var(--text);
   padding: 10px 12px;
   font: inherit;
@@ -4878,7 +4878,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.42);
   border-radius: 10px;
   padding: 11px 16px;
-  background: linear-gradient(165deg, rgba(18, 32, 22, 0.97) 0%, rgba(6, 10, 8, 0.98) 55%, rgba(4, 8, 6, 1) 100%);
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.97) 0%, rgba(6, 10, 8, 0.98) 55%, rgba(4, 8, 6, 1) 100%);
   color: var(--text);
   font: inherit;
   font-weight: 700;
@@ -4946,7 +4946,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px;
-  background: rgba(5, 15, 5, 0.5);
+  background: rgba(5, 5, 7, 0.5);
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -5057,7 +5057,7 @@ html:has(.app-shell--home) #root {
   border-color: rgba(139, 0, 255, 0.7);
   background:
     linear-gradient(145deg, rgba(139, 0, 255, 0.28), rgba(139, 0, 255, 0.08)),
-    rgba(4, 20, 5, 0.9);
+    rgba(5, 5, 7, 0.9);
   box-shadow: 0 0 0 1px rgba(139, 0, 255, 0.2), 0 0 24px rgba(139, 0, 255, 0.16);
 }
 
@@ -5068,7 +5068,7 @@ html:has(.app-shell--home) #root {
 .pulse-actions--tiers button.pulse-button--pro {
   width: 100%;
   border-color: rgba(139, 0, 255, 0.58);
-  background: linear-gradient(165deg, rgba(5, 5, 7, 0.98) 0%, rgba(8, 18, 11, 0.99) 100%);
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.98) 0%, rgba(5, 5, 7, 0.99) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 0 0 1px rgba(0, 0, 0, 0.45),
@@ -5089,7 +5089,7 @@ html:has(.app-shell--home) #root {
     radial-gradient(circle at 50% 55%, rgba(139, 0, 255, 0.34), transparent 28%),
     radial-gradient(circle at 50% 18%, rgba(139, 0, 255, 0.2), transparent 42%),
     repeating-linear-gradient(60deg, rgba(139, 0, 255, 0.08) 0 1px, transparent 1px 26px),
-    linear-gradient(160deg, rgba(5, 5, 7, 0.98), rgba(0, 3, 0, 0.96));
+    linear-gradient(160deg, rgba(5, 5, 7, 0.98), rgba(5, 5, 7, 0.96));
 }
 
 .landing-hero::before,
@@ -5312,7 +5312,7 @@ html:has(.app-shell--home) #root {
   background:
     radial-gradient(circle at 50% -20%, rgba(139, 0, 255, 0.24), transparent 54%),
     repeating-linear-gradient(120deg, rgba(139, 0, 255, 0.07) 0 1px, transparent 1px 22px),
-    linear-gradient(160deg, rgba(5, 21, 6, 0.94), rgba(1, 5, 1, 0.92));
+    linear-gradient(160deg, rgba(5, 5, 7, 0.94), rgba(5, 5, 7, 0.92));
   box-shadow: var(--shadow), var(--glow);
 }
 
@@ -5894,7 +5894,7 @@ html:has(.app-shell--home) #root {
   border-radius: 16px;
   background:
     radial-gradient(circle at 0% 50%, rgba(139, 0, 255, 0.1), transparent 55%),
-    rgba(8, 12, 8, 0.85);
+    rgba(5, 5, 7, 0.85);
 }
 
 .oracle-supreme-voice--unsupported {
@@ -6531,7 +6531,7 @@ html:has(.app-shell--home) #root {
   padding: 16px 16px 14px;
   border-radius: 16px;
   border: 1px solid rgba(139, 0, 255, 0.22);
-  background: rgba(4, 18, 12, 0.55);
+  background: rgba(5, 5, 7, 0.55);
 }
 
 .hera-listen-settings__title {
@@ -6579,7 +6579,7 @@ html:has(.app-shell--home) #root {
   padding: 14px 16px;
   border-radius: 14px;
   border: 1px solid rgba(139, 0, 255, 0.22);
-  background: linear-gradient(135deg, rgba(8, 24, 14, 0.88), rgba(4, 12, 8, 0.94));
+  background: linear-gradient(135deg, rgba(5, 5, 7, 0.88), rgba(5, 5, 7, 0.94));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 0 32px rgba(139, 0, 255, 0.1);
@@ -6639,7 +6639,7 @@ html:has(.app-shell--home) #root {
   padding: 14px;
   background:
     radial-gradient(circle at 50% 0%, rgba(139, 0, 255, 0.18), transparent 52%),
-    linear-gradient(155deg, rgba(5, 21, 6, 0.92), rgba(0, 4, 0, 0.9));
+    linear-gradient(155deg, rgba(5, 5, 7, 0.92), rgba(5, 5, 7, 0.9));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 26px rgba(139, 0, 255, 0.12);
   animation: oracle-supreme-report-fade 0.6s ease both;
 }
@@ -6678,7 +6678,7 @@ html:has(.app-shell--home) #root {
 
 .oracle-supreme-report h3 {
   margin: 0;
-  color: #f4ffe6;
+  color: #FFFFFF;
   font-size: 0.98rem;
 }
 
@@ -6721,7 +6721,7 @@ html:has(.app-shell--home) #root {
   padding: 13px;
   background:
     radial-gradient(circle at 100% 0%, rgba(139, 0, 255, 0.16), transparent 44%),
-    linear-gradient(155deg, rgba(5, 5, 7, 0.9), rgba(2, 8, 2, 0.9));
+    linear-gradient(155deg, rgba(5, 5, 7, 0.9), rgba(5, 5, 7, 0.9));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition:
     border-color 0.35s ease,
@@ -6901,7 +6901,7 @@ html:has(.app-shell--home) #root {
 .pulse-demo-button {
   width: 100%;
   border-color: rgba(139, 0, 255, 0.55) !important;
-  background: linear-gradient(165deg, rgba(5, 5, 7, 0.97) 0%, rgba(8, 16, 10, 0.98) 100%) !important;
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.97) 0%, rgba(5, 5, 7, 0.98) 100%) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
     0 0 0 1px rgba(0, 0, 0, 0.45),
@@ -6975,7 +6975,7 @@ html:has(.app-shell--home) #root {
 .pulse-form input,
 .detail-report-block__textarea {
   border-color: rgba(139, 0, 255, 0.46);
-  background: rgba(3, 14, 4, 0.9);
+  background: rgba(5, 5, 7, 0.9);
 }
 
 .token-card__details,
@@ -7780,7 +7780,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.28);
   background:
     radial-gradient(circle at 12% -10%, rgba(139, 0, 255, 0.2), transparent 46%),
-    linear-gradient(170deg, rgba(4, 8, 4, 0.98), rgba(1, 2, 1, 0.98));
+    linear-gradient(170deg, rgba(5, 5, 7, 0.98), rgba(1, 2, 1, 0.98));
   box-shadow:
     inset 0 1px 0 rgba(139, 0, 255, 0.05),
     0 0 40px rgba(139, 0, 255, 0.12),
@@ -7887,7 +7887,7 @@ html:has(.app-shell--home) #root {
   padding: 12px;
   border-radius: var(--radius-md);
   border: 1px solid rgba(139, 0, 255, 0.22);
-  background: rgba(5, 12, 8, 0.78);
+  background: rgba(5, 5, 7, 0.78);
   font-size: 0.86rem;
   line-height: 1.52;
   color: rgba(255, 255, 255, 0.93);
@@ -7974,7 +7974,7 @@ html:has(.app-shell--home) #root {
 
 .marketing-cmd-mini-copy {
   border: 1px solid rgba(139, 0, 255, 0.4);
-  background: rgba(8, 20, 10, 0.95);
+  background: rgba(5, 5, 7, 0.95);
   color: rgba(255, 255, 255, 0.95);
   padding: 6px 12px;
   border-radius: 8px;
@@ -8049,7 +8049,7 @@ html:has(.app-shell--home) #root {
 
 .marketing-cmd-btn--ghost {
   border-color: rgba(139, 0, 255, 0.28);
-  background: rgba(4, 8, 5, 0.88);
+  background: rgba(5, 5, 7, 0.88);
   color: rgba(255, 255, 255, 0.88);
 }
 
@@ -8059,7 +8059,7 @@ html:has(.app-shell--home) #root {
 
 .marketing-cmd-btn--primary {
   border-color: rgba(139, 0, 255, 0.55);
-  background: linear-gradient(165deg, rgba(5, 5, 7, 0.98), rgba(5, 10, 6, 0.98));
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.98), rgba(5, 5, 7, 0.98));
   color: #FFFFFF;
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.05),
@@ -8187,7 +8187,7 @@ html:has(.app-shell--home) #root {
   padding: 10px 12px;
   border-radius: 10px;
   border: 1px solid rgba(139, 0, 255, 0.18);
-  background: rgba(6, 12, 8, 0.55);
+  background: rgba(5, 5, 7, 0.55);
 }
 
 .trust-indicators--compact .trust-indicators__item {
@@ -8443,7 +8443,7 @@ html:has(.app-shell--home) #root {
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid rgba(139, 0, 255, 0.22);
-  background: rgba(8, 14, 10, 0.72);
+  background: rgba(5, 5, 7, 0.72);
   color: #FFFFFF;
   font-size: 0.84rem;
   font-weight: 600;
@@ -8519,7 +8519,7 @@ html:has(.app-shell--home) #root {
   min-height: 280px;
   padding: 12px;
   border-radius: 14px;
-  background: linear-gradient(180deg, #0a120c 0%, #000000 100%);
+  background: linear-gradient(180deg, #000000 0%, #000000 100%);
   border: 1px solid rgba(139, 0, 255, 0.15);
 }
 
@@ -8764,7 +8764,7 @@ html:has(.app-shell--home) #root {
   padding: 14px;
   border-radius: 10px;
   border: 1px solid rgba(139, 0, 255, 0.2);
-  background: rgba(6, 12, 8, 0.5);
+  background: rgba(5, 5, 7, 0.5);
 }
 
 .about-page__roadmap-card header {
@@ -8884,7 +8884,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.28);
   border-radius: 10px;
   padding: 10px 12px;
-  background: rgba(5, 10, 7, 0.85);
+  background: rgba(5, 5, 7, 0.85);
   color: #FFFFFF;
   font: inherit;
   font-size: 0.86rem;
@@ -8895,7 +8895,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.45);
   border-radius: 10px;
   padding: 12px 16px;
-  background: linear-gradient(165deg, rgba(18, 32, 22, 0.96) 0%, rgba(5, 10, 7, 0.98) 100%);
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.96) 0%, rgba(5, 5, 7, 0.98) 100%);
   color: #FFFFFF;
   font: inherit;
   font-size: 0.78rem;
@@ -8934,7 +8934,7 @@ html:has(.app-shell--home) #root {
   padding: 18px 16px;
   border-radius: 14px;
   border: 1px solid rgba(139, 0, 255, 0.22);
-  background: linear-gradient(145deg, rgba(12, 18, 10, 0.92), rgba(8, 12, 8, 0.88));
+  background: linear-gradient(145deg, rgba(5, 5, 7, 0.92), rgba(5, 5, 7, 0.88));
 }
 
 .trade-scorecard__head {
@@ -9409,7 +9409,7 @@ html:has(.app-shell--home) #root {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(2, 8, 4, 0.82);
+  background: rgba(5, 5, 7, 0.82);
   backdrop-filter: blur(6px);
 }
 
@@ -9419,7 +9419,7 @@ html:has(.app-shell--home) #root {
   overflow: auto;
   border-radius: 16px;
   border: 1px solid rgba(139, 0, 255, 0.28);
-  background: linear-gradient(165deg, rgba(12, 22, 14, 0.98), rgba(4, 10, 6, 0.98));
+  background: linear-gradient(165deg, rgba(5, 5, 7, 0.98), rgba(5, 5, 7, 0.98));
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
@@ -10057,7 +10057,7 @@ html:has(.app-shell--home) #root {
   padding: 20px 16px;
   border-radius: 16px;
   border: 1px solid rgba(139, 0, 255, 0.18);
-  background: rgba(8, 12, 8, 0.7);
+  background: rgba(5, 5, 7, 0.7);
 }
 
 .wallet-health__eyebrow {
@@ -10533,7 +10533,7 @@ html:has(.app-shell--home) #root {
   padding: 20px 16px;
   border-radius: 16px;
   border: 1px solid rgba(139, 0, 255, 0.2);
-  background: rgba(8, 14, 10, 0.75);
+  background: rgba(5, 5, 7, 0.75);
 }
 
 .wallet-performance__eyebrow {
@@ -10955,7 +10955,7 @@ html:has(.app-shell--home) #root {
   border-radius: 10px;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.72);
-  background: rgba(6, 14, 10, 0.45);
+  background: rgba(5, 5, 7, 0.45);
   border: 1px solid rgba(139, 0, 255, 0.12);
 }
 
@@ -11607,7 +11607,7 @@ html:has(.app-shell--home) #root {
   border: 1px solid rgba(139, 0, 255, 0.24);
   border-radius: 999px;
   padding: 6px 12px;
-  background: rgba(2, 10, 3, 0.55);
+  background: rgba(5, 5, 7, 0.55);
   color: rgba(255, 255, 255, 0.82);
   font: inherit;
   font-size: 0.74rem;
@@ -11646,7 +11646,7 @@ html:has(.app-shell--home) #root {
   padding: 12px;
   border: 1px solid rgba(139, 0, 255, 0.2);
   border-radius: 12px;
-  background: rgba(4, 14, 5, 0.72);
+  background: rgba(5, 5, 7, 0.72);
 }
 
 .analytics-stat__label {
@@ -11654,7 +11654,7 @@ html:has(.app-shell--home) #root {
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(160, 180, 165, 0.72);
+  color: rgba(192, 192, 192, 0.72);
 }
 
 .analytics-stat__value {
@@ -11668,7 +11668,7 @@ html:has(.app-shell--home) #root {
 .analytics-stat__hint {
   margin: 4px 0 0;
   font-size: 0.64rem;
-  color: rgba(160, 180, 165, 0.62);
+  color: rgba(192, 192, 192, 0.62);
 }
 
 .analytics-panel h2 {
@@ -11695,7 +11695,7 @@ html:has(.app-shell--home) #root {
 }
 
 .analytics-table th {
-  color: rgba(160, 180, 165, 0.78);
+  color: rgba(192, 192, 192, 0.78);
   font-weight: 650;
 }
 
@@ -11725,7 +11725,7 @@ html:has(.app-shell--home) #root {
 
 .analytics-top-pages__meta,
 .analytics-recent__time {
-  color: rgba(160, 180, 165, 0.72);
+  color: rgba(192, 192, 192, 0.72);
 }
 
 .analytics-recent__type {
@@ -13470,7 +13470,7 @@ html[dir="rtl"] .lang-picker--form .lang-picker__panel {
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid rgba(139, 0, 255, 0.16);
-  background: rgba(5, 18, 7, 0.72);
+  background: rgba(5, 5, 7, 0.72);
 }
 
 .titan-library__open {
@@ -13998,7 +13998,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   border: 0;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.45);
-  color: #f5ffe9;
+  color: #FFFFFF;
   font-size: 1.7rem;
   line-height: 1;
   cursor: pointer;
@@ -14012,7 +14012,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   border: 0;
   border-radius: 999px;
   background: rgba(5, 5, 7, 0.82);
-  color: #f5ffe9;
+  color: #FFFFFF;
   font: inherit;
   cursor: pointer;
 }
@@ -14260,7 +14260,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   z-index: 20;
   pointer-events: auto;
   padding: 8px 20px calc(20px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, #000 40%, rgba(0, 16, 10, 0.12) 78%, transparent);
+  background: linear-gradient(to top, #000 40%, rgba(5, 5, 7, 0.12) 78%, transparent);
 }
 
 .hera-screen--owner .hera-screen__dock {
@@ -14300,7 +14300,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   text-transform: uppercase;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.9);
-  background: rgba(0, 16, 10, 0.62);
+  background: rgba(5, 5, 7, 0.62);
   border: 1px solid rgba(139, 0, 255, 0.3);
 }
 
@@ -14345,7 +14345,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid rgba(139, 0, 255, 0.28);
-  background: rgba(4, 12, 6, 0.72);
+  background: rgba(5, 5, 7, 0.72);
   color: #FFFFFF;
   font: inherit;
   font-size: 0.84rem;
@@ -15917,7 +15917,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.45rem, 3vw, 1.9rem);
   font-weight: 600;
-  color: #f2f7f3;
+  color: #FFFFFF;
   letter-spacing: -0.02em;
 }
 
