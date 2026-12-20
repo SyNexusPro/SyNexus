@@ -116,6 +116,7 @@ test("Next Level ($10) and Pantheon ($20) both attach 30-day free trials for eli
   }
   assert.match(captured[0]!.body, /price_test_next_level_10/);
   assert.match(captured[0]!.body, /trial_period_days%5D=30/);
+  assert.match(captured[0]!.body, /payment_method_collection=always/);
   assert.ok(captured[0]!.idem?.startsWith("synexus-checkout-user-nl-next_level-"));
 
   const pan = await createStripeCheckoutSession({

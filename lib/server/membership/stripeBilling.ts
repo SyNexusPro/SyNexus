@@ -325,6 +325,10 @@ export async function createStripeCheckoutSession(input: {
     "subscription_data[metadata][synexus_tier]": input.tier,
   };
 
+  // Card verification is required to start checkout (trial included). Explicit so it cannot
+  // silently change with Stripe defaults; the trial converts to a paid renewal at day 30.
+  params.payment_method_collection = "always";
+
   if (trialEligible) {
     params["subscription_data[trial_period_days]"] = String(STRIPE_TRIAL_DAYS);
     params["subscription_data[trial_settings][end_behavior][missing_payment_method]"] = "cancel";
