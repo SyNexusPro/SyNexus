@@ -1,9 +1,9 @@
 /* Scoped to the community surface — aligned to official Ultraviolet Plasma. */
 .community {
   --wire-bg: var(--syn-void, #000000);
-  --wire-panel: rgba(8, 18, 40, 0.94);
-  --wire-border: var(--syn-border, rgba(139, 0, 255, 0.35));
-  --wire-border-strong: var(--syn-purple-border, rgba(139, 0, 255, 0.45));
+  --wire-panel: rgba(5, 5, 7, 0.96);
+  --wire-border: var(--syn-border-subtle, rgba(139, 0, 255, 0.45));
+  --wire-border-strong: var(--syn-purple-border, rgba(139, 0, 255, 0.72));
   --wire-accent: var(--syn-neon, #8B00FF);
   --wire-accent-hot: var(--syn-plasma, #8B00FF);
   --wire-uv: var(--syn-ultraviolet, #8B00FF);

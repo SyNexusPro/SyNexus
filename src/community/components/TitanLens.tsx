@@ -36,9 +36,9 @@ function applyFilter(
   ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
   if (overlay || filter === "crypto" || filter === "holo") {
     ctx.filter = "none";
-    ctx.fillStyle = "rgba(56,189,248,0.18)";
+    ctx.fillStyle = "rgba(139, 0, 255, 0.28)";
     ctx.fillRect(0, canvas.height * 0.78, canvas.width, canvas.height * 0.22);
-    ctx.fillStyle = "#eef4ff";
+    ctx.fillStyle = "#FFFFFF";
     ctx.font = `bold ${Math.max(16, Math.floor(canvas.width * 0.035))}px system-ui`;
     ctx.fillText("TITAN LENS · SYNEXUS", 16, canvas.height - 18);
   }
