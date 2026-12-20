@@ -85,7 +85,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WebView.setWebContentsDebuggingEnabled(true);
+        boolean debuggable = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        WebView.setWebContentsDebuggingEnabled(debuggable);
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, MIC_REQUEST);
         }
@@ -547,6 +548,16 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean hasDeviceBinding() {
             return vault.hasBinding();
+        }
+
+        @JavascriptInterface
+        public String getDeviceId() {
+            return vault.getOrCreateDeviceId();
+        }
+
+        @JavascriptInterface
+        public boolean isHardwareVaultActive() {
+            return vault.isHardwareKeystoreActive();
         }
 
         @JavascriptInterface

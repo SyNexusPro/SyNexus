@@ -69,7 +69,18 @@ describe("Hera companion restore guards (Marin + Titan wake + no TTS swap)", () 
   it("version floor advances for the restore APK", () => {
     const gradle = read("hera-android/app/build.gradle");
     const code = Number((gradle.match(/versionCode\s+(\d+)/) || [])[1] || 0);
-    assert.ok(code >= 21, `versionCode ${code} must be >= 20`);
-    assert.match(gradle, /versionName "1\.19-hera"/);
+    assert.ok(code >= 22, `versionCode ${code} must be >= 22`);
+    assert.match(gradle, /versionName "1\.(?:2\d|[3-9]\d)-hera"/);
+  });
+
+  it("uses Android Keystore and device-bound grant refresh in companion vault and auth", () => {
+    const vault = read("hera-android/app/src/main/java/com/titanai/hera/OwnerVault.java");
+    assert.match(vault, /AndroidKeyStore/);
+    assert.match(vault, /getOrCreateDeviceId/);
+    assert.match(vault, /clearRawPassword/);
+
+    const auth = read("hera-android/app/src/main/java/com/titanai/hera/CloudAuth.java");
+    assert.match(auth, /unlockPayload\.put\("grant"/);
+    assert.match(auth, /unlockPayload\.put\("deviceId"/);
   });
 });

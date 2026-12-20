@@ -4,7 +4,7 @@
     "src/hera-companion/companion.css": "947a77d7411f0d23dd5f3b954e524989b3babb37cb88fe04e4a9573656d639b1",
     "src/hera-companion/main.tsx": "791f0b4d9ef13f56825b658aa816a37054302d448291798077f33b14c5080864",
     "src/components/hera/HeraHologramPortrait.tsx": "e5e5e8ea061beb3e1b94f163b2f7414377dee674a7699a75d7c66fa6726bf06b",
-    "src/lib/hera/HeraRealtimeController.ts": "3178fd76a4bf9ec2c44c16686d4b4528cbe836da37fb8db00d9fcfb229a4b9c5",
+    "src/lib/hera/HeraRealtimeController.ts": "8114004c6219c9c7ff6db46bbbc94581984fc97b8aeb481e2729e64afa3c033a",
     "src/lib/hera/heraPrompt.ts": "a5ac5498fd7471a6912328d8a7fdc6f40ba1632b43635d5b17ef3e3f38268988",
     "src/lib/hera/heraVoicePreference.ts": "270a5d374ee637fff0573ac1b701de46f49f4c41f19a0e2bfde586c41d2b74e0",
     "src/lib/hera/endpointing.ts": "8116decb2b49f68ae9de90cbe1d66ffa3ac5fb5e1c5017e387a7cc7fc7d45f3c",
@@ -74,14 +74,14 @@
       "file": "src/lib/hera/heraPrompt.ts",
       "from": "a6027c0adb7331e8740ae6e2338ae6434ddfba72d49fb3ed6e0558f8fe54c6dc",
       "to": "5c0c402724c58131bd897df519e4d879421cd68de235d2ca0f109ac6cb82ef78",
-      "reason": "Owner: answer-first prompt \u2014 cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
+      "reason": "Owner: answer-first prompt — cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
     },
     {
       "at": "2026-12-13T23:57:29.704481+00:00",
       "file": "src/lib/hera/HeraRealtimeController.ts",
       "from": "bfda64d27f480ae4fdf53b080a1ff0e51c9b47d92cadd12d594d1a824d8da7d2",
       "to": "42214c0e2cded814308e6753ee1d719568cbea9692a7ed9a31ea73882fd4e16a",
-      "reason": "Owner: answer-first prompt \u2014 cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
+      "reason": "Owner: answer-first prompt — cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
     },
     {
       "at": "2026-12-16T04:15:00.000000+00:00",
@@ -95,21 +95,21 @@
       "file": "src/lib/hera/HeraRealtimeController.ts",
       "from": "2e746a1e94846c37538be1ce620746daab64375d3c5d4b61810f4aae3040a103",
       "to": "248eec8c149407a501c50225b3908bc97e5b0a96f759bcefac0541a67b159fb6",
-      "reason": "Owner: mobile realtime voice latency repair \u2014 warm session reuse, wake/live handoff, deferred prime; Marin voice and face unchanged"
+      "reason": "Owner: mobile realtime voice latency repair — warm session reuse, wake/live handoff, deferred prime; Marin voice and face unchanged"
     },
     {
       "at": "2026-12-16T04:45:00.000000+00:00",
       "file": "src/hera-companion/main.tsx",
       "from": "42f4bc95f58b10c2ce58f4b375db71f3ac0318aba5b9a4068bc2f8b4042ede51",
       "to": "791f0b4d9ef13f56825b658aa816a37054302d448291798077f33b14c5080864",
-      "reason": "Owner: mobile realtime voice latency repair \u2014 drop StrictMode remount tear of WebRTC; Marin voice and face unchanged"
+      "reason": "Owner: mobile realtime voice latency repair — drop StrictMode remount tear of WebRTC; Marin voice and face unchanged"
     },
     {
       "at": "2026-12-16T04:45:00.000000+00:00",
       "file": "src/lib/hera/endpointing.ts",
       "from": "8b9a4960d6590300a58c3f5a831f182ecb30bfa53728d9b7a8b926fd1b0f9252",
       "to": "b5e644e42d9ca3eafd71d93a7513110915befbead4903c88e8ffa90f90e142b2",
-      "reason": "Owner: mobile realtime voice latency repair \u2014 tighter natural turn gaps + high semantic VAD; Marin voice and face unchanged"
+      "reason": "Owner: mobile realtime voice latency repair — tighter natural turn gaps + high semantic VAD; Marin voice and face unchanged"
     },
     {
       "at": "2026-12-16T14:12:56.516910+00:00",
@@ -131,6 +131,13 @@
       "from": "07c327293eb752ecf478857a54d43257de0099d60cb1779492474af475e160cf",
       "to": "18f840c46d56e41376bb40bb610a715c0455d6596c7a9814998ec73f5c589f17",
       "reason": "Owner-approved: Hera waits for the speaker (natural = medium VAD, longer pause windows); 1.17/1.18 mic-start and fallback-STT fixes; Marin voice and face unchanged"
+    },
+    {
+      "at": "2026-12-19T17:55:57.090Z",
+      "file": "src/lib/hera/HeraRealtimeController.ts",
+      "from": "3178fd76a4bf9ec2c44c16686d4b4528cbe836da37fb8db00d9fcfb229a4b9c5",
+      "to": "8114004c6219c9c7ff6db46bbbc94581984fc97b8aeb481e2729e64afa3c033a",
+      "reason": "Owner: unified Hera intelligence upgrade — preserve server-injected owner charter/tools/memory on Realtime session.update + resilient exponential-backoff/online reconnect; Marin voice and face artwork unchanged"
     }
   ]
 }

@@ -85,20 +85,33 @@ public final class CloudAuth {
                 return new Result(false, "Owner access token missing.", true);
             }
 
+            String existingGrant = blob.optString("grant", "");
+            String deviceId = vault.getOrCreateDeviceId();
+            String deviceLabel = (android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL).trim();
+            JSONObject unlockPayload = new JSONObject();
+            if (!existingGrant.isEmpty()) unlockPayload.put("grant", existingGrant);
+            unlockPayload.put("deviceId", deviceId);
+            unlockPayload.put("deviceLabel", deviceLabel.isEmpty() ? "Hera Companion" : deviceLabel);
+            unlockPayload.put("platform", "android");
+
             JSONObject unlock = postJson(
                 apiOrigin + "/api/owner-unlock",
-                "{}",
+                unlockPayload.toString(),
                 "Bearer " + access,
                 "application/json"
             );
             if (unlock == null || !unlock.optBoolean("ok", false)) {
-                // Fallback: password unlock if bearer path failed.
+                // Fallback: password unlock if bearer path failed (initial bind only).
                 String email = blob.optString("email", "");
                 String password = blob.optString("password", "");
                 if (!email.isEmpty() && !password.isEmpty()) {
                     JSONObject body = new JSONObject();
                     body.put("email", email);
                     body.put("password", password);
+                    if (!existingGrant.isEmpty()) body.put("grant", existingGrant);
+                    body.put("deviceId", deviceId);
+                    body.put("deviceLabel", deviceLabel.isEmpty() ? "Hera Companion" : deviceLabel);
+                    body.put("platform", "android");
                     unlock = postJson(apiOrigin + "/api/owner-unlock", body.toString(), null, "application/json");
                 }
             }
@@ -108,6 +121,10 @@ public final class CloudAuth {
             String grant = unlock.optString("grant", "");
             long expiresAt = unlock.optLong("expiresAt", 0);
             vault.putGrant(grant, expiresAt);
+            // Once refresh token + device-bound grant are established, scrub raw password from disk.
+            if (!refresh.isEmpty() && !grant.isEmpty()) {
+                vault.clearRawPassword();
+            }
             return new Result(true, "Owner session restored.", false);
         } catch (Exception error) {
             Log.e(TAG, "authenticate failed: " + error.getMessage());

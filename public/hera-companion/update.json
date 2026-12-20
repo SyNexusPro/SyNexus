@@ -1,6 +1,6 @@
 {
-  "versionCode": 21,
-  "versionName": "1.19-hera",
+  "versionCode": 22,
+  "versionName": "1.20-hera",
   "apkUrl": "https://www.synexus.pro/hera-companion/hera-companion.apk",
   "notes": "Standalone Hera companion — cloud-connected, no USB or local Vite required."
 }
