@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+
+/**
+ * LOCKED: shared box titles use the front-page SYNSCAN display face (Oxanium),
+ * and the SynScan search bar shows token examples in its placeholder (no preset chips).
+ */
+const readText = (rel: string) => readFileSync(new URL(`../../${rel}`, import.meta.url), "utf8");
+
+describe("LOCKED box titles and SynScan search bar", () => {
+  it("keeps the shared Oxanium box-title rule for each panel's first heading", () => {
+    const css = readText("src/index.css");
+    assert.match(css, /Shared box title \(matches the front-page SYNSCAN display heading\)/);
+    assert.match(css, /:is\(\[class\*="panel"\], \[class\*="card"\], \[class\*="box"\], \[class\*="sheet"\]\) > :is\(h2, h3\):first-child/);
+  });
+
+  it("keeps SynScan search placeholder with token examples and no preset chip row", () => {
+    const panel = readText("src/components/ShouldIBuyPanel.tsx");
+    assert.match(panel, /SEARCH_PLACEHOLDER_TOKENS = \["BONK", "WIF", "JUP"\]/);
+    assert.doesNotMatch(panel, /should-i-buy__examples"/);
+    assert.doesNotMatch(panel, /EASY_EXAMPLES/);
+  });
+
+  it("keeps SynScan scan wiring intact (handleAnalyze and deep link)", () => {
+    const panel = readText("src/components/ShouldIBuyPanel.tsx");
+    assert.match(panel, /handleAnalyze/);
+    assert.match(panel, /initialScan/);
+  });
+});
