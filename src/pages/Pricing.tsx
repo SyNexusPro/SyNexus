@@ -20,6 +20,7 @@ import {
   fetchMembership,
   fetchStripeBillingStatus,
   openStripeCustomerPortal,
+  refreshMembershipAfterRestore,
   startComplimentaryTrial,
   startStripeCheckout,
   type MembershipSnapshot,
@@ -381,9 +382,35 @@ export function Pricing() {
     }
   }
 
+  async function restoreIosPurchases() {
+    if (!userId) {
+      openOracleLogin();
+      return;
+    }
+    setBusy(true);
+    setMessage("");
+    try {
+      const next = await refreshMembershipAfterRestore();
+      setMembership(next);
+      setMessage(
+        next.tier !== "free"
+          ? `Restored ${next.tier === "pantheon" ? "Pantheon" : "Next Level"} access on your account.`
+          : "No active store subscription was found for this account yet.",
+      );
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not restore purchases right now.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function handleTierCta(tier: Tier) {
     if (busy) return;
     if (isIosNative) {
+      if (!iosIapClientEnabled()) {
+        void restoreIosPurchases();
+        return;
+      }
       void openAppleSubscriptionManagement();
       return;
     }
@@ -407,6 +434,9 @@ export function Pricing() {
   function ctaHeadlineFor(tier: Tier): string {
     if (membership?.tier === tier.membership && membership?.source === "store") {
       return "CURRENT PLAN";
+    }
+    if (isIosNative && !iosIapClientEnabled()) {
+      return "RESTORE PURCHASES";
     }
     if (stripeStatus?.configured && membership?.trialEligible === false) {
       const price = tier.priceUsd[frequency];
@@ -646,13 +676,23 @@ export function Pricing() {
             ) : null}
 
             {isIosNative ? (
-              <button
-                type="button"
-                className="syn-pricing__action-btn"
-                onClick={() => void openAppleSubscriptionManagement()}
-              >
-                Manage Apple subscriptions
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="syn-pricing__action-btn"
+                  disabled={busy}
+                  onClick={() => void restoreIosPurchases()}
+                >
+                  Restore Purchases
+                </button>
+                <button
+                  type="button"
+                  className="syn-pricing__action-btn"
+                  onClick={() => void openAppleSubscriptionManagement()}
+                >
+                  Manage Apple Subscriptions
+                </button>
+              </>
             ) : null}
           </div>
 
