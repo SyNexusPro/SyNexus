@@ -1,21 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getOnboardingSteps } from "../config/onboardingTour";
 import { useTitanChatOpen, useTitanLoginOpen } from "../hooks/useTitanChatOpen";
 import { isNativeAndroid } from "../lib/bootExperience";
+import { HERA_ONBOARDING_RELEASE_EVENT } from "../lib/heraOnboardingSequence";
 import {
   clearWelcomeReplay,
   hasWelcomeReplay,
   isOnboardingTourRoute,
   markOnboardingTourComplete,
+  ONBOARDING_INTERACTIVE_START_EVENT,
   ONBOARDING_REPLAY_EVENT,
   shouldAutoStartOnboardingTour,
   wantsForcedOnboardingTour,
 } from "../lib/onboardingTour";
 import { isSynexusBootComplete, subscribeSynexusBootComplete } from "../lib/synexusBootComplete";
+import { speakTitan, stopTitanSpeech } from "../lib/titanVoice";
 
 const PAD = 8;
 const HOLE_RADIUS = 14;
+const MAX_FIND_ATTEMPTS = 15;
 
 type Hole = { top: number; left: number; width: number; height: number };
 
@@ -29,7 +34,7 @@ function padRect(r: DOMRect): Hole {
 }
 
 function readTargetHole(id: string | null): Hole | null {
-  if (!id) return null;
+  if (!id || typeof document === "undefined") return null;
   const el = document.querySelector<HTMLElement>(`[data-tour="${id}"]`);
   if (!el) return null;
   const r = el.getBoundingClientRect();
@@ -37,18 +42,28 @@ function readTargetHole(id: string | null): Hole | null {
   return padRect(r);
 }
 
+function stopNarrationSafely(): void {
+  try {
+    stopTitanSpeech();
+  } catch {
+    /* voice must never block dismissal */
+  }
+}
+
 export function OnboardingTour() {
   const location = useLocation();
   const navigate = useNavigate();
   const heraOpen = useTitanChatOpen();
   const loginOpen = useTitanLoginOpen();
+  const blockedBySecurityRoute =
+    location.pathname.startsWith("/security") || location.pathname.startsWith("/reset-password");
   const [bootDone, setBootDone] = useState(() => isSynexusBootComplete());
   const [active, setActive] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [hole, setHole] = useState<Hole | null>(null);
   const [listenVisible, setListenVisible] = useState(true);
-  /** Compact = first-run 3-step; full = replay / ?tour=1 */
-  const [compact, setCompact] = useState(true);
+  /** Compact = first-run 3-step; full = Full Tour / replay / ?tour=1 */
+  const [compact, setCompact] = useState(false);
   const findRef = useRef(0);
 
   const steps = useMemo(
@@ -61,6 +76,22 @@ export function OnboardingTour() {
   const startedRef = useRef(false);
   const [replayNonce, setReplayNonce] = useState(0);
 
+  const finish = useCallback(() => {
+    stopNarrationSafely();
+    markOnboardingTourComplete();
+    try {
+      if (wantsForcedOnboardingTour()) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("tour");
+        window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
+      }
+    } catch {
+      /* ignore URL cleanup errors */
+    }
+    setActive(false);
+    setHole(null);
+  }, []);
+
   useEffect(() => {
     if (bootDone) return;
     return subscribeSynexusBootComplete(() => setBootDone(true));
@@ -71,12 +102,31 @@ export function OnboardingTour() {
       startedRef.current = false;
       setReplayNonce((value) => value + 1);
     };
+    const onInteractiveStart = () => {
+      startedRef.current = true;
+      clearWelcomeReplay();
+      setListenVisible(Boolean(document.querySelector('[data-tour="nav-listen"]')));
+      setCompact(false);
+      setStepIndex(0);
+      setActive(true);
+    };
+    const onRelease = () => {
+      stopNarrationSafely();
+      setActive(false);
+      setHole(null);
+    };
     window.addEventListener(ONBOARDING_REPLAY_EVENT, onReplay);
-    return () => window.removeEventListener(ONBOARDING_REPLAY_EVENT, onReplay);
+    window.addEventListener(ONBOARDING_INTERACTIVE_START_EVENT, onInteractiveStart);
+    window.addEventListener(HERA_ONBOARDING_RELEASE_EVENT, onRelease);
+    return () => {
+      window.removeEventListener(ONBOARDING_REPLAY_EVENT, onReplay);
+      window.removeEventListener(ONBOARDING_INTERACTIVE_START_EVENT, onInteractiveStart);
+      window.removeEventListener(HERA_ONBOARDING_RELEASE_EVENT, onRelease);
+    };
   }, []);
 
   useEffect(() => {
-    if (!bootDone || startedRef.current) return;
+    if (!bootDone || startedRef.current || blockedBySecurityRoute) return;
     if (!isOnboardingTourRoute(location.pathname)) return;
     const forced = wantsForcedOnboardingTour() || hasWelcomeReplay();
     const auto = shouldAutoStartOnboardingTour();
@@ -91,20 +141,11 @@ export function OnboardingTour() {
       setStepIndex(0);
     }, 450);
     return () => window.clearTimeout(timer);
-  }, [bootDone, location.pathname, replayNonce]);
-
-  const finish = useCallback(() => {
-    markOnboardingTourComplete();
-    if (wantsForcedOnboardingTour()) {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("tour");
-      window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
-    }
-    setActive(false);
-  }, []);
+  }, [bootDone, blockedBySecurityRoute, location.pathname, replayNonce]);
 
   const go = useCallback(
     (next: number) => {
+      stopNarrationSafely();
       if (next >= steps.length) {
         finish();
         return;
@@ -115,26 +156,62 @@ export function OnboardingTour() {
   );
 
   useEffect(() => {
-    if (!active || !step?.route) return;
+    if (!active || blockedBySecurityRoute || !step?.route) return;
     if (location.pathname !== step.route) navigate(step.route);
-  }, [active, step?.route, location.pathname, navigate]);
+  }, [active, blockedBySecurityRoute, step?.route, location.pathname, navigate]);
+
+  // Optional non-blocking Hera voice narration per step (never traps UI if unavailable).
+  useEffect(() => {
+    if (!active || paused || blockedBySecurityRoute || !step) return;
+    const timer = window.setTimeout(() => {
+      try {
+        speakTitan(`${step.title}. ${step.body}`);
+      } catch {
+        /* continue silently if voice is unavailable */
+      }
+    }, 80);
+    return () => {
+      window.clearTimeout(timer);
+      stopNarrationSafely();
+    };
+  }, [active, paused, blockedBySecurityRoute, step]);
+
+  // Escape always closes immediately without waiting for anything.
+  useEffect(() => {
+    if (!active) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        finish();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [active, finish]);
 
   useEffect(() => {
-    if (!active || paused || !step) return;
+    if (!active || paused || blockedBySecurityRoute || !step) return;
     let alive = true;
+    let attempts = 0;
+    let retryTimer: number | null = null;
     const token = ++findRef.current;
 
     const tick = () => {
       if (!alive || token !== findRef.current) return;
       const next = readTargetHole(step.target);
       setHole(next);
-      if (step.target && !next) {
-        window.setTimeout(tick, 80);
+      if (step.target && !next && attempts < MAX_FIND_ATTEMPTS) {
+        attempts += 1;
+        retryTimer = window.setTimeout(tick, 80);
       }
     };
 
-    const el = step.target ? document.querySelector<HTMLElement>(`[data-tour="${step.target}"]`) : null;
-    el?.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+    try {
+      const el = step.target ? document.querySelector<HTMLElement>(`[data-tour="${step.target}"]`) : null;
+      el?.scrollIntoView({ block: "center", inline: "nearest", behavior: "auto" });
+    } catch {
+      /* ignore scroll errors */
+    }
     tick();
 
     const onMove = () => {
@@ -145,28 +222,38 @@ export function OnboardingTour() {
     window.addEventListener("scroll", onMove, true);
     return () => {
       alive = false;
+      if (retryTimer != null) window.clearTimeout(retryTimer);
       window.removeEventListener("resize", onMove);
       window.removeEventListener("scroll", onMove, true);
     };
-  }, [active, paused, step]);
+  }, [active, paused, blockedBySecurityRoute, step]);
 
-  if (!active || !step) return null;
+  if (!active || !step || blockedBySecurityRoute || typeof document === "undefined") return null;
 
   const last = stepIndex === steps.length - 1;
-  const cardBottom = hole && hole.top + hole.height > window.innerHeight * 0.58;
-  const cardStyle = hole
-    ? cardBottom
-      ? { bottom: Math.max(16, window.innerHeight - hole.top + 12) }
-      : { top: Math.min(window.innerHeight - 220, hole.top + hole.height + 12) }
-    : undefined;
+  const viewH = typeof window !== "undefined" ? window.innerHeight : 800;
+  const estimatedCardH = 240;
+  let cardStyle: { top?: number; bottom?: number } | undefined;
+  if (hole) {
+    const spaceBelow = viewH - (hole.top + hole.height);
+    const spaceAbove = hole.top;
+    if (spaceBelow >= estimatedCardH) {
+      cardStyle = { top: Math.max(16, Math.min(viewH - estimatedCardH, hole.top + hole.height + 12)) };
+    } else if (spaceAbove >= estimatedCardH) {
+      cardStyle = { bottom: Math.max(16, Math.min(viewH - estimatedCardH, viewH - hole.top + 12)) };
+    } else {
+      // Highlighted target fills most of the screen: dock safely inside the viewport.
+      cardStyle = { bottom: 24 };
+    }
+  }
 
-  return (
+  return createPortal(
     <div className="onboarding-tour" role="dialog" aria-modal="false" aria-labelledby="onboarding-tour-title">
       {paused ? (
         <div className="onboarding-tour__paused">
-          <p>Tutorial paused — finish here, then we’ll pick back up.</p>
+          <p>Hera tour paused — finish here, then we’ll pick back up.</p>
           <button type="button" className="onboarding-tour__skip" onClick={finish}>
-            Skip tutorial
+            Skip tour
           </button>
         </div>
       ) : (
@@ -193,15 +280,18 @@ export function OnboardingTour() {
           )}
 
           <div className={`onboarding-tour__card${hole ? "" : " onboarding-tour__card--center"}`} style={cardStyle}>
+            <button type="button" className="onboarding-tour__close" aria-label="Close" onClick={finish}>
+              ×
+            </button>
             <p className="onboarding-tour__eyebrow">
-              {stepIndex + 1} / {steps.length}
+              Hera · {stepIndex + 1} / {steps.length}
             </p>
             <h2 id="onboarding-tour-title">{step.title}</h2>
             <p className="onboarding-tour__body">{step.body}</p>
             {step.interactHint ? <p className="onboarding-tour__hint">{step.interactHint}</p> : null}
             <div className="onboarding-tour__actions">
               <button type="button" className="onboarding-tour__skip" onClick={finish}>
-                Skip tutorial
+                Skip tour
               </button>
               <div className="onboarding-tour__nav">
                 {stepIndex > 0 ? (
@@ -221,6 +311,7 @@ export function OnboardingTour() {
           </div>
         </>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }

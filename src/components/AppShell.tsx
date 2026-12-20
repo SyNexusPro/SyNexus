@@ -192,8 +192,8 @@ function AppShellFrame() {
           <HeraOnboardingBoundary>
             <HeraWalkthrough />
             <HeraAwakening />
+            <OnboardingTour />
           </HeraOnboardingBoundary>
-          <OnboardingTour />
         </>
       )}
     </div>

@@ -4,7 +4,11 @@ import {
   HERA_WALKTHROUGH_INVITE_KEY,
 } from "../config/heraWalkthrough";
 
+/** In-memory guard so a dismiss sticks even if localStorage fails or auth events re-fire. */
+let dismissedInSession = false;
+
 export function hasHeraWalkthroughBeenShown(): boolean {
+  if (dismissedInSession) return true;
   try {
     return localStorage.getItem(HERA_WALKTHROUGH_DONE_KEY) === "1";
   } catch {
@@ -13,6 +17,7 @@ export function hasHeraWalkthroughBeenShown(): boolean {
 }
 
 export function markHeraWalkthroughComplete(): void {
+  dismissedInSession = true;
   try {
     localStorage.setItem(HERA_WALKTHROUGH_DONE_KEY, "1");
     localStorage.removeItem(HERA_WALKTHROUGH_INVITE_KEY);
@@ -44,6 +49,7 @@ export function hasHeraWalkthroughInvite(): boolean {
 }
 
 export function dismissHeraWalkthroughInvite(): void {
+  dismissedInSession = true;
   try {
     localStorage.removeItem(HERA_WALKTHROUGH_INVITE_KEY);
   } catch {
@@ -57,4 +63,9 @@ export function dismissHeraWalkthroughInvite(): void {
 export function startHeraWalkthrough(): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new CustomEvent(HERA_WALKTHROUGH_EVENT, { detail: { start: true } }));
+}
+
+/** Test-only reset for isolated unit specs. */
+export function resetHeraWalkthroughSessionFlagForTests(): void {
+  dismissedInSession = false;
 }

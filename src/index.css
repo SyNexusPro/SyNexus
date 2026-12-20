@@ -10734,14 +10734,14 @@ html:has(.app-shell--home) #root {
 .onboarding-tour {
   position: fixed;
   inset: 0;
-  z-index: 9700;
+  z-index: 10075;
   pointer-events: none;
 }
 
 .onboarding-tour__shade {
   position: absolute;
-  background: rgba(0, 4, 8, 0.72);
-  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.62);
+  pointer-events: none;
 }
 
 .onboarding-tour__shade--full {
@@ -10759,16 +10759,34 @@ html:has(.app-shell--home) #root {
   position: fixed;
   left: 16px;
   right: 16px;
-  z-index: 9702;
-  max-width: 420px;
+  z-index: 10076;
+  max-width: 440px;
   margin: 0 auto;
-  padding: 16px 16px 14px;
+  padding: 18px 54px 16px 18px;
   border-radius: 16px;
-  border: 1px solid rgba(139, 0, 255, 0.32);
-  background: linear-gradient(160deg, rgba(6, 16, 14, 0.97), rgba(4, 10, 16, 0.96));
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  background: #000000;
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.86);
   pointer-events: auto;
-  color: rgba(255, 255, 255, 0.94);
+  color: #ffffff;
+}
+
+.onboarding-tour__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
 }
 
 .onboarding-tour__card--center {
@@ -15949,12 +15967,13 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   display: grid;
   gap: 12px;
-  max-width: 520px;
+  max-width: 540px;
   margin: 0 auto;
   padding: 16px;
   border-radius: 18px;
   background: #000000;
-  border: 0;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.88), 0 0 24px rgba(139, 0, 255, 0.22);
   backdrop-filter: blur(12px);
   padding-top: 48px;
   pointer-events: auto;
@@ -15971,9 +15990,12 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 
 .hera-walk-invite__title {
   margin: 0 0 4px;
-  color: #f4f7fb;
-  font-size: 1.05rem;
-  font-weight: 700;
+  color: #ffffff;
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .hera-walk-invite__body {
@@ -15998,9 +16020,10 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   z-index: 1;
   pointer-events: auto;
   touch-action: manipulation;
-  border: 0;
+  min-height: 44px;
+  border: 1px solid rgba(139, 0, 255, 0.72);
   border-radius: 999px;
-  padding: 10px 14px;
+  padding: 10px 16px;
   background: #ffffff;
   color: #000000;
   box-shadow: none;
@@ -16009,10 +16032,22 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   cursor: pointer;
 }
 
-.hera-walk-invite__btn--ghost {
-  background: transparent;
+.hera-walk-invite__btn--primary {
+  background: #8B00FF;
   color: #ffffff;
-  border: 0;
+  border-color: #8B00FF;
+}
+
+.hera-walk-invite__btn--secondary {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.hera-walk-invite__btn--ghost {
+  background: #000000;
+  color: #C0C0C0;
+  border: 1px solid rgba(192, 192, 192, 0.35);
   box-shadow: none;
 }
 

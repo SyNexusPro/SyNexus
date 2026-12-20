@@ -70,7 +70,7 @@ export function startQueuedHeraAwakeningIfIdle(): boolean {
   return true;
 }
 
-/** Drop every onboarding overlay so the customer can enter SyNexus. */
+/** Drop every onboarding overlay so the customer can enter SyNexus immediately. */
 export function releaseHeraOnboardingOverlays(): void {
   walkthroughPlaying = false;
   clearQueuedHeraAwakening();
@@ -84,6 +84,13 @@ export function releaseHeraOnboardingOverlays(): void {
   markOnboardingTourComplete();
   try {
     dismissHeraWalkthroughInvite();
+  } catch {
+    /* ignore */
+  }
+  try {
+    if (typeof document !== "undefined" && document.body?.style?.overflow === "hidden") {
+      document.body.style.overflow = "";
+    }
   } catch {
     /* ignore */
   }

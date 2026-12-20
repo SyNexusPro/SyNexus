@@ -85,6 +85,7 @@ describe("Hera onboarding sequence", () => {
   it("starts academy only after the walkthrough invite and player leave the screen", async () => {
     const sequence = await import("../../src/lib/heraOnboardingSequence.ts");
     const walkthrough = await import("../../src/lib/heraWalkthrough.ts");
+    walkthrough.resetHeraWalkthroughSessionFlagForTests();
     const started: string[] = [];
     window.addEventListener("synexus-hera-awakening", () => {
       started.push("academy");
@@ -106,14 +107,24 @@ describe("Hera onboarding sequence", () => {
     assert.equal(sequence.hasQueuedHeraAwakening(), false);
   });
 
-  it("Not now and Start with Hera both respond and cannot be re-queued", () => {
+  it("wires Full Tour, Not Now, Start with Hera, and X cleanly without blocking overlays", () => {
     const walk = read("src/components/HeraWalkthrough.tsx");
+    const tour = read("src/components/OnboardingTour.tsx");
     const css = read("src/index.css");
     const decline = walk.match(/const declineInvite = \(\) => \{[\s\S]*?\n  \};/)?.[0] ?? "";
     assert.match(decline, /releaseHeraOnboardingOverlays\(\)/);
     assert.match(decline, /setMode\("hidden"\)/);
-    assert.match(walk, /onClick=\{declineInvite\}>\s*Not now/);
-    assert.match(walk, /onClick=\{startPlaying\}>\s*Start with Hera/);
+    assert.match(walk, /onClick=\{declineInvite\}>\s*Not Now/);
+    assert.match(walk, /onClick=\{startWithHera\}>\s*Start with Hera/);
+    assert.match(walk, /onClick=\{startFullTour\}>\s*Full Tour/);
+    assert.match(walk, /aria-label="Close" onClick=\{declineInvite\}/);
+    assert.match(walk, /openTitanChat\(\)/);
+    assert.match(walk, /startInteractiveOnboardingTour\(\)/);
+    assert.match(tour, /ONBOARDING_INTERACTIVE_START_EVENT/);
+    assert.match(tour, /HERA_ONBOARDING_RELEASE_EVENT/);
+    assert.match(tour, /MAX_FIND_ATTEMPTS/);
+    assert.match(tour, /aria-label="Close" onClick=\{finish\}/);
+    assert.match(css, /\.onboarding-tour__shade \{[\s\S]*?pointer-events:\s*none/);
     assert.match(css, /\.hera-walk-invite__btn \{[\s\S]*?pointer-events:\s*auto/);
     assert.match(css, /\.hera-walk-invite__actions \{[\s\S]*?pointer-events:\s*auto/);
   });
@@ -121,6 +132,7 @@ describe("Hera onboarding sequence", () => {
   it("releases every overlay if onboarding fails", async () => {
     const sequence = await import("../../src/lib/heraOnboardingSequence.ts");
     const walkthrough = await import("../../src/lib/heraWalkthrough.ts");
+    walkthrough.resetHeraWalkthroughSessionFlagForTests();
     let released = false;
     window.addEventListener(sequence.HERA_ONBOARDING_RELEASE_EVENT, () => {
       released = true;

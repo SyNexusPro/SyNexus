@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { HERA_WALKTHROUGH_EVENT, HERA_WALKTHROUGH_SCENES } from "../config/heraWalkthrough";
+import { useTitanChatOpen, useTitanLoginOpen } from "../hooks/useTitanChatOpen";
 import { HeraHologramPortrait } from "./hera/HeraHologramPortrait";
 import { HeraWalkthroughVisuals } from "./HeraWalkthroughVisuals";
 import {
@@ -16,13 +17,16 @@ import {
   setHeraWalkthroughPlaying,
   startQueuedHeraAwakeningIfIdle,
 } from "../lib/heraOnboardingSequence";
+import { openTitanChat } from "../lib/openOracleLogin";
 import { isTitanSpeaking, speakTitan, stopTitanSpeech, unlockTitanSpeech } from "../lib/titanVoice";
-import { markOnboardingTourComplete } from "../lib/onboardingTour";
+import { markOnboardingTourComplete, startInteractiveOnboardingTour } from "../lib/onboardingTour";
 
 type Mode = "hidden" | "invite" | "playing";
 
 export function HeraWalkthrough() {
   const { pathname } = useLocation();
+  const heraChatOpen = useTitanChatOpen();
+  const loginSheetOpen = useTitanLoginOpen();
   const blockedBySecurityRoute =
     pathname.startsWith("/security") || pathname.startsWith("/reset-password");
   const [mode, setMode] = useState<Mode>("hidden");
@@ -208,49 +212,78 @@ export function HeraWalkthrough() {
     setIndex(next);
   };
 
-  const startPlaying = () => {
-    cancelledRef.current = false;
-    setIndex(0);
-    indexRef.current = 0;
-    setHeraWalkthroughPlaying(true);
-    setMode("playing");
-    dismissHeraWalkthroughInvite();
-  };
-
   /**
-   * "Not now" / close: release the whole onboarding sequence and mark it handled,
-   * so a later signup or auth event cannot re-queue the invite on top of the page.
+   * "Not now" / X close: immediately release the whole onboarding sequence
+   * without waiting for any API, voice service, or database response.
    */
   const declineInvite = () => {
     cancelledRef.current = true;
-    stopVoice();
     setHeraWalkthroughPlaying(false);
     setMode("hidden");
     releaseHeraOnboardingOverlays();
+    stopVoice();
   };
 
-  if (blockedBySecurityRoute || mode === "hidden" || typeof document === "undefined") return null;
+  /**
+   * "Full Tour": close the welcome modal immediately and launch Hera's
+   * interactive narrated spotlight tour over the live application buttons.
+   */
+  const startFullTour = () => {
+    cancelledRef.current = true;
+    setHeraWalkthroughPlaying(false);
+    setMode("hidden");
+    clearQueuedHeraAwakening();
+    markHeraWalkthroughComplete();
+    dismissHeraWalkthroughInvite();
+    try {
+      unlockTitanSpeech();
+    } catch {
+      /* voice is optional and must never block the tour */
+    }
+    startInteractiveOnboardingTour();
+  };
+
+  /**
+   * "Start with Hera": dismiss onboarding immediately and open Hera's
+   * conversation interface without waiting on any external API.
+   */
+  const startWithHera = () => {
+    cancelledRef.current = true;
+    setHeraWalkthroughPlaying(false);
+    setMode("hidden");
+    releaseHeraOnboardingOverlays();
+    stopVoice();
+    openTitanChat();
+  };
+
+  const blockedByActiveSheet = mode === "invite" && (heraChatOpen || loginSheetOpen);
+  if (blockedBySecurityRoute || blockedByActiveSheet || mode === "hidden" || typeof document === "undefined") {
+    return null;
+  }
 
   try {
     if (mode === "invite") {
       return createPortal(
-        <aside className="hera-walk-invite" role="complementary" aria-label="Hera walkthrough invite">
+        <aside className="hera-walk-invite" role="dialog" aria-modal="false" aria-label="Hera welcome onboarding">
           <button type="button" className="hera-walk__close" aria-label="Close" onClick={declineInvite}>
             ×
           </button>
           <div className="hera-walk-invite__copy">
             <p className="hera-walk-invite__eyebrow">Hera</p>
-            <p className="hera-walk-invite__title">Want the full tour?</p>
+            <p className="hera-walk-invite__title">Welcome to SyNexus</p>
             <p className="hera-walk-invite__body">
-              I’ll walk you through SyNexus — pictures, charts, the whole synopsis. About ten minutes. Optional.
+              Take a quick interactive tour of the live buttons with Hera, jump straight into Hera chat, or explore on your own.
             </p>
           </div>
           <div className="hera-walk-invite__actions">
             <button type="button" className="hera-walk-invite__btn hera-walk-invite__btn--ghost" onClick={declineInvite}>
-              Not now
+              Not Now
             </button>
-            <button type="button" className="hera-walk-invite__btn" onClick={startPlaying}>
+            <button type="button" className="hera-walk-invite__btn hera-walk-invite__btn--secondary" onClick={startWithHera}>
               Start with Hera
+            </button>
+            <button type="button" className="hera-walk-invite__btn hera-walk-invite__btn--primary" onClick={startFullTour}>
+              Full Tour
             </button>
           </div>
         </aside>,

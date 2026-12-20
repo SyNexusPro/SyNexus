@@ -45,10 +45,16 @@ export function shouldAutoStartOnboardingTour(): boolean {
 
 const REPLAY_KEY = "synexus_onboarding_replay";
 export const ONBOARDING_REPLAY_EVENT = "synexus-onboarding-replay";
+export const ONBOARDING_INTERACTIVE_START_EVENT = "synexus-onboarding-interactive-start";
+
+/** Starts Hera's interactive narrated walkthrough that highlights real app buttons. */
+export function startInteractiveOnboardingTour(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(ONBOARDING_INTERACTIVE_START_EVENT));
+}
 
 export function requestWelcomeReplay(): void {
-  // Prefer Hera's cinematic walkthrough over the old spotlight cards.
-  void import("./heraWalkthrough").then(({ startHeraWalkthrough }) => startHeraWalkthrough());
+  startInteractiveOnboardingTour();
 }
 
 export function hasWelcomeReplay(): boolean {
