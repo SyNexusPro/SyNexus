@@ -22,6 +22,14 @@ describe("LOCKED box titles and SynScan search bar", () => {
     assert.doesNotMatch(panel, /EASY_EXAMPLES/);
   });
 
+  it("keeps the Titan AI Trading Gateway hero heading in the Oxanium display face", () => {
+    const css = readText("src/index.css");
+    const block = css.match(/\.alexis-hero h1 \{[\s\S]*?\}/)?.[0] ?? "";
+    assert.match(block, /font-family:\s*"Oxanium"/);
+    assert.match(block, /text-transform:\s*uppercase/);
+    assert.match(block, /rgba\(139,\s*0,\s*255/);
+  });
+
   it("keeps SynScan scan wiring intact (handleAnalyze and deep link)", () => {
     const panel = readText("src/components/ShouldIBuyPanel.tsx");
     assert.match(panel, /handleAnalyze/);
