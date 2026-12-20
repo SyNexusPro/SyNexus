@@ -74,7 +74,9 @@ type StartOpts = {
 
 function isFatalSessionError(err: unknown): boolean {
   const message = err instanceof Error ? err.message : String(err);
-  return /not configured|501|401|incorrect api key|invalid_api_key/i.test(message);
+  return /not configured|501|401|sign in|sign_in_required|unauthorized|incorrect api key|invalid_api_key/i.test(
+    message,
+  );
 }
 
 function isMicPermissionError(err: unknown): boolean {
