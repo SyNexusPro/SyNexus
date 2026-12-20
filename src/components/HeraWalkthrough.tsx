@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLocation } from "react-router-dom";
 import { HERA_WALKTHROUGH_EVENT, HERA_WALKTHROUGH_SCENES } from "../config/heraWalkthrough";
 import { HeraHologramPortrait } from "./hera/HeraHologramPortrait";
 import { HeraWalkthroughVisuals } from "./HeraWalkthroughVisuals";
@@ -21,6 +22,9 @@ import { markOnboardingTourComplete } from "../lib/onboardingTour";
 type Mode = "hidden" | "invite" | "playing";
 
 export function HeraWalkthrough() {
+  const { pathname } = useLocation();
+  const blockedBySecurityRoute =
+    pathname.startsWith("/security") || pathname.startsWith("/reset-password");
   const [mode, setMode] = useState<Mode>("hidden");
   const [index, setIndex] = useState(0);
   const [speaking, setSpeaking] = useState(false);
@@ -219,7 +223,7 @@ export function HeraWalkthrough() {
     setMode("hidden");
   };
 
-  if (mode === "hidden" || typeof document === "undefined") return null;
+  if (blockedBySecurityRoute || mode === "hidden" || typeof document === "undefined") return null;
 
   try {
     if (mode === "invite") {

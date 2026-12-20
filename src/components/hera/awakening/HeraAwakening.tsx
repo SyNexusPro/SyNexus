@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { HeraHologram } from "../HeraHologram";
 import { heraVoice } from "../../../lib/hera/HeraVoice";
 import { detectHeraLowPerf, prefersReducedMotion } from "../../../lib/hera/hologramPerf";
@@ -41,6 +41,9 @@ const EMPTY_CURSOR: Cursor = { playlist: [], lessonIndex: 0, stepIndex: 0 };
 
 export function HeraAwakening() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const blockedBySecurityRoute =
+    pathname.startsWith("/security") || pathname.startsWith("/reset-password");
   const [phase, setPhase] = useState<Phase>("closed");
   const [progress, setProgress] = useState<AwakeningProgress | null>(null);
   const [cursor, setCursor] = useState<Cursor>(EMPTY_CURSOR);
@@ -294,7 +297,7 @@ export function HeraAwakening() {
     }
   }
 
-  if (phase === "closed") return null;
+  if (blockedBySecurityRoute || phase === "closed") return null;
 
   const tradeClosed = step?.route === "/trade" && !isTradingEnabled();
 
