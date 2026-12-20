@@ -22,7 +22,8 @@ import { ScanHealthPanel } from "./ScanHealthPanel";
 import { TokenLogo } from "./TokenLogo";
 import { fetchAlchemySynScanAssist, looksLikeEvmAddress } from "../lib/alchemyWalletClient";
 
-const EASY_EXAMPLES = ["BONK", "SYN", "SOL"] as const;
+/** Token examples shown inside the SynScan search bar placeholder (display only, never auto-scanned). */
+const SEARCH_PLACEHOLDER_TOKENS = ["BONK", "WIF", "JUP"] as const;
 
 type Props = {
   poolTokens?: Token[];
@@ -215,11 +216,6 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
     }
   }
 
-  function tryExample(symbol: string) {
-    setQuery(symbol);
-    void handleAnalyze(symbol);
-  }
-
   const tone = result ? verdictTone(result.verdict) : null;
   const beginner = result ? verdictBeginnerMeta(result.verdict) : null;
 
@@ -258,29 +254,13 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
           </p>
         ) : null}
       </div>
-      {isSimple ? (
-        <div className="should-i-buy__examples" role="group" aria-label="Try an example token" data-tour="scan-examples">
-          <span className="should-i-buy__examples-label">Try an example</span>
-          {EASY_EXAMPLES.map((symbol) => (
-            <button
-              key={symbol}
-              type="button"
-              className="should-i-buy__chip"
-              disabled={busy}
-              onClick={() => tryExample(symbol)}
-            >
-              {symbol}
-            </button>
-          ))}
-        </div>
-      ) : null}
       <div className="should-i-buy__form">
         <input
           className="should-i-buy__input"
           data-tour="scan-input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Solana mint, symbol, or 0x EVM contract"
+          placeholder={`e.g. ${SEARCH_PLACEHOLDER_TOKENS.join(", ")} — or paste a mint or 0x contract`}
           aria-label="Enter Token, Mint Address, or EVM contract"
           onKeyDown={(e) => {
             if (e.key === "Enter") void handleAnalyze();
