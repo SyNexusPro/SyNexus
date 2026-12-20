@@ -15957,6 +15957,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   border: 0;
   backdrop-filter: blur(12px);
   padding-top: 48px;
+  pointer-events: auto;
+  isolation: isolate;
 }
 
 .hera-walk-invite__eyebrow {
@@ -15982,13 +15984,20 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 }
 
 .hera-walk-invite__actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   gap: 8px;
   justify-content: flex-end;
   flex-wrap: wrap;
+  pointer-events: auto;
 }
 
 .hera-walk-invite__btn {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: manipulation;
   border: 0;
   border-radius: 999px;
   padding: 10px 14px;

@@ -217,10 +217,16 @@ export function HeraWalkthrough() {
     dismissHeraWalkthroughInvite();
   };
 
+  /**
+   * "Not now" / close: release the whole onboarding sequence and mark it handled,
+   * so a later signup or auth event cannot re-queue the invite on top of the page.
+   */
   const declineInvite = () => {
-    clearQueuedHeraAwakening();
-    dismissHeraWalkthroughInvite();
+    cancelledRef.current = true;
+    stopVoice();
+    setHeraWalkthroughPlaying(false);
     setMode("hidden");
+    releaseHeraOnboardingOverlays();
   };
 
   if (blockedBySecurityRoute || mode === "hidden" || typeof document === "undefined") return null;

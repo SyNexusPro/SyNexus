@@ -106,6 +106,18 @@ describe("Hera onboarding sequence", () => {
     assert.equal(sequence.hasQueuedHeraAwakening(), false);
   });
 
+  it("Not now and Start with Hera both respond and cannot be re-queued", () => {
+    const walk = read("src/components/HeraWalkthrough.tsx");
+    const css = read("src/index.css");
+    const decline = walk.match(/const declineInvite = \(\) => \{[\s\S]*?\n  \};/)?.[0] ?? "";
+    assert.match(decline, /releaseHeraOnboardingOverlays\(\)/);
+    assert.match(decline, /setMode\("hidden"\)/);
+    assert.match(walk, /onClick=\{declineInvite\}>\s*Not now/);
+    assert.match(walk, /onClick=\{startPlaying\}>\s*Start with Hera/);
+    assert.match(css, /\.hera-walk-invite__btn \{[\s\S]*?pointer-events:\s*auto/);
+    assert.match(css, /\.hera-walk-invite__actions \{[\s\S]*?pointer-events:\s*auto/);
+  });
+
   it("releases every overlay if onboarding fails", async () => {
     const sequence = await import("../../src/lib/heraOnboardingSequence.ts");
     const walkthrough = await import("../../src/lib/heraWalkthrough.ts");
