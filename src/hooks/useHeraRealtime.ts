@@ -109,10 +109,10 @@ export function useHeraRealtime(options: Options) {
     setMutedState(true);
   }, []);
 
-  const retry = useCallback(() => {
+  const retry = useCallback((): Promise<boolean> => {
     setUnavailable(false);
     setError(null);
-    void heraLiveVoice.connect({
+    return heraLiveVoice.connect({
       history: historyRef.current,
       seedText: seedRef.current?.trim() ?? "",
       contextNote: contextRef.current,

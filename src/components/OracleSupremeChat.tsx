@@ -657,17 +657,17 @@ export function OracleSupremeChat({
         }
         return;
       }
-      if (realtime.unavailable) {
-        if (voiceIn.listening) {
-          void voiceIn.stopListening();
-        } else if (voiceIn.supported) {
-          void voiceIn.startListening();
-        } else {
-          realtime.retry();
-        }
+      if (voiceIn.listening) {
+        void voiceIn.stopListening();
         return;
       }
-      realtime.retry();
+      // Inside a real user tap, retry Hera's live Marin WebRTC session first (satisfies iOS Safari mic gesture).
+      // Only fall back to browser voice input if realtime is unavailable (e.g. signed out).
+      void realtime.retry().then((ok) => {
+        if (!ok && voiceIn.supported) {
+          void voiceIn.startListening();
+        }
+      });
     };
     const voiceBtnLabel = liveVoice
       ? realtime.muted || !realtime.listening
