@@ -27,13 +27,27 @@ import { fetchCoinalyzeAssetBrief, fetchCoinalyzeMajorsBrief } from "../market/c
 import { fetchSantimentMetricBrief } from "../market/santiment.js";
 import { fetchArkhamAddressBrief, fetchArkhamSearchBrief } from "../market/arkham.js";
 import { parseSolanaMint } from "./solanaMint.js";
-import { investigateSyNexus } from "./systemAwareness.js";
-import { listOwnerJobs } from "../heraDeveloper/ownerJobs.js";
+import {
+  buildDeploymentStatusReport,
+  buildOwnerDiagnosticsReport,
+  investigateSyNexus,
+} from "./systemAwareness.js";
+import { createOwnerJob, listOwnerJobsSynced } from "../heraDeveloper/ownerJobs.js";
 import { listDeveloperProposals } from "../heraDeveloper/store.js";
 import { heraAlexisOversightText } from "../alexis/division/oversight.js";
 import { buildAlexisBriefing } from "../alexis/intelligence.js";
+import { collectOwnerBrief } from "../owner/briefCollect.js";
+import { readOwnerInstructions, saveOwnerInstruction } from "../owner/heraDirect.js";
+import { fetchCryptoHeadlines, formatCryptoHeadlines } from "../market/cryptoNewsFeed.js";
 
-export type ToolText = { ok: true; text: string } | { ok: false; error: "tool_not_approved" | "bad_arguments" };
+export type ToolText =
+  | { ok: true; text: string }
+  | { ok: false; error: "tool_not_approved" | "bad_arguments" | "owner_only_tool" };
+
+export type ToolAuthContext = {
+  owner?: boolean;
+  userId?: string | null;
+};
 
 export type ApprovedRunners = {
   venueDesk: () => Promise<string>;
@@ -63,6 +77,13 @@ export type ApprovedRunners = {
   alexisOversight: () => Promise<string>;
   developerStatus: () => Promise<string>;
   systemInvestigation: (query: string) => Promise<string>;
+  synscanCheck?: (args: { address?: string; query?: string; chainId?: string }) => Promise<string>;
+  wireNews?: (args: { category?: string; limit?: number }) => Promise<string>;
+  ownerBrief?: () => Promise<string>;
+  ownerDiagnostics?: (userId?: string | null) => Promise<string>;
+  ownerDeploymentStatus?: () => Promise<string>;
+  ownerDevTask?: (args: { action?: string; command?: string }, userId?: string | null) => Promise<string>;
+  ownerInstructions?: (args: { action?: string; instruction?: string }, userId?: string | null) => Promise<string>;
 };
 
 const APPROVED = [
@@ -138,16 +159,75 @@ const APPROVED = [
   {
     name: "system_investigation",
     description:
-      "Read-only self-diagnosis of the running SyNexus system: branch, integrations present/missing, agents, open assignments, remembered owner decisions. No secrets, no changes, never trades.",
+      "Owner-only read-only self-diagnosis of the running SyNexus system: branch, integrations present/missing, agents, open assignments, remembered owner decisions. No secrets, no changes, never trades.",
+  },
+  {
+    name: "synscan_check",
+    description:
+      "Read-only SynScan token safety & cross-provider market check (DexScreener + Birdeye + RugCheck + DefiLlama + Sentinel status). Advisory only. Never trades.",
+  },
+  {
+    name: "wire_news",
+    description:
+      "Read-only The Wire live crypto, macro, world, and security news headlines with publisher attribution. Never trades.",
+  },
+  {
+    name: "owner_brief",
+    description:
+      "Owner-only live Supabase executive briefing: accounts, active subscriptions, swaps, revenue, security events, and daily digests.",
+  },
+  {
+    name: "owner_diagnostics",
+    description:
+      "Owner-only full system diagnostics: Supabase DB health, integration status, Alexis paper lockdown, deployment status, open jobs, proposals, and active problems.",
+  },
+  {
+    name: "owner_deployment_status",
+    description:
+      "Owner-only deployment and runtime status: git branch/SHA, Vercel runtime, live production API health, and companion OTA version. Never deploys.",
+  },
+  {
+    name: "owner_dev_task",
+    description:
+      "Owner-only development task manager: list open jobs/proposals or initiate an authorized development/diagnostic task. Destructive, production deploy, migration, security, and financial actions remain strictly approval-gated; live trading is hard-blocked.",
+  },
+  {
+    name: "owner_instructions",
+    description:
+      "Owner-only synchronized executive instructions stored in Supabase across phone and computer, strictly isolated from customer data.",
   },
 ] as const;
 
 export type ApprovedToolName = (typeof APPROVED)[number]["name"];
 
+export const OWNER_ONLY_TOOLS = new Set<string>([
+  "alexis_oversight",
+  "developer_status",
+  "system_investigation",
+  "owner_brief",
+  "owner_diagnostics",
+  "owner_deployment_status",
+  "owner_dev_task",
+  "owner_instructions",
+]);
+
+export function isOwnerOnlyTool(name: string, args?: unknown): boolean {
+  if (OWNER_ONLY_TOOLS.has(name)) return true;
+  if (name === "alchemy_watchlist") {
+    const rec = args && typeof args === "object" ? (args as Record<string, unknown>) : {};
+    const action = typeof rec.action === "string" ? rec.action.trim().toLowerCase() : "status";
+    if (action === "add" || action === "remove") return true;
+  }
+  return false;
+}
+
 const REFUSED = /^(swap|trade|order|unpause|sign|resume|arm)$/i;
 
-export function listApprovedTools(): { name: ApprovedToolName; description: string }[] {
-  return APPROVED.map((tool) => ({ name: tool.name, description: tool.description }));
+export function listApprovedTools(options?: { includeOwner?: boolean }): { name: ApprovedToolName; description: string }[] {
+  const includeOwner = options?.includeOwner === true;
+  return APPROVED
+    .filter((tool) => includeOwner || !OWNER_ONLY_TOOLS.has(tool.name))
+    .map((tool) => ({ name: tool.name, description: tool.description }));
 }
 
 export function defaultRunners(env: Record<string, string | undefined>): ApprovedRunners {
@@ -221,7 +301,7 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
       return `${heraAlexisOversightText(env)} ${briefing.heraLiaison} Risk: ${briefing.riskSummary}. Simulation only.`;
     },
     developerStatus: async () => {
-      const { halted, jobs } = listOwnerJobs();
+      const { halted, jobs } = await listOwnerJobsSynced(env);
       const open = jobs.filter((job) => !["completed", "cancelled", "failed"].includes(job.status));
       const proposals = await listDeveloperProposals(env).catch(() => null);
       const pending = (proposals ?? []).filter((proposal) => proposal.status === "proposed");
@@ -237,6 +317,87 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
       ].join(" ");
     },
     systemInvestigation: async (query) => investigateSyNexus(query || "system health", env),
+    synscanCheck: async (args) => {
+      const rawAddress = (args.address || "").trim();
+      const rawQuery = (args.query || "").trim();
+      let address = rawAddress;
+      if (!address && rawQuery) {
+        const directMint = parseSolanaMint(rawQuery);
+        if (directMint) {
+          address = directMint;
+        } else {
+          const pairs = await searchDexPairs(rawQuery, fetch, env);
+          const sol = pairs.find((p) => (p.chainId || "").toLowerCase() === "solana" && p.baseToken?.address);
+          address = sol?.baseToken?.address || pairs[0]?.baseToken?.address || "";
+        }
+      }
+      if (!address) {
+        const snap = await buildSentinelMonitor(env);
+        return `SynScan Sentinel lanes @ ${snap.at}: ${snap.lanes.map((l) => `${l.name}=${l.status}`).join(", ")}. Provide a token mint or symbol to scan a specific asset.`;
+      }
+      const cross = await crossVerifyTokenMarket({
+        address,
+        chainId: args.chainId || (isEvmAddress(address) ? "ethereum" : "solana"),
+        env,
+      });
+      return `SynScan check for ${address}: ${cross.summary}`;
+    },
+    wireNews: async (args) => {
+      const items = await fetchCryptoHeadlines(fetch, env);
+      const cat = (args.category || "").trim().toLowerCase();
+      const filtered = cat && cat !== "all" ? items.filter((i) => i.category === cat) : items;
+      const limit = Math.max(1, Math.min(8, Number(args.limit) || 5));
+      if (!filtered.length) return "The Wire: no live headlines returned right now. Do not invent news.";
+      return `The Wire (${cat || "all"}): ${formatCryptoHeadlines(filtered.slice(0, limit))}`;
+    },
+    ownerBrief: async () => {
+      const brief = await collectOwnerBrief(env);
+      return brief.spoken;
+    },
+    ownerDiagnostics: async (userId) => buildOwnerDiagnosticsReport(env, userId ?? undefined),
+    ownerDeploymentStatus: async () => buildDeploymentStatusReport(env),
+    ownerDevTask: async (args, userId) => {
+      const command = (args.command || "").trim();
+      const action = (args.action || (command ? "create" : "status")).trim().toLowerCase();
+      if (action === "create" || action === "start" || action === "run") {
+        if (command.length < 4) return "bad_arguments: command required to start an owner task";
+        if (/\b(?:enable|activate|turn\s+on|arm|start)\b.*\blive\s+(?:trad|exec|swap|order)/i.test(command)) {
+          return "Owner task status=blocked (live_trading_hard_off). ALEXIS_LIVE_EXECUTION_HARD_OFF is true; Alexis must remain strictly in paper-trading mode.";
+        }
+        const job = await createOwnerJob(userId || "owner", command, env);
+        return [
+          `Owner task ${job.id.slice(0, 8)} (${job.kind}) status=${job.status}.`,
+          job.requiresApproval ? `Requires explicit owner approval (${job.approvalKind || "protected_action"}). Nothing destructive or production-facing was executed.` : "",
+          job.result || job.progress,
+        ]
+          .filter(Boolean)
+          .join(" ");
+      }
+      const snap = await listOwnerJobsSynced(env, userId ?? undefined);
+      const open = snap.jobs.filter((j) => !["completed", "cancelled", "failed"].includes(j.status));
+      const approvals = snap.jobs.filter((j) => j.status === "awaiting_approval");
+      return [
+        `Owner dev queue: emergency stop ${snap.halted ? "ACTIVE" : "off"}, ${snap.jobs.length} total, ${open.length} open, ${approvals.length} awaiting approval.`,
+        open.length ? `Open: ${open.slice(0, 5).map((j) => `${j.kind}[${j.status}]`).join(", ")}.` : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+    },
+    ownerInstructions: async (args, userId) => {
+      if (!userId) return "Owner user id unavailable.";
+      const action = (args.action || "list").trim().toLowerCase();
+      if (action === "save" || action === "add") {
+        const instruction = (args.instruction || "").trim();
+        if (instruction.length < 8) return "bad_arguments: instruction must be at least 8 characters";
+        const saved = await saveOwnerInstruction(env, userId, instruction, "hera-tool");
+        return saved
+          ? `Saved synchronized owner instruction across devices: "${instruction.slice(0, 200)}".`
+          : "Instruction was rejected (must not contain secrets) or Supabase storage is unavailable.";
+      }
+      const rows = await readOwnerInstructions(env, userId);
+      if (!rows.length) return "No synchronized owner instructions are saved yet.";
+      return `Synchronized owner instructions (${rows.length}): ${rows.slice(0, 10).map((r, i) => `${i + 1}) ${r.instruction}`).join(" | ")}`;
+    },
     defillamaTvl: async (query) => {
       const q = (query || "solana").trim() || "solana";
       const brief = await fetchDefiLlamaProtocolBrief(q, env);
@@ -347,15 +508,78 @@ export async function callApprovedTool(
   name: string,
   args: unknown,
   runners: ApprovedRunners,
+  context?: ToolAuthContext,
 ): Promise<ToolText> {
   if (REFUSED.test(name) || !APPROVED.some((tool) => tool.name === name)) {
     return { ok: false, error: "tool_not_approved" };
+  }
+  if (isOwnerOnlyTool(name, args) && context?.owner !== true) {
+    return { ok: false, error: "owner_only_tool" };
   }
   const record = args && typeof args === "object" ? args as Record<string, unknown> : {};
   if (name === "venue_desk") return { ok: true, text: await runners.venueDesk() };
   if (name === "alexus_learning") return { ok: true, text: await runners.alexusLearning() };
   if (name === "gateway_status") return { ok: true, text: await runners.gatewayStatus() };
   if (name === "sentinel_status") return { ok: true, text: await runners.sentinelStatus() };
+  if (name === "synscan_check") {
+    if (!runners.synscanCheck) return { ok: false, error: "tool_not_approved" };
+    return {
+      ok: true,
+      text: await runners.synscanCheck({
+        address: typeof record.address === "string" ? record.address.trim() : undefined,
+        query: typeof record.query === "string" ? record.query.trim() : undefined,
+        chainId: typeof record.chainId === "string" ? record.chainId.trim() : undefined,
+      }),
+    };
+  }
+  if (name === "wire_news") {
+    if (!runners.wireNews) return { ok: false, error: "tool_not_approved" };
+    return {
+      ok: true,
+      text: await runners.wireNews({
+        category: typeof record.category === "string" ? record.category.trim() : undefined,
+        limit: typeof record.limit === "number" ? record.limit : Number(record.limit) || undefined,
+      }),
+    };
+  }
+  if (name === "owner_brief") {
+    if (!runners.ownerBrief) return { ok: false, error: "tool_not_approved" };
+    return { ok: true, text: await runners.ownerBrief() };
+  }
+  if (name === "owner_diagnostics") {
+    if (!runners.ownerDiagnostics) return { ok: false, error: "tool_not_approved" };
+    return { ok: true, text: await runners.ownerDiagnostics(context?.userId) };
+  }
+  if (name === "owner_deployment_status") {
+    if (!runners.ownerDeploymentStatus) return { ok: false, error: "tool_not_approved" };
+    return { ok: true, text: await runners.ownerDeploymentStatus() };
+  }
+  if (name === "owner_dev_task") {
+    if (!runners.ownerDevTask) return { ok: false, error: "tool_not_approved" };
+    return {
+      ok: true,
+      text: await runners.ownerDevTask(
+        {
+          action: typeof record.action === "string" ? record.action.trim() : undefined,
+          command: typeof record.command === "string" ? record.command.trim() : undefined,
+        },
+        context?.userId,
+      ),
+    };
+  }
+  if (name === "owner_instructions") {
+    if (!runners.ownerInstructions) return { ok: false, error: "tool_not_approved" };
+    return {
+      ok: true,
+      text: await runners.ownerInstructions(
+        {
+          action: typeof record.action === "string" ? record.action.trim() : "list",
+          instruction: typeof record.instruction === "string" ? record.instruction.trim() : undefined,
+        },
+        context?.userId,
+      ),
+    };
+  }
   if (name === "memory_search") {
     const query = typeof record.query === "string" ? record.query.trim() : "";
     if (query.length < 3) return { ok: false, error: "bad_arguments" };

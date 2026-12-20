@@ -1,4 +1,8 @@
-import { signOwnerGrant, verifyOwnerGrant } from "../../lib/server/ownerGrant.js";
+import { signOwnerGrant, verifyOwnerGrantRecord } from "../../lib/server/ownerGrant.js";
+import {
+  isOwnerDeviceRevoked,
+  upsertOwnerBoundDevice,
+} from "../../lib/server/owner/heraDirect.js";
 import {
   emailsMatch,
   ownerFromAccessToken,
@@ -13,6 +17,9 @@ type UnlockPayload = {
   email?: string;
   password?: string;
   grant?: string;
+  deviceId?: string;
+  deviceLabel?: string;
+  platform?: string;
   turnstileToken?: string;
 };
 
@@ -20,6 +27,7 @@ type JsonBody = {
   ok?: boolean;
   grant?: string;
   expiresAt?: number;
+  deviceBound?: boolean;
   error?: string;
 };
 
@@ -50,9 +58,13 @@ function bearerFrom(authorization: string | null | undefined): string | null {
   return match?.[1]?.trim() || null;
 }
 
-function issueGrant(email: string, env: OwnerEnv): { grant: string; expiresAt: number } | null {
+function issueGrant(
+  email: string,
+  env: OwnerEnv,
+  deviceId?: string | null,
+): { grant: string; expiresAt: number } | null {
   const expiresAt = Date.now() + GRANT_TTL_MS;
-  const grant = signOwnerGrant(email, expiresAt, env);
+  const grant = signOwnerGrant(email, expiresAt, env, deviceId);
   return grant ? { grant, expiresAt } : null;
 }
 
@@ -93,11 +105,24 @@ export async function handleOwnerUnlock(
   if (check && !check.ok) return { statusCode: check.status, body: { error: check.error } };
   if (!check) return { statusCode: 401, body: { error: "Sign in with the owner account." } };
 
+  const deviceId = typeof payload.deviceId === "string" ? payload.deviceId.trim().slice(0, 128) : "";
+  if (deviceId) {
+    const revoked = await isOwnerDeviceRevoked(env, deviceId);
+    if (revoked) {
+      return {
+        statusCode: 401,
+        body: { error: "This device binding was revoked. Re-bind with your owner account and authenticator." },
+      };
+    }
+  }
+
   // Existing signed grants may refresh without interactive aal2 (companion / cold start).
+  // If the prior grant was bound to a deviceId, the caller must match that deviceId.
   // First-time unlock still requires authenticator aal2.
-  const priorGrantEmail = payload.grant ? verifyOwnerGrant(payload.grant, env) : null;
+  const priorRecord = payload.grant ? verifyOwnerGrantRecord(payload.grant, env) : null;
+  const deviceMatches = !priorRecord?.deviceId || (Boolean(deviceId) && priorRecord.deviceId === deviceId);
   const refreshingTrustedGrant = Boolean(
-    priorGrantEmail && check.ok && emailsMatch(priorGrantEmail, check.email),
+    priorRecord && deviceMatches && check.ok && emailsMatch(priorRecord.email, check.email),
   );
   if (check.ok && !refreshingTrustedGrant && (check.aal ?? "aal1") !== "aal2") {
     return {
@@ -106,14 +131,25 @@ export async function handleOwnerUnlock(
     };
   }
 
-  const issued = issueGrant(check.email, env);
+  const issued = issueGrant(check.email, env, deviceId || null);
   if (!issued) {
     return { statusCode: 503, body: { error: "Owner signing key is not configured on this server." } };
   }
 
+  let deviceBound = false;
+  if (deviceId && check.ok) {
+    deviceBound = await upsertOwnerBoundDevice(env, {
+      deviceId,
+      userId: check.userId,
+      deviceLabel: typeof payload.deviceLabel === "string" ? payload.deviceLabel : "Hera Companion",
+      platform: typeof payload.platform === "string" ? payload.platform : "android",
+      grant: issued.grant,
+    });
+  }
+
   return {
     statusCode: 200,
-    body: { ok: true, grant: issued.grant, expiresAt: issued.expiresAt },
+    body: { ok: true, grant: issued.grant, expiresAt: issued.expiresAt, ...(deviceId ? { deviceBound } : {}) },
   };
 }
 

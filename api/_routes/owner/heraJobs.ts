@@ -5,7 +5,7 @@ import {
   createOwnerJob,
   decideOwnerJob,
   emergencyStopOwnerJobs,
-  listOwnerJobs,
+  listOwnerJobsSynced,
   resumeOwnerJobs,
 } from "../../../lib/server/heraDeveloper/ownerJobs.js";
 import { useApiRoute, type ViteDevServer } from "../viteDevServer.js";
@@ -57,7 +57,7 @@ export async function handleOwnerHeraJobs(req: IncomingMessage & { body?: unknow
   try {
     if (req.method === "GET") {
       await advanceOwnerJobs(env);
-      const snapshot = listOwnerJobs(owner.userId);
+      const snapshot = await listOwnerJobsSynced(env, owner.userId);
       return send(res, 200, {
         ok: true,
         halted: snapshot.halted,
@@ -80,10 +80,10 @@ export async function handleOwnerHeraJobs(req: IncomingMessage & { body?: unknow
     const body = await readJson(req);
 
     if (route.endsWith("/stop")) {
-      return send(res, 200, { ok: true, ...emergencyStopOwnerJobs() });
+      return send(res, 200, { ok: true, ...emergencyStopOwnerJobs(env) });
     }
     if (route.endsWith("/resume")) {
-      return send(res, 200, { ok: true, ...resumeOwnerJobs() });
+      return send(res, 200, { ok: true, ...resumeOwnerJobs(env) });
     }
     if (route.endsWith("/decide")) {
       const action = String(body.action ?? "");

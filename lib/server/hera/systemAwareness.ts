@@ -11,8 +11,12 @@ import { integrationPresence } from "../owner/integrationStatus.js";
 import { HELIUS_DISABLED } from "../helius/client.js";
 import { NANSEN_DISABLED } from "../market/nansen.js";
 import { existingAgents, workforceRoster } from "./olympus.js";
-import { listOwnerJobs } from "../heraDeveloper/ownerJobs.js";
+import { listOwnerJobs, listOwnerJobsSynced } from "../heraDeveloper/ownerJobs.js";
 import { liveTradingMustStayDisabled } from "../heraDeveloper/ownerCommand.js";
+import { liveLockdownSnapshot } from "../alexis/liveLockdown.js";
+import { listDeveloperProposals } from "../heraDeveloper/store.js";
+import { readOwnerInstructions, saveOwnerInstruction } from "../owner/heraDirect.js";
+import { collectOwnerBrief } from "../owner/briefCollect.js";
 
 const execFileAsync = promisify(execFile);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -40,19 +44,26 @@ export function decisionFromUtterance(text: string): string | null {
   return cleaned;
 }
 
-export function saveOwnerDecision(text: string): boolean {
+export function saveOwnerDecision(text: string, env?: Env, ownerUserId?: string): boolean {
   const note = decisionFromUtterance(text);
   if (!note) return false;
-  mkdirSync(dirname(DECISION_PATH), { recursive: true });
-  let notes: string[] = [];
   try {
-    const parsed = JSON.parse(readFileSync(DECISION_PATH, "utf8")) as { notes?: string[] };
-    notes = Array.isArray(parsed.notes) ? parsed.notes : [];
+    mkdirSync(dirname(DECISION_PATH), { recursive: true });
+    let notes: string[] = [];
+    try {
+      const parsed = JSON.parse(readFileSync(DECISION_PATH, "utf8")) as { notes?: string[] };
+      notes = Array.isArray(parsed.notes) ? parsed.notes : [];
+    } catch {
+      notes = [];
+    }
+    if (!notes.includes(note)) notes.unshift(note);
+    writeFileSync(DECISION_PATH, JSON.stringify({ notes: notes.slice(0, 40) }, null, 2));
   } catch {
-    notes = [];
+    /* serverless read-only filesystem: Postgres store handles persistence */
   }
-  if (!notes.includes(note)) notes.unshift(note);
-  writeFileSync(DECISION_PATH, JSON.stringify({ notes: notes.slice(0, 40) }, null, 2));
+  if (env && ownerUserId) {
+    void saveOwnerInstruction(env, ownerUserId, note, "utterance").catch(() => undefined);
+  }
   return true;
 }
 
@@ -186,4 +197,78 @@ export async function researchExternalTopic(query: string): Promise<string> {
   const body = (await response.json()) as { title?: string; extract?: string; description?: string };
   if (!body.extract) return "External research returned no summary. Do not invent one.";
   return `External source Wikipedia, ${body.title || title}: ${body.extract.slice(0, 500)}`;
+}
+
+export async function buildDeploymentStatusReport(env: Env): Promise<string> {
+  const [branch, sha, dirty] = await Promise.all([
+    git(["rev-parse", "--abbrev-ref", "HEAD"]),
+    git(["rev-parse", "--short", "HEAD"]),
+    git(["status", "--porcelain"]),
+  ]);
+  const changed = dirty ? dirty.split("\n").filter(Boolean).length : 0;
+  const vercelEnv = env.VERCEL_ENV?.trim() || (env.NODE_ENV === "production" ? "production" : "local");
+  const vercelSha = env.VERCEL_GIT_COMMIT_SHA?.trim()?.slice(0, 7) || "";
+  const vercelUrl = env.VERCEL_URL?.trim() || "www.synexus.pro";
+
+  let prodHealth = "unprobed";
+  let companionOta = "unavailable";
+  try {
+    const [otaRes, dashRes] = await Promise.all([
+      fetch("https://www.synexus.pro/hera-companion/update.json", { signal: AbortSignal.timeout(5000) }),
+      fetch("https://www.synexus.pro/api/wire/news?limit=1", { signal: AbortSignal.timeout(5000) }),
+    ]);
+    prodHealth = dashRes.ok ? `production API LIVE (HTTP ${dashRes.status})` : `production API HTTP ${dashRes.status}`;
+    if (otaRes.ok) {
+      const ota = (await otaRes.json().catch(() => null)) as { versionName?: string; versionCode?: number } | null;
+      if (ota?.versionName) companionOta = `${ota.versionName} (code ${ota.versionCode ?? "?"})`;
+    }
+  } catch {
+    prodHealth = "production probe timed out";
+  }
+
+  return [
+    `SyNexus deployment status.`,
+    `Runtime: ${vercelEnv} (${vercelUrl}${vercelSha ? ` · commit ${vercelSha}` : ""}).`,
+    `Local repo: branch ${branch || "unknown"} at ${sha || "unknown"} (${changed} uncommitted paths).`,
+    `Live check: ${prodHealth}. Companion OTA manifest: ${companionOta}.`,
+    `Production deploys remain strictly owner-gated; nothing was deployed by this check.`,
+  ].join(" ");
+}
+
+export async function buildOwnerDiagnosticsReport(env: Env, ownerUserId?: string): Promise<string> {
+  const started = Date.now();
+  const [deployment, brief, jobsSnap, proposals, instructions] = await Promise.all([
+    buildDeploymentStatusReport(env).catch(() => "Deployment status unavailable."),
+    collectOwnerBrief(env).catch(() => null),
+    listOwnerJobsSynced(env, ownerUserId).catch(() => listOwnerJobs(ownerUserId)),
+    listDeveloperProposals(env).catch(() => null),
+    ownerUserId ? readOwnerInstructions(env, ownerUserId).catch(() => []) : Promise.resolve([]),
+  ]);
+  const integrations = integrationPresence(env);
+  const configuredCount = integrations.filter((row) => row.configured).length;
+  const missingRequired = integrations.filter((row) => row.required && !row.configured).map((row) => row.service);
+  const lockdown = liveLockdownSnapshot(env);
+  const openJobs = jobsSnap.jobs.filter((job) => !["completed", "cancelled", "failed"].includes(job.status));
+  const pendingApprovals = jobsSnap.jobs.filter((job) => job.status === "awaiting_approval");
+  const openProposals = (proposals ?? []).filter((p) => p.status === "proposed");
+
+  const databaseReachable = Boolean(brief?.detail && /Database:\s*reachable/i.test(brief.detail));
+
+  const issues: string[] = [];
+  if (missingRequired.length) issues.push(`Missing required env: ${missingRequired.join(", ")}`);
+  if (!databaseReachable) issues.push("Supabase Postgres brief query unreachable");
+  if (jobsSnap.halted) issues.push("Developer job queue emergency stop is ACTIVE");
+  if (pendingApprovals.length) issues.push(`${pendingApprovals.length} owner job(s) awaiting approval`);
+  if (openProposals.length) issues.push(`${openProposals.length} developer proposal(s) awaiting review`);
+
+  return [
+    `Executive system diagnostics (${Date.now() - started}ms).`,
+    `Supabase DB: ${databaseReachable ? "CONNECTED" : "UNREACHABLE"}.`,
+    `Integrations: ${configuredCount}/${integrations.length} configured${missingRequired.length ? ` (missing required: ${missingRequired.join(", ")})` : " (all required present)"}.`,
+    `Alexis & Trading: paper-only hard-off=${lockdown.hardOff}, live execution permitted=false.`,
+    `Developer queue: ${openJobs.length} open jobs, ${pendingApprovals.length} awaiting approval, ${openProposals.length} open proposals, emergency stop=${jobsSnap.halted ? "ON" : "off"}.`,
+    `Synchronized owner instructions: ${instructions.length} stored in Supabase.`,
+    issues.length ? `Attention items: ${issues.join("; ")}.` : "No critical system problems detected.",
+    deployment,
+  ].join(" ");
 }

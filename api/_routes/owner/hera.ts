@@ -1,12 +1,18 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { ownerFromAccessToken } from "../../../lib/server/ownerSession.js";
 import {
+  deleteOwnerInstruction,
+  listOwnerBoundDevices,
   notifyOwnerHera,
   readOwnerHeraThread,
+  readOwnerInstructions,
   recordOwnerHeraAccess,
+  revokeOwnerBoundDevice,
   saveOwnerHeraPush,
+  saveOwnerInstruction,
   writeOwnerHeraThread,
 } from "../../../lib/server/owner/heraDirect.js";
+import { buildOwnerDiagnosticsReport } from "../../../lib/server/hera/systemAwareness.js";
 import { sanitizeOwnerHeraTurns } from "../../../lib/ownerHeraThread.js";
 import { useApiRoute, type ConnectHandler, type ViteDevServer } from "../viteDevServer.js";
 
@@ -62,6 +68,53 @@ export async function handleOwnerHera(req: IncomingMessage, res: ServerResponse,
     return send(res, 405, { error: "Method not allowed" });
   }
 
+  if (route.endsWith("/instructions")) {
+    if (req.method === "GET") {
+      const instructions = await readOwnerInstructions(env, owner.userId);
+      return send(res, 200, { ok: true, instructions });
+    }
+    if (req.method === "POST") {
+      const body = await readJson(req);
+      const text = typeof body.instruction === "string" ? body.instruction.trim() : "";
+      const source = typeof body.source === "string" ? body.source.trim() : "owner";
+      if (text.length < 8) return send(res, 400, { error: "Instruction must be at least 8 characters." });
+      const saved = await saveOwnerInstruction(env, owner.userId, text, source);
+      if (!saved) return send(res, 400, { error: "Instruction was rejected or storage is unavailable." });
+      const instructions = await readOwnerInstructions(env, owner.userId);
+      return send(res, 200, { ok: true, instructions });
+    }
+    if (req.method === "DELETE") {
+      const body = await readJson(req);
+      const id = typeof body.id === "string" ? body.id.trim() : "";
+      if (!id) return send(res, 400, { error: "Missing instruction id." });
+      const deleted = await deleteOwnerInstruction(env, owner.userId, id);
+      return send(res, deleted ? 200 : 503, deleted ? { ok: true } : { error: "Instruction could not be deleted." });
+    }
+    return send(res, 405, { error: "Method not allowed" });
+  }
+
+  if (route.endsWith("/devices")) {
+    if (req.method === "GET") {
+      const devices = await listOwnerBoundDevices(env, owner.userId);
+      return send(res, 200, { ok: true, devices });
+    }
+    if (req.method === "POST") {
+      const body = await readJson(req);
+      if (body.action === "revoke" && typeof body.deviceId === "string" && body.deviceId.trim()) {
+        const revoked = await revokeOwnerBoundDevice(env, owner.userId, body.deviceId);
+        return send(res, revoked ? 200 : 503, revoked ? { ok: true } : { error: "Device could not be revoked." });
+      }
+      return send(res, 400, { error: "Specify action=revoke and deviceId." });
+    }
+    return send(res, 405, { error: "Method not allowed" });
+  }
+
+  if (route.endsWith("/diagnostics")) {
+    if (req.method !== "GET") return send(res, 405, { error: "Method not allowed" });
+    const report = await buildOwnerDiagnosticsReport(env, owner.userId);
+    return send(res, 200, { ok: true, report });
+  }
+
   if (route.endsWith("/push")) {
     if (req.method !== "POST") return send(res, 405, { error: "Method not allowed" });
     const body = await readJson(req);
@@ -94,6 +147,9 @@ export function configureOwnerHeraApi(server: ViteDevServer, env: Env) {
   };
   useApiRoute(server, "/api/owner/hera", middleware);
   useApiRoute(server, "/api/owner/hera/thread", middleware);
+  useApiRoute(server, "/api/owner/hera/instructions", middleware);
+  useApiRoute(server, "/api/owner/hera/devices", middleware);
+  useApiRoute(server, "/api/owner/hera/diagnostics", middleware);
   useApiRoute(server, "/api/owner/hera/push", middleware);
 }
 

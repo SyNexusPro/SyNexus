@@ -21,7 +21,11 @@ describe("Hera mobile realtime voice latency repair", () => {
     assert.match(controller, /enrichSessionContext/);
     assert.match(controller, /getHeraVoicePreference\(\) \?\? "marin"/);
     assert.match(controller, /interrupt_response: true/);
-    assert.match(controller, /HERA_VOICE_TOOLS/);
+    assert.match(controller, /turn_detection/);
+
+    const sessionRoute = read("api/_routes/hera/realtime-session.ts");
+    assert.match(sessionRoute, /HERA_VOICE_TOOLS/);
+    assert.match(sessionRoute, /HERA_OWNER_VOICE_TOOLS/);
   });
 
   it("stops Android wake recognizer while live voice owns the mic", () => {

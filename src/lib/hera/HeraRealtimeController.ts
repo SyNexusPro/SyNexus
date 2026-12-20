@@ -6,12 +6,11 @@ import { fetchHeraLaunchWatch, fetchHeraLiveToken } from "./liveIntel";
 import { hostTimeZone } from "./formatLiveStamp";
 import { SYN_MINT, SYN_SYMBOL } from "../../config/synToken";
 import { authHeaders } from "../authSession";
-import { HERA_CONVERSATION_INSTRUCTIONS, HERA_VOICE_INSTRUCTIONS } from "./heraPrompt";
+import { HERA_VOICE_INSTRUCTIONS } from "./heraPrompt";
 import { getHeraVoicePreference } from "./heraVoicePreference";
 import { liveQuietForTranscript, vadEagernessForPatience } from "./endpointing";
 import { getHeraPatience } from "./heraPatiencePreference";
 import { ICE_CAP_MS, ICE_EARLY_MS, MOUTH_FOLLOW, turnLatencyMs } from "./turnTiming";
-import { HERA_TOOL_LINE, HERA_VOICE_TOOLS } from "./voiceToolSpec";
 import { voiceLookupForTranscript } from "./voiceLookup";
 
 function heraLog(message: string, extra?: unknown): void {
@@ -145,6 +144,7 @@ export class HeraRealtimeController {
   private handledCalls = new Set<string>();
   /** Ignore barge-in briefly after she starts/stops so mic echo of her own voice cannot mute her again. */
   private ignoreBargeUntil = 0;
+  private onlineHandler: (() => void) | null = null;
 
   get conversationState(): HeraConversationState {
     return this.state;
@@ -606,16 +606,15 @@ export class HeraRealtimeController {
         "Answer-first: first spoken sentence answers their exact ask. No warm-up, filler, context recap, or tool narration. Stay silent while a tool runs, then answer.",
       );
     } else {
+      // Do NOT send `instructions` or `tools` here — the server already injected the
+      // authoritative persona, owner charter/tools, and synchronized memory when minting
+      // the session. Only sync local VAD patience preference.
       this.send({
         type: "session.update",
         session: {
           type: "realtime",
-          instructions: `${HERA_CONVERSATION_INSTRUCTIONS}\n\n${HERA_TOOL_LINE}`,
-          tools: HERA_VOICE_TOOLS,
-          tool_choice: "auto",
           audio: {
             input: {
-              transcription: { model: "gpt-4o-transcribe" },
               noise_reduction: { type: "near_field" },
               turn_detection: {
                 type: "semantic_vad",
@@ -624,7 +623,6 @@ export class HeraRealtimeController {
                 interrupt_response: true,
               },
             },
-            output: { instructions: HERA_VOICE_INSTRUCTIONS },
           },
         },
       });
@@ -1141,23 +1139,55 @@ export class HeraRealtimeController {
   private scheduleReconnect(): void {
     if (!this.enabled) return;
     if (this.reconnectTimer) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      this.setState("connecting");
+      this.ensureOnlineRecovery();
+      heraLog("offline — waiting for network to reconnect");
+      return;
+    }
     this.reconnectAttempts += 1;
-    if (this.reconnectAttempts > 4) {
+    if (this.reconnectAttempts > 8) {
       this.failPermanent();
       return;
     }
     this.setState("connecting");
-    heraLog("reconnecting", this.reconnectAttempts);
+    this.ensureOnlineRecovery();
+    const delayMs = Math.min(8000, 350 * Math.pow(1.6, this.reconnectAttempts - 1));
+    heraLog("reconnecting", `${this.reconnectAttempts} in ${Math.round(delayMs)}ms`);
     this.reconnectTimer = window.setTimeout(() => {
       this.reconnectTimer = 0;
       if (!this.enabled) return;
       this.cleanup("connecting");
       void this.openCall();
-    }, 300 + this.reconnectAttempts * 200);
+    }, delayMs);
+  }
+
+  private ensureOnlineRecovery(): void {
+    if (typeof window === "undefined" || this.onlineHandler) return;
+    this.onlineHandler = () => {
+      if (!this.enabled || this.connected || this.connecting) return;
+      this.reconnectAttempts = 0;
+      if (this.reconnectTimer) {
+        window.clearTimeout(this.reconnectTimer);
+        this.reconnectTimer = 0;
+      }
+      heraLog("network online — reconnecting immediately");
+      this.cleanup("connecting");
+      void this.openCall();
+    };
+    window.addEventListener("online", this.onlineHandler);
+  }
+
+  private clearOnlineRecovery(): void {
+    if (typeof window !== "undefined" && this.onlineHandler) {
+      window.removeEventListener("online", this.onlineHandler);
+    }
+    this.onlineHandler = null;
   }
 
   private failPermanent(): void {
     this.enabled = false;
+    this.clearOnlineRecovery();
     this.cleanup("idle");
     this.emit("onUnavailable");
   }
@@ -1168,6 +1198,7 @@ export class HeraRealtimeController {
       window.clearTimeout(this.reconnectTimer);
       this.reconnectTimer = 0;
     }
+    if (next === "idle") this.clearOnlineRecovery();
     this.openCallPromise = null;
     this.activeResponse = null;
     this.toolRunning = false;

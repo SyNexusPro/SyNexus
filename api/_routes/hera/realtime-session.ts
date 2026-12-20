@@ -6,12 +6,18 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { useApiRoute, type ConnectHandler, type ViteDevServer } from "../viteDevServer.js";
 
 import { HERA_CONVERSATION_INSTRUCTIONS, HERA_VOICE_INSTRUCTIONS } from "../../../src/lib/hera/heraPrompt.js";
-import { HERA_TOOL_LINE, HERA_VOICE_TOOLS } from "../../../src/lib/hera/voiceToolSpec.js";
+import {
+  HERA_OWNER_TOOL_LINE,
+  HERA_OWNER_VOICE_TOOLS,
+  HERA_TOOL_LINE,
+  HERA_VOICE_TOOLS,
+} from "../../../src/lib/hera/voiceToolSpec.js";
 import { vadEagernessForPatience } from "../../../src/lib/hera/endpointing.js";
 import { loadAlexusLearningBrief } from "../../../lib/server/hera/alexusLearning.js";
 import { readHeraMind } from "../../../lib/server/hera/mindStore.js";
 import { formatOwnerSessionContext } from "../../../lib/server/hera/ownerCharter.js";
 import { collectOwnerBrief } from "../../../lib/server/owner/briefCollect.js";
+import { readOwnerInstructions } from "../../../lib/server/owner/heraDirect.js";
 import { listDeveloperProposals, spokenDeveloperReport } from "../../../lib/server/heraDeveloper/store.js";
 import { requireHeraUser } from "../../../lib/server/heraGuard.js";
 import type { TitanAuthPlan } from "../../../lib/server/titan/authPlan.js";
@@ -81,8 +87,9 @@ function voiceName(requested?: string): string {
   return ALLOWED_VOICES.has(raw) ? raw : "marin";
 }
 
-function liveInstructions(mind?: string): string {
-  const base = `${HERA_CONVERSATION_INSTRUCTIONS}\n\n${HERA_TOOL_LINE}\n\nSpoken voice: ${HERA_VOICE_INSTRUCTIONS}`;
+function liveInstructions(mind?: string, owner = false): string {
+  const toolLine = owner ? HERA_OWNER_TOOL_LINE : HERA_TOOL_LINE;
+  const base = `${HERA_CONVERSATION_INSTRUCTIONS}\n\n${toolLine}\n\nSpoken voice: ${HERA_VOICE_INSTRUCTIONS}`;
   return mind?.trim() ? `${base}\n\n${mind.trim()}` : base;
 }
 
@@ -94,7 +101,7 @@ async function mindForSession(auth: TitanAuthPlan): Promise<string> {
     const [mind, alexus, ownerCtx] = await Promise.all([
       Promise.race([
         readHeraMind(sessionEnv, userId, owner).then((value) => value.context || ""),
-        new Promise<string>((resolve) => setTimeout(() => resolve(""), 500)),
+        new Promise<string>((resolve) => setTimeout(() => resolve(""), 650)),
       ]),
       Promise.race([
         loadAlexusLearningBrief(sessionEnv).catch(() => ""),
@@ -103,14 +110,19 @@ async function mindForSession(auth: TitanAuthPlan): Promise<string> {
       owner
         ? Promise.race([
             (async () => {
-              const [brief, proposals] = await Promise.all([
+              const [brief, proposals, instructions] = await Promise.all([
                 collectOwnerBrief(sessionEnv)
                   .then((b) => b.prompt)
                   .catch(() => null),
                 listDeveloperProposals(sessionEnv).catch(() => null),
+                readOwnerInstructions(sessionEnv, userId).catch(() => []),
               ]);
               const developerReport = proposals ? spokenDeveloperReport(proposals) : null;
-              return formatOwnerSessionContext({ ownerBrief: brief, developerReport });
+              return formatOwnerSessionContext({
+                ownerBrief: brief,
+                developerReport,
+                ownerInstructions: instructions.map((row) => row.instruction),
+              });
             })(),
             new Promise<string>((resolve) => setTimeout(() => resolve(formatOwnerSessionContext({})), 900)),
           ])
@@ -126,12 +138,18 @@ function vadEagerness(requestedPatience?: string): "low" | "medium" | "high" | "
   return vadEagernessForPatience(requestedPatience, process.env.HERA_VAD_EAGERNESS);
 }
 
-function realtimeSessionConfig(model = realtimeModelName(), requestedVoice?: string, requestedPatience?: string, mind?: string) {
+function realtimeSessionConfig(
+  model = realtimeModelName(),
+  requestedVoice?: string,
+  requestedPatience?: string,
+  mind?: string,
+  owner = false,
+) {
   const voice = voiceName(requestedVoice);
   return {
     type: "realtime" as const,
     model,
-    instructions: liveInstructions(mind),
+    instructions: liveInstructions(mind, owner),
     output_modalities: ["audio"] as const,
     // Do not send session.temperature — OpenAI client_secrets rejects it as unknown_parameter.
     audio: {
@@ -149,7 +167,7 @@ function realtimeSessionConfig(model = realtimeModelName(), requestedVoice?: str
       // Spoken delivery stays in top-level instructions via HERA_VOICE_INSTRUCTIONS.
       output: { voice },
     },
-    tools: HERA_VOICE_TOOLS,
+    tools: owner ? HERA_OWNER_VOICE_TOOLS : HERA_VOICE_TOOLS,
     tool_choice: "auto",
   };
 }
@@ -209,6 +227,7 @@ async function createLiveSession(
   sdp: string,
   requestedVoice?: string,
   mind?: string,
+  owner = false,
 ): Promise<{ sdp: string; sessionId: string; model: string; voice: string } | null> {
   const voice = voiceName(requestedVoice);
   // Prefer the tip Live model only on the hot path — sequential ladder was adding multi-second cold opens.
@@ -226,7 +245,7 @@ async function createLiveSession(
         body: JSON.stringify({
           session: {
             model,
-            instructions: `${liveInstructions(mind)}\n\nListening first: never start speaking while they are talking or while a pause could be a thought still forming. Wait until the thought is clearly finished, and if they resume, stop and keep listening. Then answer-first: the first spoken sentence must answer their exact ask. No warm-up, no filler, no session-context recap, no tool narration. Answer a simple question yourself, out loud, once they have finished. Ask the client for help only when you need a live price, stored research, Alexus paper lessons, or a route quote. Do not announce that you are asking for help. Stay silent while waiting on a tool, then speak the answer.`,
+            instructions: `${liveInstructions(mind, owner)}\n\nListening first: never start speaking while they are talking or while a pause could be a thought still forming. Wait until the thought is clearly finished, and if they resume, stop and keep listening. Then answer-first: the first spoken sentence must answer their exact ask. No warm-up, no filler, no session-context recap, no tool narration. Answer a simple question yourself, out loud, once they have finished. Ask the client for help only when you need a live price, stored research, Alexus paper lessons, or a route quote. Do not announce that you are asking for help. Stay silent while waiting on a tool, then speak the answer.`,
             audio: { output: { voice } },
             delegation: { type: "client", acknowledgement_delay_ms: 100 },
           },
@@ -260,6 +279,7 @@ async function createRealtimeCall(
   requestedVoice?: string,
   requestedPatience?: string,
   mind?: string,
+  owner = false,
 ): Promise<{ sdp: string; model: string } | null> {
   // Tip + one fallback only — full ladder was stacking multi-second timeouts on cold open.
   const allCandidates = realtimeModelCandidates();
@@ -269,7 +289,7 @@ async function createRealtimeCall(
     try {
       const fd = new FormData();
       fd.set("sdp", sdp);
-      fd.set("session", JSON.stringify(realtimeSessionConfig(model, requestedVoice, requestedPatience, mind)));
+      fd.set("session", JSON.stringify(realtimeSessionConfig(model, requestedVoice, requestedPatience, mind, owner)));
       const upstream = await fetch("https://api.openai.com/v1/realtime/calls", {
         method: "POST",
         headers: {
@@ -318,7 +338,7 @@ async function readUpstreamJson(upstream: Response): Promise<Record<string, unkn
   }
 }
 
-async function mintGaSecret(key: string, mind?: string): Promise<{ secret: string; raw: Record<string, unknown> } | null> {
+async function mintGaSecret(key: string, mind?: string, owner = false): Promise<{ secret: string; raw: Record<string, unknown> } | null> {
   const models = realtimeModelCandidates();
   for (const model of models) {
     const upstream = await fetch("https://api.openai.com/v1/realtime/client_secrets", {
@@ -328,7 +348,7 @@ async function mintGaSecret(key: string, mind?: string): Promise<{ secret: strin
         "Content-Type": "application/json",
         "OpenAI-Safety-Identifier": "synexus-hera-web",
       },
-      body: JSON.stringify({ session: realtimeSessionConfig(model, undefined, undefined, mind) }),
+      body: JSON.stringify({ session: realtimeSessionConfig(model, undefined, undefined, mind, owner) }),
     });
     const json = await readUpstreamJson(upstream);
     if (!json) continue;
@@ -342,7 +362,7 @@ async function mintGaSecret(key: string, mind?: string): Promise<{ secret: strin
   return null;
 }
 
-async function mintLegacySecret(key: string, mind?: string): Promise<{ secret: string; raw: Record<string, unknown> } | null> {
+async function mintLegacySecret(key: string, mind?: string, owner = false): Promise<{ secret: string; raw: Record<string, unknown> } | null> {
   const model = process.env.OPENAI_REALTIME_MODEL?.trim() || HERA_REALTIME_MODEL;
   const voice = voiceName();
   const upstream = await fetch("https://api.openai.com/v1/realtime/sessions", {
@@ -356,7 +376,7 @@ async function mintLegacySecret(key: string, mind?: string): Promise<{ secret: s
     body: JSON.stringify({
       model,
       modalities: ["audio", "text"],
-      instructions: liveInstructions(mind),
+      instructions: liveInstructions(mind, owner),
       voice,
       input_audio_transcription: { model: heraTranscribeModel(process.env) },
       turn_detection: {
@@ -413,15 +433,17 @@ export async function handleHeraRealtimeSession(req: IncomingMessage, res: Serve
     const sdp = receivedSdp.endsWith("\n") ? receivedSdp : `${receivedSdp.replace(/\s+$/, "")}\r\n`;
     const requestedVoice = typeof body.voice === "string" ? body.voice : undefined;
     const requestedPatience = typeof body.patience === "string" ? body.patience.slice(0, 16) : undefined;
+    const isOwner = Boolean(auth.owner);
     // Start mind gather immediately; do not block the first Live attempt on owner brief races.
     const mindPromise = mindForSession(auth);
 
     if (receivedSdp.trim().startsWith("v=0") && receivedSdp.includes("m=audio")) {
       const voice = voiceName(requestedVoice);
-      // Race mind with a tight budget so a slow owner brief cannot stall cold open.
+      // Race mind with a tight budget so a slow owner brief cannot stall cold open;
+      // if it misses the budget, still inject the owner charter so owner identity never drops.
       const mind = await Promise.race([
         mindPromise,
-        new Promise<string>((resolve) => setTimeout(() => resolve(""), 450)),
+        new Promise<string>((resolve) => setTimeout(() => resolve(isOwner ? formatOwnerSessionContext({}) : ""), 550)),
       ]);
       // Race Live vs Realtime on the same offer and take the first success.
       // Sequential fallback stacked a 1.6s Live timeout on top of a 5s
@@ -441,10 +463,10 @@ export async function handleHeraRealtimeSession(req: IncomingMessage, res: Serve
             resolve(null);
           }
         };
-        createLiveSession(key, sdp, voice, mind)
+        createLiveSession(key, sdp, voice, mind, isOwner)
           .then((live) => done(live ? { mode: "live", live } : null))
           .catch(() => done(null));
-        createRealtimeCall(key, sdp, voice, requestedPatience, mind)
+        createRealtimeCall(key, sdp, voice, requestedPatience, mind, isOwner)
           .then((realtime) => done(realtime ? { mode: "realtime", realtime } : null))
           .catch(() => done(null));
       });
@@ -452,6 +474,7 @@ export async function handleHeraRealtimeSession(req: IncomingMessage, res: Serve
         const { live } = winner;
         sendJson(res, 200, {
           mode: "live",
+          owner: isOwner,
           model: live.model,
           voice: live.voice,
           session: { id: live.sessionId },
@@ -463,6 +486,7 @@ export async function handleHeraRealtimeSession(req: IncomingMessage, res: Serve
         const { realtime } = winner;
         sendJson(res, 200, {
           mode: "realtime",
+          owner: isOwner,
           model: realtime.model,
           voice,
           transport: { type: "webrtc", sdp: realtime.sdp },
@@ -474,7 +498,7 @@ export async function handleHeraRealtimeSession(req: IncomingMessage, res: Serve
     }
     const mind = await mindPromise;
 
-    const minted = (await mintGaSecret(key, mind)) ?? (await mintLegacySecret(key, mind));
+    const minted = (await mintGaSecret(key, mind, isOwner)) ?? (await mintLegacySecret(key, mind, isOwner));
     if (!minted) {
       sendJson(res, 502, { error: "Realtime session unavailable" });
       return;

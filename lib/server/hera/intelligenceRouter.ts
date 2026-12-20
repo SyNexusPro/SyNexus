@@ -6,6 +6,8 @@
 import { defaultRunners } from "./approvedTools.js";
 import { searchDexPairs } from "../market/dexscreener.js";
 import {
+  buildDeploymentStatusReport,
+  buildOwnerDiagnosticsReport,
   collectHeraFindings,
   investigateSyNexus,
   needsExternalResearch,
@@ -159,7 +161,12 @@ function compact(text: string, limit: number): string {
   return cleaned.length > limit ? `${cleaned.slice(0, limit - 1)}…` : cleaned;
 }
 
-export async function researchHeraQuestion(query: string, env: Env): Promise<string> {
+export async function researchHeraQuestion(
+  query: string,
+  env: Env,
+  options?: { owner?: boolean; userId?: string | null },
+): Promise<string> {
+  const isOwner = options?.owner === true;
   const started = Date.now();
   const { formatDeterministicCalculation } = await import("./deterministicMath.js");
   const calculated = formatDeterministicCalculation(query);
@@ -170,10 +177,19 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
   if (evm) jobs.push(runners.alchemyIntel(evm, query).catch(() => "Alchemy: UNAVAILABLE."));
   const major = /\b(bitcoin|btc|ethereum|eth)\b/i.test(query) && !/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/.test(query);
 
-  if (plan.system || /\bwhere is\b.+\bimplemented\b/i.test(query)) {
+  if (isOwner && (plan.system || /\bwhere is\b.+\bimplemented\b/i.test(query))) {
     jobs.push(investigateSyNexus(query, env).catch(() => "System investigation: UNAVAILABLE."));
   }
-  if (plan.findings) jobs.push(collectHeraFindings(env).catch(() => "Proactive findings: UNAVAILABLE."));
+  if (isOwner && /\b(diagnostic|diagnostics|system health|health check|system problems?|what(?:'s| is) broken)\b/i.test(query)) {
+    jobs.push(buildOwnerDiagnosticsReport(env, options?.userId ?? undefined).catch(() => "Diagnostics: UNAVAILABLE."));
+  }
+  if (isOwner && /\b(deploy|deployment|vercel|production status|release status|ota)\b/i.test(query)) {
+    jobs.push(buildDeploymentStatusReport(env).catch(() => "Deployment status: UNAVAILABLE."));
+  }
+  if (isOwner && /\b(owner brief|business brief|revenue|signups?|subscriptions?|member counts?|security events?)\b/i.test(query)) {
+    if (runners.ownerBrief) jobs.push(runners.ownerBrief().catch(() => "Owner brief: UNAVAILABLE."));
+  }
+  if (isOwner && plan.findings) jobs.push(collectHeraFindings(env).catch(() => "Proactive findings: UNAVAILABLE."));
   if (plan.external) jobs.push(researchExternalTopic(query).catch(() => "External research: UNAVAILABLE."));
   if (/\b(helius|nansen|shyft)\b/i.test(query)) {
     jobs.push(
@@ -217,13 +233,13 @@ export async function researchHeraQuestion(query: string, env: Env): Promise<str
       })().catch(() => "Fear & Greed sentiment: UNAVAILABLE. Do not invent sentiment."),
     );
   }
-  if (/\b(developer status|development jobs?|change proposals?|pending proposals?|what are you (?:building|developing)|self[- ]?(?:improve|upgrade|develop))\b/i.test(query)) {
+  if (isOwner && /\b(developer status|development jobs?|change proposals?|pending proposals?|what are you (?:building|developing)|self[- ]?(?:improve|upgrade|develop))\b/i.test(query)) {
     jobs.push(runners.developerStatus().catch(() => "Developer status: UNAVAILABLE. Do not invent jobs or proposals."));
   }
   if (plan.sentinels || /\bsentinel status\b/i.test(query)) jobs.push(runners.sentinelStatus());
   if (plan.gateway) jobs.push(runners.gatewayStatus().then((text) => text.replace(/\s+/g, " ").slice(0, 280)));
   if (plan.alexus) jobs.push(runners.alexusLearning());
-  if (/\b(alexis|spotter|five-agent|trading performance|operational status)\b/i.test(query)) {
+  if (isOwner && /\b(alexis|spotter|five-agent|trading performance|operational status)\b/i.test(query)) {
     jobs.push(runners.alexisOversight().catch(() => "Alexis oversight: UNAVAILABLE."));
   }
   if (plan.venues || major) jobs.push(runners.venueDesk());

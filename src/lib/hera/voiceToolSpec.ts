@@ -191,10 +191,128 @@ export const HERA_VOICE_TOOLS: readonly VoiceToolSpec[] = [
       additionalProperties: false,
     },
   },
+  {
+    type: "function",
+    name: "synscan_check",
+    description:
+      "Read-only SynScan token safety & cross-provider security check. Never trades.",
+    parameters: {
+      type: "object",
+      properties: {
+        address: { type: "string", description: "Token mint or contract address." },
+        query: { type: "string", description: "Token symbol or name when mint is unknown." },
+        chainId: { type: "string", description: "Chain id. Default solana." },
+      },
+      required: [],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
+    name: "wire_news",
+    description:
+      "Read-only The Wire live crypto, macro, world, and security headlines with source attribution.",
+    parameters: {
+      type: "object",
+      properties: {
+        category: { type: "string", description: "all | crypto | macro | world | security." },
+      },
+      required: [],
+      additionalProperties: false,
+    },
+  },
+];
+
+/** Additional executive tools exposed ONLY to authenticated owner voice sessions. Never sent to public sessions. */
+export const HERA_OWNER_VOICE_TOOLS: readonly VoiceToolSpec[] = [
+  ...HERA_VOICE_TOOLS,
+  {
+    type: "function",
+    name: "owner_brief",
+    description:
+      "Owner-only live Supabase executive brief: accounts, active subscriptions, swaps, revenue, and security events.",
+    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+  },
+  {
+    type: "function",
+    name: "owner_diagnostics",
+    description:
+      "Owner-only full system diagnostics: Supabase health, integrations, Alexis paper lockdown, deployment status, open jobs, and active issues.",
+    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+  },
+  {
+    type: "function",
+    name: "owner_deployment_status",
+    description:
+      "Owner-only deployment status: git branch/SHA, Vercel runtime, live production API health, and companion OTA version. Never deploys.",
+    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+  },
+  {
+    type: "function",
+    name: "alexis_oversight",
+    description:
+      "Owner-only Alexis operational oversight: monitoring, detections, risk, paper performance, and API state. Live trading stays off.",
+    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+  },
+  {
+    type: "function",
+    name: "system_investigation",
+    description:
+      "Owner-only read-only codebase & system investigation: branch, integrations, Olympus agents, and source search. Never changes files.",
+    parameters: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "What part of SyNexus to inspect." },
+      },
+      required: ["query"],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
+    name: "developer_status",
+    description:
+      "Owner-only Hera Developer status: open jobs and change proposals awaiting owner approval.",
+    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+  },
+  {
+    type: "function",
+    name: "owner_dev_task",
+    description:
+      "Owner-only development task runner: check queue status or initiate an authorized diagnostic/development task. Destructive actions, production deployments, migrations, security changes, and financial actions require explicit owner approval; live trading is hard-blocked.",
+    parameters: {
+      type: "object",
+      properties: {
+        action: { type: "string", description: "status | create" },
+        command: { type: "string", description: "Development or diagnostic instruction when action=create." },
+      },
+      required: ["action"],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
+    name: "owner_instructions",
+    description:
+      "Owner-only synchronized executive instructions across phone and computer in Supabase (isolated from customer data).",
+    parameters: {
+      type: "object",
+      properties: {
+        action: { type: "string", description: "list | save" },
+        instruction: { type: "string", description: "Instruction text to save when action=save (no secrets)." },
+      },
+      required: ["action"],
+      additionalProperties: false,
+    },
+  },
 ];
 
 export const HERA_TOOL_LINE =
-  "You can look up stored research, public venue prices, Pyth oracle majors, Coinalyze funding and open interest, Santiment on-chain activity, Arkham entity and address labels, Dex Screener market data, DefiLlama TVL, a multi-provider token cross-check, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
+  "You can look up stored research, SynScan token safety checks, The Wire live headlines, public venue prices, Pyth oracle majors, Coinalyze funding and open interest, Santiment on-chain activity, Arkham entity and address labels, Dex Screener market data, DefiLlama TVL, a multi-provider token cross-check, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
   "For a token, price, safety, or market question, use the combined reading rather than a single provider. Say which readings agree, which conflict, and which were unavailable. " +
   "Call a tool only when the answer depends on it. A greeting or a question you can answer directly needs no tool. " +
   "If a tool says unavailable or empty, say that. Do not claim a lookup you did not receive. Do not place a trade or unpause Alexus. Live trading stays locked.";
+
+export const HERA_OWNER_TOOL_LINE =
+  `${HERA_TOOL_LINE} ` +
+  "As the owner's executive Hera, you also have authorized backend tools for owner_brief (Supabase business/security metrics), owner_diagnostics (system health and problem detection), owner_deployment_status (Vercel/production/OTA status), alexis_oversight (Alexis paper-trading command oversight), system_investigation (codebase and integrations), developer_status, owner_dev_task (initiate authorized diagnostic/dev tasks with mandatory explicit approval for destructive, deployment, migration, security, or financial actions), and owner_instructions (cross-device owner directives). Never enable live trading or execute production deploys, destructive changes, or financial actions without explicit approval.";

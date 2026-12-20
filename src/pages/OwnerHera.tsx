@@ -104,6 +104,8 @@ export function OwnerHera() {
         return;
       }
       if (isCompanionShell()) stopCompanionWakeWord();
+      // Sync latest cross-device conversation turns when returning to foreground.
+      void pullOwnerHeraThread();
     };
     const onPageHide = () => {
       stopMic();

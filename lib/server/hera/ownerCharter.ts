@@ -31,8 +31,17 @@ Developer discipline:
 export function formatOwnerSessionContext(parts: {
   ownerBrief?: string | null;
   developerReport?: string | null;
+  ownerInstructions?: string[] | null;
 }): string {
   const chunks = [HERA_OWNER_CHARTER];
+  if (parts.ownerInstructions?.length) {
+    chunks.push(
+      `SYNCHRONIZED OWNER INSTRUCTIONS (persist across phone and computer — follow strictly):\n${parts.ownerInstructions
+        .slice(0, 12)
+        .map((line) => `- ${line}`)
+        .join("\n")}`,
+    );
+  }
   if (parts.ownerBrief?.trim()) {
     chunks.push(`OWNER BRIEFING (verified — do not invent missing numbers):\n${parts.ownerBrief.trim()}`);
   }

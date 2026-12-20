@@ -4,6 +4,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { integrationPresence } from "../owner/integrationStatus.js";
+import {
+  readOwnerJobsFromDb,
+  setOwnerJobsHaltedDb,
+  syncOwnerJobToDb,
+} from "../owner/heraDirect.js";
 import { classifyOwnerCommand, liveTradingMustStayDisabled, type OwnerJobKind } from "./ownerCommand.js";
 
 export type OwnerJobStatus =
@@ -63,8 +68,12 @@ function readStore(): StoreFile {
 }
 
 function writeStore(store: StoreFile): void {
-  mkdirSync(storeDir(), { recursive: true });
-  writeFileSync(storePath(), JSON.stringify(store, null, 2));
+  try {
+    mkdirSync(storeDir(), { recursive: true });
+    writeFileSync(storePath(), JSON.stringify(store, null, 2));
+  } catch {
+    /* serverless read-only filesystem: Postgres store handles persistence */
+  }
 }
 
 function touch(job: OwnerJob, message: string): void {
@@ -74,19 +83,43 @@ function touch(job: OwnerJob, message: string): void {
   if (job.log.length > 80) job.log = job.log.slice(-80);
 }
 
-function saveJob(job: OwnerJob): void {
+function saveJob(job: OwnerJob, env?: Record<string, string | undefined>): void {
   const store = readStore();
   const index = store.jobs.findIndex((item) => item.id === job.id);
   if (index >= 0) store.jobs[index] = job;
   else store.jobs.unshift(job);
   store.jobs = store.jobs.slice(0, 100);
   writeStore(store);
+  if (env) {
+    void syncOwnerJobToDb(env, job).catch(() => undefined);
+  }
 }
 
 export function listOwnerJobs(ownerUserId?: string): { halted: boolean; jobs: OwnerJob[] } {
   const store = readStore();
   const jobs = ownerUserId ? store.jobs.filter((job) => job.ownerUserId === ownerUserId) : store.jobs;
   return { halted: store.halted, jobs };
+}
+
+export async function listOwnerJobsSynced(
+  env: Record<string, string | undefined>,
+  ownerUserId?: string,
+): Promise<{ halted: boolean; jobs: OwnerJob[] }> {
+  const local = listOwnerJobs(ownerUserId);
+  const remote = await readOwnerJobsFromDb(env, ownerUserId).catch(() => null);
+  if (!remote) return local;
+  const byId = new Map<string, OwnerJob>();
+  for (const item of remote.jobs) {
+    byId.set(item.id, item as OwnerJob);
+  }
+  for (const item of local.jobs) {
+    const existing = byId.get(item.id);
+    if (!existing || Date.parse(item.updatedAt) > Date.parse(existing.updatedAt)) {
+      byId.set(item.id, item);
+    }
+  }
+  const merged = [...byId.values()].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)).slice(0, 50);
+  return { halted: remote.halted || local.halted, jobs: merged };
 }
 
 export function getOwnerJob(id: string): OwnerJob | null {
@@ -130,20 +163,20 @@ async function executeJob(job: OwnerJob, env: Record<string, string | undefined>
   if (store.halted) {
     job.status = "paused";
     touch(job, "Emergency stop is active. The job is paused.");
-    saveJob(job);
+    saveJob(job, env);
     return;
   }
   if (job.status === "paused" || job.status === "cancelled" || job.status === "awaiting_approval") return;
 
   job.status = "running";
   touch(job, "Hera started this assignment on the server.");
-  saveJob(job);
+  saveJob(job, env);
 
   if (!liveTradingMustStayDisabled(env)) {
     job.status = "blocked";
     job.result = "Live trading flags are not all disabled. No development action was taken.";
     touch(job, job.result);
-    saveJob(job);
+    saveJob(job, env);
     return;
   }
 
@@ -163,13 +196,13 @@ async function executeJob(job: OwnerJob, env: Record<string, string | undefined>
       ].join(" ");
       job.status = "completed";
       touch(job, "Diagnostics finished.");
-      saveJob(job);
+      saveJob(job, env);
       return;
     }
 
     if (job.kind === "tests" || job.kind === "security_review") {
       touch(job, "Running the Hera developer policy tests.");
-      saveJob(job);
+      saveJob(job, env);
       const tests = await runCommand(
         process.execPath,
         ["--import", "tsx", "--test", "--test-concurrency=1", "lib/server/heraDeveloper/policy.test.ts", "lib/server/heraDeveloper/ownerCommand.test.ts"],
@@ -181,7 +214,7 @@ async function executeJob(job: OwnerJob, env: Record<string, string | undefined>
       job.status = passed ? "completed" : "failed";
       job.result = `${passed ? "Tests passed." : "Tests failed."} ${tests.output.replace(/\s+/g, " ").trim().slice(0, 1200)}`;
       touch(job, passed ? "Automated tests finished." : "Automated tests reported a failure.");
-      saveJob(job);
+      saveJob(job, env);
       return;
     }
 
@@ -192,7 +225,7 @@ async function executeJob(job: OwnerJob, env: Record<string, string | undefined>
         : "No development assignments are open.";
       job.status = "completed";
       touch(job, "Progress report recorded.");
-      saveJob(job);
+      saveJob(job, env);
       return;
     }
 
@@ -205,13 +238,13 @@ async function executeJob(job: OwnerJob, env: Record<string, string | undefined>
             ? "Apple build preparation is recorded. Nothing was submitted to TestFlight."
             : "Release preparation is waiting for owner approval. Production was not deployed.";
       touch(job, job.result);
-      saveJob(job);
+      saveJob(job, env);
       return;
     }
 
     if (job.kind === "develop" || job.kind === "repair" || job.kind === "ui_change") {
       touch(job, "Creating a protected worktree so the authoritative repository stays unchanged.");
-      saveJob(job);
+      saveJob(job, env);
       const worktree = join(ROOT, ".hera-worktrees", job.id);
       mkdirSync(dirname(worktree), { recursive: true });
       const branch = `hera/job-${job.id.slice(0, 8)}`;
@@ -220,7 +253,7 @@ async function executeJob(job: OwnerJob, env: Record<string, string | undefined>
         job.status = "failed";
         job.result = `The protected worktree could not be created. ${created.output.slice(0, 400)}`;
         touch(job, job.result);
-        saveJob(job);
+        saveJob(job, env);
         return;
       }
       const checkpoint = await runCommand("git", ["rev-parse", "HEAD"], worktree, 15000);
@@ -229,7 +262,7 @@ async function executeJob(job: OwnerJob, env: Record<string, string | undefined>
       job.approvalKind = "merge_worktree";
       job.result = `Protected worktree ready on ${branch} at ${checkpoint.output.trim()}. No files in the authoritative tree were changed. Approval is required before any merge. Production was not deployed.`;
       touch(job, "Worktree prepared and waiting for owner review.");
-      saveJob(job);
+      saveJob(job, env);
       return;
     }
 
@@ -237,19 +270,19 @@ async function executeJob(job: OwnerJob, env: Record<string, string | undefined>
       job.status = "blocked";
       job.result = "Hera recorded the message. It was not treated as a development command.";
       touch(job, job.result);
-      saveJob(job);
+      saveJob(job, env);
       return;
     }
 
     job.status = "awaiting_approval";
     job.result = "This action is waiting for owner approval. Nothing protected was changed.";
     touch(job, job.result);
-    saveJob(job);
+    saveJob(job, env);
   } catch (error) {
     job.status = "failed";
     job.result = error instanceof Error ? error.message : "The job failed.";
     touch(job, job.result);
-    saveJob(job);
+    saveJob(job, env);
   }
 }
 
@@ -274,11 +307,11 @@ export async function createOwnerJob(
     updatedAt: created,
     log: [{ at: created, message: plan.summary }],
   };
-  saveJob(job);
+  saveJob(job, env);
   if (job.status === "queued") {
-    void executeJob(job, env);
+    await executeJob(job, env);
   }
-  return job;
+  return getOwnerJob(job.id) ?? job;
 }
 
 export async function decideOwnerJob(
@@ -286,43 +319,47 @@ export async function decideOwnerJob(
   action: "approve" | "reject" | "pause" | "cancel",
   env: Record<string, string | undefined>,
 ): Promise<OwnerJob | null> {
-  const job = getOwnerJob(id);
+  let job = getOwnerJob(id);
+  if (!job) {
+    const remote = await readOwnerJobsFromDb(env).catch(() => null);
+    job = (remote?.jobs.find((item) => item.id === id) as OwnerJob | undefined) ?? null;
+  }
   if (!job) return null;
   if (action === "pause") {
     job.status = "paused";
     touch(job, "Owner paused this job.");
-    saveJob(job);
+    saveJob(job, env);
     return job;
   }
   if (action === "cancel" || action === "reject") {
     job.status = "cancelled";
     touch(job, action === "reject" ? "Owner rejected this job." : "Owner cancelled this job.");
-    saveJob(job);
+    saveJob(job, env);
     return job;
   }
   if (job.kind === "live_trading") {
     job.status = "blocked";
     job.result = "Live trading stays disabled. Approval cannot enable it.";
     touch(job, job.result);
-    saveJob(job);
+    saveJob(job, env);
     return job;
   }
   if (job.kind === "production_deploy" || job.kind === "delete_files" || job.kind === "production_migration" || job.kind === "financial") {
     job.status = "blocked";
     job.result = "Approval was recorded, and the protected action was not executed. Production, deletion, migrations, and financial actions stay stopped.";
     touch(job, job.result);
-    saveJob(job);
+    saveJob(job, env);
     return job;
   }
   job.status = "queued";
   job.requiresApproval = false;
   touch(job, "Owner approved this job.");
-  saveJob(job);
+  saveJob(job, env);
   await executeJob(job, env);
-  return getOwnerJob(id);
+  return getOwnerJob(id) ?? job;
 }
 
-export function emergencyStopOwnerJobs(): { halted: true; paused: number } {
+export function emergencyStopOwnerJobs(env?: Record<string, string | undefined>): { halted: true; paused: number } {
   const store = readStore();
   store.halted = true;
   let paused = 0;
@@ -330,17 +367,20 @@ export function emergencyStopOwnerJobs(): { halted: true; paused: number } {
     if (job.status === "queued" || job.status === "running" || job.status === "awaiting_approval") {
       job.status = "paused";
       touch(job, "Emergency stop paused this job.");
+      if (env) void syncOwnerJobToDb(env, job).catch(() => undefined);
       paused += 1;
     }
   }
   writeStore(store);
+  if (env) void setOwnerJobsHaltedDb(env, true).catch(() => undefined);
   return { halted: true, paused };
 }
 
-export function resumeOwnerJobs(): { halted: false } {
+export function resumeOwnerJobs(env?: Record<string, string | undefined>): { halted: false } {
   const store = readStore();
   store.halted = false;
   writeStore(store);
+  if (env) void setOwnerJobsHaltedDb(env, false).catch(() => undefined);
   return { halted: false };
 }
 

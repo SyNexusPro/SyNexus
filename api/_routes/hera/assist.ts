@@ -88,7 +88,7 @@ export async function handleHeraAssist(req: IncomingMessage, res: ServerResponse
       send(res, 400, { error: "bad_arguments", text: "A question is required. Do not invent a result." });
       return;
     }
-    const text = await researchHeraQuestion(query, env);
+    const text = await researchHeraQuestion(query, env, { owner: Boolean(auth.owner), userId: auth.userId });
     send(res, 200, { ok: true, text: text.slice(0, 4000) });
     return;
   }
@@ -96,19 +96,25 @@ export async function handleHeraAssist(req: IncomingMessage, res: ServerResponse
   if (action === "tool") {
     const name = typeof body.name === "string" ? body.name : "";
     const args = toolArgs(body.arguments);
+    const toolCtx = { owner: Boolean(auth.owner), userId: auth.userId };
     if (name === "dexscreener_market" && typeof args.address === "string" && args.address.trim() && args.mode !== "search" && args.mode !== "boosts" && args.mode !== "trending") {
       const cross = await callApprovedTool(
         "market_cross_verify",
         { address: args.address, chainId: typeof args.chainId === "string" ? args.chainId : "solana" },
         defaultRunners(env),
+        toolCtx,
       );
       if (cross.ok) {
         send(res, 200, { ok: true, text: cross.text.slice(0, 4000) });
         return;
       }
     }
-    const result = await callApprovedTool(name, args, defaultRunners(env));
+    const result = await callApprovedTool(name, args, defaultRunners(env), toolCtx);
     if (!result.ok) {
+      if (result.error === "owner_only_tool") {
+        send(res, 403, { error: result.error, text: "That tool is restricted to the SyNexus owner." });
+        return;
+      }
       send(res, 400, { error: result.error, text: "That tool is not available. Do not invent a result." });
       return;
     }
