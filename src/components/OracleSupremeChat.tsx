@@ -630,6 +630,52 @@ export function OracleSupremeChat({
 
   if (screenMode) {
     const showDesk = ownerPhone && deskOpen;
+    const isCompanionShell =
+      typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
+    const lastOracleTurn = [...turns].reverse().find((turn) => turn.role === "oracle" && turn.text.trim());
+    const lastUserTurn = [...turns].reverse().find((turn) => turn.role === "user" && turn.text.trim());
+    const screenStatus = thinking
+      ? "Hera is thinking…"
+      : isActivelySpeaking
+        ? "Hera is speaking"
+        : liveVoice && realtime.listening
+          ? "Listening — speak anytime"
+          : voiceIn.listening
+            ? "Listening…"
+            : realtime.state === "connecting"
+              ? "Connecting voice…"
+              : "Tap Speak or type below";
+    const handleScreenVoiceTap = () => {
+      unlockTitanSpeech();
+      if (liveVoice) {
+        if (realtime.muted || !realtime.listening) {
+          realtime.startListening();
+          realtime.setMuted(false);
+        } else {
+          realtime.setMuted(true);
+          realtime.stopListening();
+        }
+        return;
+      }
+      if (realtime.unavailable) {
+        if (voiceIn.listening) {
+          void voiceIn.stopListening();
+        } else if (voiceIn.supported) {
+          void voiceIn.startListening();
+        } else {
+          realtime.retry();
+        }
+        return;
+      }
+      realtime.retry();
+    };
+    const voiceBtnLabel = liveVoice
+      ? realtime.muted || !realtime.listening
+        ? "Speak"
+        : "Mute"
+      : voiceIn.listening
+        ? "Stop"
+        : "Speak";
     return (
       <div
         className={`hera-screen hera-screen--talking${ownerPhone ? " hera-screen--owner" : ""}${showDesk ? " hera-screen--desk" : ""}`}
@@ -669,6 +715,52 @@ export function OracleSupremeChat({
                 }
               }}
             />
+          </div>
+        ) : !isCompanionShell ? (
+          <div className="hera-screen__dock hera-screen__dock--member">
+            <p className="hera-screen__status" role="status" aria-live="polite">
+              {screenStatus}
+            </p>
+            {lastOracleTurn ? (
+              <div className="hera-screen__reply" aria-live="polite">
+                {lastUserTurn && lastUserTurn.at <= lastOracleTurn.at ? (
+                  <p className="hera-screen__reply-user">You: {lastUserTurn.text}</p>
+                ) : null}
+                <p className="hera-screen__reply-hera">{lastOracleTurn.text}</p>
+              </div>
+            ) : null}
+            <form
+              className="hera-screen__composer"
+              onSubmit={(event) => {
+                event.preventDefault();
+                handleSend();
+              }}
+            >
+              <button
+                type="button"
+                className={`hera-screen__mic${(liveVoice && realtime.listening) || voiceIn.listening ? " is-live" : ""}`}
+                onClick={handleScreenVoiceTap}
+                aria-label={voiceBtnLabel === "Mute" ? "Mute microphone" : "Speak to Hera"}
+              >
+                {voiceBtnLabel}
+              </button>
+              <input
+                type="text"
+                className="hera-screen__input"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                placeholder={`Ask ${context.titanBotName} anything…`}
+                aria-label={`Message ${context.titanBotName}`}
+                autoComplete="off"
+              />
+              <button
+                type="submit"
+                className="hera-screen__send"
+                disabled={thinking || !draft.trim()}
+              >
+                {thinking ? "…" : "Send"}
+              </button>
+            </form>
           </div>
         ) : null}
       </div>

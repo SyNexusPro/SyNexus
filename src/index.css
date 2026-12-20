@@ -14046,6 +14046,111 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   overflow: hidden;
 }
 
+.hera-screen__dock.hera-screen__dock--member {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  align-items: stretch;
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 26%);
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.hera-screen__status {
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C0C0C0;
+}
+
+.hera-screen__reply {
+  width: 100%;
+  max-height: 26dvh;
+  overflow-y: auto;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(139, 0, 255, 0.52);
+  background: rgba(5, 5, 7, 0.94);
+  display: grid;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.hera-screen__reply-user {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #C0C0C0;
+}
+
+.hera-screen__reply-hera {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #FFFFFF;
+  white-space: pre-wrap;
+}
+
+.hera-screen__composer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.hera-screen__mic,
+.hera-screen__send {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  background: #000000;
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.hera-screen__mic.is-live,
+.hera-screen__send:not(:disabled) {
+  background: #8B00FF;
+  border-color: #8B00FF;
+  color: #FFFFFF;
+}
+
+.hera-screen__send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hera-screen__input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 0, 255, 0.55);
+  background: #000000;
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 16px;
+}
+
+.hera-screen__input::placeholder {
+  color: #C0C0C0;
+}
+
 .hera-screen__stage .hera-hologram-stage,
 .hera-screen__stage .hera-hologram-stage--expanded,
 .hera-screen__stage .hera-hologram-stage--immersive {
@@ -14100,8 +14205,8 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   flex: 1 1 auto;
 }
 
-/* Face-only Titan open — hide dock chrome until the owner asks for the desk. */
-.hera-screen--talking:not(.hera-screen--desk) .hera-screen__dock {
+/* Face-only owner companion open — hide owner desk chrome until the owner asks for the desk. */
+.hera-screen--talking:not(.hera-screen--desk) .hera-screen__dock--owner {
   display: none;
 }
 
