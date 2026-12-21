@@ -60,12 +60,19 @@ describe("Hera onboarding sequence", () => {
     listeners.clear();
   });
 
-  it("does not start CrYpt Academy in the same signup turn as the walkthrough invite", () => {
-    const demo = read("src/lib/heraSignupDemo.ts");
-    assert.match(demo, /queueHeraWalkthroughInvite\(\)/);
-    assert.match(demo, /queueHeraAwakeningAfterWalkthrough\(\)/);
-    assert.doesNotMatch(demo, /HERA_AWAKENING_EVENT/);
-    assert.doesNotMatch(demo, /FIRST_RUN_PLAYLIST/);
+  it("disables auto-launching walkthrough overlays on sign-on and clears stale flags", async () => {
+    const demoSrc = read("src/lib/heraSignupDemo.ts");
+    const shell = read("src/components/AppShell.tsx");
+    assert.match(demoSrc, /releaseHeraOnboardingOverlays\(\)/);
+    assert.doesNotMatch(demoSrc, /queueHeraWalkthroughInvite\(\)/);
+    assert.doesNotMatch(demoSrc, /HERA_AWAKENING_EVENT/);
+    assert.doesNotMatch(shell, /<HeraWalkthrough/);
+    assert.doesNotMatch(shell, /<OnboardingTour/);
+    assert.doesNotMatch(shell, /<HeraAwakening/);
+    const demo = await import("../../src/lib/heraSignupDemo.ts");
+    storage.setItem("synexus_hera_walkthrough_invite", "1");
+    assert.equal(demo.queueHeraSignupDemo(), false);
+    assert.equal(storage.getItem("synexus_hera_walkthrough_invite"), null);
   });
 
   it("keeps walkthrough and academy overlays mutually exclusive in source", () => {

@@ -7,7 +7,7 @@ import {
 } from "../lib/hera/awakening/progress";
 import { ACADEMY_SPECIALISTS } from "../lib/hera/awakening/specialists";
 import { CRYPT_ACADEMY_NAME } from "../lib/hera/awakening/types";
-import { startHeraAwakening } from "../components/hera/awakening/HeraAwakening";
+import { HeraAwakening, startHeraAwakening } from "../components/hera/awakening/HeraAwakening";
 
 function syncLabel(load: AwakeningProgressLoad | null): string {
   if (!load) return "Loading progress…";
@@ -105,6 +105,7 @@ export function HeraAcademy() {
           </section>
         );
       })}
+      <HeraAwakening />
     </div>
   );
 }

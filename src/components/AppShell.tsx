@@ -13,10 +13,6 @@ import { ProDemoBanner } from "./ProDemoBanner";
 import { BeginnerModeCoach } from "./BeginnerModeCoach";
 import { WhaleAlertToaster } from "./WhaleAlertToaster";
 import { TitanLiveAlerts } from "./TitanLiveAlerts";
-import { HeraWalkthrough } from "./HeraWalkthrough";
-import { HeraAwakening } from "./hera/awakening/HeraAwakening";
-import { HeraOnboardingBoundary } from "./HeraOnboardingBoundary";
-import { OnboardingTour } from "./OnboardingTour";
 import { SynCommandNav } from "./SynCommandNav";
 import { SYNEXUS_VAULT_PATH, SYNEXUS_VAULT_PRODUCT_NAME } from "../config/walletComingSoon";
 import { isTradingEnabled } from "../config/trading";
@@ -189,11 +185,6 @@ function AppShellFrame() {
           <TitanSheet />
           <HeraWakeWordHost />
           {isPricing ? null : <BottomNav />}
-          <HeraOnboardingBoundary>
-            <HeraWalkthrough />
-            <HeraAwakening />
-            <OnboardingTour />
-          </HeraOnboardingBoundary>
         </>
       )}
     </div>

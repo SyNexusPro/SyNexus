@@ -1,9 +1,9 @@
 import { markOnboardingTourComplete } from "./onboardingTour";
-import { hasHeraWalkthroughBeenShown, queueHeraWalkthroughInvite } from "./heraWalkthrough";
+import { hasHeraWalkthroughBeenShown } from "./heraWalkthrough";
 import {
   HERA_SIGNUP_DEMO_DONE_KEY,
   HERA_SIGNUP_DEMO_PENDING_KEY,
-  queueHeraAwakeningAfterWalkthrough,
+  releaseHeraOnboardingOverlays,
 } from "./heraOnboardingSequence";
 
 export { HERA_SIGNUP_DEMO_DONE_KEY, HERA_SIGNUP_DEMO_PENDING_KEY };
@@ -28,15 +28,12 @@ export function markHeraSignupDemoComplete(): void {
 }
 
 /**
- * After sign-up: Hera welcomes the customer, then the interactive walkthrough.
- * CrYpt Academy waits until that walkthrough is finished, skipped, or closed.
+ * Auto-walkthrough on sign-on is disabled per owner directive so nothing can block sign-in.
+ * Clears any stale walkthrough/awakening storage flags and returns false.
  */
 export function queueHeraSignupDemo(): boolean {
-  if (hasHeraSignupDemoBeenShown()) return false;
-  queueHeraWalkthroughInvite();
-  markOnboardingTourComplete();
-  queueHeraAwakeningAfterWalkthrough();
-  return true;
+  releaseHeraOnboardingOverlays();
+  return false;
 }
 
 export function consumeHeraSignupDemoPending(): boolean {
