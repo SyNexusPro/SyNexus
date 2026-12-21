@@ -31,7 +31,6 @@ export function migrateLegacyStorageKeys(): void {
   for (const stale of [
     "synexus_hera_walkthrough_invite",
     "synexus_hera_awakening_after_walkthrough",
-    "synexus_hera_signup_demo_pending",
   ]) {
     try {
       localStorage.removeItem(stale);

@@ -1,0 +1,488 @@
+/* ============================================================================
+   Hera Sign-Up Walkthrough — Futuristic Obsidian & Ultraviolet Showcase
+   Palette strictly locked to: #000000, #8B00FF, #FFFFFF, #C0C0C0
+   ============================================================================ */
+
+.hera-sw {
+  position: fixed;
+  inset: 0;
+  z-index: 10075;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top, 12px)) 12px max(12px, env(safe-area-inset-bottom, 12px));
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  overflow-y: auto;
+  overflow-x: clip;
+  pointer-events: auto;
+  isolation: isolate;
+}
+
+.hera-sw__card {
+  position: relative;
+  z-index: 1;
+  width: min(860px, 100%);
+  max-height: min(92dvh, 780px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 68% 36% at 15% 0%, rgba(139, 0, 255, 0.28), transparent 68%),
+    radial-gradient(ellipse 52% 30% at 92% 4%, rgba(139, 0, 255, 0.22), transparent 65%),
+    radial-gradient(ellipse 70% 26% at 50% 100%, rgba(139, 0, 255, 0.18), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23C0C0C0' stroke-opacity='0.05' stroke-width='1'%3E%3Cpolygon points='0,0 120,30 80,130 0,95'/%3E%3Cpolygon points='120,30 250,0 220,110 80,130'/%3E%3Cpolygon points='250,0 360,40 360,150 220,110'/%3E%3Cpolygon points='0,95 80,130 115,245 0,215'/%3E%3Cpolygon points='80,130 220,110 260,220 115,245'/%3E%3C/g%3E%3C/svg%3E");
+  border: 1px solid rgba(139, 0, 255, 0.78);
+  box-shadow:
+    0 24px 72px rgba(0, 0, 0, 0.92),
+    0 0 36px rgba(139, 0, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* ── Top Bar ──────────────────────────────────────────────────────────────── */
+.hera-sw__top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(139, 0, 255, 0.26);
+  background: rgba(0, 0, 0, 0.72);
+  flex-shrink: 0;
+}
+
+.hera-sw__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hera-sw__mark {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(139, 0, 255, 0.85));
+  flex-shrink: 0;
+}
+
+.hera-sw__kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8B00FF;
+}
+
+.hera-sw__step-label {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #C0C0C0;
+  letter-spacing: 0.08em;
+}
+
+.hera-sw__top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hera-sw__voice-btn,
+.hera-sw__close {
+  position: relative;
+  z-index: 3;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  background: #000000;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.hera-sw__voice-btn {
+  padding: 0 14px;
+}
+
+.hera-sw__voice-btn.is-active {
+  background: #8B00FF;
+  border-color: #8B00FF;
+  box-shadow: 0 0 18px rgba(139, 0, 255, 0.55);
+}
+
+.hera-sw__close {
+  width: 44px;
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+/* ── Main Slide Body ──────────────────────────────────────────────────────── */
+.hera-sw__body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 20px;
+  align-items: center;
+}
+
+/* ── Left Visual Showcase Panel ───────────────────────────────────────────── */
+.hera-sw__visual {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(139, 0, 255, 0.52);
+  background: #000000;
+  box-shadow: inset 0 0 28px rgba(139, 0, 255, 0.16), 0 0 20px rgba(139, 0, 255, 0.14);
+  overflow: hidden;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Slide 1: Hera Portrait */
+.hera-sw__portrait-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hera-sw__portrait {
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+}
+
+.hera-sw__portrait-badge {
+  padding: 10px 14px;
+  background: #000000;
+  border-top: 1px solid rgba(139, 0, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hera-sw__portrait-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.hera-sw__portrait-role {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #C0C0C0;
+}
+
+/* Tool HUD Showcase Cards (SynScan / Alexis / Wallet / Launch) */
+.hera-sw__hud {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.hera-sw__hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(192, 192, 192, 0.18);
+}
+
+.hera-sw__hud-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.hera-sw__hud-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #8B00FF;
+  color: #FFFFFF;
+  background: rgba(139, 0, 255, 0.24);
+}
+
+.hera-sw__hud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hera-sw__hud-stat {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(192, 192, 192, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.hera-sw__hud-stat span {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #C0C0C0;
+  margin-bottom: 4px;
+}
+
+.hera-sw__hud-stat strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+}
+
+.hera-sw__pipeline {
+  display: grid;
+  gap: 7px;
+}
+
+.hera-sw__pipe-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 0, 255, 0.44);
+  background: rgba(139, 0, 255, 0.08);
+  font-size: 0.76rem;
+}
+
+.hera-sw__pipe-row strong {
+  color: #FFFFFF;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hera-sw__pipe-row span {
+  color: #C0C0C0;
+  text-align: right;
+}
+
+/* ── Right Copy Panel ─────────────────────────────────────────────────────── */
+.hera-sw__copy {
+  display: grid;
+  gap: 12px;
+}
+
+.hera-sw__badge {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 0, 255, 0.78);
+  background: rgba(139, 0, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hera-sw__title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 0 0 18px rgba(139, 0, 255, 0.45);
+}
+
+.hera-sw__lead {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.48;
+  color: #C0C0C0;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+.hera-sw__points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.hera-sw__points li {
+  position: relative;
+  padding: 9px 12px 9px 28px;
+  border-radius: 10px;
+  border: 1px solid rgba(192, 192, 192, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.86rem;
+  line-height: 1.38;
+  color: #FFFFFF;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+.hera-sw__points li::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 15px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8B00FF;
+  box-shadow: 0 0 8px #8B00FF;
+}
+
+/* ── Sticky Bottom Footer ─────────────────────────────────────────────────── */
+.hera-sw__footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(139, 0, 255, 0.28);
+  background: rgba(0, 0, 0, 0.9);
+  flex-shrink: 0;
+}
+
+.hera-sw__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hera-sw__dot {
+  width: 24px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(192, 192, 192, 0.28);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.hera-sw__dot.is-active {
+  width: 36px;
+  background: #8B00FF;
+  box-shadow: 0 0 12px rgba(139, 0, 255, 0.8);
+}
+
+.hera-sw__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.hera-sw__btn {
+  position: relative;
+  z-index: 3;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 192, 192, 0.36);
+  background: #000000;
+  color: #C0C0C0;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.hera-sw__btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.hera-sw__btn--secondary {
+  border-color: #FFFFFF;
+  background: #FFFFFF;
+  color: #000000;
+}
+
+.hera-sw__btn--primary {
+  border-color: #8B00FF;
+  background: #8B00FF;
+  color: #FFFFFF;
+  box-shadow: 0 0 20px rgba(139, 0, 255, 0.45);
+}
+
+/* ── Mobile Responsive (390x844 iPhone Safari) ────────────────────────────── */
+@media (max-width: 760px) {
+  .hera-sw {
+    padding: max(8px, env(safe-area-inset-top, 8px)) 8px max(8px, env(safe-area-inset-bottom, 8px));
+  }
+
+  .hera-sw__card {
+    max-height: 94dvh;
+    border-radius: 16px;
+  }
+
+  .hera-sw__body {
+    grid-template-columns: 1fr;
+    align-items: start;
+    align-content: start;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .hera-sw__portrait {
+    height: 195px;
+  }
+
+  .hera-sw__visual {
+    min-height: 0;
+  }
+
+  .hera-sw__footer {
+    padding: 10px 12px;
+  }
+
+  .hera-sw__nav {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

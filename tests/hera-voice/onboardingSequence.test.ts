@@ -60,19 +60,28 @@ describe("Hera onboarding sequence", () => {
     listeners.clear();
   });
 
-  it("disables auto-launching walkthrough overlays on sign-on and clears stale flags", async () => {
+  it("mounts only the new non-blocking HeraSignupWalkthrough on sign-up and never auto-mounts legacy tours", async () => {
     const demoSrc = read("src/lib/heraSignupDemo.ts");
     const shell = read("src/components/AppShell.tsx");
-    assert.match(demoSrc, /releaseHeraOnboardingOverlays\(\)/);
+    const sw = read("src/components/HeraSignupWalkthrough.tsx");
+    assert.match(demoSrc, /HERA_SIGNUP_WALKTHROUGH_EVENT/);
     assert.doesNotMatch(demoSrc, /queueHeraWalkthroughInvite\(\)/);
     assert.doesNotMatch(demoSrc, /HERA_AWAKENING_EVENT/);
+    assert.match(shell, /<HeraSignupWalkthrough/);
     assert.doesNotMatch(shell, /<HeraWalkthrough/);
     assert.doesNotMatch(shell, /<OnboardingTour/);
     assert.doesNotMatch(shell, /<HeraAwakening/);
+    assert.match(sw, /aria-label="Close walkthrough"/);
+    assert.match(sw, /Alexis & Myrmidon Legion/);
+    assert.match(sw, /SynScan & Markets/);
     const demo = await import("../../src/lib/heraSignupDemo.ts");
-    storage.setItem("synexus_hera_walkthrough_invite", "1");
+    demo.resetHeraSignupWalkthroughSessionForTests();
+    const events: string[] = [];
+    window.addEventListener("synexus-hera-signup-walkthrough", () => events.push("signup"));
+    assert.equal(demo.queueHeraSignupDemo(), true);
+    assert.deepEqual(events, ["signup"]);
+    demo.markHeraSignupDemoComplete();
     assert.equal(demo.queueHeraSignupDemo(), false);
-    assert.equal(storage.getItem("synexus_hera_walkthrough_invite"), null);
   });
 
   it("keeps walkthrough and academy overlays mutually exclusive in source", () => {

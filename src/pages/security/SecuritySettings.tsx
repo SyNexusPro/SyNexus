@@ -16,7 +16,7 @@ import {
 import { enrollDevicePasskey, passkeysAvailable } from "../../security/passkeys";
 import { isPhoneVerified, maskPhoneNumber } from "../../security/phoneVerification";
 import { listOwnSecurityEvents, recordSecurityEvent, type SecurityEventRow } from "../../security/securityEvents";
-import { requestWelcomeReplay } from "../../lib/onboardingTour";
+import { startHeraSignupWalkthrough } from "../../lib/heraSignupDemo";
 
 export function SecuritySettings() {
   const navigate = useNavigate();
@@ -165,8 +165,8 @@ export function SecuritySettings() {
             type="button"
             className="synexus-sec__text-btn"
             onClick={() => {
-              requestWelcomeReplay();
               navigate("/");
+              window.setTimeout(() => startHeraSignupWalkthrough(), 60);
             }}
           >
             Replay welcome walkthrough
