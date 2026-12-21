@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 import { Navigate, useLocation } from "react-router-dom";
 import { isBackgroundAuthRefresh } from "../lib/authEvents";
 import { isEmailVerified } from "../lib/emailVerification";
-import { openOracleLogin } from "../lib/openOracleLogin";
+import { armPostRedirectLogin } from "../lib/openOracleLogin";
 import { hasSupabaseEnv, supabase } from "../lib/supabaseClient";
 import { hasStoredOwnerGrant } from "../lib/ownerAccess";
 import { withTimeout } from "../lib/withTimeout";
@@ -18,8 +18,8 @@ import {
 
 /** Send unsigned users home and open the login sheet — not Pulse/operator desk. */
 function SignInRedirect({ from }: { from: string }) {
-  useEffect(() => {
-    openOracleLogin();
+  useLayoutEffect(() => {
+    armPostRedirectLogin();
   }, []);
   return <Navigate to="/" replace state={{ from }} />;
 }

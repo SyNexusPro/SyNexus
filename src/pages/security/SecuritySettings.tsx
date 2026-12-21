@@ -165,8 +165,8 @@ export function SecuritySettings() {
             type="button"
             className="synexus-sec__text-btn"
             onClick={() => {
+              startHeraSignupWalkthrough();
               navigate("/");
-              window.setTimeout(() => startHeraSignupWalkthrough(), 60);
             }}
           >
             Replay welcome walkthrough

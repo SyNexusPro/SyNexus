@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { ShouldIBuyPanel } from "../components/ShouldIBuyPanel";
 import { useSynexusUIMode } from "../hooks/useSynexusUIMode";
 import { useAppIsActive } from "../hooks/useAppIsActive";
@@ -32,6 +32,7 @@ export function HomeFeed() {
   const appActive = useAppIsActive();
   const nativeAndroid = isNativeAndroid();
   const { enabled: listenEnabled } = useHeraWakeWordSetting();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const scanQuery = searchParams.get("scan")?.trim() ?? "";
   const [toolsReady, setToolsReady] = useState(!nativeAndroid);
@@ -43,14 +44,14 @@ export function HomeFeed() {
 
   useEffect(() => {
     function scrollToScan() {
-      const hash = window.location.hash;
+      const hash = location.hash || window.location.hash;
       if (hash !== "#synscan" && hash !== "#scan") return;
       document.getElementById("synscan")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     scrollToScan();
     window.addEventListener("hashchange", scrollToScan);
     return () => window.removeEventListener("hashchange", scrollToScan);
-  }, [searchParams]);
+  }, [location.hash, location.key, searchParams]);
 
   useEffect(() => {
     if (!nativeAndroid) return;

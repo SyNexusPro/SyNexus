@@ -214,6 +214,7 @@ export function HeraSignupWalkthrough() {
   const blockedRoute = pathname.startsWith("/security") || pathname.startsWith("/reset-password");
 
   const [open, setOpen] = useState<boolean>(() => !blockedRoute && hasPendingHeraSignupWalkthrough());
+  const [forced, setForced] = useState(false);
   const [index, setIndex] = useState(0);
   const [voiceOn, setVoiceOn] = useState(false);
 
@@ -229,6 +230,7 @@ export function HeraSignupWalkthrough() {
     setVoiceOn(false);
     stopVoiceSafe();
     markHeraSignupDemoComplete();
+    setForced(false);
     setOpen(false);
   }, [stopVoiceSafe]);
 
@@ -253,10 +255,12 @@ export function HeraSignupWalkthrough() {
   useEffect(() => {
     const onTrigger = (event: Event) => {
       const detail = (event as CustomEvent<{ force?: boolean }>).detail;
-      if (blockedRoute && !detail?.force) return;
+      const isForced = Boolean(detail?.force);
+      if (blockedRoute && !isForced) return;
       setIndex(0);
       setVoiceOn(false);
       stopVoiceSafe();
+      setForced(isForced);
       setOpen(true);
     };
     window.addEventListener(HERA_SIGNUP_WALKTHROUGH_EVENT, onTrigger as EventListener);
@@ -278,7 +282,7 @@ export function HeraSignupWalkthrough() {
     return () => stopVoiceSafe();
   }, [stopVoiceSafe]);
 
-  if (!open || blockedRoute || typeof document === "undefined") return null;
+  if (!open || (blockedRoute && !forced) || typeof document === "undefined") return null;
 
   const slide = SLIDES[index] ?? SLIDES[0];
   const isFirst = index === 0;
