@@ -329,6 +329,9 @@ export async function createStripeCheckoutSession(input: {
   // Card verification is required to start checkout (trial included). Explicit so it cannot
   // silently change with Stripe defaults; the trial converts to a paid renewal at day 30.
   params.payment_method_collection = "always";
+  // SyNexus products are digital memberships without Stripe Managed Payments tax codes yet.
+  // Keep classic Checkout until product tax_code is set in the Stripe Dashboard.
+  params["managed_payments[enabled]"] = "false";
 
   if (trialEligible) {
     params["subscription_data[trial_period_days]"] = String(STRIPE_TRIAL_DAYS);
