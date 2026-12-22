@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { CANONICAL_OTHER, CANONICAL_SOLANA } from "../../../src/lib/token/canonicalTokens.data.js";
-import { canonicalSolanaMint, canonicalToken } from "../../../src/lib/token/canonicalTokens.js";
+import { canonicalSolanaMint, canonicalToken, isTickerImpostor } from "../../../src/lib/token/canonicalTokens.js";
 import { fetchVerifiedTokenSnapshot } from "./liveTokenIntel.js";
 
 const BONK = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263";
@@ -96,5 +96,29 @@ describe("live token snapshot identity", () => {
     stub([pair("C".repeat(40), "OTHER", 1_000_000)]);
     const { meta } = await fetchVerifiedTokenSnapshot({ symbol: "ZZNONE" });
     assert.equal(meta.ok, false);
+  });
+});
+
+describe("ticker named without a dollar sign", () => {
+  it("reads BONK and BTC from ordinary questions", async () => {
+    const { resolveLiveTokenQuery } = await import("./liveTokenIntel");
+    assert.deepEqual(await resolveLiveTokenQuery("What is the current price of BONK, and what is its mint address?"), { symbol: "BONK" });
+    assert.deepEqual(await resolveLiveTokenQuery("price of bonk"), { symbol: "BONK" });
+    assert.deepEqual(await resolveLiveTokenQuery("Is BTC up today?", "SomeFocusMint", "WIF"), { symbol: "BTC" });
+  });
+  it("does not mistake ordinary words for tickers", async () => {
+    const { namedCanonicalTicker } = await import("./liveTokenIntel");
+    assert.equal(namedCanonicalTicker("what is the risk for me"), null);
+    assert.equal(namedCanonicalTicker("SHOULD I OPEN A TRADE SOON"), null);
+    assert.equal(namedCanonicalTicker("what about the liquidity"), null);
+  });
+});
+
+describe("ticker impostors", () => {
+  it("rejects a Solana copy of Canton and of BONK, and accepts the real BONK", () => {
+    assert.equal(isTickerImpostor("CC", "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump"), true);
+    assert.equal(isTickerImpostor("BONK", "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump"), true);
+    assert.equal(isTickerImpostor("BONK", "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"), false);
+    assert.equal(isTickerImpostor("NOTLISTED", "9BZAnpKoFDupGcKTXL8ktgrgzbCV66ox5RfVV9kkpump"), false);
   });
 });

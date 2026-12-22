@@ -32,6 +32,13 @@ export function canonicalToken(symbol: string | null | undefined): CanonicalToke
   return null;
 }
 
+/** True when a Solana token uses a listed ticker but is not the listed asset. */
+export function isTickerImpostor(symbol: string | null | undefined, mint: string | null | undefined): boolean {
+  const hit = canonicalToken(symbol);
+  if (!hit || !mint) return false;
+  return hit.kind === "other" || hit.mint !== mint;
+}
+
 /** The verified Solana mint for a ticker, if the ticker belongs to a Solana token. */
 export function canonicalSolanaMint(symbol: string | null | undefined): string | null {
   const hit = canonicalToken(symbol);

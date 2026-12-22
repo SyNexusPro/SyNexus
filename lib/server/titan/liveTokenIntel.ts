@@ -322,6 +322,23 @@ function isSynSymbol(symbol?: string | null): boolean {
   return (symbol || "").trim().toUpperCase() === "SYN";
 }
 
+/** Everyday words that are also listed tickers. In lower case they are almost never the token. */
+const WORD_TICKERS = new Set(["ME", "US", "IT", "OPEN", "CASH", "AUTO", "SOON", "CARDS", "PRIME", "USELESS", "STABLE", "ARC", "OP"]);
+
+/** A listed ticker named without a dollar sign, such as "price of BONK". */
+export function namedCanonicalTicker(text: string): string | null {
+  const asked = text.match(
+    /\b(?:price|liquidity|volume|mcap|market cap|holders?|risk|chart) (?:of|for|on) (?:the )?([A-Za-z0-9]{2,12})\b/i,
+  )?.[1];
+  if (asked && canonicalToken(asked) && (asked === asked.toUpperCase() || !WORD_TICKERS.has(asked.toUpperCase()))) {
+    return asked.toUpperCase();
+  }
+  // In an all-caps message, capitals say nothing about which word is a ticker.
+  if (!/[a-z]/.test(text)) return null;
+  const capitals = text.match(/\b[A-Z][A-Z0-9]{2,11}\b/g) ?? [];
+  return capitals.find((word) => canonicalToken(word)) ?? null;
+}
+
 export async function resolveLiveTokenQuery(
   message: string,
   focusMint?: string | null,
@@ -336,6 +353,8 @@ export async function resolveLiveTokenQuery(
     if (symbol === "SYN") return { mint: synMint(), symbol: "SYN" };
     return { symbol };
   }
+  const named = namedCanonicalTicker(message);
+  if (named) return { symbol: named };
   if (focusMint) return { mint: focusMint, symbol: focusSymbol ?? undefined };
   if (isSynSymbol(focusSymbol)) return { mint: synMint(), symbol: "SYN" };
   if (focusSymbol) return { symbol: focusSymbol };

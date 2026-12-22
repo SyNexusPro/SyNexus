@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { mergePulsePrices, resolveBinancePair } from "./pulseBoard";
+import { mergePulsePrices, resolveBinancePair, venueQuoteAgrees } from "./pulseBoard";
 
 describe("pulseBoard", () => {
   it("maps known gecko ids to Binance USDT pairs", () => {
@@ -51,5 +51,14 @@ describe("pulseBoard", () => {
     assert.equal(rows[1]?.priceUsd, 77);
     assert.equal(rows[2]?.priceSource, "coingecko");
     assert.equal(rows[2]?.priceUsd, 3);
+  });
+});
+
+describe("pulse identity", () => {
+  it("keeps CoinGecko when a same-ticker venue quote is a different asset or stale", () => {
+    assert.equal(venueQuoteAgrees(0.0823, 0.00000123), false);
+    assert.equal(venueQuoteAgrees(0.9998, 0.9753), false);
+    assert.equal(venueQuoteAgrees(0.9998, 0.9995), true);
+    assert.equal(venueQuoteAgrees(45000, 45600), true);
   });
 });

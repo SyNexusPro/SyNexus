@@ -1,3 +1,4 @@
+import { isTickerImpostor } from "./token/canonicalTokens";
 import type { Token } from "../data/tokens";
 import { tokenRiskLabel } from "../data/tokens";
 import { heraDataAsOfLine } from "./hera/formatLiveStamp";
@@ -43,7 +44,7 @@ export function tryInstantCryptoAnswer(text: string, ctx: OracleConversationCont
   if (!trimmed || !isInstantCryptoPath(trimmed)) return null;
 
   const token = resolveOracleTokenQuery(trimmed, ctx.tokens);
-  if (!token?.mintAddress) return null;
+  if (!token?.mintAddress || isTickerImpostor(token.symbol, token.mintAddress)) return null;
   const sameMint = ctx.tokens.filter(
     (item) => item.symbol.toUpperCase() === token.symbol.toUpperCase() && item.mintAddress,
   );

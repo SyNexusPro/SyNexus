@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { canonicalSolanaMint } from "./token/canonicalTokens";
 import { useOracleMarketFeed } from "./useOracleMarketFeed";
 
 export type PulseRow = {
@@ -30,7 +31,7 @@ const BOARD_MS = 25_000;
 /**
  * Ordered Pulse board: top 100 by market cap.
  * Rank + minute prices come from `/api/markets/pulse` (CoinGecko + Binance + Jupiter).
- * Live Solana tape overlays matching symbols without changing the SynScan pool.
+ * Live Solana tape overlays a row only when its mint is the verified mint for that ticker.
  */
 export function usePulseBoard(enabled: boolean): {
   rows: PulseRow[];
@@ -88,12 +89,13 @@ export function usePulseBoard(enabled: boolean): {
 
   const rows = useMemo(() => {
     if (!boardRows.length) return [];
-    const liveBySymbol = new Map(
-      liveTokens.map((token) => [token.symbol.toUpperCase(), token] as const),
+    const liveByMint = new Map(
+      liveTokens.flatMap((token) => (token.mintAddress ? [[token.mintAddress, token] as const] : [])),
     );
 
     return boardRows.map((row, index) => {
-      const live = liveBySymbol.get(row.symbol.toUpperCase());
+      const mint = canonicalSolanaMint(row.symbol);
+      const live = mint ? liveByMint.get(mint) : undefined;
       if (!live || !(live.priceUsd > 0)) {
         return { ...row, rank: index + 1 };
       }
