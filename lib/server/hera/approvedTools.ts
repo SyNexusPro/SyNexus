@@ -160,7 +160,7 @@ const APPROVED = [
   {
     name: "system_investigation",
     description:
-      "Owner-only read-only self-diagnosis of the running SyNexus system: branch, integrations present/missing, agents, open assignments, remembered owner decisions. No secrets, no changes, never trades.",
+      "Owner-only read-only self-diagnosis of the running SyNexus system: product interior map, branch, integrations present/missing, agents, open assignments, remembered owner decisions. No secrets, no changes, never trades. Improvements stay approval-gated.",
   },
   {
     name: "synscan_check",

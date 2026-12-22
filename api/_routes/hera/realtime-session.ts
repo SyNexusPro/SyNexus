@@ -87,9 +87,13 @@ function voiceName(requested?: string): string {
   return ALLOWED_VOICES.has(raw) ? raw : "marin";
 }
 
+const HERA_ANTI_REPEAT_LIVE =
+  "Anti-repeat (mandatory): Never reuse the same opener, closer, catchphrase, or prior answer wording. " +
+  "If they ask something similar again, add only the missing detail — do not restart the same spiel or re-introduce yourself.";
+
 function liveInstructions(mind?: string, owner = false): string {
   const toolLine = owner ? HERA_OWNER_TOOL_LINE : HERA_TOOL_LINE;
-  const base = `${HERA_CONVERSATION_INSTRUCTIONS}\n\n${toolLine}\n\nSpoken voice: ${HERA_VOICE_INSTRUCTIONS}`;
+  const base = `${HERA_CONVERSATION_INSTRUCTIONS}\n\n${toolLine}\n\n${HERA_ANTI_REPEAT_LIVE}\n\nSpoken voice: ${HERA_VOICE_INSTRUCTIONS}`;
   return mind?.trim() ? `${base}\n\n${mind.trim()}` : base;
 }
 

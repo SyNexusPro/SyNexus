@@ -42,8 +42,15 @@ function clean(value: string | undefined): string {
 export function stripeKeyMode(env: Env = process.env): StripeKeyMode {
   const key = clean(env.STRIPE_SECRET_KEY);
   if (!key) return "unconfigured";
-  if (key.startsWith("sk_test_") || key.startsWith("rk_test_")) return "test";
-  if (key.startsWith("sk_live_") || key.startsWith("rk_live_")) return "live";
+  // sk_test_ / rk_test_ / rkcs_test_ (claimable sandbox) are all Stripe test-mode secrets.
+  if (
+    key.startsWith("sk_test_") ||
+    key.startsWith("rk_test_") ||
+    key.startsWith("rkcs_test_")
+  ) {
+    return "test";
+  }
+  if (key.startsWith("sk_live_") || key.startsWith("rk_live_") || key.startsWith("rkcs_live_")) return "live";
   return "invalid";
 }
 

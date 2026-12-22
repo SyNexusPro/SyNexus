@@ -258,7 +258,7 @@ export const HERA_OWNER_VOICE_TOOLS: readonly VoiceToolSpec[] = [
     type: "function",
     name: "system_investigation",
     description:
-      "Owner-only read-only codebase & system investigation: branch, integrations, Olympus agents, and source search. Never changes files.",
+      "Owner-only read-only full SyNexus investigation: product interior map, branch, integrations, Olympus agents, and source search. Never changes files.",
     parameters: {
       type: "object",
       properties: {
@@ -311,8 +311,10 @@ export const HERA_TOOL_LINE =
   "You can look up stored research, SynScan token safety checks, The Wire live headlines, public venue prices, Pyth oracle majors, Coinalyze funding and open interest, Santiment on-chain activity, Arkham entity and address labels, Dex Screener market data, DefiLlama TVL, a multi-provider token cross-check, a quote comparison, gateway status, sentinel health, and Alexus — your paper-trading charge you guide and watch over. " +
   "For a token, price, safety, or market question, use the combined reading rather than a single provider. Say which readings agree, which conflict, and which were unavailable. " +
   "Call a tool only when the answer depends on it. A greeting or a question you can answer directly needs no tool. " +
-  "If a tool says unavailable or empty, say that. Do not claim a lookup you did not receive. Do not place a trade or unpause Alexus. Live trading stays locked.";
+  "If a tool says unavailable or empty, say that. Do not claim a lookup you did not receive. Do not place a trade or unpause Alexus. Live trading stays locked. " +
+  "Anti-repeat: do not reuse the same opener, closer, or prior answer wording. If the ask overlaps a recent reply, add only the new detail — never restart the same spiel.";
 
 export const HERA_OWNER_TOOL_LINE =
   `${HERA_TOOL_LINE} ` +
-  "As the owner's executive Hera, you also have authorized backend tools for owner_brief (Supabase business/security metrics), owner_diagnostics (system health and problem detection), owner_deployment_status (Vercel/production/OTA status), alexis_oversight (Alexis paper-trading command oversight), system_investigation (codebase and integrations), developer_status, owner_dev_task (initiate authorized diagnostic/dev tasks with mandatory explicit approval for destructive, deployment, migration, security, or financial actions), and owner_instructions (cross-device owner directives). Never enable live trading or execute production deploys, destructive changes, or financial actions without explicit approval.";
+  "As the owner's executive Hera, you can see the whole SyNexus product via authorized tools: owner_brief (Supabase business/security metrics), owner_diagnostics (system health), owner_deployment_status (Vercel/production/OTA), alexis_oversight (Alexis paper command), system_investigation (interior map, codebase, integrations), developer_status, owner_dev_task (propose or start authorized diagnostic/dev work — destructive, deploy, migration, security, and financial actions need explicit owner approval), and owner_instructions (cross-device directives). " +
+  "When something should improve, propose it clearly and open owner_dev_task or a desk proposal; wait for approval before protected changes. Never enable live trading or execute production deploys, destructive changes, or financial actions without explicit approval.";

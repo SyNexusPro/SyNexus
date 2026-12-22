@@ -15,7 +15,7 @@
     "src/pages/OwnerHera.tsx": "2a59fe96873697b587bda035ca6e7b8ddc024c2ad4bb6822bfa90478468ba266",
     "src/lib/hera/heraVoicePreference.ts": "270a5d374ee637fff0573ac1b701de46f49f4c41f19a0e2bfde586c41d2b74e0",
     "src/hera-companion/main.tsx": "791f0b4d9ef13f56825b658aa816a37054302d448291798077f33b14c5080864",
-    "src/lib/hera/HeraRealtimeController.ts": "8114004c6219c9c7ff6db46bbbc94581984fc97b8aeb481e2729e64afa3c033a",
+    "src/lib/hera/HeraRealtimeController.ts": "2a27c68a06274c1f8ed25fc39b9421410d6d458fddcb9d1b9ed6dc204d7515db",
     "src/config/heraVoices.ts": "0edf053ed7959d960952ba62d74264f28ec9c7cb8940ef40c223ddb9b157d7c3",
     "src/lib/hera/hologramPerf.ts": "aeecc87d3f6c274164b011e3aba244425d7822c4b2e28d1c67dd6327050853b6",
     "public/hera/backup/hera-face.jpg": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",
@@ -42,7 +42,7 @@
       "file": "src/lib/hera/HeraRealtimeController.ts",
       "from": "bfda64d27f480ae4fdf53b080a1ff0e51c9b47d92cadd12d594d1a824d8da7d2",
       "to": "42214c0e2cded814308e6753ee1d719568cbea9692a7ed9a31ea73882fd4e16a",
-      "reason": "Owner: answer-first prompt — cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
+      "reason": "Owner: answer-first prompt \u2014 cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
     },
     {
       "at": "2026-12-16T04:45:00.000000+00:00",
@@ -53,7 +53,7 @@
         "hera-android/app/src/main/java/com/titanai/hera/MainActivity.java",
         "hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java"
       ],
-      "reason": "Owner: mobile realtime voice latency repair — warm WebRTC reuse, wake beep mute, wake/live handoff; Marin voice and face artwork unchanged"
+      "reason": "Owner: mobile realtime voice latency repair \u2014 warm WebRTC reuse, wake beep mute, wake/live handoff; Marin voice and face artwork unchanged"
     },
     {
       "at": "2026-12-19T17:55:00.855Z",
@@ -64,7 +64,14 @@
         "src/pages/OwnerHera.tsx",
         "src/lib/hera/HeraRealtimeController.ts"
       ],
-      "reason": "Owner: unified Hera intelligence upgrade — hardware Keystore vault, device-bound auth refresh, Realtime context preservation + network recovery, foreground thread sync, wake beep pulse suppression; Marin voice, purple X icon, and face artwork unchanged"
+      "reason": "Owner: unified Hera intelligence upgrade \u2014 hardware Keystore vault, device-bound auth refresh, Realtime context preservation + network recovery, foreground thread sync, wake beep pulse suppression; Marin voice, purple X icon, and face artwork unchanged"
+    },
+    {
+      "at": "2026-12-22T18:21:19.160019Z",
+      "file": "src/lib/hera/HeraRealtimeController.ts",
+      "from": "8114004c6219c9c7ff6db46bbbc94581984fc97b8aeb481e2729e64afa3c033a",
+      "to": "2a27c68a06274c1f8ed25fc39b9421410d6d458fddcb9d1b9ed6dc204d7515db",
+      "reason": "Owner approved 2026-12-22: refresh HeraRealtimeController lock after intentional realtime voice changes; Marin voice and face artwork unchanged"
     }
   ]
 }

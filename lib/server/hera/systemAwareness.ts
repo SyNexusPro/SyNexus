@@ -99,6 +99,19 @@ async function searchCode(query: string): Promise<string> {
   }
 }
 
+/** Compact read-only map of SyNexus product surfaces for owner Hera. No secrets. */
+export function synexusInteriorMap(): string {
+  return [
+    "SyNexus interior map (read-only):",
+    "Home + #synscan SynScan; /markets; /news The Wire; /watchlist; /token/:id; /trade; /wallet;",
+    "/pricing membership (Next Level $10/mo, Pantheon $20/mo, Stripe on web, Apple IAP on iOS);",
+    "/academy; /alexis + /alexis/setup; /trading-gateway; /pulse; /security; /hub; /invite;",
+    "Pantheon social when entitled; owner desks /owner/hera, /owner/olympus, /owner/integrations, /owner/intelligence, /hera-developer;",
+    "Hera companion Android (Marin); Alexis paper pipeline Spotter→Researcher→Challenger→Risk→Operator;",
+    "Myrmidon corps under Alexis; Aegis half-wallet hard max; live trading hard-off.",
+  ].join(" ");
+}
+
 export async function investigateSyNexus(query: string, env: Env): Promise<string> {
   const [branch, sha, dirty] = await Promise.all([
     git(["rev-parse", "--abbrev-ref", "HEAD"]),
@@ -117,16 +130,19 @@ export async function investigateSyNexus(query: string, env: Env): Promise<strin
   const version = existsSync(join(ROOT, "package.json"))
     ? (JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { version?: string }).version || "unknown"
     : "unknown";
+  const lockdown = liveLockdownSnapshot(env);
 
   return [
     `SyNexus investigation of the running system.`,
+    synexusInteriorMap(),
     `Version ${version}. Branch ${branch || "unknown"} at ${sha || "unknown"}. Uncommitted paths: ${changed}.`,
-    `Live trading flags: ALEXIS_LIVE_TRADING_ENABLED=${flagState(env, "ALEXIS_LIVE_TRADING_ENABLED")}, TITAN_GATEWAY_LIVE_ENABLED=${flagState(env, "TITAN_GATEWAY_LIVE_ENABLED")}, VITE_TRADING_ENABLED=${flagState(env, "VITE_TRADING_ENABLED")}. Live trading disabled: ${liveTradingMustStayDisabled(env) ? "yes" : "no"}.`,
+    `Live trading flags: ALEXIS_LIVE_TRADING_ENABLED=${flagState(env, "ALEXIS_LIVE_TRADING_ENABLED")}, TITAN_GATEWAY_LIVE_ENABLED=${flagState(env, "TITAN_GATEWAY_LIVE_ENABLED")}, VITE_TRADING_ENABLED=${flagState(env, "VITE_TRADING_ENABLED")}. Live trading disabled: ${liveTradingMustStayDisabled(env) ? "yes" : "no"}. Alexis paper hard-off=${lockdown.hardOff}.`,
     `Configured integrations: ${configured.join(", ") || "none"}.`,
     missing.length ? `Integrations without a local value: ${missing.join(", ")}.` : "Every listed integration has a local value.",
     `Olympus agents: ${agents.join(", ") || "none listed"}. Workforce roles: ${workforceRoster().length}.`,
     open.length ? `Open assignments: ${open.map((job) => `${job.kind} ${job.status}`).join(", ")}.` : "No development assignments are open.",
     decisions.length ? `Remembered owner decisions: ${decisions.join(" | ")}` : "No owner decision has been stored yet.",
+    "Improvements require owner approval via owner_dev_task / Hera Developer Approve-Reject. Nothing was changed by this read.",
     code,
     "Secret values were not read. Production was not changed.",
   ]
@@ -153,7 +169,7 @@ export async function collectHeraFindings(env: Env): Promise<string> {
 }
 
 export function needsSystemInvestigation(query: string): boolean {
-  return /\b(synexus|titan|codebase|deployment|deployments|database|feature|agents?|error|errors|repository|branch|integration|integrations|system state|what(?:'s| is) broken|investigate|implemented|where is)\b/i.test(
+  return /\b(synexus|titan|codebase|deployment|deployments|database|feature|agents?|error|errors|repository|branch|integration|integrations|system state|what(?:'s| is) broken|investigate|implemented|where is|interior|product map|app surface|see everything|inside (?:the )?(?:app|product|synexus)|overview of (?:the )?(?:app|product|system|synexus)|what(?:'s| is) in synexus|improve (?:the )?(?:app|product|synexus)|fix (?:the )?(?:app|product|synexus))\b/i.test(
     query,
   );
 }

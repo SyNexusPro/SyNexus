@@ -71,6 +71,15 @@ const EMPTY_RECORD: MembershipRecord = {
   currentPeriodEnd: null,
 };
 
+test("claimable sandbox rkcs_test_ secrets are treated as Stripe test mode", () => {
+  const readiness = stripeReadiness({
+    ...TEST_ENV,
+    STRIPE_SECRET_KEY: ["rkcs", "test", "synexus_unit_placeholder"].join("_"),
+  });
+  assert.equal(readiness.mode, "test");
+  assert.equal(readiness.configured, true);
+});
+
 test("live Stripe keys are hard-locked unless STRIPE_ALLOW_LIVE_PAYMENTS=true", async () => {
   const liveEnv = { ...TEST_ENV, STRIPE_SECRET_KEY: MOCK_SK_LIVE };
   const readiness = stripeReadiness(liveEnv);

@@ -177,8 +177,18 @@ export async function researchHeraQuestion(
   if (evm) jobs.push(runners.alchemyIntel(evm, query).catch(() => "Alchemy: UNAVAILABLE."));
   const major = /\b(bitcoin|btc|ethereum|eth)\b/i.test(query) && !/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/.test(query);
 
-  if (isOwner && (plan.system || /\bwhere is\b.+\bimplemented\b/i.test(query))) {
+  if (
+    isOwner &&
+    (plan.system ||
+      /\bwhere is\b.+\bimplemented\b/i.test(query) ||
+      /\b(improve|propose|fix|change for the better|what should we (?:fix|change|improve))\b/i.test(query))
+  ) {
     jobs.push(investigateSyNexus(query, env).catch(() => "System investigation: UNAVAILABLE."));
+  }
+  if (isOwner && /\b(propose|proposal|owner.?dev|improve|change for the better|awaiting approval)\b/i.test(query)) {
+    if (runners.developerStatus) {
+      jobs.push(runners.developerStatus().catch(() => "Developer status: UNAVAILABLE."));
+    }
   }
   if (isOwner && /\b(diagnostic|diagnostics|system health|health check|system problems?|what(?:'s| is) broken)\b/i.test(query)) {
     jobs.push(buildOwnerDiagnosticsReport(env, options?.userId ?? undefined).catch(() => "Diagnostics: UNAVAILABLE."));

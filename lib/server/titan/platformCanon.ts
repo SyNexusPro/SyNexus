@@ -6,7 +6,7 @@
 import { HARD_MAX_EXPOSURE_PCT, OWNER_DEFAULT_EXPOSURE_PCT } from "../alexis/riskEngine.js";
 import { socialNetworkAllowed } from "../membership/policy.js";
 
-export const PLATFORM_CANON_VERSION = "2026-12-17.1";
+export const PLATFORM_CANON_VERSION = "2026-12-22.1";
 
 /** Keep in sync with SYNEXUS_NEXT_LEVEL_PRICE_USD / SYNEXUS_PANTHEON_PRICE_USD. */
 export const NEXT_LEVEL_PRICE_USD_MONTHLY = 10;
@@ -109,7 +109,7 @@ export function platformCanonPromptBlock(): string {
     `- Alexis's permissioned five-agent paper pipeline is Spotter, Researcher, Challenger (mandatory security veto), Risk, and Operator.`,
     `- ${p.nextLevel} is $${m.nextLevelPriceUsdMonthly}/month. It does NOT include Pantheon, the social network, or Alexis.`,
     `- ${p.pantheon} is $${m.pantheonPriceUsdMonthly}/month. It includes social network access and Alexis with no extra bot fee.`,
-    `- SyNexus does NOT use Stripe, Paddle, RevenueCat, or Square for checkout.`,
+    `- Web membership checkout uses Stripe (Next Level $${m.nextLevelPriceUsdMonthly}/mo, Pantheon $${m.pantheonPriceUsdMonthly}/mo, 30-day free trial when eligible). Native iOS uses Apple In-App Purchase. SyNexus does NOT use Paddle, RevenueCat, or Square.`,
     `- Security screening product name is ${p.securityScreen} (not SyncScan, not CynScan).`,
     `- Users retain custody of their wallets and crypto. SyNexus does not take custody of customer funds.`,
     `- Alexis hard max capital allocation is ${t.hardMaxCapitalAllocationPct}% of disclosed wallet (customer limits may be lower; default owner soft policy ${t.defaultOwnerExposurePct}%).`,

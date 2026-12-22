@@ -393,8 +393,8 @@ function samplingFields(model: string, temperature: number): Record<string, numb
   if (!supportsCustomSampling(model)) return {};
   return {
     temperature,
-    presence_penalty: 0.1,
-    frequency_penalty: 0.15,
+    presence_penalty: 0.2,
+    frequency_penalty: 0.28,
   };
 }
 

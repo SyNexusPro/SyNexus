@@ -28,6 +28,13 @@ describe("Hera system awareness", () => {
     });
     assert.match(text, /Branch /);
     assert.match(text, /Live trading disabled: yes/);
+    assert.match(text, /SyNexus interior map/);
+    assert.match(text, /owner approval/i);
     assert.doesNotMatch(text, /sk-secret-value-must-not-appear/);
+  });
+
+  it("recognizes full-product visibility asks", () => {
+    assert.equal(needsSystemInvestigation("Show me everything inside SyNexus"), true);
+    assert.equal(needsSystemInvestigation("What is the product map of the app?"), true);
   });
 });
