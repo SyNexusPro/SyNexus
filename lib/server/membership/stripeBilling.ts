@@ -3,7 +3,7 @@
  *
  * Env vars:
  * - STRIPE_SECRET_KEY (server-only; sk_test_* required unless STRIPE_ALLOW_LIVE_PAYMENTS=true)
- * - VITE_STRIPE_PUBLISHABLE_KEY (client-safe pk_test_*; never a secret)
+ * - VITE_STRIPE_PUBLISHABLE_KEY (client-safe pk_*; preferred) or STRIPE_PUBLISHABLE_KEY
  * - STRIPE_NEXT_LEVEL_PRICE_ID ($10/month Next Level recurring price)
  * - STRIPE_PANTHEON_PRICE_ID ($20/month Pantheon recurring price)
  * - STRIPE_WEBHOOK_SECRET (whsec_* for HMAC-SHA256 webhook verification)
@@ -108,7 +108,8 @@ export function stripeReadiness(env: Env = process.env): {
   missingCredentials: string[];
 } {
   const sec = stripeSecretKeyForRuntime(env);
-  const pub = clean(env.VITE_STRIPE_PUBLISHABLE_KEY);
+  // Prefer the Vite public name; accept STRIPE_PUBLISHABLE_KEY when that is what was provisioned.
+  const pub = clean(env.VITE_STRIPE_PUBLISHABLE_KEY) || clean(env.STRIPE_PUBLISHABLE_KEY);
   const publishableKeyMode: "test" | "live" | "unconfigured" | "invalid" = !pub
     ? "unconfigured"
     : pub.startsWith("pk_test_")
@@ -122,7 +123,7 @@ export function stripeReadiness(env: Env = process.env): {
 
   const missing: string[] = [];
   if (sec.mode === "unconfigured") missing.push("STRIPE_SECRET_KEY");
-  if (!pub) missing.push("VITE_STRIPE_PUBLISHABLE_KEY");
+  if (!pub) missing.push("VITE_STRIPE_PUBLISHABLE_KEY (or STRIPE_PUBLISHABLE_KEY)");
   if (!nextLevelPriceConfigured) missing.push("STRIPE_NEXT_LEVEL_PRICE_ID");
   if (!pantheonPriceConfigured) missing.push("STRIPE_PANTHEON_PRICE_ID");
   if (!webhookSecretConfigured) missing.push("STRIPE_WEBHOOK_SECRET");
