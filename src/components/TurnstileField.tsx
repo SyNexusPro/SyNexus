@@ -26,9 +26,11 @@ export function TurnstileField({ onToken, onExpire, resetKey = 0, disabled = fal
 
   useEffect(() => {
     if (!turnstileEnabled()) return;
-    const el = hostRef.current;
-    if (!el) return;
-    el.innerHTML = "";
+    const host = hostRef.current;
+    if (!host) return;
+    // Each mount gets its own node. Cloudflare rejects a second render into a container still in use.
+    const el = document.createElement("div");
+    host.replaceChildren(el);
     let cancelled = false;
     setStatus("loading");
     setErrorText("");
