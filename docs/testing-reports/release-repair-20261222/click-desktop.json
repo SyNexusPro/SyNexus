@@ -1,16 +1,6 @@
 {
  "routes": [
   {
-   "path": "/",
-   "final": "/",
-   "overflow": 0,
-   "textLen": 627,
-   "h1": "SyNexus · Intelligence Beyond Limits",
-   "dialog": false,
-   "controls": 23,
-   "errors": []
-  },
-  {
    "path": "/hub",
    "final": "/hub",
    "overflow": 0,
@@ -18,6 +8,16 @@
    "h1": "Affiliates · $SYN · Staking",
    "dialog": false,
    "controls": 12,
+   "errors": []
+  },
+  {
+   "path": "/",
+   "final": "/",
+   "overflow": 0,
+   "textLen": 627,
+   "h1": "SyNexus · Intelligence Beyond Limits",
+   "dialog": false,
+   "controls": 123,
    "errors": []
   },
   {
@@ -84,7 +84,7 @@
    "path": "/security",
    "final": "/",
    "overflow": 0,
-   "textLen": 4049,
+   "textLen": 4050,
    "h1": "SyNexus · Intelligence Beyond Limits",
    "dialog": "Sign in",
    "controls": 6,
@@ -94,7 +94,7 @@
    "path": "/security/setup",
    "final": "/",
    "overflow": 0,
-   "textLen": 857,
+   "textLen": 4050,
    "h1": "SyNexus · Intelligence Beyond Limits",
    "dialog": "Sign in",
    "controls": 6,
@@ -104,7 +104,7 @@
    "path": "/security/verify",
    "final": "/",
    "overflow": 0,
-   "textLen": 4049,
+   "textLen": 857,
    "h1": "SyNexus · Intelligence Beyond Limits",
    "dialog": "Sign in",
    "controls": 6,
@@ -124,7 +124,7 @@
    "path": "/hera-developer",
    "final": "/",
    "overflow": 0,
-   "textLen": 3845,
+   "textLen": 3846,
    "h1": "SyNexus · Intelligence Beyond Limits",
    "dialog": false,
    "controls": 0,
@@ -134,24 +134,14 @@
    "path": "/owner/hera",
    "final": "/",
    "overflow": 0,
-   "textLen": 3845,
-   "h1": "SyNexus · Intelligence Beyond Limits",
+   "textLen": 605,
+   "h1": null,
    "dialog": false,
    "controls": 0,
    "errors": []
   },
   {
    "path": "/owner/olympus",
-   "final": "/",
-   "overflow": 0,
-   "textLen": 3845,
-   "h1": "SyNexus · Intelligence Beyond Limits",
-   "dialog": false,
-   "controls": 0,
-   "errors": []
-  },
-  {
-   "path": "/owner/integrations",
    "final": "/",
    "overflow": 0,
    "textLen": 605,
@@ -161,23 +151,23 @@
    "errors": []
   },
   {
-   "path": "/owner/intelligence",
+   "path": "/owner/integrations",
    "final": "/",
    "overflow": 0,
-   "textLen": 3845,
+   "textLen": 3846,
    "h1": "SyNexus · Intelligence Beyond Limits",
    "dialog": false,
    "controls": 0,
    "errors": []
   },
   {
-   "path": "/invite",
-   "final": "/invite",
+   "path": "/owner/intelligence",
+   "final": "/",
    "overflow": 0,
-   "textLen": 846,
-   "h1": "Invite 3 people. Unlock 30 days of Pro Titan.",
+   "textLen": 3846,
+   "h1": "SyNexus · Intelligence Beyond Limits",
    "dialog": false,
-   "controls": 4,
+   "controls": 0,
    "errors": []
   },
   {
@@ -188,6 +178,16 @@
    "h1": null,
    "dialog": false,
    "controls": 5,
+   "errors": []
+  },
+  {
+   "path": "/invite",
+   "final": "/invite",
+   "overflow": 0,
+   "textLen": 846,
+   "h1": "Invite 3 people. Unlock 30 days of Pro Titan.",
+   "dialog": false,
+   "controls": 4,
    "errors": []
   },
   {
@@ -204,7 +204,7 @@
    "path": "/academy",
    "final": "/academy",
    "overflow": 0,
-   "textLen": 2970,
+   "textLen": 3059,
    "h1": "Learn crypto with Hera",
    "dialog": false,
    "controls": 19,
@@ -221,16 +221,6 @@
    "errors": []
   },
   {
-   "path": "/refund-policy",
-   "final": "/refund-policy",
-   "overflow": 0,
-   "textLen": 4348,
-   "h1": "Refund Policy",
-   "dialog": false,
-   "controls": 10,
-   "errors": []
-  },
-  {
    "path": "/terms",
    "final": "/terms",
    "overflow": 0,
@@ -238,6 +228,16 @@
    "h1": "Terms of Service",
    "dialog": false,
    "controls": 12,
+   "errors": []
+  },
+  {
+   "path": "/refund-policy",
+   "final": "/refund-policy",
+   "overflow": 0,
+   "textLen": 4348,
+   "h1": "Refund Policy",
+   "dialog": false,
+   "controls": 10,
    "errors": []
   },
   {
@@ -334,10 +334,10 @@
    "path": "/markets",
    "final": "/markets",
    "overflow": 0,
-   "textLen": 3527,
+   "textLen": 3659,
    "h1": "Crypto · Stocks · Forex · Intelligence",
    "dialog": false,
-   "controls": 36,
+   "controls": 37,
    "errors": []
   },
   {
@@ -347,7 +347,7 @@
    "textLen": 1124,
    "h1": "Crypto, security, macro & world news",
    "dialog": false,
-   "controls": 65,
+   "controls": 17,
    "errors": []
   },
   {
@@ -394,7 +394,7 @@
    "path": "/watchlist",
    "final": "/",
    "overflow": 0,
-   "textLen": 857,
+   "textLen": 4050,
    "h1": "SyNexus · Intelligence Beyond Limits",
    "dialog": "Sign in",
    "controls": 6,
@@ -433,12 +433,48 @@
  ],
  "results": [
   {
+   "path": "/hub",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/hub",
+   "errors": []
+  },
+  {
+   "path": "/about",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/about",
+   "errors": []
+  },
+  {
    "path": "/",
    "name": "Dashboard",
    "tag": "A",
    "href": "/",
    "status": "CHANGED",
    "to": "/",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/hub",
+   "errors": []
+  },
+  {
+   "path": "/about",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/about",
    "errors": []
   },
   {
@@ -452,24 +488,13 @@
   },
   {
    "path": "/hub",
-   "name": "Easy",
+   "name": "Dismiss",
    "tag": "BUTTON",
    "href": null,
-   "status": "REQUEST",
-   "to": "/hub",
-   "errors": []
+   "status": "GONE"
   },
   {
-   "path": "/hub",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/hub",
-   "errors": []
-  },
-  {
-   "path": "/hub",
+   "path": "/about",
    "name": "Dismiss",
    "tag": "BUTTON",
    "href": null,
@@ -483,49 +508,6 @@
    "status": "NAV",
    "to": "/hub#hub-affiliate",
    "errors": []
-  },
-  {
-   "path": "/",
-   "name": "The Wire",
-   "tag": "A",
-   "href": "/community",
-   "status": "DIALOG",
-   "to": "/",
-   "errors": []
-  },
-  {
-   "path": "/about",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "ALREADY_ACTIVE",
-   "to": "/about",
-   "errors": []
-  },
-  {
-   "path": "/about",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/about",
-   "errors": []
-  },
-  {
-   "path": "/",
-   "name": "The Forge",
-   "tag": "A",
-   "href": "/community?section=forge",
-   "status": "DIALOG",
-   "to": "/",
-   "errors": []
-  },
-  {
-   "path": "/about",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
   },
   {
    "path": "/about",
@@ -544,21 +526,21 @@
    "status": "EXTERNAL"
   },
   {
+   "path": "/",
+   "name": "The Wire",
+   "tag": "A",
+   "href": "/community",
+   "status": "DIALOG",
+   "to": "/",
+   "errors": []
+  },
+  {
    "path": "/hub",
    "name": "$SYN",
    "tag": "A",
    "href": "#hub-utility",
    "status": "NAV",
    "to": "/hub#hub-utility",
-   "errors": []
-  },
-  {
-   "path": "/",
-   "name": "Markets",
-   "tag": "A",
-   "href": "/markets",
-   "status": "NAV",
-   "to": "/markets",
    "errors": []
   },
   {
@@ -571,21 +553,21 @@
    "errors": []
   },
   {
+   "path": "/",
+   "name": "The Forge",
+   "tag": "A",
+   "href": "/community?section=forge",
+   "status": "DIALOG",
+   "to": "/",
+   "errors": []
+  },
+  {
    "path": "/hub",
    "name": "LIQUIDITY TREASURY",
    "tag": "A",
    "href": "/liquidity-treasury",
    "status": "NAV",
    "to": "/liquidity-treasury",
-   "errors": []
-  },
-  {
-   "path": "/",
-   "name": "Wallet",
-   "tag": "A",
-   "href": "/wallet",
-   "status": "NAV",
-   "to": "/wallet",
    "errors": []
   },
   {
@@ -598,21 +580,21 @@
    "errors": []
   },
   {
+   "path": "/",
+   "name": "Markets",
+   "tag": "A",
+   "href": "/markets",
+   "status": "NAV",
+   "to": "/markets",
+   "errors": []
+  },
+  {
    "path": "/hub",
    "name": "STAKING & FEES",
    "tag": "A",
    "href": "#hub-staking",
    "status": "NAV",
    "to": "/hub#hub-staking",
-   "errors": []
-  },
-  {
-   "path": "/",
-   "name": "Alexis",
-   "tag": "A",
-   "href": "/alexis",
-   "status": "NAV",
-   "to": "/alexis",
    "errors": []
   },
   {
@@ -641,6 +623,15 @@
    "status": "EXTERNAL"
   },
   {
+   "path": "/",
+   "name": "Wallet",
+   "tag": "A",
+   "href": "/wallet",
+   "status": "NAV",
+   "to": "/wallet",
+   "errors": []
+  },
+  {
    "path": "/hub",
    "name": "Scan SYN →",
    "tag": "A",
@@ -650,17 +641,17 @@
    "errors": []
   },
   {
-   "path": "/",
-   "name": "Alexis Setup",
-   "tag": "A",
-   "href": "/alexis/setup",
-   "status": "NAV",
-   "to": "/alexis/setup",
+   "path": "/trust",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/trust",
    "errors": []
   },
   {
    "path": "/trust",
-   "name": "Easy",
+   "name": "Advanced",
    "tag": "BUTTON",
    "href": null,
    "status": "CHANGED",
@@ -677,21 +668,28 @@
    "errors": []
   },
   {
-   "path": "/trust",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/trust",
+   "path": "/",
+   "name": "Alexis",
+   "tag": "A",
+   "href": "/alexis",
+   "status": "NAV",
+   "to": "/alexis",
    "errors": []
   },
   {
-   "path": "/",
-   "name": "Gateway",
+   "path": "/trust",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/trust",
+   "name": "SECURITY",
    "tag": "A",
-   "href": "/trading-gateway",
+   "href": "#trust-security",
    "status": "NAV",
-   "to": "/trading-gateway",
+   "to": "/trust#trust-security",
    "errors": []
   },
   {
@@ -704,28 +702,12 @@
    "errors": []
   },
   {
-   "path": "/trust",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
    "path": "/",
-   "name": "Hub",
+   "name": "Alexis Setup",
    "tag": "A",
-   "href": "/hub",
+   "href": "/alexis/setup",
    "status": "NAV",
-   "to": "/hub",
-   "errors": []
-  },
-  {
-   "path": "/trust",
-   "name": "SECURITY",
-   "tag": "A",
-   "href": "#trust-security",
-   "status": "NAV",
-   "to": "/trust#trust-security",
+   "to": "/alexis/setup",
    "errors": []
   },
   {
@@ -738,21 +720,21 @@
    "errors": []
   },
   {
-   "path": "/",
-   "name": "Pantheon",
-   "tag": "A",
-   "href": "/pricing",
-   "status": "NAV",
-   "to": "/pricing",
-   "errors": []
-  },
-  {
    "path": "/trust",
    "name": "PRIVACY",
    "tag": "A",
    "href": "#trust-privacy",
    "status": "NAV",
    "to": "/trust#trust-privacy",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "Gateway",
+   "tag": "A",
+   "href": "/trading-gateway",
+   "status": "NAV",
+   "to": "/trading-gateway",
    "errors": []
   },
   {
@@ -771,15 +753,6 @@
    "href": "#trust-how",
    "status": "NAV",
    "to": "/trust#trust-how",
-   "errors": []
-  },
-  {
-   "path": "/",
-   "name": "Account",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/",
    "errors": []
   },
   {
@@ -816,11 +789,11 @@
   },
   {
    "path": "/",
-   "name": "Settings",
+   "name": "Hub",
    "tag": "A",
-   "href": "/security",
-   "status": "DIALOG",
-   "to": "/",
+   "href": "/hub",
+   "status": "NAV",
+   "to": "/hub",
    "errors": []
   },
   {
@@ -842,21 +815,21 @@
    "errors": []
   },
   {
+   "path": "/",
+   "name": "Pantheon",
+   "tag": "A",
+   "href": "/pricing",
+   "status": "NAV",
+   "to": "/pricing",
+   "errors": []
+  },
+  {
    "path": "/trust",
    "name": "SCREENSHOTS",
    "tag": "A",
    "href": "#trust-screenshots",
    "status": "NAV",
    "to": "/trust#trust-screenshots",
-   "errors": []
-  },
-  {
-   "path": "/",
-   "name": "Pantheon Member",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "NAV",
-   "to": "/pricing",
    "errors": []
   },
   {
@@ -869,21 +842,21 @@
    "errors": []
   },
   {
+   "path": "/",
+   "name": "Account",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/",
+   "errors": []
+  },
+  {
    "path": "/trust",
    "name": "Read full Privacy Policy",
    "tag": "A",
    "href": "/privacy",
    "status": "NAV",
    "to": "/privacy",
-   "errors": []
-  },
-  {
-   "path": "/",
-   "name": "Talk to Hera",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/",
    "errors": []
   },
   {
@@ -896,6 +869,15 @@
    "errors": []
   },
   {
+   "path": "/",
+   "name": "Settings",
+   "tag": "A",
+   "href": "/security",
+   "status": "DIALOG",
+   "to": "/",
+   "errors": []
+  },
+  {
    "path": "/trust",
    "name": "Mission, Sentinels, and SYN roadmap",
    "tag": "A",
@@ -905,21 +887,21 @@
    "errors": []
   },
   {
-   "path": "/",
-   "name": "SynScan",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "NAV",
-   "to": "/#synscan",
-   "errors": []
-  },
-  {
    "path": "/contact",
    "name": "Delete data",
    "tag": "A",
    "href": "/data-deletion",
    "status": "NAV",
    "to": "/data-deletion",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "Pantheon Member",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "NAV",
+   "to": "/pricing",
    "errors": []
   },
   {
@@ -967,15 +949,6 @@
    "status": "EXTERNAL"
   },
   {
-   "path": "/",
-   "name": "Sign In / Sign Up",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/",
-   "errors": []
-  },
-  {
    "path": "/contact",
    "name": "Delete account",
    "tag": "A",
@@ -995,11 +968,11 @@
   },
   {
    "path": "/",
-   "name": "CRYPT ACADEMY",
-   "tag": "A",
-   "href": "/academy",
-   "status": "NAV",
-   "to": "/academy",
+   "name": "Talk to Hera",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/",
    "errors": []
   },
   {
@@ -1021,21 +994,21 @@
    "errors": []
   },
   {
-   "path": "/",
-   "name": "GET BURNT",
-   "tag": "A",
-   "href": "/get-burnt",
-   "status": "NAV",
-   "to": "/get-burnt",
-   "errors": []
-  },
-  {
    "path": "/contact",
    "name": "About SyNexus",
    "tag": "A",
    "href": "/about",
    "status": "NAV",
    "to": "/about",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "SynScan",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "NAV",
+   "to": "/#synscan",
    "errors": []
   },
   {
@@ -1048,15 +1021,6 @@
    "errors": []
   },
   {
-   "path": "/",
-   "name": "SYN",
-   "tag": "A",
-   "href": "/token/syn-sol",
-   "status": "NAV",
-   "to": "/token/syn-sol",
-   "errors": []
-  },
-  {
    "path": "/contact",
    "name": "Trust & safety",
    "tag": "A",
@@ -1066,21 +1030,21 @@
    "errors": []
   },
   {
+   "path": "/",
+   "name": "Sign In / Sign Up",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/",
+   "errors": []
+  },
+  {
    "path": "/trust",
    "name": "Contact support",
    "tag": "A",
    "href": "/contact",
    "status": "NAV",
    "to": "/contact",
-   "errors": []
-  },
-  {
-   "path": "/",
-   "name": "Watch and listen: how token research works",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/",
    "errors": []
   },
   {
@@ -1094,20 +1058,20 @@
   },
   {
    "path": "/",
-   "name": "Scan Token",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/",
+   "name": "CRYPT ACADEMY",
+   "tag": "A",
+   "href": "/academy",
+   "status": "NAV",
+   "to": "/academy",
    "errors": []
   },
   {
    "path": "/",
-   "name": "Trust",
+   "name": "GET BURNT",
    "tag": "A",
-   "href": "/trust",
+   "href": "/get-burnt",
    "status": "NAV",
-   "to": "/trust",
+   "to": "/get-burnt",
    "errors": []
   },
   {
@@ -1115,7 +1079,7 @@
    "name": "Easy",
    "tag": "BUTTON",
    "href": null,
-   "status": "CHANGED",
+   "status": "ALREADY_ACTIVE",
    "to": "/faq",
    "errors": []
   },
@@ -1126,6 +1090,15 @@
    "href": null,
    "status": "CHANGED",
    "to": "/faq",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "SYN",
+   "tag": "A",
+   "href": "/token/syn-sol",
+   "status": "NAV",
+   "to": "/token/syn-sol",
    "errors": []
   },
   {
@@ -1147,24 +1120,6 @@
    "errors": []
   },
   {
-   "path": "/pulse",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/pulse",
-   "errors": []
-  },
-  {
-   "path": "/pulse",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/pulse",
-   "errors": []
-  },
-  {
    "path": "/faq",
    "name": "Dismiss",
    "tag": "BUTTON",
@@ -1188,6 +1143,15 @@
    "status": "EXTERNAL"
   },
   {
+   "path": "/",
+   "name": "Watch and listen: how token research works",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/",
+   "errors": []
+  },
+  {
    "path": "/disclaimer",
    "name": "Dismiss",
    "tag": "BUTTON",
@@ -1220,19 +1184,21 @@
    "errors": []
   },
   {
-   "path": "/pulse",
-   "name": "Dismiss",
+   "path": "/",
+   "name": "Scan Token",
    "tag": "BUTTON",
    "href": null,
-   "status": "GONE"
+   "status": "CHANGED",
+   "to": "/",
+   "errors": []
   },
   {
-   "path": "/pulse",
-   "name": "",
-   "tag": "INPUT",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/pulse",
+   "path": "/",
+   "name": "1 BTC Bitcoin $44,952 -2.38%",
+   "tag": "A",
+   "href": "/token/bitcoin",
+   "status": "NAV",
+   "to": "/token/bitcoin",
    "errors": []
   },
   {
@@ -1254,30 +1220,12 @@
    "errors": []
   },
   {
-   "path": "/pulse",
-   "name": "Server default 1 · Marin — Hera default — warm mid-range, cl",
-   "tag": "SELECT",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/pulse",
-   "errors": []
-  },
-  {
-   "path": "/pulse",
-   "name": "Quick — Replies soon after you pause Natural — Waits through",
-   "tag": "SELECT",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/pulse",
-   "errors": []
-  },
-  {
-   "path": "/pulse",
-   "name": "Enter Hera and sign up for a free Pro trial",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/pulse",
+   "path": "/",
+   "name": "2 ETH Ethereum $1,456 -4.44%",
+   "tag": "A",
+   "href": "/token/ethereum",
+   "status": "NAV",
+   "to": "/token/ethereum",
    "errors": []
   },
   {
@@ -1308,21 +1256,12 @@
    "errors": []
   },
   {
-   "path": "/pulse",
-   "name": "SUBSCRIBE",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/pulse",
-   "errors": []
-  },
-  {
-   "path": "/pulse",
-   "name": "Dismiss offer",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/pulse",
+   "path": "/",
+   "name": "3 USDT Tether $0.999 -0.03%",
+   "tag": "A",
+   "href": "/token/tether",
+   "status": "NAV",
+   "to": "/token/tether",
    "errors": []
   },
   {
@@ -1335,12 +1274,21 @@
    "errors": []
   },
   {
-   "path": "/pulse",
-   "name": "Watch and listen: how token research works",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/pulse",
+   "path": "/faq",
+   "name": "Trust & safety",
+   "tag": "A",
+   "href": "/trust",
+   "status": "NAV",
+   "to": "/trust",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "4 USDC USDC $1.00 +0.02%",
+   "tag": "A",
+   "href": "/token/usd-coin",
+   "status": "NAV",
+   "to": "/token/usd-coin",
    "errors": []
   },
   {
@@ -1354,11 +1302,38 @@
   },
   {
    "path": "/faq",
-   "name": "Trust & safety",
+   "name": "← Feed",
    "tag": "A",
-   "href": "/trust",
+   "href": "/",
    "status": "NAV",
-   "to": "/trust",
+   "to": "/",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "5 BNB BNB $439.50 -1.77%",
+   "tag": "A",
+   "href": "/token/binancecoin",
+   "status": "NAV",
+   "to": "/token/binancecoin",
+   "errors": []
+  },
+  {
+   "path": "/pulse",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/pulse",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/pulse",
    "errors": []
   },
   {
@@ -1371,13 +1346,163 @@
    "errors": []
   },
   {
-   "path": "/faq",
-   "name": "← Feed",
+   "path": "/",
+   "name": "6 XRP XRP $0.741 -3.85%",
    "tag": "A",
-   "href": "/",
+   "href": "/token/ripple",
    "status": "NAV",
-   "to": "/",
+   "to": "/token/ripple",
    "errors": []
+  },
+  {
+   "path": "/pulse",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/pulse",
+   "name": "",
+   "tag": "INPUT",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "7 SOL Solana $56.96 -3.62%",
+   "tag": "A",
+   "href": "/token/solana",
+   "status": "NAV",
+   "to": "/token/solana",
+   "errors": []
+  },
+  {
+   "path": "/security",
+   "name": "Sign in",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/pulse",
+   "name": "Server default 1 · Marin — Hera default — warm mid-range, cl",
+   "tag": "SELECT",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "8 FIGR_HELOC Figure Heloc $1.00 0.00%",
+   "tag": "A",
+   "href": "/token/figure-heloc",
+   "status": "NAV",
+   "to": "/token/figure-heloc",
+   "errors": []
+  },
+  {
+   "path": "/pulse",
+   "name": "Quick — Replies soon after you pause Natural — Waits through",
+   "tag": "SELECT",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/security",
+   "name": "Create account",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/pulse",
+   "name": "Enter Hera and sign up for a free Pro trial",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "9 TRX TRON $0.278 -0.29%",
+   "tag": "A",
+   "href": "/token/tron",
+   "status": "NAV",
+   "to": "/token/tron",
+   "errors": []
+  },
+  {
+   "path": "/pulse",
+   "name": "SUBSCRIBE",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/security",
+   "name": "Show password",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/pulse",
+   "name": "Dismiss offer",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/pulse",
+   "name": "Watch and listen: how token research works",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "10 HYPE Hyperliquid $63.71 -4.50%",
+   "tag": "A",
+   "href": "/token/hyperliquid",
+   "status": "NAV",
+   "to": "/token/hyperliquid",
+   "errors": []
+  },
+  {
+   "path": "/security",
+   "name": "Forgot password?",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "11 ZEC Zcash $597.80 -8.17%",
+   "tag": "A",
+   "href": "/token/zcash",
+   "status": "NAV",
+   "to": "/token/zcash",
+   "errors": []
+  },
+  {
+   "path": "/security",
+   "name": "Continue with Google",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
   },
   {
    "path": "/pulse",
@@ -1385,6 +1510,15 @@
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "12 LEO LEO Token $9.16 +3.03%",
+   "tag": "A",
+   "href": "/token/leo-token",
+   "status": "NAV",
+   "to": "/token/leo-token",
+   "errors": []
   },
   {
    "path": "/pulse",
@@ -1414,27 +1548,11 @@
    "errors": []
   },
   {
-   "path": "/security",
-   "name": "Sign in",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
-   "path": "/security/setup",
-   "name": "Close",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/",
-   "errors": []
-  },
-  {
    "path": "/pulse",
    "name": "All",
    "tag": "BUTTON",
    "href": null,
-   "status": "REQUEST",
+   "status": "ALREADY_ACTIVE",
    "to": "/pulse",
    "errors": []
   },
@@ -1448,6 +1566,15 @@
    "errors": []
   },
   {
+   "path": "/",
+   "name": "13 USDS USDS $1.00 -0.01%",
+   "tag": "A",
+   "href": "/token/usds",
+   "status": "NAV",
+   "to": "/token/usds",
+   "errors": []
+  },
+  {
    "path": "/pulse",
    "name": "Closed",
    "tag": "BUTTON",
@@ -1457,11 +1584,20 @@
    "errors": []
   },
   {
+   "path": "/security/setup",
+   "name": "Close",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/",
+   "errors": []
+  },
+  {
    "path": "/pulse",
    "name": "Refresh",
    "tag": "BUTTON",
    "href": null,
-   "status": "NO_EFFECT",
+   "status": "REQUEST",
    "to": "/pulse",
    "errors": []
   },
@@ -1475,11 +1611,13 @@
    "errors": []
   },
   {
-   "path": "/security",
-   "name": "Create account",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
+   "path": "/",
+   "name": "14 DOGE Dogecoin $0.0472 -2.84%",
+   "tag": "A",
+   "href": "/token/dogecoin",
+   "status": "NAV",
+   "to": "/token/dogecoin",
+   "errors": []
   },
   {
    "path": "/security/setup",
@@ -1498,17 +1636,17 @@
    "errors": []
   },
   {
-   "path": "/security",
-   "name": "Show password",
+   "path": "/security/setup",
+   "name": "Create account",
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
   },
   {
-   "path": "/security/setup",
-   "name": "Create account",
-   "tag": "BUTTON",
-   "href": null,
+   "path": "/",
+   "name": "15 XMR Monero $368.87 -0.36%",
+   "tag": "A",
+   "href": "/token/monero",
    "status": "GONE"
   },
   {
@@ -1519,17 +1657,17 @@
    "status": "GONE"
   },
   {
-   "path": "/security",
-   "name": "Forgot password?",
+   "path": "/security/setup",
+   "name": "Show password",
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
   },
   {
-   "path": "/security/setup",
-   "name": "Show password",
-   "tag": "BUTTON",
-   "href": null,
+   "path": "/",
+   "name": "16 LINK Chainlink $7.51 -4.31%",
+   "tag": "A",
+   "href": "/token/chainlink",
    "status": "GONE"
   },
   {
@@ -1540,11 +1678,13 @@
    "status": "GONE"
   },
   {
-   "path": "/security",
-   "name": "Continue with Google",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
+   "path": "/",
+   "name": "17 WBT WhiteBIT Coin $46.58 -2.98%",
+   "tag": "A",
+   "href": "/token/whitebit",
+   "status": "NAV",
+   "to": "/token/whitebit",
+   "errors": []
   },
   {
    "path": "/security/setup",
@@ -1561,11 +1701,29 @@
    "status": "GONE"
   },
   {
+   "path": "/",
+   "name": "18 USDE Ethena USDe $0.999 -0.03%",
+   "tag": "A",
+   "href": "/token/ethena-usde",
+   "status": "NAV",
+   "to": "/token/ethena-usde",
+   "errors": []
+  },
+  {
    "path": "/security/setup",
    "name": "Continue with Google",
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "19 ADA Cardano $0.123 -5.55%",
+   "tag": "A",
+   "href": "/token/cardano",
+   "status": "NAV",
+   "to": "/token/cardano",
+   "errors": []
   },
   {
    "path": "/security/verify",
@@ -1575,6 +1733,15 @@
    "status": "GONE"
   },
   {
+   "path": "/",
+   "name": "20 DAI Dai $1.00 -0.01%",
+   "tag": "A",
+   "href": "/token/dai",
+   "status": "NAV",
+   "to": "/token/dai",
+   "errors": []
+  },
+  {
    "path": "/security/verify",
    "name": "Continue with Google",
    "tag": "BUTTON",
@@ -1582,11 +1749,56 @@
    "status": "GONE"
   },
   {
+   "path": "/",
+   "name": "21 XLM Stellar $0.110 -2.74%",
+   "tag": "A",
+   "href": "/token/stellar",
+   "status": "NAV",
+   "to": "/token/stellar",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "22 BCH Bitcoin Cash $179.50 +0.84%",
+   "tag": "A",
+   "href": "/token/bitcoin-cash",
+   "status": "NAV",
+   "to": "/token/bitcoin-cash",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "23 CC Canton $0.0821 +8.73%",
+   "tag": "A",
+   "href": "/token/canton-network",
+   "status": "NAV",
+   "to": "/token/canton-network",
+   "errors": []
+  },
+  {
+   "path": "/reset-password",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/reset-password",
+   "errors": []
+  },
+  {
+   "path": "/reset-password",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/reset-password",
+   "errors": []
+  },
+  {
    "path": "/invite",
    "name": "Easy",
    "tag": "BUTTON",
    "href": null,
-   "status": "ALREADY_ACTIVE",
+   "status": "REQUEST",
    "to": "/invite",
    "errors": []
   },
@@ -1600,21 +1812,60 @@
    "errors": []
   },
   {
-   "path": "/reset-password",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "ALREADY_ACTIVE",
-   "to": "/reset-password",
+   "path": "/",
+   "name": "24 LTC Litecoin $41.16 -3.08%",
+   "tag": "A",
+   "href": "/token/litecoin",
+   "status": "NAV",
+   "to": "/token/litecoin",
    "errors": []
   },
   {
    "path": "/reset-password",
-   "name": "Advanced",
+   "name": "Dismiss",
    "tag": "BUTTON",
    "href": null,
-   "status": "CHANGED",
-   "to": "/reset-password",
+   "status": "GONE"
+  },
+  {
+   "path": "/reset-password",
+   "name": "EMAIL MY RECOVERY CODE",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DISABLED"
+  },
+  {
+   "path": "/reset-password",
+   "name": "Cancel — back to sign in",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "NAV",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/invite",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/invite",
+   "name": "Sign up to continue",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/invite",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "25 RLUSD Ripple USD $1.00 +0.00%",
+   "tag": "A",
+   "href": "/token/ripple-usd",
+   "status": "NAV",
+   "to": "/token/ripple-usd",
    "errors": []
   },
   {
@@ -1645,42 +1896,30 @@
    "errors": []
   },
   {
-   "path": "/invite",
-   "name": "Dismiss",
+   "path": "/academy",
+   "name": "Easy",
    "tag": "BUTTON",
    "href": null,
-   "status": "GONE"
-  },
-  {
-   "path": "/invite",
-   "name": "Sign up to continue",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/invite",
+   "status": "CHANGED",
+   "to": "/academy",
    "errors": []
   },
   {
-   "path": "/reset-password",
-   "name": "Dismiss",
+   "path": "/academy",
+   "name": "Advanced",
    "tag": "BUTTON",
    "href": null,
-   "status": "GONE"
+   "status": "CHANGED",
+   "to": "/academy",
+   "errors": []
   },
   {
-   "path": "/reset-password",
-   "name": "EMAIL MY RECOVERY CODE",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DISABLED"
-  },
-  {
-   "path": "/reset-password",
-   "name": "Cancel — back to sign in",
-   "tag": "BUTTON",
-   "href": null,
+   "path": "/",
+   "name": "26 XAUT Tether Gold $3,586 -1.38%",
+   "tag": "A",
+   "href": "/token/tether-gold",
    "status": "NAV",
-   "to": "/pulse",
+   "to": "/token/tether-gold",
    "errors": []
   },
   {
@@ -1693,57 +1932,12 @@
    "errors": []
   },
   {
-   "path": "/academy",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/academy",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/welcome",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/welcome",
-   "errors": []
-  },
-  {
-   "path": "/pricing",
-   "name": "Sign in to start trial",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/pricing",
-   "errors": []
-  },
-  {
-   "path": "/welcome",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/welcome",
-   "errors": []
-  },
-  {
-   "path": "/pricing",
-   "name": "FAQ",
+   "path": "/",
+   "name": "27 NEAR NEAR Protocol $2.09 -9.17%",
    "tag": "A",
-   "href": "/faq",
+   "href": "/token/near",
    "status": "NAV",
-   "to": "/faq",
+   "to": "/token/near",
    "errors": []
   },
   {
@@ -1756,6 +1950,319 @@
   {
    "path": "/academy",
    "name": "Start guided path",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "Sign in to start trial",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/pricing",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "28 USDG Global Dollar $1.00 -0.00%",
+   "tag": "A",
+   "href": "/token/global-dollar",
+   "status": "NAV",
+   "to": "/token/global-dollar",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "The Awakening Product under Hera · Hera welcomes you and pro",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "FAQ",
+   "tag": "A",
+   "href": "/faq",
+   "status": "NAV",
+   "to": "/faq",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "29 UNI Uniswap $4.18 -5.81%",
+   "tag": "A",
+   "href": "/token/uniswap",
+   "status": "NAV",
+   "to": "/token/uniswap",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "Crypto basics Markets under Hera · Blockchain, coins, and to",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "Refund Policy",
+   "tag": "A",
+   "href": "/refund-policy",
+   "status": "NAV",
+   "to": "/refund-policy",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "30 USYC Circle USYC $1.15 +0.01%",
+   "tag": "A",
+   "href": "/token/hashnote-usyc",
+   "status": "NAV",
+   "to": "/token/hashnote-usyc",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "Fees and swaps Markets under Hera · Gas, tips, swaps, and sl",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "Terms",
+   "tag": "A",
+   "href": "/terms",
+   "status": "NAV",
+   "to": "/terms",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "31 AVAX Avalanche $5.64 -5.10%",
+   "tag": "A",
+   "href": "/token/avalanche-2",
+   "status": "NAV",
+   "to": "/token/avalanche-2",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "DeFi in plain words Markets under Hera · Staking, yield, and",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "Markets",
+   "tag": "A",
+   "href": "/markets",
+   "status": "NAV",
+   "to": "/markets",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "Membership Product under Hera · Plans explained without unlo",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "Login",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/pricing",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "32 PYUSD PayPal USD $1.00 -0.00%",
+   "tag": "A",
+   "href": "/token/paypal-usd",
+   "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "33 USDY Ondo US Dollar Yield $1.16 +0.11%",
+   "tag": "A",
+   "href": "/token/ondo-us-dollar-yield",
+   "status": "NAV",
+   "to": "/token/ondo-us-dollar-yield",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "Dashboard Product under Hera · Your SyNexus home desk, expla",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "SynScan",
+   "tag": "A",
+   "href": "/#synscan",
+   "status": "NAV",
+   "to": "/#synscan",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "34 BUIDL BlackRock USD Institutional Digital Liquidity Fund ",
+   "tag": "A",
+   "href": "/token/blackrock-usd-institutional-digital-liquidity-fund",
+   "status": "NAV",
+   "to": "/token/blackrock-usd-institutional-digital-liquidity-fund",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "SynScan Security under Hera · How to scan a token like using",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "SyNexus Home",
+   "tag": "A",
+   "href": "/",
+   "status": "NAV",
+   "to": "/",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "35 EURSAFO Spiko Amundi Overnight Swap Fund (EUR) $1.09 +0.0",
+   "tag": "A",
+   "href": "/token/spiko-amundi-overnight-swap-fund-eur",
+   "status": "NAV",
+   "to": "/token/spiko-amundi-overnight-swap-fund-eur",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "Charts Markets under Hera · Candles explained like a tiny we",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "Wire / News",
+   "tag": "A",
+   "href": "/news",
+   "status": "NAV",
+   "to": "/news",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "36 SUI Sui $0.551 -5.47%",
+   "tag": "A",
+   "href": "/token/sui",
+   "status": "NAV",
+   "to": "/token/sui",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "The Wire and the Forge Product under Hera · Social and creat",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/pricing",
+   "name": "Settings",
+   "tag": "A",
+   "href": "/security",
+   "status": "NAV",
+   "to": "/",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "Wallet Security under Hera · Keys, sends, and receives — sim",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "37 GRAM Gram (prev. Toncoin) $0.728 +0.14%",
+   "tag": "A",
+   "href": "/token/the-open-network",
+   "status": "NAV",
+   "to": "/token/the-open-network",
+   "errors": []
+  },
+  {
+   "path": "/welcome",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "ALREADY_ACTIVE",
+   "to": "/welcome",
+   "errors": []
+  },
+  {
+   "path": "/welcome",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/welcome",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "Scam awareness Security under Hera · How thieves talk — and ",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "38 USD1 USD1 $0.999 -0.04%",
+   "tag": "A",
+   "href": "/token/usd1-wlfi",
+   "status": "NAV",
+   "to": "/token/usd1-wlfi",
+   "errors": []
+  },
+  {
+   "path": "/academy",
+   "name": "Account and security Security under Hera · Your SyNexus acco",
    "tag": "BUTTON",
    "href": null,
    "status": "DIALOG",
@@ -1779,17 +2286,17 @@
    "errors": []
   },
   {
-   "path": "/pricing",
-   "name": "Refund Policy",
+   "path": "/",
+   "name": "39 HBAR Hedera $0.0443 -4.50%",
    "tag": "A",
-   "href": "/refund-policy",
+   "href": "/token/hedera-hashgraph",
    "status": "NAV",
-   "to": "/refund-policy",
+   "to": "/token/hedera-hashgraph",
    "errors": []
   },
   {
    "path": "/academy",
-   "name": "The Awakening Product under Hera · Hera welcomes you and pro",
+   "name": "Trading Risk under Hera · Honest risk language before any li",
    "tag": "BUTTON",
    "href": null,
    "status": "DIALOG",
@@ -1806,17 +2313,17 @@
    "errors": []
   },
   {
-   "path": "/pricing",
-   "name": "Terms",
+   "path": "/",
+   "name": "40 TAO Bittensor $164.38 -3.44%",
    "tag": "A",
-   "href": "/terms",
+   "href": "/token/bittensor",
    "status": "NAV",
-   "to": "/terms",
+   "to": "/token/bittensor",
    "errors": []
   },
   {
    "path": "/academy",
-   "name": "Crypto basics Markets under Hera · Blockchain, coins, and to",
+   "name": "Practice desk Risk under Hera · Rehearse size and fees with ",
    "tag": "BUTTON",
    "href": null,
    "status": "DIALOG",
@@ -1833,39 +2340,39 @@
    "errors": []
   },
   {
-   "path": "/pricing",
-   "name": "Markets",
+   "path": "/academy",
+   "name": "Meet Alexis under Hera Risk under Hera · Hera introduces Ale",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DIALOG",
+   "to": "/academy",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "41 SHIB Shiba Inu $0.00000315 0.00%",
    "tag": "A",
-   "href": "/markets",
+   "href": "/token/shiba-inu",
    "status": "NAV",
-   "to": "/markets",
+   "to": "/token/shiba-inu",
    "errors": []
   },
   {
-   "path": "/academy",
-   "name": "Fees and swaps Markets under Hera · Gas, tips, swaps, and sl",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
+   "path": "/",
+   "name": "42 U United Stables $1.00 -0.03%",
+   "tag": "A",
+   "href": "/token/united-stables",
+   "status": "NAV",
+   "to": "/token/united-stables",
    "errors": []
   },
   {
-   "path": "/pricing",
-   "name": "Login",
+   "path": "/terms",
+   "name": "Easy",
    "tag": "BUTTON",
    "href": null,
-   "status": "DIALOG",
-   "to": "/pricing",
-   "errors": []
-  },
-  {
-   "path": "/academy",
-   "name": "DeFi in plain words Markets under Hera · Staking, yield, and",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
+   "status": "CHANGED",
+   "to": "/terms",
    "errors": []
   },
   {
@@ -1873,8 +2380,17 @@
    "name": "Easy",
    "tag": "BUTTON",
    "href": null,
-   "status": "REQUEST",
+   "status": "ALREADY_ACTIVE",
    "to": "/refund-policy",
+   "errors": []
+  },
+  {
+   "path": "/terms",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/terms",
    "errors": []
   },
   {
@@ -1887,22 +2403,29 @@
    "errors": []
   },
   {
-   "path": "/academy",
-   "name": "Membership Product under Hera · Plans explained without unlo",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
+   "path": "/",
+   "name": "43 CRO Cronos $0.0324 -1.26%",
+   "tag": "A",
+   "href": "/token/crypto-com-chain",
+   "status": "NAV",
+   "to": "/token/crypto-com-chain",
    "errors": []
   },
   {
-   "path": "/pricing",
-   "name": "SynScan",
+   "path": "/",
+   "name": "44 QNT Quant $117.80 -2.40%",
    "tag": "A",
-   "href": "/#synscan",
+   "href": "/token/quant-network",
    "status": "NAV",
-   "to": "/#synscan",
+   "to": "/token/quant-network",
    "errors": []
+  },
+  {
+   "path": "/terms",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
   },
   {
    "path": "/refund-policy",
@@ -1910,6 +2433,15 @@
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
+  },
+  {
+   "path": "/terms",
+   "name": "Privacy Policy",
+   "tag": "A",
+   "href": "/privacy",
+   "status": "NAV",
+   "to": "/privacy",
+   "errors": []
   },
   {
    "path": "/refund-policy",
@@ -1921,30 +2453,21 @@
    "errors": []
   },
   {
-   "path": "/academy",
-   "name": "Dashboard Product under Hera · Your SyNexus home desk, expla",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/pricing",
-   "name": "SyNexus Home",
+   "path": "/",
+   "name": "45 OKB OKB $78.14 -1.71%",
    "tag": "A",
-   "href": "/",
+   "href": "/token/okb",
    "status": "NAV",
-   "to": "/",
+   "to": "/token/okb",
    "errors": []
   },
   {
-   "path": "/academy",
-   "name": "SynScan Security under Hera · How to scan a token like using",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
+   "path": "/terms",
+   "name": "Refund Policy",
+   "tag": "A",
+   "href": "/refund-policy",
+   "status": "NAV",
+   "to": "/refund-policy",
    "errors": []
   },
   {
@@ -1964,197 +2487,12 @@
    "status": "EXTERNAL"
   },
   {
-   "path": "/academy",
-   "name": "Charts Markets under Hera · Candles explained like a tiny we",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/pricing",
-   "name": "Wire / News",
+   "path": "/",
+   "name": "46 PEPE Pepe $0.00000387 -2.27%",
    "tag": "A",
-   "href": "/news",
+   "href": "/token/pepe",
    "status": "NAV",
-   "to": "/news",
-   "errors": []
-  },
-  {
-   "path": "/refund-policy",
-   "name": "Contact",
-   "tag": "A",
-   "href": "/contact",
-   "status": "NAV",
-   "to": "/contact",
-   "errors": []
-  },
-  {
-   "path": "/academy",
-   "name": "The Wire and the Forge Product under Hera · Social and creat",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/pricing",
-   "name": "Settings",
-   "tag": "A",
-   "href": "/security",
-   "status": "NAV",
-   "to": "/",
-   "errors": []
-  },
-  {
-   "path": "/academy",
-   "name": "Wallet Security under Hera · Keys, sends, and receives — sim",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/refund-policy",
-   "name": "← Back to feed",
-   "tag": "A",
-   "href": "/",
-   "status": "NAV",
-   "to": "/",
-   "errors": []
-  },
-  {
-   "path": "/academy",
-   "name": "Scam awareness Security under Hera · How thieves talk — and ",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/terms",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/terms",
-   "errors": []
-  },
-  {
-   "path": "/refund-policy",
-   "name": "Pricing",
-   "tag": "A",
-   "href": "/pricing",
-   "status": "NAV",
-   "to": "/pricing",
-   "errors": []
-  },
-  {
-   "path": "/terms",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/terms",
-   "errors": []
-  },
-  {
-   "path": "/academy",
-   "name": "Account and security Security under Hera · Your SyNexus acco",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/refund-policy",
-   "name": "FAQ",
-   "tag": "A",
-   "href": "/faq",
-   "status": "NAV",
-   "to": "/faq",
-   "errors": []
-  },
-  {
-   "path": "/terms",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
-   "path": "/academy",
-   "name": "Trading Risk under Hera · Honest risk language before any li",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/terms",
-   "name": "Privacy Policy",
-   "tag": "A",
-   "href": "/privacy",
-   "status": "NAV",
-   "to": "/privacy",
-   "errors": []
-  },
-  {
-   "path": "/privacy",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/privacy",
-   "errors": []
-  },
-  {
-   "path": "/privacy",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/privacy",
-   "errors": []
-  },
-  {
-   "path": "/academy",
-   "name": "Practice desk Risk under Hera · Rehearse size and fees with ",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
-   "errors": []
-  },
-  {
-   "path": "/terms",
-   "name": "Refund Policy",
-   "tag": "A",
-   "href": "/refund-policy",
-   "status": "NAV",
-   "to": "/refund-policy",
-   "errors": []
-  },
-  {
-   "path": "/privacy",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
-   "path": "/privacy",
-   "name": "Terms of Service",
-   "tag": "A",
-   "href": "/terms",
-   "status": "NAV",
-   "to": "/terms",
+   "to": "/token/pepe",
    "errors": []
   },
   {
@@ -2167,21 +2505,21 @@
    "errors": []
   },
   {
-   "path": "/academy",
-   "name": "Meet Alexis under Hera Risk under Hera · Hera introduces Ale",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/academy",
+   "path": "/refund-policy",
+   "name": "Contact",
+   "tag": "A",
+   "href": "/contact",
+   "status": "NAV",
+   "to": "/contact",
    "errors": []
   },
   {
-   "path": "/privacy",
-   "name": "Refund Policy",
+   "path": "/",
+   "name": "47 USDF Falcon USD $0.995 -0.03%",
    "tag": "A",
-   "href": "/refund-policy",
+   "href": "/token/falcon-finance",
    "status": "NAV",
-   "to": "/refund-policy",
+   "to": "/token/falcon-finance",
    "errors": []
   },
   {
@@ -2194,30 +2532,21 @@
    "errors": []
   },
   {
-   "path": "/privacy",
-   "name": "Data deletion",
+   "path": "/refund-policy",
+   "name": "← Back to feed",
    "tag": "A",
-   "href": "/data-deletion",
+   "href": "/",
    "status": "NAV",
-   "to": "/data-deletion",
+   "to": "/",
    "errors": []
   },
   {
-   "path": "/account-deletion",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/account-deletion",
-   "errors": []
-  },
-  {
-   "path": "/account-deletion",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/account-deletion",
+   "path": "/",
+   "name": "48 ENA Ethena $0.119 -4.81%",
+   "tag": "A",
+   "href": "/token/ethena",
+   "status": "NAV",
+   "to": "/token/ethena",
    "errors": []
   },
   {
@@ -2230,27 +2559,22 @@
    "errors": []
   },
   {
-   "path": "/privacy",
-   "name": "Account deletion",
+   "path": "/refund-policy",
+   "name": "Pricing",
    "tag": "A",
-   "href": "/account-deletion",
+   "href": "/pricing",
    "status": "NAV",
-   "to": "/account-deletion",
+   "to": "/pricing",
    "errors": []
   },
   {
-   "path": "/privacy",
-   "name": "thesynexus@synexus.pro",
+   "path": "/",
+   "name": "49 PAXG PAX Gold $3,585 -0.42%",
    "tag": "A",
-   "href": "mailto:thesynexus@synexus.pro",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/account-deletion",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
+   "href": "/token/pax-gold",
+   "status": "NAV",
+   "to": "/token/pax-gold",
+   "errors": []
   },
   {
    "path": "/terms",
@@ -2262,28 +2586,21 @@
    "errors": []
   },
   {
-   "path": "/account-deletion",
-   "name": "data deletion",
+   "path": "/refund-policy",
+   "name": "FAQ",
    "tag": "A",
-   "href": "/data-deletion",
+   "href": "/faq",
    "status": "NAV",
-   "to": "/data-deletion",
+   "to": "/faq",
    "errors": []
   },
   {
-   "path": "/account-deletion",
-   "name": "thesynexus@synexus.pro",
+   "path": "/",
+   "name": "50 OUSD Open USD $0.999 -0.08%",
    "tag": "A",
-   "href": "mailto:thesynexus@synexus.pro",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/privacy",
-   "name": "Contact page",
-   "tag": "A",
-   "href": "/contact",
+   "href": "/token/open-usd",
    "status": "NAV",
-   "to": "/contact",
+   "to": "/token/open-usd",
    "errors": []
   },
   {
@@ -2303,12 +2620,182 @@
    "status": "EXTERNAL"
   },
   {
+   "path": "/privacy",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "ALREADY_ACTIVE",
+   "to": "/privacy",
+   "errors": []
+  },
+  {
+   "path": "/privacy",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/privacy",
+   "errors": []
+  },
+  {
+   "path": "/terms",
+   "name": "← Back to feed",
+   "tag": "A",
+   "href": "/",
+   "status": "NAV",
+   "to": "/",
+   "errors": []
+  },
+  {
+   "path": "/privacy",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "51 USDD USDD $0.996 -0.31%",
+   "tag": "A",
+   "href": "/token/usdd",
+   "status": "GONE"
+  },
+  {
+   "path": "/privacy",
+   "name": "Terms of Service",
+   "tag": "A",
+   "href": "/terms",
+   "status": "NAV",
+   "to": "/terms",
+   "errors": []
+  },
+  {
+   "path": "/privacy",
+   "name": "Refund Policy",
+   "tag": "A",
+   "href": "/refund-policy",
+   "status": "NAV",
+   "to": "/refund-policy",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "52 VVV Venice Token $29.20 -4.80%",
+   "tag": "A",
+   "href": "/token/venice-token",
+   "status": "NAV",
+   "to": "/token/venice-token",
+   "errors": []
+  },
+  {
+   "path": "/account-deletion",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "ALREADY_ACTIVE",
+   "to": "/account-deletion",
+   "errors": []
+  },
+  {
+   "path": "/account-deletion",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/account-deletion",
+   "errors": []
+  },
+  {
+   "path": "/privacy",
+   "name": "Data deletion",
+   "tag": "A",
+   "href": "/data-deletion",
+   "status": "NAV",
+   "to": "/data-deletion",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "53 AAVE Aave $90.38 -3.58%",
+   "tag": "A",
+   "href": "/token/aave",
+   "status": "NAV",
+   "to": "/token/aave",
+   "errors": []
+  },
+  {
+   "path": "/account-deletion",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/privacy",
+   "name": "Account deletion",
+   "tag": "A",
+   "href": "/account-deletion",
+   "status": "NAV",
+   "to": "/account-deletion",
+   "errors": []
+  },
+  {
+   "path": "/privacy",
+   "name": "thesynexus@synexus.pro",
+   "tag": "A",
+   "href": "mailto:thesynexus@synexus.pro",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/account-deletion",
+   "name": "data deletion",
+   "tag": "A",
+   "href": "/data-deletion",
+   "status": "NAV",
+   "to": "/data-deletion",
+   "errors": []
+  },
+  {
+   "path": "/account-deletion",
+   "name": "thesynexus@synexus.pro",
+   "tag": "A",
+   "href": "mailto:thesynexus@synexus.pro",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/",
+   "name": "54 BFUSD BFUSD $0.999 -0.03%",
+   "tag": "A",
+   "href": "/token/bfusd",
+   "status": "NAV",
+   "to": "/token/bfusd",
+   "errors": []
+  },
+  {
+   "path": "/privacy",
+   "name": "Contact page",
+   "tag": "A",
+   "href": "/contact",
+   "status": "NAV",
+   "to": "/contact",
+   "errors": []
+  },
+  {
    "path": "/account-deletion",
    "name": "",
    "tag": "INPUT",
    "href": null,
    "status": "CHANGED",
    "to": "/account-deletion",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "55 JST JUST $0.162 +1.43%",
+   "tag": "A",
+   "href": "/token/just",
+   "status": "NAV",
+   "to": "/token/just",
    "errors": []
   },
   {
@@ -2321,15 +2808,6 @@
    "errors": []
   },
   {
-   "path": "/privacy",
-   "name": "← Back to feed",
-   "tag": "A",
-   "href": "/",
-   "status": "NAV",
-   "to": "/",
-   "errors": []
-  },
-  {
    "path": "/account-deletion",
    "name": "Refund Policy",
    "tag": "A",
@@ -2339,12 +2817,21 @@
    "errors": []
   },
   {
-   "path": "/terms",
+   "path": "/privacy",
    "name": "← Back to feed",
    "tag": "A",
    "href": "/",
    "status": "NAV",
    "to": "/",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "56 M MemeCore $0.538 -3.85%",
+   "tag": "A",
+   "href": "/token/memecore",
+   "status": "NAV",
+   "to": "/token/memecore",
    "errors": []
   },
   {
@@ -2366,6 +2853,78 @@
    "errors": []
   },
   {
+   "path": "/",
+   "name": "57 USDGO USDGO $1.00 +0.03%",
+   "tag": "A",
+   "href": "/token/usdgo",
+   "status": "NAV",
+   "to": "/token/usdgo",
+   "errors": []
+  },
+  {
+   "path": "/account-deletion",
+   "name": "Contact",
+   "tag": "A",
+   "href": "/contact",
+   "status": "NAV",
+   "to": "/contact",
+   "errors": []
+  },
+  {
+   "path": "/privacy",
+   "name": "Disclaimer",
+   "tag": "A",
+   "href": "/disclaimer",
+   "status": "NAV",
+   "to": "/disclaimer",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "58 RAIN Rain $0.00165 -0.68%",
+   "tag": "A",
+   "href": "/token/rain",
+   "status": "NAV",
+   "to": "/token/rain",
+   "errors": []
+  },
+  {
+   "path": "/account-deletion",
+   "name": "Terms",
+   "tag": "A",
+   "href": "/terms",
+   "status": "NAV",
+   "to": "/terms",
+   "errors": []
+  },
+  {
+   "path": "/privacy",
+   "name": "FAQ",
+   "tag": "A",
+   "href": "/faq",
+   "status": "NAV",
+   "to": "/faq",
+   "errors": []
+  },
+  {
+   "path": "/account-deletion",
+   "name": "← Back to feed",
+   "tag": "A",
+   "href": "/",
+   "status": "NAV",
+   "to": "/",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "59 HTX HTX DAO $0.00000129 -0.71%",
+   "tag": "A",
+   "href": "/token/htx-dao",
+   "status": "NAV",
+   "to": "/token/htx-dao",
+   "errors": []
+  },
+  {
    "path": "/data-deletion",
    "name": "Easy",
    "tag": "BUTTON",
@@ -2384,21 +2943,30 @@
    "errors": []
   },
   {
-   "path": "/privacy",
-   "name": "Disclaimer",
+   "path": "/",
+   "name": "60 MORPHO Morpho $1.52 -7.94%",
    "tag": "A",
-   "href": "/disclaimer",
+   "href": "/token/morpho",
    "status": "NAV",
-   "to": "/disclaimer",
+   "to": "/token/morpho",
    "errors": []
   },
   {
-   "path": "/account-deletion",
-   "name": "Contact",
-   "tag": "A",
-   "href": "/contact",
-   "status": "NAV",
-   "to": "/contact",
+   "path": "/wallet-terms",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/wallet-terms",
+   "errors": []
+  },
+  {
+   "path": "/wallet-terms",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/wallet-terms",
    "errors": []
   },
   {
@@ -2407,15 +2975,6 @@
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
-  },
-  {
-   "path": "/privacy",
-   "name": "FAQ",
-   "tag": "A",
-   "href": "/faq",
-   "status": "NAV",
-   "to": "/faq",
-   "errors": []
   },
   {
    "path": "/data-deletion",
@@ -2427,22 +2986,20 @@
    "errors": []
   },
   {
-   "path": "/account-deletion",
-   "name": "Terms",
+   "path": "/",
+   "name": "61 PIEVERSE Pieverse $3.86 +1.09%",
    "tag": "A",
-   "href": "/terms",
+   "href": "/token/pieverse",
    "status": "NAV",
-   "to": "/terms",
+   "to": "/token/pieverse",
    "errors": []
   },
   {
-   "path": "/account-deletion",
-   "name": "← Back to feed",
-   "tag": "A",
-   "href": "/",
-   "status": "NAV",
-   "to": "/",
-   "errors": []
+   "path": "/wallet-terms",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
   },
   {
    "path": "/data-deletion",
@@ -2461,6 +3018,15 @@
    "status": "EXTERNAL"
   },
   {
+   "path": "/wallet-terms",
+   "name": "Connect Wallet",
+   "tag": "A",
+   "href": "/wallet",
+   "status": "NAV",
+   "to": "/wallet",
+   "errors": []
+  },
+  {
    "path": "/data-deletion",
    "name": "",
    "tag": "INPUT",
@@ -2470,12 +3036,12 @@
    "errors": []
   },
   {
-   "path": "/wallet-terms",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "ALREADY_ACTIVE",
-   "to": "/wallet-terms",
+   "path": "/",
+   "name": "62 BTW Bitway $1.44 -17.29%",
+   "tag": "A",
+   "href": "/token/bitway",
+   "status": "NAV",
+   "to": "/token/bitway",
    "errors": []
   },
   {
@@ -2498,29 +3064,11 @@
   },
   {
    "path": "/wallet-terms",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/wallet-terms",
-   "errors": []
-  },
-  {
-   "path": "/wallet",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/wallet",
-   "errors": []
-  },
-  {
-   "path": "/wallet",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/wallet",
+   "name": "← Back to feed",
+   "tag": "A",
+   "href": "/",
+   "status": "NAV",
+   "to": "/",
    "errors": []
   },
   {
@@ -2533,19 +3081,21 @@
    "errors": []
   },
   {
-   "path": "/wallet-terms",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
+   "path": "/",
+   "name": "63 ASTER Aster $0.394 +1.08%",
+   "tag": "A",
+   "href": "/token/aster-2",
+   "status": "NAV",
+   "to": "/token/aster-2",
+   "errors": []
   },
   {
    "path": "/wallet-terms",
-   "name": "Connect Wallet",
+   "name": "Trust & supported wallets",
    "tag": "A",
-   "href": "/wallet",
+   "href": "/trust",
    "status": "NAV",
-   "to": "/wallet",
+   "to": "/trust",
    "errors": []
   },
   {
@@ -2558,28 +3108,30 @@
    "errors": []
   },
   {
-   "path": "/wallet",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
+   "path": "/",
+   "name": "64 SKY Sky $0.0434 -5.37%",
+   "tag": "A",
+   "href": "/token/sky",
+   "status": "NAV",
+   "to": "/token/sky",
+   "errors": []
   },
   {
    "path": "/wallet",
-   "name": "Connect Wallet",
+   "name": "Easy",
    "tag": "BUTTON",
    "href": null,
-   "status": "CHANGED",
+   "status": "REQUEST",
    "to": "/wallet",
    "errors": []
   },
   {
-   "path": "/wallet-terms",
-   "name": "← Back to feed",
-   "tag": "A",
-   "href": "/",
-   "status": "NAV",
-   "to": "/",
+   "path": "/wallet",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/wallet",
    "errors": []
   },
   {
@@ -2592,6 +3144,58 @@
    "errors": []
   },
   {
+   "path": "/",
+   "name": "65 DOT Polkadot $0.541 -4.42%",
+   "tag": "A",
+   "href": "/token/polkadot",
+   "status": "NAV",
+   "to": "/token/polkadot",
+   "errors": []
+  },
+  {
+   "path": "/liquidity-treasury",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "ALREADY_ACTIVE",
+   "to": "/liquidity-treasury",
+   "errors": []
+  },
+  {
+   "path": "/wallet",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/liquidity-treasury",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/liquidity-treasury",
+   "errors": []
+  },
+  {
+   "path": "/wallet",
+   "name": "Connect Wallet",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/wallet",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "66 WLD Worldcoin $0.241 +3.71%",
+   "tag": "A",
+   "href": "/token/worldcoin-wld",
+   "status": "NAV",
+   "to": "/token/worldcoin-wld",
+   "errors": []
+  },
+  {
    "path": "/wallet",
    "name": "Get Burnt",
    "tag": "A",
@@ -2600,12 +3204,28 @@
    "detail": "<w3m-modal class=\"open\" data-border=\"false\"></w3m-modal> intercepts pointer events"
   },
   {
-   "path": "/wallet-terms",
-   "name": "Trust & supported wallets",
+   "path": "/",
+   "name": "67 PUMP Pump.fun $0.00259 -6.53%",
    "tag": "A",
-   "href": "/trust",
+   "href": "/token/pump-fun",
    "status": "NAV",
-   "to": "/trust",
+   "to": "/token/pump-fun",
+   "errors": []
+  },
+  {
+   "path": "/liquidity-treasury",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/liquidity-treasury",
+   "name": "Terms of Service",
+   "tag": "A",
+   "href": "/terms",
+   "status": "NAV",
+   "to": "/terms",
    "errors": []
   },
   {
@@ -2618,39 +3238,21 @@
    "errors": []
   },
   {
-   "path": "/liquidity-treasury",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/liquidity-treasury",
-   "errors": []
-  },
-  {
-   "path": "/marketing-command",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/marketing-command",
-   "errors": []
-  },
-  {
-   "path": "/marketing-command",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/marketing-command",
+   "path": "/",
+   "name": "68 ALGO Algorand $0.0960 -6.68%",
+   "tag": "A",
+   "href": "/token/algorand",
+   "status": "NAV",
+   "to": "/token/algorand",
    "errors": []
   },
   {
    "path": "/liquidity-treasury",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/liquidity-treasury",
+   "name": "Privacy Policy",
+   "tag": "A",
+   "href": "/privacy",
+   "status": "NAV",
+   "to": "/privacy",
    "errors": []
   },
   {
@@ -2663,14 +3265,70 @@
    "errors": []
   },
   {
-   "path": "/marketing-command",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
+   "path": "/",
+   "name": "69 BGB Bitget Token $1.20 -0.88%",
+   "tag": "A",
+   "href": "/token/bitget-token",
+   "status": "NAV",
+   "to": "/token/bitget-token",
+   "errors": []
   },
   {
    "path": "/liquidity-treasury",
+   "name": "Ecosystem hub",
+   "tag": "A",
+   "href": "/hub",
+   "status": "NAV",
+   "to": "/hub",
+   "errors": []
+  },
+  {
+   "path": "/marketing-command",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/marketing-command",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "70 ICP Internet Computer $1.44 -1.71%",
+   "tag": "A",
+   "href": "/token/internet-computer",
+   "status": "NAV",
+   "to": "/token/internet-computer",
+   "errors": []
+  },
+  {
+   "path": "/marketing-command",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/marketing-command",
+   "errors": []
+  },
+  {
+   "path": "/liquidity-treasury",
+   "name": "View membership plans",
+   "tag": "A",
+   "href": "/pricing",
+   "status": "NAV",
+   "to": "/pricing",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "71 ETC Ethereum Classic $4.76 -3.45%",
+   "tag": "A",
+   "href": "/token/ethereum-classic",
+   "status": "NAV",
+   "to": "/token/ethereum-classic",
+   "errors": []
+  },
+  {
+   "path": "/marketing-command",
    "name": "Dismiss",
    "tag": "BUTTON",
    "href": null,
@@ -2687,29 +3345,11 @@
   },
   {
    "path": "/liquidity-treasury",
-   "name": "Terms of Service",
+   "name": "← Back to feed",
    "tag": "A",
-   "href": "/terms",
+   "href": "/",
    "status": "NAV",
-   "to": "/terms",
-   "errors": []
-  },
-  {
-   "path": "/analytics",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "ALREADY_ACTIVE",
-   "to": "/analytics",
-   "errors": []
-  },
-  {
-   "path": "/analytics",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/analytics",
+   "to": "/",
    "errors": []
   },
   {
@@ -2722,20 +3362,38 @@
    "errors": []
   },
   {
-   "path": "/liquidity-treasury",
-   "name": "Privacy Policy",
+   "path": "/",
+   "name": "72 USTB Invesco Short Duration US Government Securities Fund",
    "tag": "A",
-   "href": "/privacy",
+   "href": "/token/superstate-short-duration-us-government-securities-fund-ustb",
+   "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "73 ONDO Ondo $0.153 -16.48%",
+   "tag": "A",
+   "href": "/token/ondo-finance",
    "status": "NAV",
-   "to": "/privacy",
+   "to": "/token/ondo-finance",
    "errors": []
   },
   {
    "path": "/analytics",
-   "name": "Dismiss",
+   "name": "Easy",
    "tag": "BUTTON",
    "href": null,
-   "status": "GONE"
+   "status": "REQUEST",
+   "to": "/analytics",
+   "errors": []
+  },
+  {
+   "path": "/analytics",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/analytics",
+   "errors": []
   },
   {
    "path": "/marketing-command",
@@ -2747,21 +3405,12 @@
    "errors": []
   },
   {
-   "path": "/liquidity-treasury",
-   "name": "Ecosystem hub",
+   "path": "/",
+   "name": "74 ARB Arbitrum $0.104 -3.44%",
    "tag": "A",
-   "href": "/hub",
+   "href": "/token/arbitrum",
    "status": "NAV",
-   "to": "/hub",
-   "errors": []
-  },
-  {
-   "path": "/blog",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "ALREADY_ACTIVE",
-   "to": "/blog",
+   "to": "/token/arbitrum",
    "errors": []
   },
   {
@@ -2774,22 +3423,11 @@
    "errors": []
   },
   {
-   "path": "/blog",
-   "name": "Advanced",
+   "path": "/analytics",
+   "name": "Dismiss",
    "tag": "BUTTON",
    "href": null,
-   "status": "CHANGED",
-   "to": "/blog",
-   "errors": []
-  },
-  {
-   "path": "/liquidity-treasury",
-   "name": "View membership plans",
-   "tag": "A",
-   "href": "/pricing",
-   "status": "NAV",
-   "to": "/pricing",
-   "errors": []
+   "status": "GONE"
   },
   {
    "path": "/marketing-command",
@@ -2805,17 +3443,71 @@
    "name": "REGENERATE",
    "tag": "BUTTON",
    "href": null,
-   "status": "NO_EFFECT",
+   "status": "REQUEST",
    "to": "/marketing-command",
    "errors": []
   },
   {
-   "path": "/liquidity-treasury",
-   "name": "← Back to feed",
+   "path": "/",
+   "name": "75 GT Gate $6.17 -2.02%",
    "tag": "A",
-   "href": "/",
+   "href": "/token/gatechain-token",
    "status": "NAV",
-   "to": "/",
+   "to": "/token/gatechain-token",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/blog",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/blog",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "76 EURCV EUR CoinVertible $1.07 +0.04%",
+   "tag": "A",
+   "href": "/token/societe-generale-forge-eurcv",
+   "status": "NAV",
+   "to": "/token/societe-generale-forge-eurcv",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "ALREADY_ACTIVE",
+   "to": "/markets",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/markets",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "77 SOFID SoFiUSD $1.00 +0.01%",
+   "tag": "A",
+   "href": "/token/sofiusd",
+   "status": "NAV",
+   "to": "/token/sofiusd",
    "errors": []
   },
   {
@@ -2836,38 +3528,18 @@
   },
   {
    "path": "/markets",
-   "name": "Easy",
+   "name": "Dismiss",
    "tag": "BUTTON",
    "href": null,
-   "status": "REQUEST",
-   "to": "/markets",
-   "errors": []
+   "status": "GONE"
   },
   {
    "path": "/markets",
-   "name": "Advanced",
+   "name": "Crypto",
    "tag": "BUTTON",
    "href": null,
-   "status": "CHANGED",
+   "status": "ALREADY_ACTIVE",
    "to": "/markets",
-   "errors": []
-  },
-  {
-   "path": "/news",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/news",
-   "errors": []
-  },
-  {
-   "path": "/news",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/news",
    "errors": []
   },
   {
@@ -2880,28 +3552,12 @@
    "errors": []
   },
   {
-   "path": "/markets",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
-   "path": "/markets",
-   "name": "Crypto",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/markets",
-   "errors": []
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-21 Non-Custodial Trading: Why SyNexus Never Holds Yo",
+   "path": "/",
+   "name": "78 GHO GHO $0.999 -0.04%",
    "tag": "A",
-   "href": "/blog/non-custodial-trading-why-it-matters",
+   "href": "/token/gho",
    "status": "NAV",
-   "to": "/blog/non-custodial-trading-why-it-matters",
+   "to": "/token/gho",
    "errors": []
   },
   {
@@ -2914,28 +3570,12 @@
    "errors": []
   },
   {
-   "path": "/news",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
    "path": "/markets",
    "name": "Forex",
    "tag": "BUTTON",
    "href": null,
    "status": "CHANGED",
    "to": "/markets",
-   "errors": []
-  },
-  {
-   "path": "/news",
-   "name": "Refresh",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/news",
    "errors": []
   },
   {
@@ -2955,13 +3595,29 @@
    "status": "EXTERNAL"
   },
   {
-   "path": "/news",
-   "name": "All beats",
+   "path": "/blog",
+   "name": "2026-07-21 Non-Custodial Trading: Why SyNexus Never Holds Yo",
+   "tag": "A",
+   "href": "/blog/non-custodial-trading-why-it-matters",
+   "status": "NAV",
+   "to": "/blog/non-custodial-trading-why-it-matters",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "79 NIGHT Midnight $0.0385 -4.37%",
+   "tag": "A",
+   "href": "/token/midnight-3",
+   "status": "NAV",
+   "to": "/token/midnight-3",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "Gainers",
    "tag": "BUTTON",
    "href": null,
-   "status": "ALREADY_ACTIVE",
-   "to": "/news",
-   "errors": []
+   "status": "GONE"
   },
   {
    "path": "/blog",
@@ -2970,6 +3626,538 @@
    "href": "/blog/synexus-pro-features-deep-dive",
    "status": "NAV",
    "to": "/blog/synexus-pro-features-deep-dive",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "80 MNT Mantle $0.192 -4.24%",
+   "tag": "A",
+   "href": "/token/mantle",
+   "status": "NAV",
+   "to": "/token/mantle",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-19 Community Reports and Crowd Intelligence on SyNex",
+   "tag": "A",
+   "href": "/blog/community-reports-crowd-intelligence",
+   "status": "NAV",
+   "to": "/blog/community-reports-crowd-intelligence",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "Losers",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "81 JUP Jupiter $0.185 -3.88%",
+   "tag": "A",
+   "href": "/token/jupiter-exchange-solana",
+   "status": "NAV",
+   "to": "/token/jupiter-exchange-solana",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-18 DEX Scanners vs SyNexus Sentinel Reads: What's Di",
+   "tag": "A",
+   "href": "/blog/dex-scanner-vs-sentinel-read",
+   "status": "NAV",
+   "to": "/blog/dex-scanner-vs-sentinel-read",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "82 JAAA Janus Henderson Anemoy AAA CLO Fund $1.06 +0.05%",
+   "tag": "A",
+   "href": "/token/janus-henderson-anemoy-aaa-clo-fund",
+   "status": "NAV",
+   "to": "/token/janus-henderson-anemoy-aaa-clo-fund",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "BANTHROPIC Banthropic +2.67%",
+   "tag": "A",
+   "href": "/token/A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
+   "status": "GONE"
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-17 Memecoin Season Survival Guide for Solana Traders",
+   "tag": "A",
+   "href": "/blog/memecoin-season-survival-guide",
+   "status": "NAV",
+   "to": "/blog/memecoin-season-survival-guide",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "PILLY The Pumpfun Mascot +0.68%",
+   "tag": "A",
+   "href": "/token/2WVthqDUqTfmKniBvXz2guGwCAJSNTHKGnebUeBvpump",
+   "status": "GONE"
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-16 Weekly Solana Market Outlook — July 2026 Macro co",
+   "tag": "A",
+   "href": "/blog/weekly-solana-market-outlook-july-2026",
+   "status": "NAV",
+   "to": "/blog/weekly-solana-market-outlook-july-2026",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "83 PEARL Pearl $1.44 -2.43%",
+   "tag": "A",
+   "href": "/token/pearl-2",
+   "status": "GONE"
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-15 Solana Momentum Trading Risks Pulse Lane Surfaces",
+   "tag": "A",
+   "href": "/blog/solana-momentum-trading-risks",
+   "status": "NAV",
+   "to": "/blog/solana-momentum-trading-risks",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "84 PI Pi Network $0.0512 -1.85%",
+   "tag": "A",
+   "href": "/token/pi-network",
+   "status": "NAV",
+   "to": "/token/pi-network",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "CBUCKS Cartoon Money +0.09%",
+   "tag": "A",
+   "href": "/token/DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+   "status": "GONE"
+  },
+  {
+   "path": "/markets",
+   "name": "BUY",
+   "tag": "A",
+   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-578Q3r5MDHEJNWvCi1TpVuJPGFeBj9razSTQHT45pump?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "SELL",
+   "tag": "A",
+   "href": "https://jup.ag/swap/578Q3r5MDHEJNWvCi1TpVuJPGFeBj9razSTQHT45pump-So11111111111111111111111111111111111111112?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "CHARTS",
+   "tag": "A",
+   "href": "https://dexscreener.com/solana/578Q3r5MDHEJNWvCi1TpVuJPGFeBj9razSTQHT45pump",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-14 Avoid, Watch, OK: What SyNexus Verdicts Really Me",
+   "tag": "A",
+   "href": "/blog/avoid-watch-ok-verdicts-explained",
+   "status": "NAV",
+   "to": "/blog/avoid-watch-ok-verdicts-explained",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "85 POL POL (ex-MATIC) $0.0561 -2.77%",
+   "tag": "A",
+   "href": "/token/polygon-ecosystem-token",
+   "status": "NAV",
+   "to": "/token/polygon-ecosystem-token",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "VIEW DETAILS",
+   "tag": "A",
+   "href": "/token/578Q3r5MDHEJNWvCi1TpVuJPGFeBj9razSTQHT45pump",
+   "status": "GONE"
+  },
+  {
+   "path": "/markets",
+   "name": "BUY",
+   "tag": "A",
+   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-6JzYqBER9cBhroA4ipVX6oR7JJAgnGdR9Es8YDakRuqS?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "SELL",
+   "tag": "A",
+   "href": "https://jup.ag/swap/6JzYqBER9cBhroA4ipVX6oR7JJAgnGdR9Es8YDakRuqS-So11111111111111111111111111111111111111112?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "CHARTS",
+   "tag": "A",
+   "href": "https://dexscreener.com/solana/6JzYqBER9cBhroA4ipVX6oR7JJAgnGdR9Es8YDakRuqS",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-13 Using Titan AI for Crypto Research Without Over-T",
+   "tag": "A",
+   "href": "/blog/using-titan-ai-for-crypto-research",
+   "status": "NAV",
+   "to": "/blog/using-titan-ai-for-crypto-research",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "86 KAS Kaspa $0.0209 -2.51%",
+   "tag": "A",
+   "href": "/token/kaspa",
+   "status": "NAV",
+   "to": "/token/kaspa",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-12 AI Trading Assistants: What They Can and Cannot D",
+   "tag": "A",
+   "href": "/blog/ai-trading-assistants-what-they-can-and-cannot-do",
+   "status": "NAV",
+   "to": "/blog/ai-trading-assistants-what-they-can-and-cannot-do",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "VIEW DETAILS",
+   "tag": "A",
+   "href": "/token/6JzYqBER9cBhroA4ipVX6oR7JJAgnGdR9Es8YDakRuqS",
+   "status": "GONE"
+  },
+  {
+   "path": "/markets",
+   "name": "BUY",
+   "tag": "A",
+   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "SELL",
+   "tag": "A",
+   "href": "https://jup.ag/swap/A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump-So11111111111111111111111111111111111111112?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "CHARTS",
+   "tag": "A",
+   "href": "https://dexscreener.com/solana/A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "BUY",
+   "tag": "A",
+   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "SELL",
+   "tag": "A",
+   "href": "https://jup.ag/swap/2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump-So11111111111111111111111111111111111111112?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "CHARTS",
+   "tag": "A",
+   "href": "https://dexscreener.com/solana/2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/",
+   "name": "87 LIT Lighter $2.28 -7.61%",
+   "tag": "A",
+   "href": "/token/lighter",
+   "status": "NAV",
+   "to": "/token/lighter",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-11 Token Research Guide: How to Use Should I Buy Thi",
+   "tag": "A",
+   "href": "/blog/token-research-guide-should-i-buy-this",
+   "status": "NAV",
+   "to": "/blog/token-research-guide-should-i-buy-this",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "88 RENDER Render $0.990 -5.53%",
+   "tag": "A",
+   "href": "/token/render-token",
+   "status": "NAV",
+   "to": "/token/render-token",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "VIEW DETAILS",
+   "tag": "A",
+   "href": "/token/2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump",
+   "status": "GONE"
+  },
+  {
+   "path": "/markets",
+   "name": "BUY",
+   "tag": "A",
+   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-5zSFVru9WPMmPWpeH929PHzCqXHH5fAkPYYuKJMdpump?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "SELL",
+   "tag": "A",
+   "href": "https://jup.ag/swap/5zSFVru9WPMmPWpeH929PHzCqXHH5fAkPYYuKJMdpump-So11111111111111111111111111111111111111112?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "CHARTS",
+   "tag": "A",
+   "href": "https://dexscreener.com/solana/5zSFVru9WPMmPWpeH929PHzCqXHH5fAkPYYuKJMdpump",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-10 How SyNexus Sentinel Scoring Works: Four Lanes, O",
+   "tag": "A",
+   "href": "/blog/how-synexus-sentinel-scoring-works",
+   "status": "NAV",
+   "to": "/blog/how-synexus-sentinel-scoring-works",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "89 XDC XDC Network $0.0245 -0.23%",
+   "tag": "A",
+   "href": "/token/xdce-crowd-sale",
+   "status": "NAV",
+   "to": "/token/xdce-crowd-sale",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-09 Whale Wallets and Exit Liquidity: Reading Leviath",
+   "tag": "A",
+   "href": "/blog/whale-wallets-and-exit-liquidity",
+   "status": "NAV",
+   "to": "/blog/whale-wallets-and-exit-liquidity",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "VIEW DETAILS",
+   "tag": "A",
+   "href": "/token/5zSFVru9WPMmPWpeH929PHzCqXHH5fAkPYYuKJMdpump",
+   "status": "GONE"
+  },
+  {
+   "path": "/markets",
+   "name": "BUY",
+   "tag": "A",
+   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-FWvjcgdgZQ2obSfEC4vRKAhjhREh3DCt1LPGuzyTpump?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "SELL",
+   "tag": "A",
+   "href": "https://jup.ag/swap/FWvjcgdgZQ2obSfEC4vRKAhjhREh3DCt1LPGuzyTpump-So11111111111111111111111111111111111111112?feeBps=10",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/markets",
+   "name": "CHARTS",
+   "tag": "A",
+   "href": "https://dexscreener.com/solana/FWvjcgdgZQ2obSfEC4vRKAhjhREh3DCt1LPGuzyTpump",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/",
+   "name": "90 USD0 Usual USD $0.998 +0.23%",
+   "tag": "A",
+   "href": "/token/usual-usd",
+   "status": "NAV",
+   "to": "/token/usual-usd",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-08 What Is a Rug Pull on Solana? Patterns SyNexus Ae",
+   "tag": "A",
+   "href": "/blog/what-is-a-rug-pull-on-solana",
+   "status": "NAV",
+   "to": "/blog/what-is-a-rug-pull-on-solana",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "VIEW DETAILS",
+   "tag": "A",
+   "href": "/token/FWvjcgdgZQ2obSfEC4vRKAhjhREh3DCt1LPGuzyTpump",
+   "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "91 BDX Beldex $0.0674 -1.27%",
+   "tag": "A",
+   "href": "/token/beldex",
+   "status": "NAV",
+   "to": "/token/beldex",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-07 Liquidity Pools Explained for Beginners on Solana",
+   "tag": "A",
+   "href": "/blog/liquidity-pools-explained-for-beginners",
+   "status": "NAV",
+   "to": "/blog/liquidity-pools-explained-for-beginners",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "92 EURC EURC $1.07 -0.01%",
+   "tag": "A",
+   "href": "/token/euro-coin",
+   "status": "NAV",
+   "to": "/token/euro-coin",
+   "errors": []
+  },
+  {
+   "path": "/markets",
+   "name": "Open token scanner →",
+   "tag": "A",
+   "href": "/#scan",
+   "status": "GONE"
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-06 Understanding Solana Mint Addresses (And Why Copy",
+   "tag": "A",
+   "href": "/blog/understanding-solana-mint-addresses",
+   "status": "NAV",
+   "to": "/blog/understanding-solana-mint-addresses",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "93 币安人生 币安人生 (BinanceLife) $0.508 +3.37%",
+   "tag": "A",
+   "href": "/token/bianrensheng",
+   "status": "NAV",
+   "to": "/token/bianrensheng",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-05 Phantom Wallet Safety Checklist for SyNexus Users",
+   "tag": "A",
+   "href": "/blog/phantom-wallet-safety-checklist",
+   "status": "NAV",
+   "to": "/blog/phantom-wallet-safety-checklist",
+   "errors": []
+  },
+  {
+   "path": "/news",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/news",
+   "errors": []
+  },
+  {
+   "path": "/news",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/news",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-04 Solana Wallet Security Basics Every Trader Should",
+   "tag": "A",
+   "href": "/blog/solana-wallet-security-basics",
+   "status": "NAV",
+   "to": "/blog/solana-wallet-security-basics",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "94 NEXO NEXO $0.496 -1.77%",
+   "tag": "A",
+   "href": "/token/nexo",
+   "status": "NAV",
+   "to": "/token/nexo",
+   "errors": []
+  },
+  {
+   "path": "/news",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/news",
+   "name": "Refreshing…",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "DISABLED"
+  },
+  {
+   "path": "/news",
+   "name": "All beats",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/news",
+   "errors": []
+  },
+  {
+   "path": "/blog",
+   "name": "2026-07-03 Fake Support Scams and Wallet Drainers: What Sola",
+   "tag": "A",
+   "href": "/blog/fake-support-scams-and-wallet-drainers",
+   "status": "NAV",
+   "to": "/blog/fake-support-scams-and-wallet-drainers",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "95 TUSD TrueUSD $0.999 0.00%",
+   "tag": "A",
+   "href": "/token/true-usd",
+   "status": "NAV",
+   "to": "/token/true-usd",
    "errors": []
   },
   {
@@ -3009,19 +4197,12 @@
    "errors": []
   },
   {
-   "path": "/markets",
-   "name": "Gainers",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
    "path": "/blog",
-   "name": "2026-07-19 Community Reports and Crowd Intelligence on SyNex",
+   "name": "2026-07-02 7 Red Flags to Check Before You Buy Any Memecoin ",
    "tag": "A",
-   "href": "/blog/community-reports-crowd-intelligence",
+   "href": "/blog/red-flags-before-you-buy-any-memecoin",
    "status": "NAV",
-   "to": "/blog/community-reports-crowd-intelligence",
+   "to": "/blog/red-flags-before-you-buy-any-memecoin",
    "errors": []
   },
   {
@@ -3031,6 +4212,15 @@
    "href": null,
    "status": "ALREADY_ACTIVE",
    "to": "/news",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "96 ATOM Cosmos Hub $0.905 -2.06%",
+   "tag": "A",
+   "href": "/token/cosmos",
+   "status": "NAV",
+   "to": "/token/cosmos",
    "errors": []
   },
   {
@@ -3062,11 +4252,11 @@
   },
   {
    "path": "/blog",
-   "name": "2026-07-18 DEX Scanners vs SyNexus Sentinel Reads: What's Di",
+   "name": "2026-07-01 How to Spot Crypto Scams on Solana Before You Con",
    "tag": "A",
-   "href": "/blog/dex-scanner-vs-sentinel-read",
+   "href": "/blog/how-to-spot-crypto-scams-on-solana",
    "status": "NAV",
-   "to": "/blog/dex-scanner-vs-sentinel-read",
+   "to": "/blog/how-to-spot-crypto-scams-on-solana",
    "errors": []
   },
   {
@@ -3076,6 +4266,15 @@
    "href": null,
    "status": "ALREADY_ACTIVE",
    "to": "/news",
+   "errors": []
+  },
+  {
+   "path": "/",
+   "name": "97 INJ Injective $4.89 -3.51%",
+   "tag": "A",
+   "href": "/token/injective-protocol",
+   "status": "NAV",
+   "to": "/token/injective-protocol",
    "errors": []
   },
   {
@@ -3089,349 +4288,6 @@
   },
   {
    "path": "/news",
-   "name": "US Congress passes AI chip export restrictions in wake of Nv",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Speculation is part of markets and is maturing, not dying, c",
-   "tag": "A",
-   "href": "https://www.coindesk.com/markets/2026/12/22/speculation-is-part-of-markets-and-is-maturing-not-dying-crypto-execs-tell-coinbase-s-brian-armstrong",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Here’s what happened in crypto today",
-   "tag": "A",
-   "href": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Early Ethereum buyer turns $31,600 into $155 million, moves ",
-   "tag": "A",
-   "href": "https://www.coindesk.com/markets/2026/12/22/early-ethereum-buyer-turns-usd31-600-into-usd155-million-moves-eth-after-six-years",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Bitcoin stalls near $45,500 as Asian chip stocks slide on ne",
-   "tag": "A",
-   "href": "https://www.coindesk.com/markets/2026/12/22/bitcoin-stalls-near-usd45-500-as-asian-chip-stocks-slide-on-new-china-curbs",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "BitGo wins $100M ruling against Galaxy Digital over failed m",
-   "tag": "A",
-   "href": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Iran’s Military Has Seized the Country’s Oil Wealth to Fund ",
-   "tag": "A",
-   "href": "https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "US passes bill to ban prediction market bets on death and wa",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually ",
-   "tag": "A",
-   "href": "https://bitcoinmagazine.com/news/coinbase-ceo-brian-armstrong-says-bitcoin",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "'I even got into his van': How I spotted the signs of a scam",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/c8n500k4694wo?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Bitcoin wallet provider Casa warns of phishing after custome",
-   "tag": "A",
-   "href": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "'They could end up being your boss': The risks and rewards o",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Bangladesh banks begin restoring online services after cyber",
-   "tag": "A",
-   "href": "https://cointelegraph.com/news/bangladesh-banks-begin-restoring-online-services-after-cyberattack-fears",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Former Bitcoin Core Dev Responds to Google’s Cryptography Wa",
-   "tag": "A",
-   "href": "https://bitcoinmagazine.com/videos/former-bitcoin-core-dev-responds-to-googles-cryptography-warning-2",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Bank cyber incidents double in Europe as ECB flags AI, crypt",
-   "tag": "A",
-   "href": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Why Canada is asking citizens to keep cash on hand",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/cm3eejk80n51o?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "United Nations Set to Appoint a ‘Caretaker’ Leader as Crisis",
-   "tag": "A",
-   "href": "https://www.nytimes.com/2026/12/21/world/americas/un-interim-secretary-general.html",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "OpenAI shuts down AI model after it created virtual world fo",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Israeli strikes in Gaza kill seven, health officials say, af",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "US Congress passes bill to ban prediction market bets on war",
-   "tag": "A",
-   "href": "https://cointelegraph.com/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "AI models cast doubt on agentic payments gaining traction in",
-   "tag": "A",
-   "href": "https://cointelegraph.com/news/ai-models-cast-doubt-agentic-payments-traction-2027",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob ",
-   "tag": "A",
-   "href": "https://bitcoinmagazine.com/videos/coinbase-cto-responds-to-bitcoin-ai-quantum-threats-rob-witoff",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Prediction markets get first U.S. policy bill from Congress,",
-   "tag": "A",
-   "href": "https://www.coindesk.com/policy/2026/12/21/prediction-markets-get-first-u-s-policy-bill-from-congress-and-it-s-a-death-bet-ban",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Microsoft boss calls out 'ever-increasing tax' created by ne",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "JPMorgan extends blockchain deposit services to Japanese len",
-   "tag": "A",
-   "href": "https://cointelegraph.com/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "SEC scraps 20-year old Wall Street stock trading rule, openi",
-   "tag": "A",
-   "href": "https://www.coindesk.com/business/2026/12/21/sec-scraps-20-year-old-wall-street-stock-trading-rule-opening-door-to-blockchain-markets",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Israel Boosts Security Around Minister Amid Right-Wing Prote",
-   "tag": "A",
-   "href": "https://www.nytimes.com/2026/12/21/world/middleeast/israel-protests-security-minister-netanyahu.html",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "David Zell: Anthropic’s Dangerous Power Games Risk the World",
-   "tag": "A",
-   "href": "https://bitcoinmagazine.com/videos/david-zell-anthropics-dangerous-power-games-risk-the-world",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Top 10 Best-Performing Crypto Assets of 2026",
-   "tag": "A",
-   "href": "https://decrypt.co/385515/top-10-best-performing-crypto-assets-2026",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Two polar bears killed in Iceland after rare sighting in cou",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Philip Young Sentenced to Life in Prison for Drugging and Ra",
-   "tag": "A",
-   "href": "https://www.nytimes.com/2026/12/21/world/europe/uk-drug-rape-sentencing-joanne-young.html",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Ukrainians in 'tormented city' see life upended by Russian s",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Large mosaic unearthed at school where Aristotle taught Alex",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "BitGo (BTGO) Publishes Post-Quantum Roadmap, Targets 100% Co",
-   "tag": "A",
-   "href": "https://bitcoinmagazine.com/news/bitgo-btgo-publishes-post-quantum-roadmap",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Decrypt’s Person of the Year 2026: Jensen Huang, the Man the",
-   "tag": "A",
-   "href": "https://decrypt.co/385280/decrypt-person-year-2026-nvidia-jensen-huang",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Greenland's PM says plan made in case he was seized by US",
-   "tag": "A",
-   "href": "https://www.bbc.co.uk/news/articles/c6reed4zxn88o?at_medium=RSS&at_campaign=rss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Tom Lee says Bitmine is done buying ether after amassing 5% ",
-   "tag": "A",
-   "href": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Bitwise Says Quantum Progress Lifts Odds of Bitcoin Upgrade ",
-   "tag": "A",
-   "href": "https://bitcoinmagazine.com/news/bitwise-says-quantum-progress-lifts-odds",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Strive (ASST) Buys 40 Bitcoin for $1.8 Million, Lifting Hold",
-   "tag": "A",
-   "href": "https://bitcoinmagazine.com/news/strive-asst-buys-40-bitcoin-for-million",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH",
-   "tag": "A",
-   "href": "https://decrypt.co/385574/tom-lees-bitmine-hits-5-of-ethereum-supply-with-latest-eth-purchase",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Bitcoin developers propose new ways to protect BTC without r",
-   "tag": "A",
-   "href": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?",
-   "tag": "A",
-   "href": "https://decrypt.co/385562/morning-minute-are-satoshis-bitcoin-preparing-to-move",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Israel’s Defense Minister Gives Trump’s Board of Peace 90 Da",
-   "tag": "A",
-   "href": "https://www.nytimes.com/2026/12/21/world/middleeast/israel-gaza-eisenkot-liberman-board-of-peace.html",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "'An Orange Dot for Christmas': Strategy Triples Weekly Bitco",
-   "tag": "A",
-   "href": "https://decrypt.co/385569/an-orange-dot-for-christmas-strategy-triples-weekly-bitcoin-buy-with-68-3m-purchase",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Ethereum plans to suspend security penalty over quantum atta",
-   "tag": "A",
-   "href": "https://www.coindesk.com/tech/2026/12/21/ethereum-plans-to-suspend-security-penalty-over-quantum-attack-concerns",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Senate Confirms Bipartisan SEC and CFTC Commissioners in Ove",
-   "tag": "A",
-   "href": "https://decrypt.co/385559/senate-confirms-bipartisan-sec-and-cftc-commissioners-in-overnight-vote",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "Coinbase CEO Brian Armstrong Says Most Crypto Tokens Were 'N",
-   "tag": "A",
-   "href": "https://decrypt.co/385557/coinbase-ceo-brian-armstrong-says-most-crypto-tokens-were-noise-and-speculation",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/news",
-   "name": "What We Know About Iran’s Military Budget",
-   "tag": "A",
-   "href": "https://www.nytimes.com/2026/12/21/world/middleeast/iran-military-budget-oil-takeaways.html",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "Losers",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
-   "path": "/news",
    "name": "Markets board",
    "tag": "A",
    "href": "/markets",
@@ -3441,11 +4297,11 @@
   },
   {
    "path": "/blog",
-   "name": "2026-07-17 Memecoin Season Survival Guide for Solana Traders",
+   "name": "2026-06-28 Should I Buy This? The SyNexus Methodology Plain ",
    "tag": "A",
-   "href": "/blog/memecoin-season-survival-guide",
+   "href": "/blog/2026-06-28-should-i-buy-this-methodology",
    "status": "NAV",
-   "to": "/blog/memecoin-season-survival-guide",
+   "to": "/blog/2026-06-28-should-i-buy-this-methodology",
    "errors": []
   },
   {
@@ -3458,86 +4314,21 @@
    "errors": []
   },
   {
-   "path": "/markets",
-   "name": "PILLY The Pumpfun Mascot +16.73%",
+   "path": "/",
+   "name": "98 EUTBL Spiko EU T-Bills Money Market Fund $1.14 +0.05%",
    "tag": "A",
-   "href": "/token/2WVthqDUqTfmKniBvXz2guGwCAJSNTHKGnebUeBvpump",
-   "status": "GONE"
-  },
-  {
-   "path": "/markets",
-   "name": "BUY",
-   "tag": "A",
-   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-6JzYqBER9cBhroA4ipVX6oR7JJAgnGdR9Es8YDakRuqS?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "SELL",
-   "tag": "A",
-   "href": "https://jup.ag/swap/6JzYqBER9cBhroA4ipVX6oR7JJAgnGdR9Es8YDakRuqS-So11111111111111111111111111111111111111112?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "CHARTS",
-   "tag": "A",
-   "href": "https://dexscreener.com/solana/6JzYqBER9cBhroA4ipVX6oR7JJAgnGdR9Es8YDakRuqS",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-16 Weekly Solana Market Outlook — July 2026 Macro co",
-   "tag": "A",
-   "href": "/blog/weekly-solana-market-outlook-july-2026",
+   "href": "/token/eutbl",
    "status": "NAV",
-   "to": "/blog/weekly-solana-market-outlook-july-2026",
+   "to": "/token/eutbl",
    "errors": []
-  },
-  {
-   "path": "/markets",
-   "name": "VIEW DETAILS",
-   "tag": "A",
-   "href": "/token/6JzYqBER9cBhroA4ipVX6oR7JJAgnGdR9Es8YDakRuqS",
-   "status": "GONE"
-  },
-  {
-   "path": "/markets",
-   "name": "BUY",
-   "tag": "A",
-   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "SELL",
-   "tag": "A",
-   "href": "https://jup.ag/swap/A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump-So11111111111111111111111111111111111111112?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "CHARTS",
-   "tag": "A",
-   "href": "https://dexscreener.com/solana/A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
-   "status": "EXTERNAL"
   },
   {
    "path": "/automations",
    "name": "Easy",
    "tag": "BUTTON",
    "href": null,
-   "status": "ALREADY_ACTIVE",
+   "status": "CHANGED",
    "to": "/automations",
-   "errors": []
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-15 Solana Momentum Trading Risks Pulse Lane Surfaces",
-   "tag": "A",
-   "href": "/blog/solana-momentum-trading-risks",
-   "status": "NAV",
-   "to": "/blog/solana-momentum-trading-risks",
    "errors": []
   },
   {
@@ -3550,40 +4341,30 @@
    "errors": []
   },
   {
-   "path": "/markets",
-   "name": "VIEW DETAILS",
+   "path": "/",
+   "name": "99 CAKE PancakeSwap $1.42 +1.43%",
    "tag": "A",
-   "href": "/token/A18VntAwxRJnEoa4mgwoBxFrLcnBmL3WHZcpB5Zspump",
-   "status": "GONE"
-  },
-  {
-   "path": "/markets",
-   "name": "BUY",
-   "tag": "A",
-   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-5zSFVru9WPMmPWpeH929PHzCqXHH5fAkPYYuKJMdpump?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "SELL",
-   "tag": "A",
-   "href": "https://jup.ag/swap/5zSFVru9WPMmPWpeH929PHzCqXHH5fAkPYYuKJMdpump-So11111111111111111111111111111111111111112?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "CHARTS",
-   "tag": "A",
-   "href": "https://dexscreener.com/solana/5zSFVru9WPMmPWpeH929PHzCqXHH5fAkPYYuKJMdpump",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-14 Avoid, Watch, OK: What SyNexus Verdicts Really Me",
-   "tag": "A",
-   "href": "/blog/avoid-watch-ok-verdicts-explained",
+   "href": "/token/pancakeswap-token",
    "status": "NAV",
-   "to": "/blog/avoid-watch-ok-verdicts-explained",
+   "to": "/token/pancakeswap-token",
+   "errors": []
+  },
+  {
+   "path": "/alexis",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/alexis",
+   "errors": []
+  },
+  {
+   "path": "/alexis",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/alexis",
    "errors": []
   },
   {
@@ -3592,6 +4373,15 @@
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "100 ZRO LayerZero $0.629 -6.74%",
+   "tag": "A",
+   "href": "/token/layerzero",
+   "status": "NAV",
+   "to": "/token/layerzero",
+   "errors": []
   },
   {
    "path": "/automations",
@@ -3603,208 +4393,20 @@
    "errors": []
   },
   {
-   "path": "/blog",
-   "name": "2026-07-13 Using Titan AI for Crypto Research Without Over-T",
-   "tag": "A",
-   "href": "/blog/using-titan-ai-for-crypto-research",
-   "status": "NAV",
-   "to": "/blog/using-titan-ai-for-crypto-research",
-   "errors": []
-  },
-  {
-   "path": "/markets",
-   "name": "VIEW DETAILS",
-   "tag": "A",
-   "href": "/token/5zSFVru9WPMmPWpeH929PHzCqXHH5fAkPYYuKJMdpump",
-   "status": "GONE"
-  },
-  {
-   "path": "/markets",
-   "name": "BUY",
-   "tag": "A",
-   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-9waXzGsun9kfJHHnUsohx2kwFUKNrB8syBj8aBjMpump?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "SELL",
-   "tag": "A",
-   "href": "https://jup.ag/swap/9waXzGsun9kfJHHnUsohx2kwFUKNrB8syBj8aBjMpump-So11111111111111111111111111111111111111112?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "CHARTS",
-   "tag": "A",
-   "href": "https://dexscreener.com/solana/9waXzGsun9kfJHHnUsohx2kwFUKNrB8syBj8aBjMpump",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/automations",
-   "name": "TITAN WORKFLOWS Say “Hera” to watch narratives, summarize mo",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "DIALOG",
-   "to": "/automations",
-   "errors": []
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-12 AI Trading Assistants: What They Can and Cannot D",
-   "tag": "A",
-   "href": "/blog/ai-trading-assistants-what-they-can-and-cannot-do",
-   "status": "NAV",
-   "to": "/blog/ai-trading-assistants-what-they-can-and-cannot-do",
-   "errors": []
-  },
-  {
-   "path": "/markets",
-   "name": "VIEW DETAILS",
-   "tag": "A",
-   "href": "/token/9waXzGsun9kfJHHnUsohx2kwFUKNrB8syBj8aBjMpump",
-   "status": "GONE"
-  },
-  {
-   "path": "/markets",
-   "name": "BUY",
-   "tag": "A",
-   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "SELL",
-   "tag": "A",
-   "href": "https://jup.ag/swap/2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump-So11111111111111111111111111111111111111112?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "CHARTS",
-   "tag": "A",
-   "href": "https://dexscreener.com/solana/2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/automations",
-   "name": "SCAN AUTOMATION Should-I-buy risk reads before you sign a sw",
-   "tag": "A",
-   "href": "/#scan",
-   "status": "NAV",
-   "to": "/#scan",
-   "errors": []
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-11 Token Research Guide: How to Use Should I Buy Thi",
-   "tag": "A",
-   "href": "/blog/token-research-guide-should-i-buy-this",
-   "status": "NAV",
-   "to": "/blog/token-research-guide-should-i-buy-this",
-   "errors": []
-  },
-  {
-   "path": "/markets",
-   "name": "VIEW DETAILS",
-   "tag": "A",
-   "href": "/token/2JF48jfuJB7aqkFUcH5dZpDjrrCdD29fVVVong7Lpump",
-   "status": "GONE"
-  },
-  {
-   "path": "/markets",
-   "name": "BUY",
-   "tag": "A",
-   "href": "https://jup.ag/swap/So11111111111111111111111111111111111111112-FWvjcgdgZQ2obSfEC4vRKAhjhREh3DCt1LPGuzyTpump?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "SELL",
-   "tag": "A",
-   "href": "https://jup.ag/swap/FWvjcgdgZQ2obSfEC4vRKAhjhREh3DCt1LPGuzyTpump-So11111111111111111111111111111111111111112?feeBps=10",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/markets",
-   "name": "CHARTS",
-   "tag": "A",
-   "href": "https://dexscreener.com/solana/FWvjcgdgZQ2obSfEC4vRKAhjhREh3DCt1LPGuzyTpump",
-   "status": "EXTERNAL"
-  },
-  {
-   "path": "/automations",
-   "name": "SECURITY LANE Aegis / cybersecurity posture for safer operat",
-   "tag": "A",
-   "href": "/trust",
-   "status": "NAV",
-   "to": "/trust",
-   "errors": []
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-10 How SyNexus Sentinel Scoring Works: Four Lanes, O",
-   "tag": "A",
-   "href": "/blog/how-synexus-sentinel-scoring-works",
-   "status": "NAV",
-   "to": "/blog/how-synexus-sentinel-scoring-works",
-   "errors": []
-  },
-  {
-   "path": "/markets",
-   "name": "VIEW DETAILS",
-   "tag": "A",
-   "href": "/token/FWvjcgdgZQ2obSfEC4vRKAhjhREh3DCt1LPGuzyTpump",
-   "status": "GONE"
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-09 Whale Wallets and Exit Liquidity: Reading Leviath",
-   "tag": "A",
-   "href": "/blog/whale-wallets-and-exit-liquidity",
-   "status": "NAV",
-   "to": "/blog/whale-wallets-and-exit-liquidity",
-   "errors": []
-  },
-  {
-   "path": "/alexis",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "ALREADY_ACTIVE",
-   "to": "/alexis",
-   "errors": []
-  },
-  {
-   "path": "/alexis",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/alexis",
-   "errors": []
-  },
-  {
-   "path": "/markets",
-   "name": "Open token scanner →",
-   "tag": "A",
-   "href": "/#scan",
-   "status": "GONE"
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-08 What Is a Rug Pull on Solana? Patterns SyNexus Ae",
-   "tag": "A",
-   "href": "/blog/what-is-a-rug-pull-on-solana",
-   "status": "NAV",
-   "to": "/blog/what-is-a-rug-pull-on-solana",
-   "errors": []
-  },
-  {
    "path": "/alexis",
    "name": "Dismiss",
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
+  },
+  {
+   "path": "/",
+   "name": "Trust",
+   "tag": "A",
+   "href": "/trust",
+   "status": "NAV",
+   "to": "/trust",
+   "errors": []
   },
   {
    "path": "/alexis",
@@ -3816,30 +4418,12 @@
    "errors": []
   },
   {
-   "path": "/alexis/setup",
-   "name": "Easy",
+   "path": "/automations",
+   "name": "TITAN WORKFLOWS Say “Hera” to watch narratives, summarize mo",
    "tag": "BUTTON",
    "href": null,
-   "status": "ALREADY_ACTIVE",
-   "to": "/alexis/setup",
-   "errors": []
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-07 Liquidity Pools Explained for Beginners on Solana",
-   "tag": "A",
-   "href": "/blog/liquidity-pools-explained-for-beginners",
-   "status": "NAV",
-   "to": "/blog/liquidity-pools-explained-for-beginners",
-   "errors": []
-  },
-  {
-   "path": "/alexis/setup",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/alexis/setup",
+   "status": "DIALOG",
+   "to": "/automations",
    "errors": []
   },
   {
@@ -3852,12 +4436,57 @@
    "errors": []
   },
   {
-   "path": "/blog",
-   "name": "2026-07-06 Understanding Solana Mint Addresses (And Why Copy",
+   "path": "/alexis/setup",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/alexis/setup",
+   "errors": []
+  },
+  {
+   "path": "/automations",
+   "name": "SCAN AUTOMATION Should-I-buy risk reads before you sign a sw",
    "tag": "A",
-   "href": "/blog/understanding-solana-mint-addresses",
+   "href": "/#scan",
    "status": "NAV",
-   "to": "/blog/understanding-solana-mint-addresses",
+   "to": "/#scan",
+   "errors": []
+  },
+  {
+   "path": "/alexis/setup",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/alexis/setup",
+   "errors": []
+  },
+  {
+   "path": "/trading-gateway",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "REQUEST",
+   "to": "/trading-gateway",
+   "errors": []
+  },
+  {
+   "path": "/automations",
+   "name": "SECURITY LANE Aegis / cybersecurity posture for safer operat",
+   "tag": "A",
+   "href": "/trust",
+   "status": "NAV",
+   "to": "/trust",
+   "errors": []
+  },
+  {
+   "path": "/trading-gateway",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/trading-gateway",
    "errors": []
   },
   {
@@ -3877,33 +4506,6 @@
    "errors": []
   },
   {
-   "path": "/blog",
-   "name": "2026-07-05 Phantom Wallet Safety Checklist for SyNexus Users",
-   "tag": "A",
-   "href": "/blog/phantom-wallet-safety-checklist",
-   "status": "NAV",
-   "to": "/blog/phantom-wallet-safety-checklist",
-   "errors": []
-  },
-  {
-   "path": "/trading-gateway",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/trading-gateway",
-   "errors": []
-  },
-  {
-   "path": "/trading-gateway",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/trading-gateway",
-   "errors": []
-  },
-  {
    "path": "/watchlist",
    "name": "Close",
    "tag": "BUTTON",
@@ -3913,24 +4515,8 @@
    "errors": []
   },
   {
-   "path": "/blog",
-   "name": "2026-07-04 Solana Wallet Security Basics Every Trader Should",
-   "tag": "A",
-   "href": "/blog/solana-wallet-security-basics",
-   "status": "NAV",
-   "to": "/blog/solana-wallet-security-basics",
-   "errors": []
-  },
-  {
    "path": "/trading-gateway",
    "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
-   "path": "/watchlist",
-   "name": "Sign in",
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
@@ -3945,29 +4531,29 @@
    "errors": []
   },
   {
-   "path": "/blog",
-   "name": "2026-07-03 Fake Support Scams and Wallet Drainers: What Sola",
-   "tag": "A",
-   "href": "/blog/fake-support-scams-and-wallet-drainers",
-   "status": "NAV",
-   "to": "/blog/fake-support-scams-and-wallet-drainers",
+   "path": "/token/bitcoin",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/token/bitcoin",
+   "errors": []
+  },
+  {
+   "path": "/token/bitcoin",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/token/bitcoin",
    "errors": []
   },
   {
    "path": "/watchlist",
-   "name": "Create account",
+   "name": "Sign in",
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-02 7 Red Flags to Check Before You Buy Any Memecoin ",
-   "tag": "A",
-   "href": "/blog/red-flags-before-you-buy-any-memecoin",
-   "status": "NAV",
-   "to": "/blog/red-flags-before-you-buy-any-memecoin",
-   "errors": []
   },
   {
    "path": "/trading-gateway",
@@ -3979,70 +4565,11 @@
    "errors": []
   },
   {
-   "path": "/watchlist",
-   "name": "Show password",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
-   "path": "/blog",
-   "name": "2026-07-01 How to Spot Crypto Scams on Solana Before You Con",
-   "tag": "A",
-   "href": "/blog/how-to-spot-crypto-scams-on-solana",
-   "status": "NAV",
-   "to": "/blog/how-to-spot-crypto-scams-on-solana",
-   "errors": []
-  },
-  {
-   "path": "/token/bitcoin",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/token/bitcoin",
-   "errors": []
-  },
-  {
-   "path": "/token/bitcoin",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/token/bitcoin",
-   "errors": []
-  },
-  {
-   "path": "/blog",
-   "name": "2026-06-28 Should I Buy This? The SyNexus Methodology Plain ",
-   "tag": "A",
-   "href": "/blog/2026-06-28-should-i-buy-this-methodology",
-   "status": "NAV",
-   "to": "/blog/2026-06-28-should-i-buy-this-methodology",
-   "errors": []
-  },
-  {
-   "path": "/watchlist",
-   "name": "Forgot password?",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
-  },
-  {
    "path": "/token/bitcoin",
    "name": "Dismiss",
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
-  },
-  {
-   "path": "/get-burnt",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/get-burnt",
-   "errors": []
   },
   {
    "path": "/token/bitcoin",
@@ -4054,20 +4581,20 @@
    "errors": []
   },
   {
+   "path": "/get-burnt",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "ALREADY_ACTIVE",
+   "to": "/get-burnt",
+   "errors": []
+  },
+  {
    "path": "/watchlist",
-   "name": "Continue with Google",
+   "name": "Create account",
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
-  },
-  {
-   "path": "/get-burnt",
-   "name": "Advanced",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "CHANGED",
-   "to": "/get-burnt",
-   "errors": []
   },
   {
    "path": "/token/bitcoin",
@@ -4076,6 +4603,15 @@
    "href": null,
    "status": "CHANGED",
    "to": "/token/bitcoin",
+   "errors": []
+  },
+  {
+   "path": "/get-burnt",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/get-burnt",
    "errors": []
   },
   {
@@ -4115,29 +4651,11 @@
    "errors": []
   },
   {
-   "path": "/get-burnt",
-   "name": "Dismiss",
+   "path": "/watchlist",
+   "name": "Show password",
    "tag": "BUTTON",
    "href": null,
    "status": "GONE"
-  },
-  {
-   "path": "/trade",
-   "name": "Easy",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/wallet",
-   "errors": []
-  },
-  {
-   "path": "/get-burnt",
-   "name": "Connect Wallet",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/get-burnt",
-   "errors": []
   },
   {
    "path": "/token/bitcoin",
@@ -4149,20 +4667,18 @@
    "errors": []
   },
   {
-   "path": "/trade",
-   "name": "Advanced",
+   "path": "/get-burnt",
+   "name": "Dismiss",
    "tag": "BUTTON",
    "href": null,
-   "status": "CHANGED",
-   "to": "/wallet",
-   "errors": []
+   "status": "GONE"
   },
   {
    "path": "/token/bitcoin",
    "name": "Full screen",
    "tag": "BUTTON",
    "href": null,
-   "status": "CHANGED",
+   "status": "NO_EFFECT",
    "to": "/token/bitcoin",
    "errors": []
   },
@@ -4182,11 +4698,19 @@
   },
   {
    "path": "/get-burnt",
-   "name": "Wallet",
-   "tag": "A",
-   "href": "/wallet",
-   "status": "BLOCKED",
-   "detail": "<w3m-modal class=\"open\" data-border=\"false\"></w3m-modal> intercepts pointer events"
+   "name": "Connect Wallet",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/get-burnt",
+   "errors": []
+  },
+  {
+   "path": "/watchlist",
+   "name": "Forgot password?",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
   },
   {
    "path": "/token/bitcoin",
@@ -4211,19 +4735,20 @@
    "status": "EXTERNAL"
   },
   {
-   "path": "/trade",
-   "name": "Dismiss",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "GONE"
+   "path": "/get-burnt",
+   "name": "Wallet",
+   "tag": "A",
+   "href": "/wallet",
+   "status": "BLOCKED",
+   "detail": "<w3m-modal class=\"open\" data-border=\"false\"></w3m-modal> intercepts pointer events"
   },
   {
-   "path": "/trade",
-   "name": "Connect Wallet",
-   "tag": "BUTTON",
-   "href": null,
-   "status": "REQUEST",
-   "to": "/wallet",
+   "path": "/token/bitcoin",
+   "name": "BACK TO FEED",
+   "tag": "A",
+   "href": "/",
+   "status": "NAV",
+   "to": "/",
    "errors": []
   },
   {
@@ -4236,12 +4761,44 @@
    "errors": []
   },
   {
-   "path": "/token/bitcoin",
-   "name": "BACK TO FEED",
-   "tag": "A",
-   "href": "/",
-   "status": "NAV",
-   "to": "/",
+   "path": "/watchlist",
+   "name": "Continue with Google",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/trade",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "ALREADY_ACTIVE",
+   "to": "/wallet",
+   "errors": []
+  },
+  {
+   "path": "/trade",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/wallet",
+   "errors": []
+  },
+  {
+   "path": "/trade",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/trade",
+   "name": "Connect Wallet",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/wallet",
    "errors": []
   },
   {
