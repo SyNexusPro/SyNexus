@@ -173,7 +173,9 @@ export function trendExitDecision(candles: Candle[], strategy: AssetStrategy = V
   let streak = 0;
   for (let k = need - 1; k >= 0; k -= 1) {
     const idx = candles.length - 1 - k;
-    const f = computeMarketFeatures(candles.slice(Math.max(0, idx - 400), idx), FEATURE_PARAMS);
+    const f = computeMarketFeatures(candles.slice(Math.max(0, idx - 400), idx), {
+      ...FEATURE_PARAMS, fastWindow: strategy.fastWindow, trendWindow: strategy.trendWindow,
+    });
     const price = candles[idx]!.c;
     if (f?.smaFast != null && price < f.smaFast) streak += 1;
     else streak = 0;
@@ -194,6 +196,10 @@ export function cooldownRemainingMs(asset: string, strategy: AssetStrategy = VAL
   const last = lastExitAtMs.get(asset);
   if (last == null) return 0;
   return Math.max(0, last + (strategy.cooldownBars ?? 0) * 3_600_000 - nowMs);
+}
+
+export function guardExitTimes(): Record<string, number> {
+  return Object.fromEntries(lastExitAtMs);
 }
 
 export function resetRiskGuardForTests(): void {

@@ -1,0 +1,311 @@
+{
+ "data": "2025-12-31 to 2026-12-16, 12 assets, hourly, 0.70% round-trip cost",
+ "menu": [
+  {
+   "version": "menu-v1-trend",
+   "trades": 570,
+   "winRate": 27.2,
+   "meanNetPct": -0.32,
+   "profitFactor": 0.78,
+   "latest26w": {
+    "version": "menu-v1-trend",
+    "trades": 294,
+    "weeks": 26,
+    "winRate": 0.30272108843537415,
+    "meanNetPct": -0.26883644191686895,
+    "lowerPct": -2.0185032819301103,
+    "upperPct": 1.4808303980963722
+   }
+  },
+  {
+   "version": "menu-v1-net-trail",
+   "trades": 573,
+   "winRate": 27.6,
+   "meanNetPct": -0.433,
+   "profitFactor": 0.7,
+   "latest26w": {
+    "version": "menu-v1-net-trail",
+    "trades": 296,
+    "weeks": 26,
+    "winRate": 0.3141891891891892,
+    "meanNetPct": -0.4407495037450608,
+    "lowerPct": -1.5898185721110727,
+    "upperPct": 0.708319564620951
+   }
+  },
+  {
+   "version": "menu-v1-dynamic-stop",
+   "trades": 378,
+   "winRate": 35.4,
+   "meanNetPct": -0.577,
+   "profitFactor": 0.65,
+   "latest26w": {
+    "version": "menu-v1-dynamic-stop",
+    "trades": 194,
+    "weeks": 26,
+    "winRate": 0.3917525773195876,
+    "meanNetPct": -1.1209527093082354,
+    "lowerPct": -1.94900050847443,
+    "upperPct": -0.2929049101420409
+   }
+  },
+  {
+   "version": "menu-v1-bull-only",
+   "trades": 428,
+   "winRate": 25.5,
+   "meanNetPct": -0.352,
+   "profitFactor": 0.79,
+   "latest26w": {
+    "version": "menu-v1-bull-only",
+    "trades": 225,
+    "weeks": 26,
+    "winRate": 0.27111111111111114,
+    "meanNetPct": -0.5536996936396933,
+    "lowerPct": -2.5522318701191318,
+    "upperPct": 1.4448324828397454
+   }
+  },
+  {
+   "version": "menu-v1-slow-trend",
+   "trades": 192,
+   "winRate": 26,
+   "meanNetPct": -0.678,
+   "profitFactor": 0.76,
+   "latest26w": {
+    "version": "menu-v1-slow-trend",
+    "trades": 97,
+    "weeks": 20,
+    "winRate": 0.36082474226804123,
+    "meanNetPct": -0.8652661363636366,
+    "lowerPct": -3.8771149022644282,
+    "upperPct": 2.1465826295371553
+   }
+  }
+ ],
+ "adaptive": {
+  "trades": 0,
+  "winRate": null,
+  "meanNetPct": null,
+  "profitFactor": null,
+  "weeksTotal": 42,
+  "weeksStoodAside": 42
+ },
+ "currentPolicy": {
+  "version": null,
+  "assets": [],
+  "reason": "No rule set has proven a profit after fees yet.",
+  "decidedAt": 1797433200
+ },
+ "decisions": [
+  {
+   "week": "2026-02-25",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-03-04",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-03-11",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-03-18",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-03-25",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-04-01",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-04-08",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-04-15",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-04-22",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-04-29",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-05-06",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-05-13",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-05-20",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-05-27",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-06-03",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-06-10",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-06-17",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-06-24",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-07-01",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-07-08",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-07-15",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-07-22",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-07-29",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-08-05",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-08-12",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-08-19",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-08-26",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-09-02",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-09-09",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-09-16",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-09-23",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-09-30",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-10-07",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-10-14",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-10-21",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-10-28",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-11-04",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-11-11",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-11-18",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-11-25",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-12-02",
+   "version": null,
+   "assets": []
+  },
+  {
+   "week": "2026-12-09",
+   "version": null,
+   "assets": []
+  }
+ ]
+}

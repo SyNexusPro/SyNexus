@@ -42,6 +42,9 @@ import {
   roundTripCostPct,
   trendExitDecision,
 } from "./performance/riskGuard.js";
+import { shouldBlockRegime } from "./performance/journalLearner.js";
+import { activeStrategy, adaptiveLearnerState, STRATEGY_MENU } from "./performance/adaptiveLearner.js";
+import type { AssetStrategy } from "./performance/strategies.js";
 
 /** Owner paper target — measured from closed outcomes only; never invented. */
 
@@ -81,6 +84,9 @@ export type PaperExitRecord = {
 const paperExitLedger: PaperExitRecord[] = [];
 export function listPaperExitLedger(): readonly PaperExitRecord[] {
   return paperExitLedger;
+}
+export function restorePaperExitLedger(saved: readonly PaperExitRecord[]): void {
+  if (!paperExitLedger.length) paperExitLedger.push(...saved);
 }
 export function resetPaperExitLedgerForTests(): void {
   paperExitLedger.length = 0;
@@ -293,7 +299,7 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
       if (guardOn && guardAsset && GUARD_PRODUCTS[guardAsset]) {
         const candles = await fetchHourlyCandles(guardAsset).catch(() => null);
         if (candles) {
-          const trend = trendExitDecision(candles);
+          const trend = trendExitDecision(candles, STRATEGY_MENU.find((s) => s.version === position.strategyVersion));
           if (trend.exit) guardExtra = [trend.reason];
         }
       }
@@ -456,6 +462,8 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
         }
 
         let guardRegime: string | null = null;
+        let learned: AssetStrategy | null = null;
+        let learnedStopPct: number | null = null;
         if (guardOn) {
           const blockGuard = (why: string) => {
             skipped += 1;
@@ -473,7 +481,16 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
             blockGuard("no validated hourly risk profile for this asset");
             continue;
           }
-          const waitMs = cooldownRemainingMs(asset);
+          // Self-adjustment: she trades only with a rule set her own after-fee evidence supports.
+          if (env.ALEXIS_ADAPTIVE === "1") {
+            const learner = adaptiveLearnerState();
+            learned = activeStrategy(learner, asset);
+            if (!learned) {
+              blockGuard(`standing aside: ${learner.policy.version ? `${asset} is not supported by ${learner.policy.version}` : learner.policy.reason}`);
+              continue;
+            }
+          }
+          const waitMs = cooldownRemainingMs(asset, learned ?? undefined);
           if (waitMs > 0) {
             blockGuard(`anti-churn cooldown ${(waitMs / 3_600_000).toFixed(1)}h left after the last exit (exits are never delayed)`);
             continue;
@@ -486,7 +503,7 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
           // Optional owner-paper experiment. It can veto a guarded entry, never bypass
           // the shared opportunity checks, change protection or promote an asset.
           const measured = session.scope === "owner" && env.ALEXIS_PAPER_ENTRY_EVIDENCE === "1";
-          const decision = entryDecision(candles, VALIDATED_RISK_STACK, measured ? Date.now() / 1000 : undefined);
+          const decision = entryDecision(candles, learned ?? VALIDATED_RISK_STACK, measured ? Date.now() / 1000 : undefined);
           if (!decision.allow) {
             const evidence = decision.evidence;
             blockGuard(
@@ -497,6 +514,15 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
             continue;
           }
           guardRegime = decision.regime;
+          if (guardRegime && shouldBlockRegime(getTeamLesson(), guardRegime)) {
+            blockGuard(`learned block: ${guardRegime} markets have lost too often in closed paper trades`);
+            continue;
+          }
+          if (learned) {
+            learnedStopPct = learned.volStopAtrMult && decision.atrPct != null
+              ? Math.max(learned.volStopMinPct ?? 1, Math.min(learned.volStopMaxPct ?? learned.stopLossPct, learned.volStopAtrMult * decision.atrPct * 100))
+              : learned.stopLossPct;
+          }
         }
 
         openNotionalSol = openPaperNotionalSol();
@@ -645,10 +671,17 @@ export async function runAlexisPaperDeskCycle(env: Env): Promise<PaperDeskCycleR
             entryPriceUsd,
             liquidityUsd:
               snap.sources.map((s) => s.liquidityUsd).find((p) => typeof p === "number" && p > 0) ?? null,
-            stopLossPct: netTrail
+            stopLossPct: learnedStopPct != null
+              ? Math.min(session.customerRules.stopLossPct, learnedStopPct)
+              : netTrail
               ? Math.min(session.customerRules.stopLossPct, NET_PROFIT_TRAIL.stopPct)
               : session.customerRules.stopLossPct,
-            netTrailCostPct: netTrail ? roundTripCostPct(VALIDATED_RISK_STACK) : undefined,
+            netTrailCostPct: netTrail || learned ? roundTripCostPct(learned ?? VALIDATED_RISK_STACK) : undefined,
+            netTrailArmPct: learned?.netTrailArmPct,
+            netTrailRetain: learned?.netTrailRetain,
+            breakevenArmPct: learned?.breakevenArmPct,
+            breakevenFloorPct: learned?.breakevenFloorPct,
+            strategyVersion: learned?.version,
             // No hard upside cap — Spartan exits on measured stop / peak giveback / security only.
             takeProfitPct: session.customerRules.takeProfitPct,
             trailGivebackPct: 10,

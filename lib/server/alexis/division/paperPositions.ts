@@ -37,6 +37,8 @@ export type PaperPosition = {
   /** Optional dynamic breakeven stop ratchet: once net peak >= breakevenArmPct, lift stop floor to breakevenFloorPct. */
   breakevenArmPct?: number;
   breakevenFloorPct?: number;
+  /** Reviewed rule set that opened this position. Its trend exit uses the same rules. */
+  strategyVersion?: string;
   exposurePct: number;
   status: "open" | "exit_simulated";
 };
@@ -63,6 +65,13 @@ export function resetPaperPositionsForTests() {
 
 export function listPaperPositions(): PaperPosition[] {
   return [...positions.values()];
+}
+
+/** Restore saved paper positions after a restart. Existing entries are never overwritten. */
+export function restorePaperPositions(saved: readonly PaperPosition[]): void {
+  for (const position of saved) {
+    if (position?.id && position.entryPriceUsd > 0 && !positions.has(position.id)) positions.set(position.id, { ...position });
+  }
 }
 
 export function openPaperPosition(
