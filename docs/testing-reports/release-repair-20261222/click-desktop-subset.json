@@ -1,0 +1,375 @@
+{
+ "routes": [
+  {
+   "path": "/hub",
+   "final": "/hub",
+   "overflow": 0,
+   "textLen": 2708,
+   "h1": "Affiliates · $SYN · Staking",
+   "dialog": false,
+   "controls": 12,
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "final": "/data-deletion",
+   "overflow": 0,
+   "textLen": 2503,
+   "h1": "Request data deletion",
+   "dialog": false,
+   "controls": 12,
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "final": "/contact",
+   "overflow": 0,
+   "textLen": 6592,
+   "h1": "Support, FAQ, and bug reports",
+   "dialog": false,
+   "controls": 15,
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "path": "/hub",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/hub",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/data-deletion",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Easy",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "NO_EFFECT",
+   "to": "/contact",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/hub",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "NO_EFFECT",
+   "to": "/data-deletion",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Advanced",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "NO_EFFECT",
+   "to": "/contact",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/data-deletion",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/contact",
+   "name": "Dismiss",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "GONE"
+  },
+  {
+   "path": "/contact",
+   "name": "thesynexus@synexus.pro",
+   "tag": "A",
+   "href": "mailto:thesynexus@synexus.pro",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/hub",
+   "name": "AFFILIATES",
+   "tag": "A",
+   "href": "#hub-affiliate",
+   "status": "NAV",
+   "to": "/hub#hub-affiliate",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "account deletion",
+   "tag": "A",
+   "href": "/account-deletion",
+   "status": "NAV",
+   "to": "/account-deletion",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "SUBMIT BUG REPORT",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "NO_EFFECT",
+   "to": "/contact",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Pulse",
+   "tag": "A",
+   "href": "/pulse",
+   "status": "NAV",
+   "to": "/pulse",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "$SYN",
+   "tag": "A",
+   "href": "#hub-utility",
+   "status": "NAV",
+   "to": "/hub#hub-utility",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "CLEAR LOCAL DATA ON THIS DEVICE",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/data-deletion",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "thesynexus@synexus.pro",
+   "tag": "A",
+   "href": "mailto:thesynexus@synexus.pro",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/data-deletion",
+   "name": "",
+   "tag": "INPUT",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/data-deletion",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Full FAQ",
+   "tag": "A",
+   "href": "/faq",
+   "status": "NAV",
+   "to": "/faq",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "REQUEST DATA DELETION (KEEP ACCOUNT)",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "NO_EFFECT",
+   "to": "/data-deletion",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "Refund Policy",
+   "tag": "A",
+   "href": "/refund-policy",
+   "status": "NAV",
+   "to": "/refund-policy",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "LIQUIDITY TREASURY",
+   "tag": "A",
+   "href": "/liquidity-treasury",
+   "status": "NAV",
+   "to": "/liquidity-treasury",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Terms",
+   "tag": "A",
+   "href": "/terms",
+   "status": "NAV",
+   "to": "/terms",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "Privacy Policy",
+   "tag": "A",
+   "href": "/privacy",
+   "status": "NAV",
+   "to": "/privacy",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "STAKING & FEES",
+   "tag": "A",
+   "href": "#hub-staking",
+   "status": "NAV",
+   "to": "/hub#hub-staking",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Privacy",
+   "tag": "A",
+   "href": "/privacy",
+   "status": "NAV",
+   "to": "/privacy",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "Contact",
+   "tag": "A",
+   "href": "/contact",
+   "status": "NAV",
+   "to": "/contact",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "AFFILIATE PAYOUT DASHBOARD",
+   "tag": "BUTTON",
+   "href": null,
+   "status": "CHANGED",
+   "to": "/hub",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump",
+   "tag": "A",
+   "href": "https://pump.fun/coin/9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump",
+   "status": "EXTERNAL"
+  },
+  {
+   "path": "/hub",
+   "name": "Scan SYN →",
+   "tag": "A",
+   "href": "/token/syn-sol",
+   "status": "NAV",
+   "to": "/token/syn-sol",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Delete data",
+   "tag": "A",
+   "href": "/data-deletion",
+   "status": "NAV",
+   "to": "/data-deletion",
+   "errors": []
+  },
+  {
+   "path": "/data-deletion",
+   "name": "← Back to feed",
+   "tag": "A",
+   "href": "/",
+   "status": "NAV",
+   "to": "/",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "CONNECT WITH WALLETCONNECT",
+   "tag": "A",
+   "href": "/wallet",
+   "status": "NAV",
+   "to": "/wallet",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Delete account",
+   "tag": "A",
+   "href": "/account-deletion",
+   "status": "NAV",
+   "to": "/account-deletion",
+   "errors": []
+  },
+  {
+   "path": "/hub",
+   "name": "Read Terms of Service",
+   "tag": "A",
+   "href": "/terms",
+   "status": "NAV",
+   "to": "/terms",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Disclaimer",
+   "tag": "A",
+   "href": "/disclaimer",
+   "status": "NAV",
+   "to": "/disclaimer",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "About SyNexus",
+   "tag": "A",
+   "href": "/about",
+   "status": "NAV",
+   "to": "/about",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "Trust & safety",
+   "tag": "A",
+   "href": "/trust",
+   "status": "NAV",
+   "to": "/trust",
+   "errors": []
+  },
+  {
+   "path": "/contact",
+   "name": "← Feed",
+   "tag": "A",
+   "href": "/",
+   "status": "NAV",
+   "to": "/",
+   "errors": []
+  }
+ ]
+}

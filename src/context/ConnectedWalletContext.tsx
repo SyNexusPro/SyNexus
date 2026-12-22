@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { isAppKitConfigured } from "../lib/reown/appkitMeta";
 import {
   useUnconfiguredSolanaWallet,
@@ -8,7 +8,9 @@ import {
   ConnectedWalletContext,
   type ConnectedWalletContextValue,
 } from "./connectedWalletTypes";
-import { AppKitWalletTree } from "./AppKitWalletTree";
+import { AppKitWalletBridge } from "./AppKitWalletTree";
+
+const LOAD_FAILED = "The wallet connector could not load. Check your connection and reload the page.";
 
 export type { ConnectedWalletContextValue };
 
@@ -27,26 +29,68 @@ function UnconfiguredConnectedWalletProvider({ children }: { children: ReactNode
 
 function AppKitConnectedWalletProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [wallet, setWallet] = useState<ConnectedWalletContextValue | null>(null);
+  const walletRef = useRef<ConnectedWalletContextValue | null>(null);
+  const waiting = useRef<Array<(value: ConnectedWalletContextValue | null) => void>>([]);
+  const fallback = useUnconfiguredSolanaWallet();
+
+  const onWallet = useCallback((value: ConnectedWalletContextValue) => {
+    walletRef.current = value;
+    setWallet(value);
+    waiting.current.splice(0).forEach((resolve) => resolve(value));
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
+    const fail = () => {
+      if (cancelled) return;
+      setLoadError(LOAD_FAILED);
+      waiting.current.splice(0).forEach((resolve) => resolve(null));
+    };
     void import("../lib/reown/appkitConfig")
       .then((m) => m.ensureReownAppKit())
       .then((ok) => {
-        if (!cancelled) setReady(ok);
+        if (!ok) fail();
+        else if (!cancelled) setReady(true);
       })
-      .catch(() => {
-        if (!cancelled) setReady(false);
-      });
+      .catch(fail);
     return () => {
       cancelled = true;
     };
   }, []);
 
-  if (!ready) {
-    return <UnconfiguredConnectedWalletProvider>{children}</UnconfiguredConnectedWalletProvider>;
-  }
-  return <AppKitWalletTree>{children}</AppKitWalletTree>;
+  /** A tap while the wallet library is still loading waits for it instead of failing. */
+  const connectWhenReady = useCallback<ConnectedWalletContextValue["connect"]>(
+    async (preferred) => {
+      if (loadError) throw new Error(loadError);
+      const loaded =
+        walletRef.current ??
+        (await new Promise<ConnectedWalletContextValue | null>((resolve) => waiting.current.push(resolve)));
+      if (!loaded) throw new Error(LOAD_FAILED);
+      await loaded.connect(preferred);
+    },
+    [loadError],
+  );
+
+  const loading = useMemo<ConnectedWalletContextValue>(
+    () => ({
+      ...fallback,
+      available: !loadError,
+      error: loadError,
+      connect: connectWhenReady,
+      connected: false,
+      walletBrief: null,
+    }),
+    [fallback, loadError, connectWhenReady],
+  );
+
+  return (
+    <ConnectedWalletContext.Provider value={wallet ?? loading}>
+      {children}
+      {ready ? <AppKitWalletBridge onWallet={onWallet} /> : null}
+    </ConnectedWalletContext.Provider>
+  );
 }
 
 export function ConnectedWalletProvider({ children }: { children: ReactNode }) {

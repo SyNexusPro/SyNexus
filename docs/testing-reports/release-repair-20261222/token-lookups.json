@@ -1,0 +1,1121 @@
+[
+ {
+  "symbol": "MPCX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsyqGLaBLmGCZstuUrvo7iWhJkZgg4KEBtcxVFBsYSg",
+  "got": "XsyqGLaBLmGCZstuUrvo7iWhJkZgg4KEBtcxVFBsYSg",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "HPEX",
+  "http": 200,
+  "chain": "solana",
+  "want": "Xszp97B7zgeyNUFkymHdxXp3Y5KTZ1rzd2bAL9TW34t",
+  "got": "Xszp97B7zgeyNUFkymHdxXp3Y5KTZ1rzd2bAL9TW34t",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "AAOIX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsGHwSbPaUJu6r5dtJLHXkXenPgCQf4Sx2hb4e2sbCZ",
+  "got": "XsGHwSbPaUJu6r5dtJLHXkXenPgCQf4Sx2hb4e2sbCZ",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "JBLX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsnZQ49Abxr3RJgRSxYd4azhUg4MQVT3amiyaq84oA1",
+  "got": "XsnZQ49Abxr3RJgRSxYd4azhUg4MQVT3amiyaq84oA1",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "RTXX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsN53tgjZA4QU8iuedPNHxxCbDqKcJqbrT1f8jBXzdC",
+  "got": "XsN53tgjZA4QU8iuedPNHxxCbDqKcJqbrT1f8jBXzdC",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "AXTIX",
+  "http": 502,
+  "want": "XswiwGt897dzZU8eHoojgUu2ka34brmPGvWeVHcHho9",
+  "source": "DexScreener",
+  "status": "NO_DATA"
+ },
+ {
+  "symbol": "LMTX",
+  "http": 502,
+  "want": "XssULacY8D3z3a8HoQuLid8wdJHcZLGpSST9MkNFzox",
+  "source": "DexScreener",
+  "status": "NO_DATA"
+ },
+ {
+  "symbol": "TXNX",
+  "http": 502,
+  "want": "XsU4fHhJEFcrwNh4RYuHmWdaoCfsrWKEm4UEs3zTJwH",
+  "source": "DexScreener",
+  "status": "NO_DATA"
+ },
+ {
+  "symbol": "ISRGX",
+  "http": 502,
+  "want": "XsgBcHP3frsQGHr5EoDdoPZMANk52Y4JPg5BYx98NwL",
+  "source": "DexScreener",
+  "status": "NO_DATA"
+ },
+ {
+  "symbol": "OPENX",
+  "http": 502,
+  "want": "XsGtpmjhmC8kyjVSWL4VicGu36ceq9u55PTgF8bhGv6",
+  "source": "DexScreener",
+  "status": "NO_DATA"
+ },
+ {
+  "symbol": "TSAT",
+  "http": 200,
+  "chain": "solana",
+  "want": "tSATdGGSLYBVCrm3pXiib8NmzKcB1iUdjRRseNGssxu",
+  "got": "tSATdGGSLYBVCrm3pXiib8NmzKcB1iUdjRRseNGssxu",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USDC",
+  "http": 200,
+  "chain": "solana",
+  "want": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "got": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USDT",
+  "http": 200,
+  "chain": "solana",
+  "want": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+  "got": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SMRX",
+  "http": 502,
+  "want": "XsrwdnwLHjVnyy7fgE2Pdwjp3czEm73jPjkSC5xzUBw",
+  "source": "DexScreener",
+  "status": "NO_DATA"
+ },
+ {
+  "symbol": "ANTX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+  "got": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USDGO",
+  "http": 200,
+  "chain": "solana",
+  "want": "72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+  "got": "72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "PUMP",
+  "http": 200,
+  "chain": "solana",
+  "want": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+  "got": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "PYUSD",
+  "http": 200,
+  "chain": "solana",
+  "want": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+  "got": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "JUP",
+  "http": 200,
+  "chain": "solana",
+  "want": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+  "got": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SOFID",
+  "http": 502,
+  "want": "APhcqtzE73es3KAGiVksZFMLGwJDiAey5qZKUrQHEHfS",
+  "source": "DexScreener",
+  "status": "NO_DATA"
+ },
+ {
+  "symbol": "JLP",
+  "http": 200,
+  "chain": "solana",
+  "want": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+  "got": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "JITOSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+  "got": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "GOHOME",
+  "http": 200,
+  "chain": "solana",
+  "want": "2Wu1g2ft7qZHfTpfzP3wLdfPeV1is4EwQ3CXBfRYAciD",
+  "got": "2Wu1g2ft7qZHfTpfzP3wLdfPeV1is4EwQ3CXBfRYAciD",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "BNSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "BNso1VUJnh4zcfpZa6986Ea66P6TCp59hvtNJ8b1X85",
+  "got": "BNso1VUJnh4zcfpZa6986Ea66P6TCp59hvtNJ8b1X85",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "RENDER",
+  "http": 200,
+  "chain": "solana",
+  "want": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+  "got": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USD1",
+  "http": 200,
+  "chain": "solana",
+  "want": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+  "got": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "JLUSDC",
+  "http": 200,
+  "chain": "solana",
+  "want": "9BEcn9aPEmhSPbPQeFGjidRiEKki46fVQDyPpSQXPA2D",
+  "got": "9BEcn9aPEmhSPbPQeFGjidRiEKki46fVQDyPpSQXPA2D",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "RAY",
+  "http": 200,
+  "chain": "solana",
+  "want": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+  "got": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USDG",
+  "http": 200,
+  "chain": "solana",
+  "want": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+  "got": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "GRASS",
+  "http": 200,
+  "chain": "solana",
+  "want": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+  "got": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "PYTH",
+  "http": 200,
+  "chain": "solana",
+  "want": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+  "got": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "YZY",
+  "http": 200,
+  "chain": "solana",
+  "want": "DrZ26cKJDksVRWib3DVVsjo9eeXccc7hKhDJviiYEEZY",
+  "got": "DrZ26cKJDksVRWib3DVVsjo9eeXccc7hKhDJviiYEEZY",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "JUPSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+  "got": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USDE",
+  "http": 200,
+  "chain": "solana",
+  "want": "DEkqHyPN7GMRJ5cArtQFAWefqbZb33Hyf6s5iCwjEonT",
+  "got": "DEkqHyPN7GMRJ5cArtQFAWefqbZb33Hyf6s5iCwjEonT",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "FIGHT",
+  "http": 200,
+  "chain": "solana",
+  "want": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+  "got": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "TRUMP",
+  "http": 200,
+  "chain": "solana",
+  "want": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+  "got": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "VUGX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsNVBwVGqtDqmA2Waoiux5mfykH8nepLK74z3ZoQWK2",
+  "got": "XsNVBwVGqtDqmA2Waoiux5mfykH8nepLK74z3ZoQWK2",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "PENGU",
+  "http": 200,
+  "chain": "solana",
+  "want": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+  "got": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "ONYC",
+  "http": 200,
+  "chain": "solana",
+  "want": "5Y8NV33Vv7WbnLfq3zBcKSdYPrk7g2KoiQoe7M2tcxp5",
+  "got": "5Y8NV33Vv7WbnLfq3zBcKSdYPrk7g2KoiQoe7M2tcxp5",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "OUSD",
+  "http": 200,
+  "chain": "solana",
+  "want": "ousd2mJsPEckLHcSCDxyKD7NDGARZcfLbDZkKiatYHB",
+  "got": "ousd2mJsPEckLHcSCDxyKD7NDGARZcfLbDZkKiatYHB",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "WYLDS",
+  "http": 200,
+  "chain": "solana",
+  "want": "8fr7WGTVFszfyNWRMXj6fRjZZAnDwmXwEpCrtzmUkdih",
+  "got": "8fr7WGTVFszfyNWRMXj6fRjZZAnDwmXwEpCrtzmUkdih",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USX",
+  "http": 200,
+  "chain": "solana",
+  "want": "6FrrzDk5mQARGc1TDYoyVnSyRdds1t4PbtohCD6p3tgG",
+  "got": "6FrrzDk5mQARGc1TDYoyVnSyRdds1t4PbtohCD6p3tgG",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SUSDAI",
+  "http": 200,
+  "chain": "solana",
+  "want": "sUSDai6Y3GxysDEtA9BVcEFTaog6UZpYUVxJiMhAKYE",
+  "got": "sUSDai6Y3GxysDEtA9BVcEFTaog6UZpYUVxJiMhAKYE",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "CBBTC",
+  "http": 200,
+  "chain": "solana",
+  "want": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+  "got": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "BONK",
+  "http": 200,
+  "chain": "solana",
+  "want": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "got": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "TBLLX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsqBC5tcVQLYt8wqGCHRnAUUecbRYXoJCReD6w7QEKp",
+  "got": "XsqBC5tcVQLYt8wqGCHRnAUUecbRYXoJCReD6w7QEKp",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "EURC",
+  "http": 200,
+  "chain": "solana",
+  "want": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+  "got": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "BP",
+  "http": 200,
+  "chain": "solana",
+  "want": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+  "got": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "ZBCN",
+  "http": 200,
+  "chain": "solana",
+  "want": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+  "got": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "CASH",
+  "http": 200,
+  "chain": "solana",
+  "want": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+  "got": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "DFDVSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+  "got": "sctmB7GPi5L2Q5G9tUSzXvhZ4YiDMEGcRov9KfArQpx",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "CARDS",
+  "http": 200,
+  "chain": "solana",
+  "want": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+  "got": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "WBTC",
+  "http": 200,
+  "chain": "solana",
+  "want": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+  "got": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "MSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+  "got": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USELESS",
+  "http": 200,
+  "chain": "solana",
+  "want": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+  "got": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "PHY",
+  "http": 200,
+  "chain": "solana",
+  "want": "EswgBj2hZKdgovX2ihWSUDnuBg9VNbGmSGoH5yjNsPRa",
+  "got": "EswgBj2hZKdgovX2ihWSUDnuBg9VNbGmSGoH5yjNsPRa",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "PRIME",
+  "http": 200,
+  "chain": "solana",
+  "want": "3b8X44fLF9ooXaUm3hhSgjpmVs6rZZ3pPoGnGahc3Uu7",
+  "got": "3b8X44fLF9ooXaUm3hhSgjpmVs6rZZ3pPoGnGahc3Uu7",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "WIF",
+  "http": 200,
+  "chain": "solana",
+  "want": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "got": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "NVDAX",
+  "http": 200,
+  "chain": "solana",
+  "want": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+  "got": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "INF",
+  "http": 200,
+  "chain": "solana",
+  "want": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
+  "got": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "KMNO",
+  "http": 200,
+  "chain": "solana",
+  "want": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+  "got": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "NFLXX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL",
+  "got": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "BC",
+  "http": 200,
+  "chain": "solana",
+  "want": "BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin",
+  "got": "BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "RIOTX",
+  "http": 200,
+  "chain": "solana",
+  "want": "Xs31mE5EiqjSHEaiX9QDKCN6NvSGCqpJ6f1FNq2wri5",
+  "got": "Xs31mE5EiqjSHEaiX9QDKCN6NvSGCqpJ6f1FNq2wri5",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "DBR",
+  "http": 200,
+  "chain": "solana",
+  "want": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+  "got": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "PSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+  "got": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "DSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+  "got": "Dso1bDeDjCQxTrWHqUUi63oBvV7Mdm6WaobLbQ7gnPQ",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "TSLAX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+  "got": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "MET",
+  "http": 200,
+  "chain": "solana",
+  "want": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+  "got": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USD.INFRA",
+  "http": 200,
+  "chain": "solana",
+  "want": "dawn7ZUF7h7anFuEsDdAU1Y3HYwikwqNMAENZsQJdNL",
+  "got": "dawn7ZUF7h7anFuEsDdAU1Y3HYwikwqNMAENZsQJdNL",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SPCXX",
+  "http": 200,
+  "chain": "solana",
+  "want": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+  "got": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "JTO",
+  "http": 200,
+  "chain": "solana",
+  "want": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+  "got": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "JSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn",
+  "got": "7Q2afV64in6N6SeZsAAB81TJzwDoD6zpqmHkzi9Dcavn",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "VSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "vSoLxydx6akxyMD9XEcPvGYNGq6Nn66oqVb3UkGkei7",
+  "got": "vSoLxydx6akxyMD9XEcPvGYNGq6Nn66oqVb3UkGkei7",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "ONDSX",
+  "http": 200,
+  "chain": "solana",
+  "want": "Xsgc9YTqdAH1GzDLBGQcScCMgkKsVBn4hBmqtNRospY",
+  "got": "Xsgc9YTqdAH1GzDLBGQcScCMgkKsVBn4hBmqtNRospY",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "2Z",
+  "http": 200,
+  "chain": "solana",
+  "want": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+  "got": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SPYX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+  "got": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "EWYX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XswenHXJtDWYMh89uRYx2tZcABxwXSn7j3jidDPS1Yo",
+  "got": "XswenHXJtDWYMh89uRYx2tZcABxwXSn7j3jidDPS1Yo",
+  "source": "GeckoTerminal",
+  "status": "PASS"
+ },
+ {
+  "symbol": "FARTCOIN",
+  "http": 200,
+  "chain": "solana",
+  "want": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+  "got": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SKR",
+  "http": 200,
+  "chain": "solana",
+  "want": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+  "got": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SOON",
+  "http": 200,
+  "chain": "solana",
+  "want": "4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe",
+  "got": "4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "AUTO",
+  "http": 200,
+  "chain": "solana",
+  "want": "GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm",
+  "got": "GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "DOG",
+  "http": 200,
+  "chain": "solana",
+  "want": "dog1viwbb2vWDpER5FrJ4YFG6gq6XuyFohUe9TXN65u",
+  "got": "dog1viwbb2vWDpER5FrJ4YFG6gq6XuyFohUe9TXN65u",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "QQQX",
+  "http": 200,
+  "chain": "solana",
+  "want": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+  "got": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "ORCA",
+  "http": 200,
+  "chain": "solana",
+  "want": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+  "got": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "MSTRX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+  "got": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "CRCLX",
+  "http": 200,
+  "chain": "solana",
+  "want": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+  "got": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "GEOD",
+  "http": 200,
+  "chain": "solana",
+  "want": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+  "got": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SOETH",
+  "http": 200,
+  "chain": "solana",
+  "want": "2FPyTwcZLUg1MDrwsyoP4D6s1tM7hAkHYRjkNb5w6Pxk",
+  "got": "2FPyTwcZLUg1MDrwsyoP4D6s1tM7hAkHYRjkNb5w6Pxk",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "BBSOL",
+  "http": 200,
+  "chain": "solana",
+  "want": "Bybit2vBJGhPF52GBdNaQfUJ6ZpThSgHBobjWZpLPb4B",
+  "got": "Bybit2vBJGhPF52GBdNaQfUJ6ZpThSgHBobjWZpLPb4B",
+  "source": "DexScreener",
+  "status": "PASS"
+ },
+ {
+  "symbol": "BTC",
+  "http": 200,
+  "chain": "bitcoin",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "ETH",
+  "http": 200,
+  "chain": "ethereum",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "BNB",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0xb8c77482e45f1f44de1745f52c74426c631bdd52",
+  "got": "0xb8c77482e45f1f44de1745f52c74426c631bdd52",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "XRP",
+  "http": 200,
+  "chain": "ripple",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "TRX",
+  "http": 200,
+  "chain": "tron",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "HYPE",
+  "http": 200,
+  "chain": "hyperliquid",
+  "want": "0x0d01dc56dcaaca66ad901c959b4011ec",
+  "got": "0x0d01dc56dcaaca66ad901c959b4011ec",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "ZEC",
+  "http": 200,
+  "chain": "zcash",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "LEO",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x2af5d2ad76741191d15dfe7bf6ac92d4bd912ca3",
+  "got": "0x2af5d2ad76741191d15dfe7bf6ac92d4bd912ca3",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USDS",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+  "got": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "DOGE",
+  "http": 200,
+  "chain": "dogecoin",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "XMR",
+  "http": 200,
+  "chain": "monero",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "LINK",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "got": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "WBT",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x925206b8a707096ed26ae47c84747fe0bb734f59",
+  "got": "0x925206b8a707096ed26ae47c84747fe0bb734f59",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "ADA",
+  "http": 200,
+  "chain": "cardano",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "DAI",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "got": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "XLM",
+  "http": 200,
+  "chain": "stellar",
+  "want": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+  "got": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "BCH",
+  "http": 200,
+  "chain": "bitcoin-cash",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "CC",
+  "http": 200,
+  "chain": "binance-smart-chain",
+  "want": "0x7d73496d792fa2c8144788e88217fa4e9a7e18ea",
+  "got": "0x7d73496d792fa2c8144788e88217fa4e9a7e18ea",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "LTC",
+  "http": 200,
+  "chain": "litecoin",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "RLUSD",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+  "got": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "XAUT",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+  "got": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "NEAR",
+  "http": 200,
+  "chain": "near",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "UNI",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "got": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "AVAX",
+  "http": 200,
+  "chain": "avalanche-2",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USYC",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b",
+  "got": "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USDY",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x96f6ef951840721adbf46ac996b59e0235cb985c",
+  "got": "0x96f6ef951840721adbf46ac996b59e0235cb985c",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "BUIDL",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x7712c34205737192402172409a8f7ccef8aa2aec",
+  "got": "0x7712c34205737192402172409a8f7ccef8aa2aec",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "EURSAFO",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x0990b149e915cb08e2143a5c6f669c907eddc8b0",
+  "got": "0x0990b149e915cb08e2143a5c6f669c907eddc8b0",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SUI",
+  "http": 200,
+  "chain": "sui",
+  "want": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+  "got": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "GRAM",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x582d872a1b094fc48f5de31d3b73f2d9be47def1",
+  "got": "0x582d872a1b094fc48f5de31d3b73f2d9be47def1",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "HBAR",
+  "http": 200,
+  "chain": "hedera-hashgraph",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "TAO",
+  "http": 200,
+  "chain": "bittensor",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "SHIB",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+  "got": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "U",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0xce24439f2d9c6a2289f741120fe202248b666666",
+  "got": "0xce24439f2d9c6a2289f741120fe202248b666666",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "CRO",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0xa0b73e1ff0b80914ab6fe0444e65848c4c34450b",
+  "got": "0xa0b73e1ff0b80914ab6fe0444e65848c4c34450b",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "QNT",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x4a220e6096b25eadb88358cb44068a3248254675",
+  "got": "0x4a220e6096b25eadb88358cb44068a3248254675",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "OKB",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x75231f58b43240c9718dd58b4967c5114342a86c",
+  "got": "0x75231f58b43240c9718dd58b4967c5114342a86c",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "PEPE",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+  "got": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+  "source": "CoinGecko",
+  "status": "PASS"
+ },
+ {
+  "symbol": "USDF",
+  "http": 200,
+  "chain": "ethereum",
+  "want": "0xfa2b947eec368f42195f24f36d2af29f7c24cec2",
+  "got": "0xfa2b947eec368f42195f24f36d2af29f7c24cec2",
+  "source": "CoinGecko",
+  "status": "PASS"
+ }
+]
