@@ -1,5 +1,6 @@
 import type { Token } from "../../data/tokens";
 import { noteProviderHealth } from "../synexus/eventBus";
+import { canonicalSolanaMint } from "./canonicalTokens";
 import { matchPumpFun, type FormingCoin } from "./formingCoins";
 import { tokenKey, type TokenSource, type UniversalToken } from "./universalToken";
 
@@ -298,10 +299,14 @@ function rank(rows: UniversalToken[], query: string): UniversalToken[] {
   const q = query.trim().toLowerCase();
   const upper = query.trim().toUpperCase();
   const mintQuery = isAssetAddress(query) ? query.trim().toLowerCase() : "";
+  const verifiedMint = mintQuery ? null : canonicalSolanaMint(query);
   return [...rows].sort((a, b) => {
     const aMint = mintQuery && a.mint.toLowerCase() === mintQuery ? 1 : 0;
     const bMint = mintQuery && b.mint.toLowerCase() === mintQuery ? 1 : 0;
     if (aMint !== bMint) return bMint - aMint;
+    const aVerified = verifiedMint && a.mint === verifiedMint ? 1 : 0;
+    const bVerified = verifiedMint && b.mint === verifiedMint ? 1 : 0;
+    if (aVerified !== bVerified) return bVerified - aVerified;
     const aSym = a.symbol.toUpperCase() === upper ? 1 : 0;
     const bSym = b.symbol.toUpperCase() === upper ? 1 : 0;
     if (aSym !== bSym) return bSym - aSym;
@@ -338,6 +343,10 @@ export async function resolveTokens(query: string, pool: Token[] = []): Promise<
   ];
   if (isAssetAddress(q)) {
     tasks.push(settle(fromDexAddress(q), []));
+  } else {
+    // Search can omit the real token when copies crowd the ticker, so read the verified mint directly.
+    const verifiedMint = canonicalSolanaMint(q);
+    if (verifiedMint) tasks.push(settle(fromDexAddress(verifiedMint), []));
   }
   if (isSolanaMint(q)) {
     tasks.push(settle(fromRpc(q).then((row) => (row ? [row] : [])), []));

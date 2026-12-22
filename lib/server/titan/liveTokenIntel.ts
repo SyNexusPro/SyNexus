@@ -3,18 +3,28 @@
  * Each field is tagged LIVE or UNAVAILABLE — never invent missing numbers.
  */
 import { fetchDexJson, fetchPairsForMints, pairsFromDexPayload } from "../market/dexscreener.js";
+import { geckoBaseAndHeaders } from "../markets/pulseBoard.js";
+import { CANONICAL_OTHER } from "../../../src/lib/token/canonicalTokens.data.js";
+import { canonicalToken, normalizeTicker, type CanonicalToken } from "../../../src/lib/token/canonicalTokens.js";
 
 export const SYN_MINT_DEFAULT = "9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump";
 
 export type HeraLiveMeta = {
   ok: boolean;
-  source: "DexScreener" | "GeckoTerminal";
+  source: "DexScreener" | "GeckoTerminal" | "CoinGecko";
   capturedAt: number;
   asOfIso: string;
   asOfLocal: string;
   symbol?: string;
   name?: string;
   mint?: string;
+  chain?: string;
+  /** Contract on `chain` for assets that are not Solana tokens. */
+  address?: string;
+  /** True when the ticker or mint matched the verified registry or the caller gave the mint. */
+  identityVerified?: boolean;
+  /** Other mints using the same ticker. Present only when the ticker is not in the registry. */
+  otherMints?: string[];
   pairUrl?: string;
   live: string[];
   unavailable: string[];
@@ -140,10 +150,75 @@ function pickPair(pairs: DexPair[], mint?: string | null, symbol?: string | null
       if (mint && p.baseToken?.address === mint) return true;
       if (symbol && p.baseToken?.symbol?.toUpperCase() === symbol.toUpperCase()) return true;
       if (!mint && !symbol) return true;
-      return !symbol;
+      return false;
     })
     .sort((a, b) => (num(b.liquidity?.usd) ?? 0) - (num(a.liquidity?.usd) ?? 0));
-  return scored[0] ?? pool.sort((a, b) => (num(b.liquidity?.usd) ?? 0) - (num(a.liquidity?.usd) ?? 0))[0] ?? null;
+  // No match means no answer. Never substitute an unrelated token for the one asked about.
+  return scored[0] ?? null;
+}
+
+type GeckoQuote = { usd?: number; usd_market_cap?: number; usd_24h_vol?: number; usd_24h_change?: number };
+let otherQuotes: { at: number; rows: Record<string, GeckoQuote> } | null = null;
+
+/** One batched read covers every non-Solana asset in the registry. */
+async function loadOtherQuotes(): Promise<Record<string, GeckoQuote>> {
+  if (otherQuotes && Date.now() - otherQuotes.at < 30_000) return otherQuotes.rows;
+  const { base, headers } = geckoBaseAndHeaders(process.env.COINGECKO_API_KEY);
+  const ids = Object.values(CANONICAL_OTHER).map((asset) => asset.id).join(",");
+  const res = await fetch(
+    `${base}/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true`,
+    { headers: { accept: "application/json", ...headers }, signal: AbortSignal.timeout(10_000) },
+  );
+  if (!res.ok) throw new Error(`coingecko_${res.status}`);
+  const rows = (await res.json()) as Record<string, GeckoQuote>;
+  otherQuotes = { at: Date.now(), rows };
+  return rows;
+}
+
+/** BTC, ETH and other non-Solana assets. A Solana token reusing the ticker is not the same asset. */
+async function fetchOtherAssetSnapshot(
+  asset: Extract<CanonicalToken, { kind: "other" }>,
+  asOfLocal: string,
+  asOfIso: string,
+  captured: Date,
+): Promise<{ brief: string; meta: HeraLiveMeta } | null> {
+  const quote = (await loadOtherQuotes().catch(() => null))?.[asset.coingeckoId];
+  const price = num(quote?.usd);
+  if (price == null) return null;
+  const rows = [
+    line("Price USD", price, usd),
+    line("Change 24h", num(quote?.usd_24h_change), pct),
+    line("Volume 24h USD", num(quote?.usd_24h_vol), usd),
+    line("Market cap USD", num(quote?.usd_market_cap), usd),
+  ];
+  const label = (row: { text: string }) => row.text.split(":")[0]!.trim();
+  return {
+    brief: [
+      `LIVE TOKEN INTELLIGENCE captured at ${asOfLocal} (${asOfIso}).`,
+      `Source: CoinGecko · chain ${asset.chain}.`,
+      `Focus token: $${asset.symbol} ${asset.name}${asset.address ? ` · contract ${asset.address}` : " · native asset, no contract"}.`,
+      "This is not a Solana token. A Solana token using the same ticker is a different asset.",
+      "Use ONLY LIVE fields as numbers. If a field is UNAVAILABLE, say it is unavailable — do not guess.",
+      ...rows.map((row) => row.text),
+      "Liquidity / holders / top-wallet %: UNAVAILABLE.",
+      `End financial answers with: ✓ Data as of ${asOfLocal} · CoinGecko`,
+    ].join("\n"),
+    meta: {
+      ok: true,
+      source: "CoinGecko",
+      capturedAt: captured.getTime(),
+      asOfIso,
+      asOfLocal,
+      symbol: asset.symbol,
+      name: asset.name,
+      chain: asset.chain,
+      address: asset.address ?? undefined,
+      identityVerified: true,
+      pairUrl: `https://www.coingecko.com/en/coins/${asset.coingeckoId}`,
+      live: rows.filter((row) => row.live).map(label),
+      unavailable: [...rows.filter((row) => !row.live).map(label), "Liquidity USD", "Holders", "Top-holder %"],
+    },
+  };
 }
 
 type GeckoPool = {
@@ -231,6 +306,8 @@ async function fetchGeckoTokenSnapshot(
         symbol: ticker,
         name: ticker,
         mint,
+        chain: "solana",
+        identityVerified: true,
         pairUrl,
         live: liveLabels,
         unavailable: unavailableLabels,
@@ -293,18 +370,33 @@ export async function fetchVerifiedTokenSnapshot(opts: {
   });
 
   try {
-    const mint = opts.mint || (isSynSymbol(opts.symbol) ? synMint() : null);
-    const symbol = isSynSymbol(opts.symbol) ? "SYN" : opts.symbol || null;
+    const canonical = opts.mint || isSynSymbol(opts.symbol) ? null : canonicalToken(opts.symbol);
+    if (canonical?.kind === "other") {
+      const snapshot = await fetchOtherAssetSnapshot(canonical, asOfLocal, asOfIso, captured);
+      return snapshot ?? unavailableMeta(`No live CoinGecko quote for ${canonical.name} ($${canonical.symbol}).`);
+    }
+    const mint = opts.mint || (isSynSymbol(opts.symbol) ? synMint() : canonical?.mint ?? null);
+    const symbol = isSynSymbol(opts.symbol) ? "SYN" : normalizeTicker(opts.symbol) || null;
     let pairs: DexPair[] = [];
     if (mint) {
       pairs = await fetchPairsForMints([mint]);
     }
     // Never fuzzy-search "SYN" — DexScreener collides with Synapse and others.
-    if (!pairs.length && symbol && !isSynSymbol(symbol)) {
+    if (!mint && symbol) {
       const json = await fetchDexJson(`/latest/dex/search?q=${encodeURIComponent(symbol)}`);
       pairs = pairsFromDexPayload(json);
     }
-    const pair = pickPair(pairs, mint, symbol);
+    const pair = pickPair(pairs, mint, mint ? null : symbol);
+    const otherMints = mint
+      ? []
+      : [
+          ...new Set(
+            pairs
+              .filter((p) => p.chainId === pair?.chainId && p.baseToken?.symbol?.toUpperCase() === symbol)
+              .map((p) => p.baseToken?.address)
+              .filter((address): address is string => Boolean(address) && address !== pair?.baseToken?.address),
+          ),
+        ];
     if (!pair?.baseToken?.symbol) {
       if (mint) {
         const gecko = await fetchGeckoTokenSnapshot(mint, asOfLocal, asOfIso, captured);
@@ -359,6 +451,9 @@ export async function fetchVerifiedTokenSnapshot(opts: {
       `LIVE TOKEN INTELLIGENCE captured at ${asOfLocal} (${asOfIso}).`,
       `Source: DexScreener · pair ${pair.dexId ?? "unknown"} · ${pair.chainId ?? "solana"}.`,
       `Focus token: $${ticker} ${name}${pairMint ? ` · mint ${pairMint}` : ""}.`,
+      mint
+        ? ""
+        : `IDENTITY NOT VERIFIED: $${ticker} is not in the verified registry.${otherMints.length ? ` ${otherMints.length} other mint(s) use the same ticker.` : ""} Say so, read out the mint, and ask the user to confirm it.`,
       "Follow-ups about price, liquidity, volume, holders, or risk refer to THIS token unless a new token is named.",
       "Use ONLY LIVE fields as numbers. If a field is UNAVAILABLE, say it is unavailable — do not guess.",
       ...rows.map((r) => r.text),
@@ -384,6 +479,9 @@ export async function fetchVerifiedTokenSnapshot(opts: {
         symbol: ticker,
         name,
         mint: pairMint,
+        chain: pair.chainId ?? "solana",
+        identityVerified: Boolean(mint),
+        ...(otherMints.length ? { otherMints: otherMints.slice(0, 5) } : {}),
         pairUrl: pair.url,
         live: liveLabels,
         unavailable: unavailableLabels,

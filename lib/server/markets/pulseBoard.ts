@@ -117,7 +117,7 @@ function num(value: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-function geckoBaseAndHeaders(apiKey: string | undefined): { base: string; headers: Record<string, string> } {
+export function geckoBaseAndHeaders(apiKey: string | undefined): { base: string; headers: Record<string, string> } {
   const key = apiKey?.trim() ?? "";
   if (!key) {
     return { base: "https://api.coingecko.com/api/v3", headers: {} };

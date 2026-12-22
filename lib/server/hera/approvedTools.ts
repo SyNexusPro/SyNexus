@@ -27,6 +27,7 @@ import { fetchCoinalyzeAssetBrief, fetchCoinalyzeMajorsBrief } from "../market/c
 import { fetchSantimentMetricBrief } from "../market/santiment.js";
 import { fetchArkhamAddressBrief, fetchArkhamSearchBrief } from "../market/arkham.js";
 import { parseSolanaMint } from "./solanaMint.js";
+import { canonicalSolanaMint } from "../../../src/lib/token/canonicalTokens.js";
 import {
   buildDeploymentStatusReport,
   buildOwnerDiagnosticsReport,
@@ -322,7 +323,7 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
       const rawQuery = (args.query || "").trim();
       let address = rawAddress;
       if (!address && rawQuery) {
-        const directMint = parseSolanaMint(rawQuery);
+        const directMint = parseSolanaMint(rawQuery) || canonicalSolanaMint(rawQuery);
         if (directMint) {
           address = directMint;
         } else {

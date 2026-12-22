@@ -8,6 +8,7 @@ import { dedupeInFlight, readMoversCache, writeMoversCache } from "../lib/movers
 import type { MoverTimeframe } from "../lib/moverTimeframes";
 import { loadGuardianConfigOverride } from "./guardianConfigService";
 import { noteProviderHealth } from "../lib/synexus/eventBus";
+import { canonicalSolanaMint, canonicalToken } from "../lib/token/canonicalTokens";
 import { isSolanaMint, resolveTokens } from "../lib/token/resolveTokens";
 import { universalToToken } from "../lib/token/universalToken";
 
@@ -283,6 +284,20 @@ async function fetchDexPairBySearch(symbol: string, name: string): Promise<DexPa
   return best ?? null;
 }
 
+type PulseRow = { id?: string; priceUsd?: number; change24hPct?: number; marketCapUsd?: number };
+
+/** Prices for assets that do not live on Solana, matched by CoinGecko id rather than ticker. */
+async function fetchPulseRows(): Promise<PulseRow[]> {
+  try {
+    const response = await fetch("/api/markets/pulse", { signal: AbortSignal.timeout(12_000) });
+    if (!response.ok) return [];
+    const json = (await response.json()) as { rows?: PulseRow[]; tokens?: PulseRow[]; coins?: PulseRow[] };
+    return json.rows ?? json.tokens ?? json.coins ?? [];
+  } catch {
+    return [];
+  }
+}
+
 async function fetchDexScreenerPatches(baseTokens: Token[]): Promise<{
   patches: Record<string, TokenPatch>;
   source: FeedSource;
@@ -292,9 +307,24 @@ async function fetchDexScreenerPatches(baseTokens: Token[]): Promise<{
     const patches: Record<string, TokenPatch> = {};
     let liveCount = 0;
     const dexConcurrency = isNativeAndroid() ? 2 : 6;
+    let pulse: Promise<PulseRow[]> | null = null;
     await mapWithConcurrency(baseTokens, dexConcurrency, async (token) => {
-      const pair = token.mintAddress
-        ? await fetchDexPairByAddress(token.mintAddress)
+      const canonical = token.mintAddress ? null : canonicalToken(token.symbol);
+      if (canonical?.kind === "other") {
+        pulse ??= fetchPulseRows();
+        const row = (await pulse).find((entry) => entry.id === canonical.coingeckoId);
+        if (!row) return;
+        patches[token.symbol.toUpperCase()] = compactPatch({
+          priceUsd: toFiniteNumber(row.priceUsd),
+          change24hPct: toFiniteNumber(row.change24hPct),
+          marketCapUsd: toFiniteNumber(row.marketCapUsd),
+        });
+        liveCount += 1;
+        return;
+      }
+      const mint = token.mintAddress ?? canonicalSolanaMint(token.symbol);
+      const pair = mint
+        ? await fetchDexPairByAddress(mint)
         : await fetchDexPairBySearch(token.symbol, token.name);
       if (!pair) return;
       patches[token.symbol.toUpperCase()] = patchFromDexPair(pair);
@@ -563,8 +593,13 @@ export async function lookupTokenByQuery(query: string, pool?: Token[]): Promise
   const apiGuard = guardApiFetch("dex-lookup");
   if (!apiGuard.allowed) return null;
 
+  // BTC, ETH and similar are not Solana tokens. A Solana copy of the ticker is not an answer.
+  if (canonicalToken(q)?.kind === "other") return null;
+
   const hits = await resolvedSolanaTokens(q, pool);
   if (!hits.length) return null;
+  const verifiedMint = canonicalSolanaMint(q);
+  if (verifiedMint) return hits.find((token) => token.mintAddress === verifiedMint) ?? null;
   if (isSolanaMint(q)) return hits.find((token) => token.mintAddress === q) ?? null;
 
   const exact = hits.filter((token) => token.symbol.toUpperCase() === q.toUpperCase());

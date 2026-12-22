@@ -5,6 +5,7 @@
  */
 import { defaultRunners } from "./approvedTools.js";
 import { searchDexPairs } from "../market/dexscreener.js";
+import { canonicalSolanaMint } from "../../../src/lib/token/canonicalTokens.js";
 import {
   buildDeploymentStatusReport,
   buildOwnerDiagnosticsReport,
@@ -63,7 +64,6 @@ const KNOWN_SYMBOLS: Record<string, string> = {
   SOL: WRAPPED_SOL,
   WSOL: WRAPPED_SOL,
   SOLANA: WRAPPED_SOL,
-  BONK: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
 };
 
 async function resolveAddress(query: string, env: Env): Promise<{ address: string; symbol: string | null; note: string } | null> {
@@ -71,7 +71,7 @@ async function resolveAddress(query: string, env: Env): Promise<{ address: strin
   if (mint) return { address: mint, symbol: null, note: "" };
   const symbol = candidateSymbol(query);
   if (!symbol) return null;
-  const known = KNOWN_SYMBOLS[symbol.toUpperCase()];
+  const known = KNOWN_SYMBOLS[symbol.toUpperCase()] ?? canonicalSolanaMint(symbol);
   if (known) return { address: known, symbol: symbol.toUpperCase(), note: "Resolved from the known SyNexus symbol map." };
   const pairs = await searchDexPairs(symbol, fetch, env);
   const exact = pairs.filter(
