@@ -272,7 +272,13 @@ test("Hera research plan includes Alexis questions and oversight text uses recor
   assert.match(text, /Alexis oversight from recorded system data/);
   assert.match(text, /Live execution hard-off/);
   const runners = defaultRunners({});
-  const report = await callApprovedTool("alexis_oversight", {}, runners);
+  // Oversight is owner-only. A caller without verified owner context must be refused.
+  assert.deepEqual(await callApprovedTool("alexis_oversight", {}, runners), { ok: false, error: "owner_only_tool" });
+  assert.deepEqual(await callApprovedTool("alexis_oversight", {}, runners, { owner: false, userId: "member" }), {
+    ok: false,
+    error: "owner_only_tool",
+  });
+  const report = await callApprovedTool("alexis_oversight", {}, runners, { owner: true, userId: "owner" });
   assert.equal(report.ok, true);
   if (report.ok) assert.match(report.text, /Alexis oversight from recorded system data/);
 });
