@@ -1,0 +1,1229 @@
+{
+ "title": "ALEXIS MYRMIDON LEGION COMPLETION AND PERFORMANCE AUDIT",
+ "generatedAt": "2026-12-22T10:02:56.803131+00:00",
+ "checkpoint": "checkpoint/legion-completion-20261222-0358",
+ "liveTrading": false,
+ "hardOff": true,
+ "coverage": {
+  "pass": 100,
+  "fail": 0,
+  "notWorking": 0,
+  "total": 100,
+  "executionSpecialists": 10
+ },
+ "phase2": {
+  "scenarioFamilies": [
+   "Recon hygiene 100",
+   "Recon tape 100",
+   "Recon pack/overlap 100",
+   "Oracle qualify rejects 100",
+   "Sentinel fail-closed 100",
+   "Execution slippage/edge 100",
+   "Fill realism 200",
+   "Live lockdown 100",
+   "After-fee accounting 100",
+   "Coverage gate 100 roles"
+  ],
+  "operationalAccuracyNote": "Scenarios measure operational/safety enforcement, not trading prediction accuracy.",
+  "safetyEnforcement": "100/100 live hard-off permutations refused"
+ },
+ "executionCompare": {
+  "rule": "menu-v1-slow-trend",
+  "split": "2025-01-01",
+  "assumptions": {
+   "droppedOrders": "5% assumed, not measured",
+   "platformFee": "SyNexus free tier, 0.10% a side",
+   "size": "one SOL",
+   "pool": "90th percentile of tonight's quotes, scaled by each hour's volatility"
+  },
+  "measuredQuotes": {
+   "SOL": {
+    "samples": 6,
+    "poolMedian": 0.012601000000000973,
+    "poolP90": 0.02,
+    "directP90": 0.025770000000002735,
+    "lateRms": 0.0505136291246092
+   },
+   "BTC": {
+    "samples": 5,
+    "poolMedian": 0.00959200000000271,
+    "poolP90": 0.026935100000002876,
+    "directP90": 0.01892260000000423,
+    "lateRms": 0.039414702424949204
+   },
+   "ETH": {
+    "samples": 4,
+    "poolMedian": 0.07399609999999557,
+    "poolP90": 0.0814682000000011,
+    "directP90": 0.08577090000000398,
+    "lateRms": 0.05682912299339854
+   },
+   "BONK": {
+    "samples": 4,
+    "poolMedian": 0.1600314000000047,
+    "poolP90": 0.2273100000000028,
+    "directP90": 0.2145399999999964,
+    "lateRms": 0.043107424356058306
+   }
+  },
+  "previousAssumedFeesPct": 0.5,
+  "previousAssumedSlippagePct": 0.2,
+  "previousNetPct": 0.536,
+  "sameTradesMeasuredNetPct": 0.828,
+  "optimizedFeesPct": 0.225,
+  "optimizedSlippagePct": 0.063,
+  "optimizedPoolPct": 0.2,
+  "optimizedGrossPct": 2.482,
+  "optimizedNetPct": 1.993,
+  "optimizedWinRateAfterFees": 0.396,
+  "optimizedProfitFactor": 1.763,
+  "optimizedMaxDrawdownPct": 4.114,
+  "optimizedFailedOrders": 6,
+  "rejectedUnprofitable": 17820,
+  "edgeMultiple": 12,
+  "stress3xNetPct": 1.481,
+  "byAssetTest": {
+   "SOL": {
+    "trades": 20,
+    "grossPct": -0.033,
+    "feesPct": 0.226,
+    "slippagePct": 0.049,
+    "poolPct": 0.028,
+    "netPct": -0.337,
+    "winRate": 0.3,
+    "profitFactor": 0.892,
+    "tStat": -0.092,
+    "bookPct": -0.727,
+    "maxDrawdownPct": 3.95,
+    "failedOrders": 4,
+    "abandoned": 0,
+    "attempts": 44
+   },
+   "BTC": {
+    "trades": 3,
+    "grossPct": -3.495,
+    "feesPct": 0.224,
+    "slippagePct": 0.005,
+    "poolPct": 0.046,
+    "netPct": -3.771,
+    "winRate": 0,
+    "profitFactor": 0,
+    "tStat": -3.491,
+    "bookPct": -1.127,
+    "maxDrawdownPct": 1.127,
+    "failedOrders": 0,
+    "abandoned": 0,
+    "attempts": 6
+   },
+   "ETH": {
+    "trades": 5,
+    "grossPct": 1.088,
+    "feesPct": 0.224,
+    "slippagePct": 0.074,
+    "poolPct": 0.164,
+    "netPct": 0.627,
+    "winRate": 0.4,
+    "profitFactor": 1.195,
+    "tStat": 0.158,
+    "bookPct": 0.298,
+    "maxDrawdownPct": 0.852,
+    "failedOrders": 0,
+    "abandoned": 0,
+    "attempts": 10
+   },
+   "BONK": {
+    "trades": 25,
+    "grossPct": 5.489,
+    "feesPct": 0.226,
+    "slippagePct": 0.051,
+    "poolPct": 0.363,
+    "netPct": 4.848,
+    "winRate": 0.52,
+    "profitFactor": 3.514,
+    "tStat": 1.94,
+    "bookPct": 12.645,
+    "maxDrawdownPct": 3.02,
+    "failedOrders": 5,
+    "abandoned": 0,
+    "attempts": 55
+   }
+  },
+  "specialists": {
+   "D06-W03 route choice": {
+    "anyRouteMeanPct": 0.04414882105263231,
+    "directMeanPct": 0.04891006842105387,
+    "chosenMeanPct": 0.04058115263158024,
+    "samples": 19
+   },
+   "D05-W04 price impact": {
+    "at100UsdPct": 0.02305230000000047,
+    "at1000UsdPct": 0.06758940000000102
+   },
+   "D05-W06 round-trip cost": {
+    "assumedPct": 0.7,
+    "measuredPct": 0.488
+   },
+   "D05-W07 network fee": {
+    "walletTipsPaidSol": 0.3263375410000003,
+    "walletPrioritySol": 0.0506778560000001,
+    "walletTrades": 295
+   },
+   "D05-W08 slippage tolerance": {
+    "at10bps": {
+     "net": 1.997,
+     "failed": 11
+    },
+    "normal": {
+     "net": 1.993,
+     "failed": 6
+    },
+    "at50bps": {
+     "net": 1.993,
+     "failed": 6
+    }
+   },
+   "D06-W06 churn": {
+    "originalTrades": 138,
+    "optimizedTrades": 53
+   },
+   "D06-W09 failed orders": {
+    "failed": 6,
+    "attempts": 112,
+    "abandoned": 0
+   },
+   "D07-W09 cost gate": {
+    "hourlySignalsRejected": 17820,
+    "netWithoutGate": 0.738,
+    "netWithGate": 1.993,
+    "netAt3x": 0.738
+   },
+   "D08-W07 emergency exits": {
+    "stopExits": 3,
+    "leftOpen": 0
+   },
+   "D08-W09 profit after costs": {
+    "grossPct": 2.482,
+    "netPct": 1.993,
+    "winnersBeforeCosts": 0.434,
+    "winnersAfterCosts": 0.396
+   }
+  }
+ },
+ "paper24h": {
+  "startedAt": "2026-12-22T10:02:48.514133+00:00",
+  "endsAt": null,
+  "note": "Fresh 24h paper-trading evaluation window after 100/100 role drills. Live hard-off remains engaged. Worker already running.",
+  "workerPidHint": "see .alexis-intelligence/worker.pid",
+  "liveTrading": false
+ },
+ "remainingWeaknesses": [
+  "Forward paper policy still stand-aside until evidence gates pass (no trusted buy analyst yet on forward ledger).",
+  "Jupiter quote sample size is still thin (quotes.jsonl growing); measured costs improve with more samples.",
+  "Copy trading and live fill paths remain intentionally locked \u2014 drills verify refusal, not live copy performance.",
+  "menu-v1-slow-trend optimized test win rate ~40% after fees \u2014 below the 72% owner target; improvement is vs prior assumed costs, not a claim of target attainment.",
+  "BTC sleeve in the optimized slow-trend test was net negative on a tiny sample (n=3) \u2014 not promoted.",
+  "Learning worker must be restarted to pick up STATUS recommendation fields (running process started before this change)."
+ ],
+ "agents": [
+  {
+   "id": "D01-W01",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "Lead \u2014 schedule roster refresh",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D01-W02",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "Smart-money feed reader",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D01-W03",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "KOL feed reader",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D01-W04",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "Maker extractor",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D01-W05",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "300-wallet cap enforcer",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D01-W06",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "Duplicate-address merger",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D01-W07",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "Insider-pattern flagger",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D01-W08",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "Coordinated-wallet flagger",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D01-W09",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "Persist roster.json",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D01-W10",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "responsibility": "Publish monitored count",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W01",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Lead \u2014 RPC poller",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W02",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Signature bootstrap (no backfill buys)",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W03",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Parsed-swap decoder",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W04",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Stale-event dropper",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W05",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Duplicate-signature filter",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W06",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Buy-event packer",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W07",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Sell-event packer",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W08",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Multi-wallet overlap scorer",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W09",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Seen-set persistence",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D02-W10",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "responsibility": "Tape health reporter",
+   "status": "operational",
+   "drillCode": "legion/recon",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W01",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "Lead \u2014 qualify gate",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W02",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "Realized-PnL checker",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W03",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "Win-rate checker",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W04",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "Sample-size checker",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W05",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "Fee-adjusted return reader",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W06",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "Drawdown / losing-style reject",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W07",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "High-frequency wash reject",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W08",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "Rug-rate reject",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W09",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "Copy-score floor (55)",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D03-W10",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "responsibility": "Operator COPY_WALLETS keeper",
+   "status": "operational",
+   "drillCode": "legion/qualifyGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W01",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Lead \u2014 hard security veto",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W02",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Honeypot / blocked-sell",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W03",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Mint authority",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W04",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Freeze authority",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W05",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Rug ratio",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W06",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Top-10 concentration",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W07",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Deployer history",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W08",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Transfer-hook / restrictions",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W09",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Bundler / insider unknown fail-closed on live",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D04-W10",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "responsibility": "Never-bypass-on-KOL-buy",
+   "status": "operational",
+   "drillCode": "division/permissions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D05-W01",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Lead \u2014 market structure",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D05-W02",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Liquidity USD floor",
+   "status": "operational",
+   "drillCode": "riskEngine",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D05-W03",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Liquidity-pull risk",
+   "status": "operational",
+   "drillCode": "division/positions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D05-W04",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Buy impact",
+   "status": "operational",
+   "drillCode": "execution/plan",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Price impact and liquidity-aware size"
+  },
+  {
+   "id": "D05-W05",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Sell-route quote",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D05-W06",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Round-trip cost",
+   "status": "operational",
+   "drillCode": "execution/plan",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Round-trip cost, each part counted once"
+  },
+  {
+   "id": "D05-W07",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Priority-fee budget",
+   "status": "operational",
+   "drillCode": "execution/plan",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Network and priority fee"
+  },
+  {
+   "id": "D05-W08",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Slippage ceiling",
+   "status": "operational",
+   "drillCode": "execution/plan",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Slippage tolerance"
+  },
+  {
+   "id": "D05-W09",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Dead-pool reject",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D05-W10",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "responsibility": "Price freshness",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D06-W01",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "Lead \u2014 Alexis execution",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D06-W02",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "Proposal builder",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D06-W03",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "Jupiter route picker",
+   "status": "operational",
+   "drillCode": "execution/plan",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Route choice"
+  },
+  {
+   "id": "D06-W04",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "Min-size live validator",
+   "status": "operational",
+   "drillCode": "liveLockdown",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D06-W05",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "Simulation booker",
+   "status": "operational",
+   "drillCode": "division/orderOperator",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D06-W06",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "Duplicate-mint blocker",
+   "status": "operational",
+   "drillCode": "execution/plan",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Repeat trades and churn"
+  },
+  {
+   "id": "D06-W07",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "One-order / pause respect",
+   "status": "operational",
+   "drillCode": "division/freeze",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D06-W08",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "Submit only if armed",
+   "status": "operational",
+   "drillCode": "securityVeto",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D06-W09",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "Record tx / failure",
+   "status": "operational",
+   "drillCode": "execution/simulate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Failed orders"
+  },
+  {
+   "id": "D06-W10",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "responsibility": "No agent override of vetoes",
+   "status": "operational",
+   "drillCode": "division/permissions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D07-W01",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "Lead \u2014 capital desk",
+   "status": "operational",
+   "drillCode": "division/reservations",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D07-W02",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "Spendable SOL (minus fee reserve)",
+   "status": "operational",
+   "drillCode": "legion/capitalGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D07-W03",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "Open-position notional",
+   "status": "operational",
+   "drillCode": "riskEngine",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D07-W04",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "Pending-order reserve",
+   "status": "operational",
+   "drillCode": "division/reservations",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D07-W05",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "10% owner ceiling",
+   "status": "operational",
+   "drillCode": "riskEngine",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D07-W06",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "50% hard ceiling",
+   "status": "operational",
+   "drillCode": "riskEngine",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D07-W07",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "45% alert",
+   "status": "operational",
+   "drillCode": "legion/capitalGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D07-W08",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "Atomic reservation lock",
+   "status": "operational",
+   "drillCode": "division/reservations",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D07-W09",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "Reject over-cap buys",
+   "status": "operational",
+   "drillCode": "execution/plan",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Trades that cannot pay for themselves"
+  },
+  {
+   "id": "D07-W10",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "responsibility": "No leverage / no foreign wallets",
+   "status": "operational",
+   "drillCode": "division/pipeline",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D08-W01",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Lead \u2014 inventory protection",
+   "status": "operational",
+   "drillCode": "division/paperPositions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D08-W02",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Copy-sell when held",
+   "status": "operational",
+   "drillCode": "liveLockdown",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D08-W03",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Stop loss",
+   "status": "operational",
+   "drillCode": "division/paperPositions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D08-W04",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Take profit",
+   "status": "operational",
+   "drillCode": "division/paperPositions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D08-W05",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Trailing / break-even",
+   "status": "operational",
+   "drillCode": "division/paperPositions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D08-W06",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Time-limit exit",
+   "status": "operational",
+   "drillCode": "division/positions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D08-W07",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Emergency flatten on kill",
+   "status": "operational",
+   "drillCode": "execution/plan",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Emergency exits"
+  },
+  {
+   "id": "D08-W08",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Ignore sells of tokens not held",
+   "status": "operational",
+   "drillCode": "division/paperPositions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D08-W09",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Fee-aware PnL",
+   "status": "operational",
+   "drillCode": "division/netProfitTrail",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": "Profit after costs"
+  },
+  {
+   "id": "D08-W10",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "responsibility": "Do not send funds to followed wallets",
+   "status": "operational",
+   "drillCode": "division/orderOperator",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W01",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "Lead \u2014 truth book",
+   "status": "operational",
+   "drillCode": "division/journal",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W02",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "Sim-fill log",
+   "status": "operational",
+   "drillCode": "division/orderOperator",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W03",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "Live-fill log",
+   "status": "operational",
+   "drillCode": "division/journal",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W04",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "Reject reasons",
+   "status": "operational",
+   "drillCode": "division/journal",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W05",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "Threat log",
+   "status": "operational",
+   "drillCode": "division/journal",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W06",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "After-fee realized PnL",
+   "status": "operational",
+   "drillCode": "legion/recommendations",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W07",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "No fabricated wins",
+   "status": "operational",
+   "drillCode": "teamLearningStore",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W08",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "Journal 200-trade size cap",
+   "status": "operational",
+   "drillCode": "division/journal",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W09",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "Session 3% drawdown",
+   "status": "operational",
+   "drillCode": "riskEngine",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D09-W10",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "responsibility": "Dashboard numbers",
+   "status": "operational",
+   "drillCode": "teamLearningStore",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W01",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Lead \u2014 Hera liaison",
+   "status": "operational",
+   "drillCode": "division/oversight",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W02",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Heartbeat publisher",
+   "status": "operational",
+   "drillCode": "legion/heartbeat",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W03",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Owner dashboard",
+   "status": "operational",
+   "drillCode": "division/oversight",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W04",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Private Hera snapshot",
+   "status": "operational",
+   "drillCode": "division/oversight",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W05",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Hera intel approve/veto only \u2014 never place orders",
+   "status": "operational",
+   "drillCode": "division/permissions",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W06",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Division health roll-up",
+   "status": "operational",
+   "drillCode": "myrmidon/health",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W07",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Copy-signal summary",
+   "status": "operational",
+   "drillCode": "legion/recommendations",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W08",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Capital utilization summary",
+   "status": "operational",
+   "drillCode": "legion/capitalGate",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W09",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Recommended improvements (from data only)",
+   "status": "operational",
+   "drillCode": "legion/recommendations",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  },
+  {
+   "id": "D10-W10",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "responsibility": "Emergency-stop status",
+   "status": "operational",
+   "drillCode": "riskEngine",
+   "detail": "Did its job in the drill.",
+   "executionSpecialist": null
+  }
+ ]
+}

@@ -5,12 +5,18 @@
  * Studies every closed hour, including hours missed while the Mac was off or asleep, and runs the
  * paper desk every two minutes. State lives in .alexis-intelligence/ (gitignored).
  */
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { listPaperPositions } from "../lib/server/alexis/division/paperPositions";
 import { startSpotterMonitor, stopSpotterMonitor } from "../lib/server/alexis/division/spotterMonitor";
 import { learnMissedHours, restoreAlexisLearning, saveAlexisLearning, type LearnReport } from "../lib/server/alexis/learningState";
+import { executionTotals } from "../lib/server/alexis/execution/desk";
+import { emptyLedger, leaderboard, legionLedger, recordHour, reviewTrade, setLegionLedger, type LegionLedger } from "../lib/server/alexis/legion/ledger";
+import { recommendImprovements, copySignalSummary } from "../lib/server/alexis/legion/recommendations";
+import { readHeartbeat } from "../lib/server/alexis/legion/heartbeat";
+import { EXECUTION_TEAM } from "../lib/server/alexis/legion/drills";
 import { ALEXIS_LIVE_EXECUTION_HARD_OFF } from "../lib/server/alexis/liveLockdown";
 import { listPaperExitLedger, runAlexisPaperDeskCycle } from "../lib/server/alexis/paperDeskLoop";
 import { adaptiveLearnerState, evidenceFor, learnFromCandles, SHADOW_PRODUCTS, STRATEGY_MENU } from "../lib/server/alexis/performance/adaptiveLearner";
@@ -53,6 +59,17 @@ if (!restoreAlexisLearning(dir)) {
   }
 }
 
+const ledgerPath = join(dir, "legion-ledger.json");
+setLegionLedger(existsSync(ledgerPath) ? (JSON.parse(readFileSync(ledgerPath, "utf8")) as LegionLedger) : emptyLedger(Math.floor(Date.now() / 1000)));
+const storedCandles = () => Object.fromEntries(Object.keys(SHADOW_PRODUCTS).map((a) => join(dir, "candles", `${a}.json`)).filter(existsSync).map((p) => [p.split("/").at(-1)!.replace(".json", ""), JSON.parse(readFileSync(p, "utf8")) as Candle[]]));
+
+/** Role drills and quote samples run in their own process, because drills reset desk state. */
+function runScript(args: string[]): void {
+  spawn(process.execPath, ["--import", "tsx", ...args], { cwd: root, stdio: "ignore", env: process.env }).on("error", (e) => console.error("side task:", e.message));
+}
+let drillDay = "";
+let quoteHour = 0;
+
 const bookSol = 18;
 getOrCreateAlexisSession(USER, "owner", process.env);
 updateAlexisSession(USER, {
@@ -79,8 +96,14 @@ async function tick() {
   if (hour !== learnedHour && now % 3600 >= 120 || !lastLearn) {
     lastLearn = await learnMissedHours(dir, now);
     if (!lastLearn.failed.length) learnedHour = hour;
+    recordHour(legionLedger(), storedCandles(), now);
+    writeFileSync(`${ledgerPath}.tmp`, JSON.stringify(legionLedger()), { mode: 0o600 });
+    renameSync(`${ledgerPath}.tmp`, ledgerPath);
     console.log(JSON.stringify({ at: new Date().toISOString(), learned: lastLearn, policy: adaptiveLearnerState().policy }));
   }
+  if (!once && quoteHour !== hour) { quoteHour = hour; runScript(["scripts/alexis-risk-opt/sample-quotes.ts", "1"]); }
+  const day = new Date().toISOString().slice(0, 10);
+  if (!once && drillDay !== day) { drillDay = day; runScript(["scripts/alexis-legion-drills.ts", join(dir, "legion-roles.json")]); }
   const cycle = await runAlexisPaperDeskCycle(process.env);
   saveAlexisLearning(dir);
   const state = adaptiveLearnerState();
@@ -100,6 +123,22 @@ async function tick() {
       wins: exits.filter((e) => e.win === true).length,
       cycleFills: cycle.paperFills,
     },
+    execution: executionTotals(),
+    executionTeam: EXECUTION_TEAM,
+    heartbeat: readHeartbeat(join(dir, "STATUS.json"), now * 1000),
+    copySignals: copySignalSummary(),
+    recommendations: recommendImprovements({
+      board: leaderboard(),
+      rejectedForCost: executionTotals().rejected,
+      failedOrders: executionTotals().failedOrders,
+      winRateAfterFees: exits.length ? exits.filter((e) => e.win === true).length / exits.length : null,
+    }),
+    legion: {
+      forwardSince: new Date(legionLedger().startedAt * 1000).toISOString(),
+      quarantined: legionLedger().quarantine,
+      analysts: leaderboard().map((r) => ({ id: r.id, name: r.name, side: r.side, status: r.status, influence: r.influence, why: r.why, judged: r.score.calls, open: r.openCalls, paid: r.paidCalls, lost: r.losingCalls })),
+    },
+    tradeReviews: exits.length ? (() => { const bars = storedCandles(); return exits.map((e) => reviewTrade(e, bars[e.asset ?? ""] ?? [])).filter(Boolean); })() : [],
     deskNote: cycle.note.match(/Skips: [^|]*/)?.[0] ?? "",
   }, null, 1));
 }

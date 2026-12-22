@@ -105,6 +105,8 @@ test("shared snapshot can be reviewed by the five-agent coordinator", () => {
       honeypot: false,
       rugRisk: false,
       sellRouteExecutable: true,
+      deployerHistoryOk: true,
+      bundlerOrInsiderOk: true,
       contradictory: false,
       missing: false,
     },

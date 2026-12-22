@@ -1,0 +1,3820 @@
+{
+ "generatedAt": "2026-12-22T09:36:07.744Z",
+ "split": "2025-01-01",
+ "bars": {
+  "ADA": 43581,
+  "AVAX": 43581,
+  "BONK": 26483,
+  "BTC": 43583,
+  "DOGE": 43581,
+  "DOT": 43581,
+  "ETH": 43583,
+  "LINK": 43581,
+  "LTC": 43581,
+  "SOL": 43581,
+  "UNI": 43581,
+  "XRP": 30176
+ },
+ "board": [
+  {
+   "id": "B01",
+   "name": "Momentum",
+   "division": "Recon",
+   "side": "buy",
+   "reads": "24h return against this coin's own volatility",
+   "horizonHours": 72,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.1013,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 2025,
+    "weeks": 152,
+    "hitRate": 0.4528395061728395,
+    "meanNetPct": 0.1874797792892988,
+    "profitFactor": 1.0709513335935839,
+    "liftPct": 0.2843214684052338,
+    "liftLow": -0.9052213845919668,
+    "tStat": 0.7648557566499787,
+    "worstRunPct": 100.17350935279802
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.8"
+   },
+   "test": {
+    "calls": 1481,
+    "weeks": 103,
+    "hitRate": 0.350438892640108,
+    "meanNetPct": -1.1871780861214756,
+    "profitFactor": 0.6383703235954529,
+    "liftPct": -0.8622971055716454,
+    "liftLow": -2.275892837045098,
+    "tStat": -1.9520083970210305,
+    "worstRunPct": 183.8361174967818
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-2.0"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 298,
+     "hit": 0.35,
+     "net": -1.34,
+     "t": -1.4
+    },
+    "bearish": {
+     "calls": 198,
+     "hit": 0.36,
+     "net": -0.54,
+     "t": -0.3
+    },
+    "sideways": {
+     "calls": 807,
+     "hit": 0.34,
+     "net": -1.2,
+     "t": -0.6
+    },
+    "volatile": {
+     "calls": 54,
+     "hit": 0.3,
+     "net": -3.77,
+     "t": -3.1
+    },
+    "low-volume": {
+     "calls": 124,
+     "hit": 0.4,
+     "net": -0.66,
+     "t": -0.8
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 121,
+     "hit": 0.35,
+     "net": -1.19,
+     "t": -1.2
+    },
+    "AVAX": {
+     "calls": 134,
+     "hit": 0.36,
+     "net": -1.74,
+     "t": -1.6
+    },
+    "BONK": {
+     "calls": 113,
+     "hit": 0.36,
+     "net": -0.41,
+     "t": 0.3
+    },
+    "BTC": {
+     "calls": 131,
+     "hit": 0.37,
+     "net": -1.06,
+     "t": -1.6
+    },
+    "DOGE": {
+     "calls": 127,
+     "hit": 0.31,
+     "net": -1.5,
+     "t": -1.6
+    },
+    "DOT": {
+     "calls": 117,
+     "hit": 0.35,
+     "net": -1.51,
+     "t": -0.6
+    },
+    "ETH": {
+     "calls": 125,
+     "hit": 0.38,
+     "net": -0.9,
+     "t": -0.9
+    },
+    "LINK": {
+     "calls": 129,
+     "hit": 0.34,
+     "net": -1.09,
+     "t": -1.3
+    },
+    "LTC": {
+     "calls": 118,
+     "hit": 0.37,
+     "net": -0.83,
+     "t": -0.1
+    },
+    "SOL": {
+     "calls": 128,
+     "hit": 0.37,
+     "net": -1.63,
+     "t": -1.8
+    },
+    "UNI": {
+     "calls": 120,
+     "hit": 0.35,
+     "net": -0.87,
+     "t": -0.3
+    },
+    "XRP": {
+     "calls": 118,
+     "hit": 0.3,
+     "net": -1.39,
+     "t": -2.5
+    }
+   }
+  },
+  {
+   "id": "B02",
+   "name": "Breakout",
+   "division": "Recon",
+   "side": "buy",
+   "reads": "close above the prior 7-day high",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0129,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 669,
+    "weeks": 129,
+    "hitRate": 0.452914798206278,
+    "meanNetPct": 1.0356038887155927,
+    "profitFactor": 1.229958393372814,
+    "liftPct": -0.7185182306169727,
+    "liftLow": -3.9739382637035945,
+    "tStat": -0.7062862286911328,
+    "worstRunPct": 266.72897027689675
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-0.7"
+   },
+   "test": {
+    "calls": 427,
+    "weeks": 79,
+    "hitRate": 0.41920374707259955,
+    "meanNetPct": -0.5144273092629199,
+    "profitFactor": 0.8783609454927539,
+    "liftPct": -2.128597623502613,
+    "liftLow": -5.445200027278515,
+    "tStat": -2.0537621233867402,
+    "worstRunPct": 226.92467882339866
+   },
+   "testStanding": {
+    "status": "reduced",
+    "influence": 0,
+    "why": "worse than holding, t=-2.1"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 108,
+     "hit": 0.41,
+     "net": 0.04,
+     "t": 0
+    },
+    "bearish": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "sideways": {
+     "calls": 303,
+     "hit": 0.42,
+     "net": -0.69,
+     "t": -1.8
+    },
+    "volatile": {
+     "calls": 4,
+     "hit": 0.25,
+     "net": -5.07,
+     "t": -0.9
+    },
+    "low-volume": {
+     "calls": 12,
+     "hit": 0.58,
+     "net": 0.52,
+     "t": 0.3
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 35,
+     "hit": 0.37,
+     "net": -1.8,
+     "t": -0.5
+    },
+    "AVAX": {
+     "calls": 35,
+     "hit": 0.43,
+     "net": -0.35,
+     "t": 0.8
+    },
+    "BONK": {
+     "calls": 30,
+     "hit": 0.33,
+     "net": 0.92,
+     "t": 0.6
+    },
+    "BTC": {
+     "calls": 37,
+     "hit": 0.46,
+     "net": 0.01,
+     "t": 0.5
+    },
+    "DOGE": {
+     "calls": 33,
+     "hit": 0.39,
+     "net": -0.15,
+     "t": 0.5
+    },
+    "DOT": {
+     "calls": 38,
+     "hit": 0.34,
+     "net": -4.2,
+     "t": -1.6
+    },
+    "ETH": {
+     "calls": 36,
+     "hit": 0.5,
+     "net": 0.58,
+     "t": 0.7
+    },
+    "LINK": {
+     "calls": 37,
+     "hit": 0.46,
+     "net": 0.2,
+     "t": 0.7
+    },
+    "LTC": {
+     "calls": 41,
+     "hit": 0.46,
+     "net": -0.97,
+     "t": -0.2
+    },
+    "SOL": {
+     "calls": 36,
+     "hit": 0.5,
+     "net": -0.2,
+     "t": 0.4
+    },
+    "UNI": {
+     "calls": 37,
+     "hit": 0.41,
+     "net": 0.4,
+     "t": 0.5
+    },
+    "XRP": {
+     "calls": 32,
+     "hit": 0.34,
+     "net": -0.15,
+     "t": -0.5
+    }
+   }
+  },
+  {
+   "id": "B03",
+   "name": "Trend pullback",
+   "division": "Oracle",
+   "side": "buy",
+   "reads": "14h RSI under 35 inside an uptrend",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0465,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 892,
+    "weeks": 138,
+    "hitRate": 0.45964125560538116,
+    "meanNetPct": 0.4770267410942608,
+    "profitFactor": 1.1090676989040889,
+    "liftPct": -0.2986196669202141,
+    "liftLow": -3.2946231479925276,
+    "tStat": -0.3189525446755048,
+    "worstRunPct": 241.46872314782243
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-0.3"
+   },
+   "test": {
+    "calls": 606,
+    "weeks": 88,
+    "hitRate": 0.33663366336633666,
+    "meanNetPct": -2.282305149794091,
+    "profitFactor": 0.557407844036336,
+    "liftPct": -2.069543592393018,
+    "liftLow": -5.414075444551073,
+    "tStat": -1.9801095604410146,
+    "worstRunPct": 275.45176634381
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-2.0"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 161,
+     "hit": 0.34,
+     "net": -1.53,
+     "t": -1.2
+    },
+    "bearish": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "sideways": {
+     "calls": 402,
+     "hit": 0.34,
+     "net": -2.52,
+     "t": -1.8
+    },
+    "volatile": {
+     "calls": 25,
+     "hit": 0.24,
+     "net": -4.22,
+     "t": -0.6
+    },
+    "low-volume": {
+     "calls": 18,
+     "hit": 0.33,
+     "net": -0.96,
+     "t": -0.5
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 46,
+     "hit": 0.24,
+     "net": -3.36,
+     "t": -1.4
+    },
+    "AVAX": {
+     "calls": 54,
+     "hit": 0.31,
+     "net": -3.07,
+     "t": -1.1
+    },
+    "BONK": {
+     "calls": 48,
+     "hit": 0.29,
+     "net": -3.84,
+     "t": -1
+    },
+    "BTC": {
+     "calls": 53,
+     "hit": 0.38,
+     "net": -0.97,
+     "t": -0.5
+    },
+    "DOGE": {
+     "calls": 48,
+     "hit": 0.19,
+     "net": -3.92,
+     "t": -2
+    },
+    "DOT": {
+     "calls": 48,
+     "hit": 0.25,
+     "net": -3.66,
+     "t": -1.3
+    },
+    "ETH": {
+     "calls": 57,
+     "hit": 0.49,
+     "net": -0.74,
+     "t": -0.1
+    },
+    "LINK": {
+     "calls": 49,
+     "hit": 0.41,
+     "net": -0.88,
+     "t": -0.2
+    },
+    "LTC": {
+     "calls": 59,
+     "hit": 0.39,
+     "net": -1.94,
+     "t": -1.1
+    },
+    "SOL": {
+     "calls": 51,
+     "hit": 0.39,
+     "net": -1.99,
+     "t": -0.8
+    },
+    "UNI": {
+     "calls": 46,
+     "hit": 0.33,
+     "net": -0.78,
+     "t": 0
+    },
+    "XRP": {
+     "calls": 47,
+     "hit": 0.32,
+     "net": -2.69,
+     "t": -2.3
+    }
+   }
+  },
+  {
+   "id": "B04",
+   "name": "Mean reversion",
+   "division": "Oracle",
+   "side": "buy",
+   "reads": "price 2.5 deviations under its 48h average",
+   "horizonHours": 24,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0298,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 2093,
+    "weeks": 153,
+    "hitRate": 0.4672718585762064,
+    "meanNetPct": -0.36338049846376386,
+    "profitFactor": 0.8072323685070336,
+    "liftPct": 0.8651944326417101,
+    "liftLow": 0.1392743421634285,
+    "tStat": 3.8139489742312143,
+    "worstRunPct": 31.91064784639706
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=3.8"
+   },
+   "test": {
+    "calls": 1598,
+    "weeks": 102,
+    "hitRate": 0.3954943679599499,
+    "meanNetPct": -0.8795622701259683,
+    "profitFactor": 0.5686597857159651,
+    "liftPct": 0.08954763422160394,
+    "liftLow": -0.7189736865537817,
+    "tStat": 0.3544154274550534,
+    "worstRunPct": 69.07550433090344
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.4"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 103,
+     "hit": 0.36,
+     "net": -0.6,
+     "t": 0.4
+    },
+    "bearish": {
+     "calls": 642,
+     "hit": 0.47,
+     "net": -0.57,
+     "t": 1.6
+    },
+    "sideways": {
+     "calls": 634,
+     "hit": 0.33,
+     "net": -1.22,
+     "t": -0.5
+    },
+    "volatile": {
+     "calls": 43,
+     "hit": 0.53,
+     "net": 1.82,
+     "t": 0.5
+    },
+    "low-volume": {
+     "calls": 176,
+     "hit": 0.37,
+     "net": -1.62,
+     "t": -0.8
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 144,
+     "hit": 0.41,
+     "net": -0.78,
+     "t": -0.3
+    },
+    "AVAX": {
+     "calls": 128,
+     "hit": 0.43,
+     "net": -0.44,
+     "t": 1.1
+    },
+    "BONK": {
+     "calls": 130,
+     "hit": 0.39,
+     "net": -1.35,
+     "t": -1.3
+    },
+    "BTC": {
+     "calls": 137,
+     "hit": 0.4,
+     "net": -0.82,
+     "t": -0.4
+    },
+    "DOGE": {
+     "calls": 135,
+     "hit": 0.42,
+     "net": -1.18,
+     "t": -1.6
+    },
+    "DOT": {
+     "calls": 140,
+     "hit": 0.4,
+     "net": -0.76,
+     "t": 0.2
+    },
+    "ETH": {
+     "calls": 132,
+     "hit": 0.39,
+     "net": -0.7,
+     "t": -0.6
+    },
+    "LINK": {
+     "calls": 126,
+     "hit": 0.37,
+     "net": -0.85,
+     "t": -0.4
+    },
+    "LTC": {
+     "calls": 132,
+     "hit": 0.38,
+     "net": -0.86,
+     "t": -1.3
+    },
+    "SOL": {
+     "calls": 135,
+     "hit": 0.38,
+     "net": -0.78,
+     "t": -0.6
+    },
+    "UNI": {
+     "calls": 118,
+     "hit": 0.42,
+     "net": -1.11,
+     "t": -1.7
+    },
+    "XRP": {
+     "calls": 141,
+     "hit": 0.35,
+     "net": -0.94,
+     "t": -1.1
+    }
+   }
+  },
+  {
+   "id": "B05",
+   "name": "Volume confirmation",
+   "division": "Recon",
+   "side": "buy",
+   "reads": "rising hour on 3x normal volume",
+   "horizonHours": 24,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0211,
+    "abstainRate": 0.0001
+   },
+   "train": {
+    "calls": 2677,
+    "weeks": 153,
+    "hitRate": 0.41016062756817334,
+    "meanNetPct": -0.38548863290220664,
+    "profitFactor": 0.8139430604773304,
+    "liftPct": 0.2780507024978473,
+    "liftLow": -0.37137666637642613,
+    "tStat": 1.3700719905529049,
+    "worstRunPct": 80.99743409307906
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=1.4"
+   },
+   "test": {
+    "calls": 2082,
+    "weeks": 104,
+    "hitRate": 0.4010566762728146,
+    "meanNetPct": -0.6117210150419912,
+    "profitFactor": 0.7060037540873505,
+    "liftPct": 0.05570288616374535,
+    "liftLow": -0.5746484925793816,
+    "tStat": 0.2827775772925264,
+    "worstRunPct": 75.49326679580028
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.3"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 446,
+     "hit": 0.41,
+     "net": -0.6,
+     "t": -2.5
+    },
+    "bearish": {
+     "calls": 399,
+     "hit": 0.45,
+     "net": -0.44,
+     "t": 2.5
+    },
+    "sideways": {
+     "calls": 1059,
+     "hit": 0.38,
+     "net": -0.6,
+     "t": 0.2
+    },
+    "volatile": {
+     "calls": 149,
+     "hit": 0.39,
+     "net": -1.2,
+     "t": 0.7
+    },
+    "low-volume": {
+     "calls": 29,
+     "hit": 0.41,
+     "net": -0.79,
+     "t": -0.8
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 170,
+     "hit": 0.38,
+     "net": -1.01,
+     "t": -0.9
+    },
+    "AVAX": {
+     "calls": 198,
+     "hit": 0.43,
+     "net": -0.72,
+     "t": -0.3
+    },
+    "BONK": {
+     "calls": 174,
+     "hit": 0.44,
+     "net": -0.51,
+     "t": 0.7
+    },
+    "BTC": {
+     "calls": 210,
+     "hit": 0.29,
+     "net": -0.96,
+     "t": -0.8
+    },
+    "DOGE": {
+     "calls": 175,
+     "hit": 0.45,
+     "net": -0.37,
+     "t": 0.6
+    },
+    "DOT": {
+     "calls": 172,
+     "hit": 0.42,
+     "net": -0.5,
+     "t": 0.6
+    },
+    "ETH": {
+     "calls": 182,
+     "hit": 0.37,
+     "net": -0.77,
+     "t": -0.5
+    },
+    "LINK": {
+     "calls": 188,
+     "hit": 0.41,
+     "net": -0.51,
+     "t": 0
+    },
+    "LTC": {
+     "calls": 115,
+     "hit": 0.38,
+     "net": -0.74,
+     "t": 0.6
+    },
+    "SOL": {
+     "calls": 164,
+     "hit": 0.41,
+     "net": -0.78,
+     "t": 1.4
+    },
+    "UNI": {
+     "calls": 183,
+     "hit": 0.42,
+     "net": -0.26,
+     "t": 1
+    },
+    "XRP": {
+     "calls": 151,
+     "hit": 0.4,
+     "net": -0.13,
+     "t": 1.4
+    }
+   }
+  },
+  {
+   "id": "B06",
+   "name": "Accumulation",
+   "division": "Recon",
+   "side": "buy",
+   "reads": "48h money flow, a volume proxy and not wallet data",
+   "horizonHours": 72,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.1391,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1803,
+    "weeks": 151,
+    "hitRate": 0.461453133666112,
+    "meanNetPct": 0.1995559969984716,
+    "profitFactor": 1.0790857094397048,
+    "liftPct": 0.10031060227192168,
+    "liftLow": -1.0807909555285904,
+    "tStat": 0.2717750435177778,
+    "worstRunPct": 133.69919858482567
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.3"
+   },
+   "test": {
+    "calls": 1209,
+    "weeks": 103,
+    "hitRate": 0.3573200992555831,
+    "meanNetPct": -1.2557241403607002,
+    "profitFactor": 0.6159365489311242,
+    "liftPct": -1.1167532604528927,
+    "liftLow": -2.536356526133044,
+    "tStat": -2.5173303836668,
+    "worstRunPct": 205.09451423824814
+   },
+   "testStanding": {
+    "status": "reduced",
+    "influence": 0,
+    "why": "worse than holding, t=-2.5"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 246,
+     "hit": 0.38,
+     "net": -0.17,
+     "t": -1.2
+    },
+    "bearish": {
+     "calls": 155,
+     "hit": 0.38,
+     "net": -1.19,
+     "t": 0
+    },
+    "sideways": {
+     "calls": 627,
+     "hit": 0.34,
+     "net": -1.58,
+     "t": -1
+    },
+    "volatile": {
+     "calls": 33,
+     "hit": 0.33,
+     "net": -2.9,
+     "t": -0.6
+    },
+    "low-volume": {
+     "calls": 148,
+     "hit": 0.37,
+     "net": -1.41,
+     "t": -1.7
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 84,
+     "hit": 0.36,
+     "net": -0.36,
+     "t": 0.6
+    },
+    "AVAX": {
+     "calls": 95,
+     "hit": 0.38,
+     "net": -1.53,
+     "t": -0.9
+    },
+    "BONK": {
+     "calls": 96,
+     "hit": 0.26,
+     "net": -2.53,
+     "t": -1.8
+    },
+    "BTC": {
+     "calls": 119,
+     "hit": 0.34,
+     "net": -1.26,
+     "t": -2.2
+    },
+    "DOGE": {
+     "calls": 97,
+     "hit": 0.4,
+     "net": -0.66,
+     "t": 0.4
+    },
+    "DOT": {
+     "calls": 93,
+     "hit": 0.4,
+     "net": -1.37,
+     "t": -0.5
+    },
+    "ETH": {
+     "calls": 114,
+     "hit": 0.39,
+     "net": -1.01,
+     "t": -1.5
+    },
+    "LINK": {
+     "calls": 92,
+     "hit": 0.38,
+     "net": -1.08,
+     "t": -1.3
+    },
+    "LTC": {
+     "calls": 113,
+     "hit": 0.29,
+     "net": -1.63,
+     "t": -1.8
+    },
+    "SOL": {
+     "calls": 118,
+     "hit": 0.36,
+     "net": -1.56,
+     "t": -1.8
+    },
+    "UNI": {
+     "calls": 98,
+     "hit": 0.35,
+     "net": -1.5,
+     "t": -0.9
+    },
+    "XRP": {
+     "calls": 90,
+     "hit": 0.39,
+     "net": -0.31,
+     "t": 0
+    }
+   }
+  },
+  {
+   "id": "B07",
+   "name": "Support bounce",
+   "division": "Oracle",
+   "side": "buy",
+   "reads": "bullish hour within 1 ATR of the 7-day low",
+   "horizonHours": 24,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0305,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1913,
+    "weeks": 136,
+    "hitRate": 0.4411918452692107,
+    "meanNetPct": -0.808931274189414,
+    "profitFactor": 0.6238604697309444,
+    "liftPct": 0.794600817387118,
+    "liftLow": -0.05658299447295745,
+    "tStat": 2.9872779301126693,
+    "worstRunPct": 27.41097057855368
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=3.0"
+   },
+   "test": {
+    "calls": 1712,
+    "weeks": 94,
+    "hitRate": 0.41705607476635514,
+    "meanNetPct": -0.8146037384851621,
+    "profitFactor": 0.6024415795848065,
+    "liftPct": 0.7077222322031436,
+    "liftLow": -0.31732764157450744,
+    "tStat": 2.209366783982757,
+    "worstRunPct": 32.09024857862408
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=2.2"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "bearish": {
+     "calls": 838,
+     "hit": 0.42,
+     "net": -0.77,
+     "t": 1.5
+    },
+    "sideways": {
+     "calls": 705,
+     "hit": 0.42,
+     "net": -0.68,
+     "t": 1.6
+    },
+    "volatile": {
+     "calls": 85,
+     "hit": 0.47,
+     "net": -1.03,
+     "t": 1.6
+    },
+    "low-volume": {
+     "calls": 84,
+     "hit": 0.31,
+     "net": -2.18,
+     "t": -1.5
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 165,
+     "hit": 0.41,
+     "net": -0.84,
+     "t": 0.4
+    },
+    "AVAX": {
+     "calls": 142,
+     "hit": 0.44,
+     "net": -0.66,
+     "t": 1
+    },
+    "BONK": {
+     "calls": 165,
+     "hit": 0.39,
+     "net": -1.23,
+     "t": 0.2
+    },
+    "BTC": {
+     "calls": 135,
+     "hit": 0.37,
+     "net": -0.77,
+     "t": 1.3
+    },
+    "DOGE": {
+     "calls": 135,
+     "hit": 0.51,
+     "net": -0.3,
+     "t": 2.1
+    },
+    "DOT": {
+     "calls": 160,
+     "hit": 0.35,
+     "net": -0.96,
+     "t": 0.7
+    },
+    "ETH": {
+     "calls": 121,
+     "hit": 0.39,
+     "net": -1.1,
+     "t": 0.5
+    },
+    "LINK": {
+     "calls": 138,
+     "hit": 0.41,
+     "net": -0.81,
+     "t": -0.4
+    },
+    "LTC": {
+     "calls": 125,
+     "hit": 0.46,
+     "net": -0.91,
+     "t": 0
+    },
+    "SOL": {
+     "calls": 128,
+     "hit": 0.37,
+     "net": -1.12,
+     "t": 0.2
+    },
+    "UNI": {
+     "calls": 156,
+     "hit": 0.51,
+     "net": -0.36,
+     "t": 1.1
+    },
+    "XRP": {
+     "calls": 142,
+     "hit": 0.42,
+     "net": -0.73,
+     "t": 1.2
+    }
+   }
+  },
+  {
+   "id": "B08",
+   "name": "Trend alignment",
+   "division": "Oracle",
+   "side": "buy",
+   "reads": "price over 48h average over 200h average",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.2549,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1040,
+    "weeks": 140,
+    "hitRate": 0.4442307692307692,
+    "meanNetPct": 0.46737270683958637,
+    "profitFactor": 1.1016133392134808,
+    "liftPct": -1.0988434736921022,
+    "liftLow": -4.231802958366927,
+    "tStat": -1.1223570343041605,
+    "worstRunPct": 355.2178496290692
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-1.1"
+   },
+   "test": {
+    "calls": 691,
+    "weeks": 91,
+    "hitRate": 0.38205499276411,
+    "meanNetPct": -1.6295105035295918,
+    "profitFactor": 0.6656111036217914,
+    "liftPct": -1.5964488343195855,
+    "liftLow": -4.713422676425614,
+    "tStat": -1.6389730965374256,
+    "worstRunPct": 213.85863079872294
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-1.6"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 125,
+     "hit": 0.41,
+     "net": -0.36,
+     "t": -1.1
+    },
+    "bearish": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "sideways": {
+     "calls": 502,
+     "hit": 0.39,
+     "net": -1.8,
+     "t": -0.9
+    },
+    "volatile": {
+     "calls": 15,
+     "hit": 0.13,
+     "net": -8.07,
+     "t": -2.3
+    },
+    "low-volume": {
+     "calls": 49,
+     "hit": 0.29,
+     "net": -1.17,
+     "t": 0.5
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 49,
+     "hit": 0.35,
+     "net": -2.39,
+     "t": -1
+    },
+    "AVAX": {
+     "calls": 59,
+     "hit": 0.37,
+     "net": -2.38,
+     "t": -0.7
+    },
+    "BONK": {
+     "calls": 54,
+     "hit": 0.31,
+     "net": -0.98,
+     "t": 0.1
+    },
+    "BTC": {
+     "calls": 61,
+     "hit": 0.36,
+     "net": -0.96,
+     "t": -0.6
+    },
+    "DOGE": {
+     "calls": 55,
+     "hit": 0.36,
+     "net": -2.45,
+     "t": -1.1
+    },
+    "DOT": {
+     "calls": 51,
+     "hit": 0.33,
+     "net": -3.41,
+     "t": -1.1
+    },
+    "ETH": {
+     "calls": 62,
+     "hit": 0.52,
+     "net": -0.6,
+     "t": 0
+    },
+    "LINK": {
+     "calls": 59,
+     "hit": 0.36,
+     "net": -1.17,
+     "t": -0.4
+    },
+    "LTC": {
+     "calls": 62,
+     "hit": 0.42,
+     "net": -1.52,
+     "t": -0.8
+    },
+    "SOL": {
+     "calls": 59,
+     "hit": 0.44,
+     "net": -0.62,
+     "t": 0.2
+    },
+    "UNI": {
+     "calls": 60,
+     "hit": 0.4,
+     "net": -1.2,
+     "t": -0.3
+    },
+    "XRP": {
+     "calls": 60,
+     "hit": 0.33,
+     "net": -2.32,
+     "t": -2.1
+    }
+   }
+  },
+  {
+   "id": "B09",
+   "name": "Squeeze expansion",
+   "division": "Recon",
+   "side": "buy",
+   "reads": "break upward out of the tightest range in 14 days",
+   "horizonHours": 72,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0076,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 480,
+    "weeks": 128,
+    "hitRate": 0.4375,
+    "meanNetPct": -0.3874291421515007,
+    "profitFactor": 0.8687518776438264,
+    "liftPct": -0.3175236896097646,
+    "liftLow": -2.6043440251060055,
+    "tStat": -0.4443181613262846,
+    "worstRunPct": 141.4201235684013
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-0.4"
+   },
+   "test": {
+    "calls": 400,
+    "weeks": 82,
+    "hitRate": 0.35,
+    "meanNetPct": -1.7399719403870124,
+    "profitFactor": 0.48659803739651464,
+    "liftPct": -1.8159332755761513,
+    "liftLow": -3.9510807600634346,
+    "tStat": -2.721585522341135,
+    "worstRunPct": 220.47333428686673
+   },
+   "testStanding": {
+    "status": "reduced",
+    "influence": 0,
+    "why": "worse than holding, t=-2.7"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 52,
+     "hit": 0.27,
+     "net": -1.53,
+     "t": -0.5
+    },
+    "bearish": {
+     "calls": 47,
+     "hit": 0.28,
+     "net": -2.93,
+     "t": -1.1
+    },
+    "sideways": {
+     "calls": 190,
+     "hit": 0.34,
+     "net": -2,
+     "t": -1.4
+    },
+    "volatile": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "low-volume": {
+     "calls": 111,
+     "hit": 0.43,
+     "net": -0.89,
+     "t": -0.6
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 28,
+     "hit": 0.36,
+     "net": -0.97,
+     "t": -0.1
+    },
+    "AVAX": {
+     "calls": 31,
+     "hit": 0.48,
+     "net": -0.93,
+     "t": 0.4
+    },
+    "BONK": {
+     "calls": 31,
+     "hit": 0.19,
+     "net": -4.18,
+     "t": -2.5
+    },
+    "BTC": {
+     "calls": 39,
+     "hit": 0.36,
+     "net": -0.62,
+     "t": 0
+    },
+    "DOGE": {
+     "calls": 29,
+     "hit": 0.28,
+     "net": -2.87,
+     "t": -1.5
+    },
+    "DOT": {
+     "calls": 34,
+     "hit": 0.38,
+     "net": -2.48,
+     "t": -1.4
+    },
+    "ETH": {
+     "calls": 40,
+     "hit": 0.3,
+     "net": -1.62,
+     "t": -1
+    },
+    "LINK": {
+     "calls": 34,
+     "hit": 0.38,
+     "net": -1.25,
+     "t": -0.5
+    },
+    "LTC": {
+     "calls": 36,
+     "hit": 0.33,
+     "net": -1.84,
+     "t": -1.3
+    },
+    "SOL": {
+     "calls": 37,
+     "hit": 0.38,
+     "net": -1.62,
+     "t": -1
+    },
+    "UNI": {
+     "calls": 39,
+     "hit": 0.41,
+     "net": -0.75,
+     "t": 0
+    },
+    "XRP": {
+     "calls": 22,
+     "hit": 0.32,
+     "net": -2.55,
+     "t": -2
+    }
+   }
+  },
+  {
+   "id": "B10",
+   "name": "Capitulation",
+   "division": "Oracle",
+   "side": "buy",
+   "reads": "24h crash beyond 1.5x noise on heavy volume",
+   "horizonHours": 24,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0007,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 56,
+    "weeks": 20,
+    "hitRate": 0.5714285714285714,
+    "meanNetPct": 0.4878406726819864,
+    "profitFactor": 1.2875286408298094,
+    "liftPct": 0.9283330000386651,
+    "liftLow": -1.5208112821455473,
+    "tStat": 1.2129402182359015,
+    "worstRunPct": 13.975898120944144
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "not enough independent evidence"
+   },
+   "test": {
+    "calls": 48,
+    "weeks": 21,
+    "hitRate": 0.6041666666666666,
+    "meanNetPct": 2.4956793242750854,
+    "profitFactor": 3.2784115815313357,
+    "liftPct": 3.3314540284750738,
+    "liftLow": -1.8595718559941705,
+    "tStat": 2.05366976169687,
+    "worstRunPct": 16.680799849071626
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "not enough independent evidence"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "bearish": {
+     "calls": 30,
+     "hit": 0.7,
+     "net": 2.45,
+     "t": 1.3
+    },
+    "sideways": {
+     "calls": 8,
+     "hit": 0.38,
+     "net": 1.46,
+     "t": 1.2
+    },
+    "volatile": {
+     "calls": 10,
+     "hit": 0.5,
+     "net": 3.45,
+     "t": 1.6
+    },
+    "low-volume": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 5,
+     "hit": 0.8,
+     "net": 4.1,
+     "t": 1.6
+    },
+    "AVAX": {
+     "calls": 2,
+     "hit": 0.5,
+     "net": 4.26,
+     "t": 0.9
+    },
+    "BONK": {
+     "calls": 5,
+     "hit": 0.8,
+     "net": 1.83,
+     "t": 1
+    },
+    "BTC": {
+     "calls": 5,
+     "hit": 0,
+     "net": -2.63,
+     "t": -2.2
+    },
+    "DOGE": {
+     "calls": 3,
+     "hit": 1,
+     "net": 5.83,
+     "t": 1.8
+    },
+    "DOT": {
+     "calls": 5,
+     "hit": 0.8,
+     "net": 8.2,
+     "t": 2.4
+    },
+    "ETH": {
+     "calls": 4,
+     "hit": 0.25,
+     "net": -0.69,
+     "t": 0.1
+    },
+    "LINK": {
+     "calls": 1,
+     "hit": 1,
+     "net": 12,
+     "t": null
+    },
+    "LTC": {
+     "calls": 2,
+     "hit": 0.5,
+     "net": 3.01,
+     "t": 1
+    },
+    "SOL": {
+     "calls": 6,
+     "hit": 0.67,
+     "net": 0.62,
+     "t": 1.6
+    },
+    "UNI": {
+     "calls": 6,
+     "hit": 0.67,
+     "net": -0.27,
+     "t": 0.3
+    },
+    "XRP": {
+     "calls": 4,
+     "hit": 0.5,
+     "net": 4.75,
+     "t": 1
+    }
+   }
+  },
+  {
+   "id": "B11",
+   "name": "Relative strength",
+   "division": "Recon",
+   "side": "buy",
+   "reads": "7-day return at least 8 points over Bitcoin",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.1073,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 436,
+    "weeks": 123,
+    "hitRate": 0.46788990825688076,
+    "meanNetPct": 1.6155221615488569,
+    "profitFactor": 1.3106795927704575,
+    "liftPct": 0.6992371361219698,
+    "liftLow": -3.0333721168250087,
+    "tStat": 0.5994623824670907,
+    "worstRunPct": 137.70003666203888
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.6"
+   },
+   "test": {
+    "calls": 283,
+    "weeks": 78,
+    "hitRate": 0.36042402826855124,
+    "meanNetPct": -1.8795109678423776,
+    "profitFactor": 0.674518671638967,
+    "liftPct": -2.381280991857585,
+    "liftLow": -6.415524897101768,
+    "tStat": -1.8888543560885778,
+    "worstRunPct": 234.34650037353643
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-1.9"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 181,
+     "hit": 0.38,
+     "net": -0.4,
+     "t": -1.3
+    },
+    "bearish": {
+     "calls": 2,
+     "hit": 0.5,
+     "net": 0.71,
+     "t": null
+    },
+    "sideways": {
+     "calls": 73,
+     "hit": 0.37,
+     "net": -3.6,
+     "t": -1.6
+    },
+    "volatile": {
+     "calls": 19,
+     "hit": 0.26,
+     "net": -7.26,
+     "t": -2
+    },
+    "low-volume": {
+     "calls": 8,
+     "hit": 0.13,
+     "net": -7.57,
+     "t": -1.4
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 28,
+     "hit": 0.21,
+     "net": -4.45,
+     "t": -1.6
+    },
+    "AVAX": {
+     "calls": 24,
+     "hit": 0.38,
+     "net": -1.81,
+     "t": -0.4
+    },
+    "BONK": {
+     "calls": 34,
+     "hit": 0.32,
+     "net": -2.13,
+     "t": -0.3
+    },
+    "BTC": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "DOGE": {
+     "calls": 22,
+     "hit": 0.32,
+     "net": -2.8,
+     "t": -1.3
+    },
+    "DOT": {
+     "calls": 26,
+     "hit": 0.38,
+     "net": -2.39,
+     "t": -0.5
+    },
+    "ETH": {
+     "calls": 14,
+     "hit": 0.5,
+     "net": 1.2,
+     "t": 0.6
+    },
+    "LINK": {
+     "calls": 26,
+     "hit": 0.35,
+     "net": -1.71,
+     "t": -0.8
+    },
+    "LTC": {
+     "calls": 23,
+     "hit": 0.35,
+     "net": -5.37,
+     "t": -2.5
+    },
+    "SOL": {
+     "calls": 26,
+     "hit": 0.35,
+     "net": -2.33,
+     "t": -1
+    },
+    "UNI": {
+     "calls": 36,
+     "hit": 0.5,
+     "net": 1.84,
+     "t": 1
+    },
+    "XRP": {
+     "calls": 24,
+     "hit": 0.33,
+     "net": -0.92,
+     "t": -1.1
+    }
+   }
+  },
+  {
+   "id": "B12",
+   "name": "Market breadth",
+   "division": "Hermes",
+   "side": "buy",
+   "reads": "share of coins above their 200h average",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.3306,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1095,
+    "weeks": 101,
+    "hitRate": 0.42557077625570777,
+    "meanNetPct": 0.15728502276468198,
+    "profitFactor": 1.0314778871385357,
+    "liftPct": 0.6974483837966293,
+    "liftLow": -3.0854961365682314,
+    "tStat": 0.5899729208648178,
+    "worstRunPct": 111.41092167521792
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.6"
+   },
+   "test": {
+    "calls": 768,
+    "weeks": 64,
+    "hitRate": 0.37109375,
+    "meanNetPct": -1.9544388045709538,
+    "profitFactor": 0.6339660151485526,
+    "liftPct": -1.1764319051148011,
+    "liftLow": -5.380594867836972,
+    "tStat": -0.8954415253993434,
+    "worstRunPct": 127.85067124809343
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-0.9"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 150,
+     "hit": 0.33,
+     "net": -2.02,
+     "t": -0.7
+    },
+    "bearish": {
+     "calls": 28,
+     "hit": 0.36,
+     "net": -4.51,
+     "t": -1.2
+    },
+    "sideways": {
+     "calls": 517,
+     "hit": 0.39,
+     "net": -1.71,
+     "t": -0.9
+    },
+    "volatile": {
+     "calls": 7,
+     "hit": 0.14,
+     "net": -7.66,
+     "t": -1
+    },
+    "low-volume": {
+     "calls": 66,
+     "hit": 0.32,
+     "net": -2.03,
+     "t": -0.9
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 64,
+     "hit": 0.36,
+     "net": -2.84,
+     "t": -1.3
+    },
+    "AVAX": {
+     "calls": 64,
+     "hit": 0.34,
+     "net": -2.44,
+     "t": -0.7
+    },
+    "BONK": {
+     "calls": 64,
+     "hit": 0.33,
+     "net": -1.78,
+     "t": -0.2
+    },
+    "BTC": {
+     "calls": 64,
+     "hit": 0.42,
+     "net": -1.48,
+     "t": -1.1
+    },
+    "DOGE": {
+     "calls": 64,
+     "hit": 0.34,
+     "net": -2.16,
+     "t": -0.9
+    },
+    "DOT": {
+     "calls": 64,
+     "hit": 0.34,
+     "net": -3.25,
+     "t": -1
+    },
+    "ETH": {
+     "calls": 64,
+     "hit": 0.44,
+     "net": -0.82,
+     "t": -0.1
+    },
+    "LINK": {
+     "calls": 64,
+     "hit": 0.38,
+     "net": -1.35,
+     "t": -0.6
+    },
+    "LTC": {
+     "calls": 64,
+     "hit": 0.36,
+     "net": -1.98,
+     "t": -1.1
+    },
+    "SOL": {
+     "calls": 64,
+     "hit": 0.42,
+     "net": -1.68,
+     "t": -0.5
+    },
+    "UNI": {
+     "calls": 64,
+     "hit": 0.38,
+     "net": -1.56,
+     "t": -0.6
+    },
+    "XRP": {
+     "calls": 64,
+     "hit": 0.34,
+     "net": -2.12,
+     "t": -1.7
+    }
+   }
+  },
+  {
+   "id": "B13",
+   "name": "Volume authenticity",
+   "division": "Sentinel",
+   "side": "buy",
+   "reads": "price move backed by volume and range together",
+   "horizonHours": 72,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0721,
+    "abstainRate": 0.0001
+   },
+   "train": {
+    "calls": 930,
+    "weeks": 140,
+    "hitRate": 0.489247311827957,
+    "meanNetPct": 0.8111125761511296,
+    "profitFactor": 1.292006920151081,
+    "liftPct": 0.5955094418039604,
+    "liftLow": -0.8429338166328435,
+    "tStat": 1.324786502766591,
+    "worstRunPct": 80.1415943987755
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=1.3"
+   },
+   "test": {
+    "calls": 742,
+    "weeks": 100,
+    "hitRate": 0.33962264150943394,
+    "meanNetPct": -1.5930581544326334,
+    "profitFactor": 0.5896054159072299,
+    "liftPct": -1.3886450974663083,
+    "liftLow": -3.0865376806496894,
+    "tStat": -2.6171645697166275,
+    "worstRunPct": 229.69656424370072
+   },
+   "testStanding": {
+    "status": "reduced",
+    "influence": 0,
+    "why": "worse than holding, t=-2.6"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 198,
+     "hit": 0.45,
+     "net": 0.24,
+     "t": -0.3
+    },
+    "bearish": {
+     "calls": 61,
+     "hit": 0.44,
+     "net": -1.07,
+     "t": -1.3
+    },
+    "sideways": {
+     "calls": 390,
+     "hit": 0.28,
+     "net": -2.03,
+     "t": -1.8
+    },
+    "volatile": {
+     "calls": 93,
+     "hit": 0.27,
+     "net": -4.01,
+     "t": -2.1
+    },
+    "low-volume": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 66,
+     "hit": 0.23,
+     "net": -3.18,
+     "t": -2.9
+    },
+    "AVAX": {
+     "calls": 61,
+     "hit": 0.33,
+     "net": -2.21,
+     "t": -1.6
+    },
+    "BONK": {
+     "calls": 66,
+     "hit": 0.41,
+     "net": -0.49,
+     "t": -0.2
+    },
+    "BTC": {
+     "calls": 72,
+     "hit": 0.39,
+     "net": -0.93,
+     "t": -0.4
+    },
+    "DOGE": {
+     "calls": 55,
+     "hit": 0.35,
+     "net": -1.57,
+     "t": -0.8
+    },
+    "DOT": {
+     "calls": 55,
+     "hit": 0.33,
+     "net": -1.76,
+     "t": -0.3
+    },
+    "ETH": {
+     "calls": 65,
+     "hit": 0.29,
+     "net": -2.14,
+     "t": -1.2
+    },
+    "LINK": {
+     "calls": 66,
+     "hit": 0.39,
+     "net": -1.11,
+     "t": -0.9
+    },
+    "LTC": {
+     "calls": 49,
+     "hit": 0.37,
+     "net": -0.99,
+     "t": -0.4
+    },
+    "SOL": {
+     "calls": 65,
+     "hit": 0.38,
+     "net": -1.45,
+     "t": -1.1
+    },
+    "UNI": {
+     "calls": 64,
+     "hit": 0.27,
+     "net": -1.97,
+     "t": -1.3
+    },
+    "XRP": {
+     "calls": 58,
+     "hit": 0.34,
+     "net": -1.26,
+     "t": -1.1
+    }
+   }
+  },
+  {
+   "id": "B14",
+   "name": "Reward to risk",
+   "division": "Aegis",
+   "side": "buy",
+   "reads": "room to the 7-day high at least 3x room to the 3-day low",
+   "horizonHours": 24,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.3268,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 5867,
+    "weeks": 153,
+    "hitRate": 0.4063405488324527,
+    "meanNetPct": -0.6855737569715058,
+    "profitFactor": 0.6449355514024613,
+    "liftPct": 0.5772695779299177,
+    "liftLow": 0.002848128365097957,
+    "tStat": 3.2158664178979013,
+    "worstRunPct": 41.696496456050276
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=3.2"
+   },
+   "test": {
+    "calls": 4830,
+    "weeks": 104,
+    "hitRate": 0.3960662525879917,
+    "meanNetPct": -0.8094952264823113,
+    "profitFactor": 0.5784665850065903,
+    "liftPct": 0.29786050785495366,
+    "liftLow": -0.2744820843345751,
+    "tStat": 1.6653550480831927,
+    "worstRunPct": 50.530957639975156
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=1.7"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 298,
+     "hit": 0.35,
+     "net": -0.97,
+     "t": -0.6
+    },
+    "bearish": {
+     "calls": 1671,
+     "hit": 0.4,
+     "net": -0.81,
+     "t": 3
+    },
+    "sideways": {
+     "calls": 2214,
+     "hit": 0.4,
+     "net": -0.74,
+     "t": 0.5
+    },
+    "volatile": {
+     "calls": 171,
+     "hit": 0.46,
+     "net": -0.29,
+     "t": 1.5
+    },
+    "low-volume": {
+     "calls": 476,
+     "hit": 0.38,
+     "net": -1.21,
+     "t": -0.3
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 428,
+     "hit": 0.37,
+     "net": -0.94,
+     "t": 0.3
+    },
+    "AVAX": {
+     "calls": 408,
+     "hit": 0.43,
+     "net": -0.64,
+     "t": 2.1
+    },
+    "BONK": {
+     "calls": 440,
+     "hit": 0.4,
+     "net": -0.99,
+     "t": 1.1
+    },
+    "BTC": {
+     "calls": 363,
+     "hit": 0.34,
+     "net": -0.85,
+     "t": 0.3
+    },
+    "DOGE": {
+     "calls": 415,
+     "hit": 0.4,
+     "net": -0.98,
+     "t": 0
+    },
+    "DOT": {
+     "calls": 437,
+     "hit": 0.38,
+     "net": -0.74,
+     "t": 3.1
+    },
+    "ETH": {
+     "calls": 377,
+     "hit": 0.36,
+     "net": -0.78,
+     "t": 0.5
+    },
+    "LINK": {
+     "calls": 386,
+     "hit": 0.43,
+     "net": -0.49,
+     "t": 2.4
+    },
+    "LTC": {
+     "calls": 382,
+     "hit": 0.42,
+     "net": -0.73,
+     "t": 1.2
+    },
+    "SOL": {
+     "calls": 388,
+     "hit": 0.41,
+     "net": -0.91,
+     "t": 1.9
+    },
+    "UNI": {
+     "calls": 419,
+     "hit": 0.42,
+     "net": -0.73,
+     "t": 1.2
+    },
+    "XRP": {
+     "calls": 387,
+     "hit": 0.37,
+     "net": -0.92,
+     "t": -0.3
+    }
+   }
+  },
+  {
+   "id": "B15",
+   "name": "Monthly trend",
+   "division": "Oracle",
+   "side": "buy",
+   "reads": "30-day return positive beyond noise",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.1788,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 571,
+    "weeks": 102,
+    "hitRate": 0.48336252189141854,
+    "meanNetPct": 1.5175970936191994,
+    "profitFactor": 1.358358688136716,
+    "liftPct": 0.17525305284178194,
+    "liftLow": -3.1289046284285797,
+    "tStat": 0.1697285127379531,
+    "worstRunPct": 106.30391329331849
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.2"
+   },
+   "test": {
+    "calls": 320,
+    "weeks": 57,
+    "hitRate": 0.38125,
+    "meanNetPct": -0.8319380920625321,
+    "profitFactor": 0.8161344156402434,
+    "liftPct": -1.3684963789550137,
+    "liftLow": -5.7927553444618365,
+    "tStat": -0.9898128583335275,
+    "worstRunPct": 142.76621981558753
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-1.0"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 103,
+     "hit": 0.34,
+     "net": -1.55,
+     "t": -0.2
+    },
+    "bearish": {
+     "calls": 27,
+     "hit": 0.56,
+     "net": 4.98,
+     "t": 1.3
+    },
+    "sideways": {
+     "calls": 118,
+     "hit": 0.37,
+     "net": -1.01,
+     "t": -0.3
+    },
+    "volatile": {
+     "calls": 11,
+     "hit": 0.27,
+     "net": -4,
+     "t": -1.6
+    },
+    "low-volume": {
+     "calls": 61,
+     "hit": 0.41,
+     "net": -1.27,
+     "t": -0.4
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 24,
+     "hit": 0.25,
+     "net": -1.73,
+     "t": -0.6
+    },
+    "AVAX": {
+     "calls": 26,
+     "hit": 0.38,
+     "net": -0.73,
+     "t": 0.1
+    },
+    "BONK": {
+     "calls": 18,
+     "hit": 0.33,
+     "net": -1.85,
+     "t": -0.3
+    },
+    "BTC": {
+     "calls": 35,
+     "hit": 0.43,
+     "net": -0.82,
+     "t": -0.6
+    },
+    "DOGE": {
+     "calls": 23,
+     "hit": 0.39,
+     "net": -2.81,
+     "t": -1.1
+    },
+    "DOT": {
+     "calls": 20,
+     "hit": 0.35,
+     "net": -3.54,
+     "t": -0.7
+    },
+    "ETH": {
+     "calls": 35,
+     "hit": 0.51,
+     "net": 2.35,
+     "t": 1.4
+    },
+    "LINK": {
+     "calls": 30,
+     "hit": 0.4,
+     "net": 0.58,
+     "t": 0.4
+    },
+    "LTC": {
+     "calls": 24,
+     "hit": 0.42,
+     "net": 0.28,
+     "t": 0.4
+    },
+    "SOL": {
+     "calls": 34,
+     "hit": 0.29,
+     "net": -2.38,
+     "t": -1
+    },
+    "UNI": {
+     "calls": 29,
+     "hit": 0.41,
+     "net": -0.44,
+     "t": 0.1
+    },
+    "XRP": {
+     "calls": 22,
+     "hit": 0.32,
+     "net": -0.95,
+     "t": -0.9
+    }
+   }
+  },
+  {
+   "id": "S01",
+   "name": "Momentum fade",
+   "division": "Spartan",
+   "side": "sell",
+   "reads": "24h return turns negative beyond noise",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0904,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1113,
+    "weeks": 146,
+    "hitRate": 0.5004492362982929,
+    "meanNetPct": -0.5633564547383656,
+    "profitFactor": 0.8727847250323008,
+    "liftPct": -1.6918084758521246,
+    "liftLow": -4.460294972338099,
+    "tStat": -1.9555042546165533,
+    "worstRunPct": 340.78729378606187
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-2.0"
+   },
+   "test": {
+    "calls": 898,
+    "weeks": 101,
+    "hitRate": 0.5523385300668151,
+    "meanNetPct": 1.1006243486454943,
+    "profitFactor": 1.3285088689768316,
+    "liftPct": -0.5403398144864336,
+    "liftLow": -3.7566257922767865,
+    "tStat": -0.5376037511267895,
+    "worstRunPct": 109.92695286187052
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-0.5"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 121,
+     "hit": 0.64,
+     "net": 1.13,
+     "t": 0.5
+    },
+    "bearish": {
+     "calls": 206,
+     "hit": 0.52,
+     "net": 0.45,
+     "t": -1.6
+    },
+    "sideways": {
+     "calls": 477,
+     "hit": 0.55,
+     "net": 1.52,
+     "t": 0.4
+    },
+    "volatile": {
+     "calls": 35,
+     "hit": 0.46,
+     "net": -0.06,
+     "t": 0.9
+    },
+    "low-volume": {
+     "calls": 59,
+     "hit": 0.58,
+     "net": 0.6,
+     "t": 0.4
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 75,
+     "hit": 0.55,
+     "net": 1.52,
+     "t": 1
+    },
+    "AVAX": {
+     "calls": 74,
+     "hit": 0.55,
+     "net": 1.73,
+     "t": 0.7
+    },
+    "BONK": {
+     "calls": 76,
+     "hit": 0.62,
+     "net": 0.77,
+     "t": 0
+    },
+    "BTC": {
+     "calls": 71,
+     "hit": 0.49,
+     "net": 0.84,
+     "t": 1.3
+    },
+    "DOGE": {
+     "calls": 79,
+     "hit": 0.52,
+     "net": 0.9,
+     "t": 0.7
+    },
+    "DOT": {
+     "calls": 77,
+     "hit": 0.61,
+     "net": 2.06,
+     "t": 0.7
+    },
+    "ETH": {
+     "calls": 72,
+     "hit": 0.47,
+     "net": 1.14,
+     "t": 1.3
+    },
+    "LINK": {
+     "calls": 75,
+     "hit": 0.51,
+     "net": 0.34,
+     "t": 0.4
+    },
+    "LTC": {
+     "calls": 74,
+     "hit": 0.59,
+     "net": 1.01,
+     "t": 1
+    },
+    "SOL": {
+     "calls": 75,
+     "hit": 0.51,
+     "net": 1.1,
+     "t": 0.8
+    },
+    "UNI": {
+     "calls": 74,
+     "hit": 0.62,
+     "net": 1.1,
+     "t": 0.8
+    },
+    "XRP": {
+     "calls": 76,
+     "hit": 0.58,
+     "net": 0.68,
+     "t": 1.6
+    }
+   }
+  },
+  {
+   "id": "S02",
+   "name": "Trend reversal",
+   "division": "Spartan",
+   "side": "sell",
+   "reads": "48h average under 200h average and price under both",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.3157,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1071,
+    "weeks": 143,
+    "hitRate": 0.5228758169934641,
+    "meanNetPct": -0.2580200853028401,
+    "profitFactor": 0.9378880731598167,
+    "liftPct": -1.157885082622491,
+    "liftLow": -3.730375618523209,
+    "tStat": -1.4403288224711157,
+    "worstRunPct": 282.7206031678859
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-1.4"
+   },
+   "test": {
+    "calls": 878,
+    "weeks": 99,
+    "hitRate": 0.55125284738041,
+    "meanNetPct": 1.288429248184569,
+    "profitFactor": 1.4121004766517267,
+    "liftPct": 0.4952601468530302,
+    "liftLow": -2.2980657002975553,
+    "tStat": 0.5673639799475424,
+    "worstRunPct": 72.20976455648682
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.6"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "bearish": {
+     "calls": 188,
+     "hit": 0.52,
+     "net": 0.84,
+     "t": -0.9
+    },
+    "sideways": {
+     "calls": 577,
+     "hit": 0.57,
+     "net": 1.56,
+     "t": 1
+    },
+    "volatile": {
+     "calls": 41,
+     "hit": 0.41,
+     "net": 0.6,
+     "t": 0.5
+    },
+    "low-volume": {
+     "calls": 72,
+     "hit": 0.57,
+     "net": 0.64,
+     "t": 0.8
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 76,
+     "hit": 0.59,
+     "net": 1.35,
+     "t": 1.1
+    },
+    "AVAX": {
+     "calls": 73,
+     "hit": 0.51,
+     "net": 1.28,
+     "t": 0.5
+    },
+    "BONK": {
+     "calls": 77,
+     "hit": 0.57,
+     "net": 2.21,
+     "t": 1
+    },
+    "BTC": {
+     "calls": 68,
+     "hit": 0.53,
+     "net": 0.87,
+     "t": 1.2
+    },
+    "DOGE": {
+     "calls": 77,
+     "hit": 0.62,
+     "net": 1.02,
+     "t": 0.9
+    },
+    "DOT": {
+     "calls": 74,
+     "hit": 0.61,
+     "net": 1.81,
+     "t": 0.5
+    },
+    "ETH": {
+     "calls": 71,
+     "hit": 0.42,
+     "net": 0.85,
+     "t": 0.8
+    },
+    "LINK": {
+     "calls": 72,
+     "hit": 0.54,
+     "net": 1.4,
+     "t": 1.4
+    },
+    "LTC": {
+     "calls": 73,
+     "hit": 0.56,
+     "net": 1.59,
+     "t": 1.8
+    },
+    "SOL": {
+     "calls": 70,
+     "hit": 0.54,
+     "net": 1.68,
+     "t": 1.5
+    },
+    "UNI": {
+     "calls": 74,
+     "hit": 0.51,
+     "net": 0.82,
+     "t": 0.9
+    },
+    "XRP": {
+     "calls": 73,
+     "hit": 0.59,
+     "net": 0.54,
+     "t": 1.1
+    }
+   }
+  },
+  {
+   "id": "S03",
+   "name": "Selling pressure",
+   "division": "Spartan",
+   "side": "sell",
+   "reads": "48h money flow strongly negative",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.084,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 761,
+    "weeks": 143,
+    "hitRate": 0.5229960578186597,
+    "meanNetPct": -0.49566334473801893,
+    "profitFactor": 0.8960069598398285,
+    "liftPct": -1.6970747944391267,
+    "liftLow": -4.7028521578592475,
+    "tStat": -1.8067337282845055,
+    "worstRunPct": 314.00317356764936
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-1.8"
+   },
+   "test": {
+    "calls": 744,
+    "weeks": 100,
+    "hitRate": 0.6048387096774194,
+    "meanNetPct": 1.6826554272905458,
+    "profitFactor": 1.5637387400365779,
+    "liftPct": 0.8420901006738183,
+    "liftLow": -1.9534914032021007,
+    "tStat": 0.9639097691911978,
+    "worstRunPct": 76.81004241001915
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=1.0"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 95,
+     "hit": 0.68,
+     "net": 2.85,
+     "t": 0.7
+    },
+    "bearish": {
+     "calls": 196,
+     "hit": 0.56,
+     "net": 0.42,
+     "t": -0.5
+    },
+    "sideways": {
+     "calls": 357,
+     "hit": 0.58,
+     "net": 1.88,
+     "t": 1.4
+    },
+    "volatile": {
+     "calls": 22,
+     "hit": 0.82,
+     "net": 4.74,
+     "t": 3
+    },
+    "low-volume": {
+     "calls": 74,
+     "hit": 0.68,
+     "net": 1.64,
+     "t": 0.4
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 65,
+     "hit": 0.68,
+     "net": 1.67,
+     "t": 1
+    },
+    "AVAX": {
+     "calls": 70,
+     "hit": 0.6,
+     "net": 1.46,
+     "t": 0.5
+    },
+    "BONK": {
+     "calls": 77,
+     "hit": 0.64,
+     "net": 2.48,
+     "t": 1.1
+    },
+    "BTC": {
+     "calls": 60,
+     "hit": 0.53,
+     "net": 0.74,
+     "t": 1.3
+    },
+    "DOGE": {
+     "calls": 60,
+     "hit": 0.67,
+     "net": 2.22,
+     "t": 1.9
+    },
+    "DOT": {
+     "calls": 62,
+     "hit": 0.63,
+     "net": 2.76,
+     "t": 1.1
+    },
+    "ETH": {
+     "calls": 56,
+     "hit": 0.54,
+     "net": 1.63,
+     "t": 1.8
+    },
+    "LINK": {
+     "calls": 62,
+     "hit": 0.53,
+     "net": 0.51,
+     "t": 0.8
+    },
+    "LTC": {
+     "calls": 46,
+     "hit": 0.63,
+     "net": 2.35,
+     "t": 2
+    },
+    "SOL": {
+     "calls": 54,
+     "hit": 0.56,
+     "net": 1.41,
+     "t": 1
+    },
+    "UNI": {
+     "calls": 74,
+     "hit": 0.65,
+     "net": 1,
+     "t": 0.9
+    },
+    "XRP": {
+     "calls": 58,
+     "hit": 0.59,
+     "net": 2.07,
+     "t": 2.6
+    }
+   }
+  },
+  {
+   "id": "S04",
+   "name": "Distribution",
+   "division": "Sentinel",
+   "side": "sell",
+   "reads": "heavy volume near the high with no progress, a proxy and not wallet data",
+   "horizonHours": 72,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0041,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 266,
+    "weeks": 95,
+    "hitRate": 0.42857142857142855,
+    "meanNetPct": -1.3685414191200687,
+    "profitFactor": 0.5969265013106075,
+    "liftPct": 0.159461710842037,
+    "liftLow": -1.7622074804443038,
+    "tStat": 0.2655386665969002,
+    "worstRunPct": 55.788239334009305
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.3"
+   },
+   "test": {
+    "calls": 143,
+    "weeks": 53,
+    "hitRate": 0.5734265734265734,
+    "meanNetPct": 0.5358348774973043,
+    "profitFactor": 1.2466748073663252,
+    "liftPct": 0.6305245489084041,
+    "liftLow": -1.900997462422071,
+    "tStat": 0.7970219288934705,
+    "worstRunPct": 55.386275970415554
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.8"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 48,
+     "hit": 0.56,
+     "net": 0.88,
+     "t": 1
+    },
+    "bearish": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "sideways": {
+     "calls": 88,
+     "hit": 0.6,
+     "net": 0.74,
+     "t": 0.4
+    },
+    "volatile": {
+     "calls": 7,
+     "hit": 0.29,
+     "net": -4.36,
+     "t": -1.7
+    },
+    "low-volume": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 6,
+     "hit": 0.67,
+     "net": 3.02,
+     "t": 1
+    },
+    "AVAX": {
+     "calls": 17,
+     "hit": 0.71,
+     "net": 2.54,
+     "t": 1.6
+    },
+    "BONK": {
+     "calls": 6,
+     "hit": 0.83,
+     "net": 0.94,
+     "t": 0.1
+    },
+    "BTC": {
+     "calls": 25,
+     "hit": 0.44,
+     "net": -0.1,
+     "t": 0.5
+    },
+    "DOGE": {
+     "calls": 9,
+     "hit": 0.44,
+     "net": -0.22,
+     "t": -0.4
+    },
+    "DOT": {
+     "calls": 17,
+     "hit": 0.71,
+     "net": 2.01,
+     "t": 1.3
+    },
+    "ETH": {
+     "calls": 16,
+     "hit": 0.38,
+     "net": -2.82,
+     "t": -1.6
+    },
+    "LINK": {
+     "calls": 10,
+     "hit": 0.5,
+     "net": -1.31,
+     "t": -0.6
+    },
+    "LTC": {
+     "calls": 6,
+     "hit": 0.5,
+     "net": -2.04,
+     "t": -0.7
+    },
+    "SOL": {
+     "calls": 9,
+     "hit": 0.67,
+     "net": 0.72,
+     "t": 0.3
+    },
+    "UNI": {
+     "calls": 14,
+     "hit": 0.64,
+     "net": 3.32,
+     "t": 1.4
+    },
+    "XRP": {
+     "calls": 8,
+     "hit": 0.63,
+     "net": -0.33,
+     "t": 0.2
+    }
+   }
+  },
+  {
+   "id": "S05",
+   "name": "Peak giveback",
+   "division": "Spartan",
+   "side": "sell",
+   "reads": "fall from the 7-day high larger than 5 ATR",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.634,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1458,
+    "weeks": 151,
+    "hitRate": 0.5164609053497943,
+    "meanNetPct": -0.898345362407467,
+    "profitFactor": 0.8123690557846632,
+    "liftPct": -1.2956775344067248,
+    "liftLow": -3.8468400250822734,
+    "tStat": -1.625207381049105,
+    "worstRunPct": 296.7192959023837
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-1.6"
+   },
+   "test": {
+    "calls": 1123,
+    "weeks": 101,
+    "hitRate": 0.5886019590382903,
+    "meanNetPct": 0.9160785083465391,
+    "profitFactor": 1.2640218977580582,
+    "liftPct": 0.6248785691784005,
+    "liftLow": -2.1380015170205127,
+    "tStat": 0.7237416605082874,
+    "worstRunPct": 87.5404338828103
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.7"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 157,
+     "hit": 0.57,
+     "net": 0.52,
+     "t": 1
+    },
+    "bearish": {
+     "calls": 232,
+     "hit": 0.59,
+     "net": 1,
+     "t": -0.1
+    },
+    "sideways": {
+     "calls": 538,
+     "hit": 0.59,
+     "net": 1.19,
+     "t": 1.1
+    },
+    "volatile": {
+     "calls": 47,
+     "hit": 0.49,
+     "net": 0.41,
+     "t": 0.3
+    },
+    "low-volume": {
+     "calls": 149,
+     "hit": 0.63,
+     "net": 0.37,
+     "t": 0.8
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 93,
+     "hit": 0.6,
+     "net": 1.64,
+     "t": 1.3
+    },
+    "AVAX": {
+     "calls": 94,
+     "hit": 0.56,
+     "net": 0.81,
+     "t": 0.1
+    },
+    "BONK": {
+     "calls": 94,
+     "hit": 0.61,
+     "net": 1.64,
+     "t": 0.5
+    },
+    "BTC": {
+     "calls": 93,
+     "hit": 0.51,
+     "net": 0.4,
+     "t": 0.8
+    },
+    "DOGE": {
+     "calls": 94,
+     "hit": 0.67,
+     "net": 1.56,
+     "t": 1.5
+    },
+    "DOT": {
+     "calls": 95,
+     "hit": 0.64,
+     "net": 2.06,
+     "t": 0.9
+    },
+    "ETH": {
+     "calls": 93,
+     "hit": 0.51,
+     "net": 0.65,
+     "t": 0.7
+    },
+    "LINK": {
+     "calls": 93,
+     "hit": 0.49,
+     "net": 0.04,
+     "t": 0.3
+    },
+    "LTC": {
+     "calls": 93,
+     "hit": 0.58,
+     "net": 0.34,
+     "t": 0.3
+    },
+    "SOL": {
+     "calls": 92,
+     "hit": 0.63,
+     "net": 0.85,
+     "t": 0.7
+    },
+    "UNI": {
+     "calls": 94,
+     "hit": 0.65,
+     "net": 0.59,
+     "t": 0.7
+    },
+    "XRP": {
+     "calls": 95,
+     "hit": 0.61,
+     "net": 0.38,
+     "t": 1.2
+    }
+   }
+  },
+  {
+   "id": "S06",
+   "name": "Volume withdrawal",
+   "division": "Sentinel",
+   "side": "sell",
+   "reads": "24h volume under 40% of the 30-day norm, a proxy for liquidity",
+   "horizonHours": 24,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0817,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1446,
+    "weeks": 138,
+    "hitRate": 0.529045643153527,
+    "meanNetPct": 0.32529568846191625,
+    "profitFactor": 1.323056336736539,
+    "liftPct": 0.23880441317155815,
+    "liftLow": -0.33930005602748575,
+    "tStat": 1.3218616406957366,
+    "worstRunPct": 15.946350723776751
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=1.3"
+   },
+   "test": {
+    "calls": 1166,
+    "weeks": 98,
+    "hitRate": 0.5111492281303602,
+    "meanNetPct": 0.2506335945957197,
+    "profitFactor": 1.2094270971776895,
+    "liftPct": 0.24928923078072568,
+    "liftLow": -1.0457481566814588,
+    "tStat": 0.6159864929163028,
+    "worstRunPct": 22.19710935382102
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.6"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "bearish": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "sideways": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "volatile": {
+     "calls": 0,
+     "hit": null,
+     "net": null,
+     "t": null
+    },
+    "low-volume": {
+     "calls": 1166,
+     "hit": 0.51,
+     "net": 0.25,
+     "t": 0.6
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 90,
+     "hit": 0.52,
+     "net": 0.52,
+     "t": 0.5
+    },
+    "AVAX": {
+     "calls": 89,
+     "hit": 0.55,
+     "net": 0.17,
+     "t": 0.4
+    },
+    "BONK": {
+     "calls": 125,
+     "hit": 0.51,
+     "net": 0.67,
+     "t": 1.1
+    },
+    "BTC": {
+     "calls": 133,
+     "hit": 0.5,
+     "net": 0.03,
+     "t": 0.2
+    },
+    "DOGE": {
+     "calls": 101,
+     "hit": 0.5,
+     "net": 0.34,
+     "t": 0.5
+    },
+    "DOT": {
+     "calls": 66,
+     "hit": 0.53,
+     "net": 0.09,
+     "t": -1
+    },
+    "ETH": {
+     "calls": 118,
+     "hit": 0.47,
+     "net": 0.24,
+     "t": 1.1
+    },
+    "LINK": {
+     "calls": 89,
+     "hit": 0.53,
+     "net": 0.51,
+     "t": 1.2
+    },
+    "LTC": {
+     "calls": 46,
+     "hit": 0.5,
+     "net": 0.79,
+     "t": 1.4
+    },
+    "SOL": {
+     "calls": 81,
+     "hit": 0.54,
+     "net": 0.57,
+     "t": 0.6
+    },
+    "UNI": {
+     "calls": 130,
+     "hit": 0.44,
+     "net": -0.71,
+     "t": -1.5
+    },
+    "XRP": {
+     "calls": 98,
+     "hit": 0.59,
+     "net": 0.38,
+     "t": 1
+    }
+   }
+  },
+  {
+   "id": "S07",
+   "name": "Emergency drop",
+   "division": "Spartan",
+   "side": "sell",
+   "reads": "6h fall beyond 2x noise",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0041,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 326,
+    "weeks": 83,
+    "hitRate": 0.5337423312883436,
+    "meanNetPct": 0.3451858659928458,
+    "profitFactor": 1.091697201151269,
+    "liftPct": 0.3506937799024176,
+    "liftLow": -3.6198179854817067,
+    "tStat": 0.28263865264712745,
+    "worstRunPct": 68.72054780538743
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.3"
+   },
+   "test": {
+    "calls": 329,
+    "weeks": 59,
+    "hitRate": 0.5197568389057751,
+    "meanNetPct": 1.2835648839641076,
+    "profitFactor": 1.3593039778559675,
+    "liftPct": 0.09357937768805619,
+    "liftLow": -4.2769111092423415,
+    "tStat": 0.0685172544128109,
+    "worstRunPct": 70.58411535293891
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.1"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 8,
+     "hit": 0.75,
+     "net": 3.03,
+     "t": 0.3
+    },
+    "bearish": {
+     "calls": 160,
+     "hit": 0.46,
+     "net": -0.33,
+     "t": -0.1
+    },
+    "sideways": {
+     "calls": 141,
+     "hit": 0.6,
+     "net": 3.4,
+     "t": 1.1
+    },
+    "volatile": {
+     "calls": 8,
+     "hit": 0.13,
+     "net": -4.61,
+     "t": -1.1
+    },
+    "low-volume": {
+     "calls": 12,
+     "hit": 0.5,
+     "net": 0.69,
+     "t": 0.9
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 26,
+     "hit": 0.38,
+     "net": -1.15,
+     "t": -0.4
+    },
+    "AVAX": {
+     "calls": 31,
+     "hit": 0.55,
+     "net": 2.51,
+     "t": 0.7
+    },
+    "BONK": {
+     "calls": 26,
+     "hit": 0.5,
+     "net": 3.14,
+     "t": 0.8
+    },
+    "BTC": {
+     "calls": 29,
+     "hit": 0.55,
+     "net": 2.04,
+     "t": 1.7
+    },
+    "DOGE": {
+     "calls": 27,
+     "hit": 0.63,
+     "net": 1.85,
+     "t": 1
+    },
+    "DOT": {
+     "calls": 28,
+     "hit": 0.46,
+     "net": -0.68,
+     "t": -0.7
+    },
+    "ETH": {
+     "calls": 31,
+     "hit": 0.65,
+     "net": 3.17,
+     "t": 2.1
+    },
+    "LINK": {
+     "calls": 28,
+     "hit": 0.54,
+     "net": 2.63,
+     "t": 1.3
+    },
+    "LTC": {
+     "calls": 25,
+     "hit": 0.4,
+     "net": -1.76,
+     "t": -1.1
+    },
+    "SOL": {
+     "calls": 28,
+     "hit": 0.46,
+     "net": 1.15,
+     "t": 0.5
+    },
+    "UNI": {
+     "calls": 29,
+     "hit": 0.55,
+     "net": 0.11,
+     "t": 0.1
+    },
+    "XRP": {
+     "calls": 21,
+     "hit": 0.52,
+     "net": 1.88,
+     "t": 1.1
+    }
+   }
+  },
+  {
+   "id": "S08",
+   "name": "Overextension",
+   "division": "Spartan",
+   "side": "sell",
+   "reads": "price 3 deviations over its 48h average",
+   "horizonHours": 72,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0117,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1075,
+    "weeks": 145,
+    "hitRate": 0.5181395348837209,
+    "meanNetPct": -0.8656318330553967,
+    "profitFactor": 0.7540216367318391,
+    "liftPct": 0.197545058472551,
+    "liftLow": -1.2636004223959727,
+    "tStat": 0.4326360348022351,
+    "worstRunPct": 56.889360254831445
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.4"
+   },
+   "test": {
+    "calls": 744,
+    "weeks": 101,
+    "hitRate": 0.5833333333333334,
+    "meanNetPct": 0.5856577546209119,
+    "profitFactor": 1.2365968165599688,
+    "liftPct": 1.7994131900717636,
+    "liftLow": -0.01635800749310068,
+    "tStat": 3.1711716850404263,
+    "worstRunPct": 31.574885294860245
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=3.2"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 188,
+     "hit": 0.56,
+     "net": -0.28,
+     "t": 0.7
+    },
+    "bearish": {
+     "calls": 43,
+     "hit": 0.72,
+     "net": 3.25,
+     "t": 2.4
+    },
+    "sideways": {
+     "calls": 408,
+     "hit": 0.6,
+     "net": 0.76,
+     "t": 2
+    },
+    "volatile": {
+     "calls": 11,
+     "hit": 0.64,
+     "net": 2.52,
+     "t": 1.4
+    },
+    "low-volume": {
+     "calls": 94,
+     "hit": 0.5,
+     "net": 0.12,
+     "t": 0.4
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 56,
+     "hit": 0.55,
+     "net": 0.23,
+     "t": -0.1
+    },
+    "AVAX": {
+     "calls": 60,
+     "hit": 0.57,
+     "net": 0.86,
+     "t": 0.2
+    },
+    "BONK": {
+     "calls": 72,
+     "hit": 0.65,
+     "net": 1.78,
+     "t": 1.1
+    },
+    "BTC": {
+     "calls": 66,
+     "hit": 0.65,
+     "net": 0.5,
+     "t": 1.5
+    },
+    "DOGE": {
+     "calls": 65,
+     "hit": 0.65,
+     "net": 1.67,
+     "t": 2
+    },
+    "DOT": {
+     "calls": 51,
+     "hit": 0.57,
+     "net": 0.27,
+     "t": -0.3
+    },
+    "ETH": {
+     "calls": 77,
+     "hit": 0.64,
+     "net": 0.22,
+     "t": 1.1
+    },
+    "LINK": {
+     "calls": 65,
+     "hit": 0.54,
+     "net": 0.08,
+     "t": 0.5
+    },
+    "LTC": {
+     "calls": 59,
+     "hit": 0.51,
+     "net": 0.5,
+     "t": 0.6
+    },
+    "SOL": {
+     "calls": 58,
+     "hit": 0.48,
+     "net": -0.2,
+     "t": -0.4
+    },
+    "UNI": {
+     "calls": 60,
+     "hit": 0.57,
+     "net": 0.8,
+     "t": 0.6
+    },
+    "XRP": {
+     "calls": 55,
+     "hit": 0.58,
+     "net": 0,
+     "t": 0.4
+    }
+   }
+  },
+  {
+   "id": "S09",
+   "name": "Support break",
+   "division": "Spartan",
+   "side": "sell",
+   "reads": "close under the prior 3-day low",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.0192,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 949,
+    "weeks": 140,
+    "hitRate": 0.5089567966280295,
+    "meanNetPct": -0.221791782263761,
+    "profitFactor": 0.9472154343863536,
+    "liftPct": -1.3695967053677551,
+    "liftLow": -3.9508164396245693,
+    "tStat": -1.6979218774021534,
+    "worstRunPct": 289.98461378520756
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-1.7"
+   },
+   "test": {
+    "calls": 786,
+    "weeks": 99,
+    "hitRate": 0.5470737913486005,
+    "meanNetPct": 1.0870441085585312,
+    "profitFactor": 1.3287953372926005,
+    "liftPct": -0.16187570013395217,
+    "liftLow": -4.045498173656977,
+    "tStat": -0.13338120374989532,
+    "worstRunPct": 165.10200680931092
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=-0.1"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 66,
+     "hit": 0.61,
+     "net": 0.41,
+     "t": 0
+    },
+    "bearish": {
+     "calls": 206,
+     "hit": 0.51,
+     "net": -0.34,
+     "t": -0.9
+    },
+    "sideways": {
+     "calls": 436,
+     "hit": 0.56,
+     "net": 1.92,
+     "t": 1.4
+    },
+    "volatile": {
+     "calls": 18,
+     "hit": 0.5,
+     "net": 0.18,
+     "t": 1.4
+    },
+    "low-volume": {
+     "calls": 60,
+     "hit": 0.55,
+     "net": 1,
+     "t": 0.6
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 67,
+     "hit": 0.58,
+     "net": 1.19,
+     "t": 0.9
+    },
+    "AVAX": {
+     "calls": 67,
+     "hit": 0.52,
+     "net": 1.5,
+     "t": 0.6
+    },
+    "BONK": {
+     "calls": 69,
+     "hit": 0.57,
+     "net": 0.86,
+     "t": 0.1
+    },
+    "BTC": {
+     "calls": 62,
+     "hit": 0.52,
+     "net": 0.65,
+     "t": 1
+    },
+    "DOGE": {
+     "calls": 68,
+     "hit": 0.54,
+     "net": 0.72,
+     "t": 0.6
+    },
+    "DOT": {
+     "calls": 68,
+     "hit": 0.6,
+     "net": 1.64,
+     "t": 0.5
+    },
+    "ETH": {
+     "calls": 58,
+     "hit": 0.55,
+     "net": 1.41,
+     "t": 1.4
+    },
+    "LINK": {
+     "calls": 65,
+     "hit": 0.49,
+     "net": 0.98,
+     "t": 1
+    },
+    "LTC": {
+     "calls": 62,
+     "hit": 0.56,
+     "net": 1.61,
+     "t": 1.8
+    },
+    "SOL": {
+     "calls": 66,
+     "hit": 0.52,
+     "net": 0.98,
+     "t": 0.7
+    },
+    "UNI": {
+     "calls": 67,
+     "hit": 0.55,
+     "net": 0.27,
+     "t": 0.4
+    },
+    "XRP": {
+     "calls": 67,
+     "hit": 0.55,
+     "net": 1.27,
+     "t": 2.7
+    }
+   }
+  },
+  {
+   "id": "S10",
+   "name": "Breadth collapse",
+   "division": "Hermes",
+   "side": "sell",
+   "reads": "under a quarter of coins above their 200h average",
+   "horizonHours": 168,
+   "health": {
+    "errors": 0,
+    "checks": 483833,
+    "fireRate": 0.4432,
+    "abstainRate": 0
+   },
+   "train": {
+    "calls": 1103,
+    "weeks": 103,
+    "hitRate": 0.5303717135086129,
+    "meanNetPct": 0.5669550868788403,
+    "profitFactor": 1.156162411859526,
+    "liftPct": 0.5935613415551053,
+    "liftLow": -2.4484755402495324,
+    "tStat": 0.6243830587121455,
+    "worstRunPct": 69.00550813682548
+   },
+   "trainStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.6"
+   },
+   "test": {
+    "calls": 960,
+    "weeks": 80,
+    "hitRate": 0.5697916666666667,
+    "meanNetPct": 0.6925886419895829,
+    "profitFactor": 1.1944536074214829,
+    "liftPct": 0.6199883985156804,
+    "liftLow": -2.8528996147901227,
+    "tStat": 0.5712717679490233,
+    "worstRunPct": 62.70226621170714
+   },
+   "testStanding": {
+    "status": "probation",
+    "influence": 0,
+    "why": "no proven edge, t=0.6"
+   },
+   "testByRegime": {
+    "bullish": {
+     "calls": 45,
+     "hit": 0.53,
+     "net": 0.63,
+     "t": 0.7
+    },
+    "bearish": {
+     "calls": 191,
+     "hit": 0.63,
+     "net": 1.34,
+     "t": 1.4
+    },
+    "sideways": {
+     "calls": 643,
+     "hit": 0.55,
+     "net": 0.37,
+     "t": 0.5
+    },
+    "volatile": {
+     "calls": 35,
+     "hit": 0.49,
+     "net": 0.44,
+     "t": 1
+    },
+    "low-volume": {
+     "calls": 46,
+     "hit": 0.67,
+     "net": 2.73,
+     "t": -0.9
+    }
+   },
+   "testByAsset": {
+    "ADA": {
+     "calls": 80,
+     "hit": 0.59,
+     "net": 1.21,
+     "t": 0.9
+    },
+    "AVAX": {
+     "calls": 80,
+     "hit": 0.54,
+     "net": 0.8,
+     "t": 0.1
+    },
+    "BONK": {
+     "calls": 80,
+     "hit": 0.64,
+     "net": 0.93,
+     "t": 0.1
+    },
+    "BTC": {
+     "calls": 80,
+     "hit": 0.51,
+     "net": 0.15,
+     "t": 0.4
+    },
+    "DOGE": {
+     "calls": 80,
+     "hit": 0.59,
+     "net": 0.92,
+     "t": 0.7
+    },
+    "DOT": {
+     "calls": 80,
+     "hit": 0.6,
+     "net": 2.28,
+     "t": 1
+    },
+    "ETH": {
+     "calls": 80,
+     "hit": 0.51,
+     "net": 0.16,
+     "t": 0.2
+    },
+    "LINK": {
+     "calls": 80,
+     "hit": 0.57,
+     "net": 0.5,
+     "t": 0.7
+    },
+    "LTC": {
+     "calls": 80,
+     "hit": 0.54,
+     "net": 0.68,
+     "t": 0.7
+    },
+    "SOL": {
+     "calls": 80,
+     "hit": 0.59,
+     "net": 1.09,
+     "t": 0.8
+    },
+    "UNI": {
+     "calls": 80,
+     "hit": 0.57,
+     "net": -0.93,
+     "t": -0.3
+    },
+    "XRP": {
+     "calls": 80,
+     "hit": 0.59,
+     "net": 0.51,
+     "t": 1.4
+    }
+   }
+  }
+ ]
+}

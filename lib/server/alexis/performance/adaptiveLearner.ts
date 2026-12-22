@@ -32,6 +32,12 @@ export const STRATEGY_MENU: readonly AssetStrategy[] = [
     ...DESK_BASE, fastWindow: 48, trendWindow: 168, momentumWindow: 24, minMomentumPct: 0.03,
     confirmExitBars: 6, allowSidewaysEntries: false, allowVolatileEntries: false, version: "menu-v1-slow-trend",
   },
+  {
+    // Costs from real Jupiter quotes plus the 0.10% platform fee, with a margin: 0.42% a round trip.
+    // The study is docs/testing-reports/alexis-execution-20261222. Promising, not proven.
+    ...DESK_BASE, feeRate: 0.0011, slippageRate: 0.001, fastWindow: 48, trendWindow: 168, momentumWindow: 24, minMomentumPct: 0.03,
+    confirmExitBars: 6, allowSidewaysEntries: false, allowVolatileEntries: false, minEdgeMultiple: 9, version: "menu-v2-slow-trend-selective",
+  },
 ];
 
 export type ShadowTrade = { asset: string; version: string; entryT: number; exitT: number; netPct: number };
@@ -54,8 +60,8 @@ export const EVIDENCE_WEEKS = 26;
 const MIN_TRADES = 30;
 const MIN_WEEKS = 8;
 const MIN_ASSET_TRADES = 5;
-/** One-sided 95% after correcting for choosing the best of five rule sets. */
-const Z = 2.33;
+/** One-sided 95% after correcting for choosing the best of six rule sets. */
+const Z = 2.4;
 
 const STAND_ASIDE: Policy = { version: null, assets: [], reason: "No rule set has proven a profit after fees yet.", decidedAt: 0 };
 

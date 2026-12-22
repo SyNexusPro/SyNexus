@@ -60,6 +60,8 @@ function fresh(overrides: Partial<TradeTicketInput> = {}): TradeTicketInput {
       honeypot: false,
       rugRisk: false,
       sellRouteExecutable: true,
+      deployerHistoryOk: true,
+      bundlerOrInsiderOk: true,
       contradictory: false,
       missing: false,
     },

@@ -153,6 +153,8 @@ async function main() {
       honeypot: false,
       rugRisk: false,
       sellRouteExecutable: true,
+      deployerHistoryOk: true,
+      bundlerOrInsiderOk: true,
       contradictory: false,
       missing: false,
     },

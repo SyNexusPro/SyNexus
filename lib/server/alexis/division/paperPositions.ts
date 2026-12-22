@@ -39,6 +39,10 @@ export type PaperPosition = {
   breakevenFloorPct?: number;
   /** Reviewed rule set that opened this position. Its trend exit uses the same rules. */
   strategyVersion?: string;
+  /** Simulated entry fill and the settings its exit must use. */
+  execution?: import("../execution/desk.js").PositionExecution;
+  /** Legion analysts that said buy or sell when this position opened. */
+  analystVotes?: { buy: string[]; sell: string[] };
   exposurePct: number;
   status: "open" | "exit_simulated";
 };
@@ -65,6 +69,11 @@ export function resetPaperPositionsForTests() {
 
 export function listPaperPositions(): PaperPosition[] {
   return [...positions.values()];
+}
+
+/** One position per token. Repeat buys would multiply the size the risk rules approved. */
+export function holdsPaperPosition(mint: string): boolean {
+  return [...positions.values()].some((p) => p.status === "open" && p.mint === mint);
 }
 
 /** Restore saved paper positions after a restart. Existing entries are never overwritten. */

@@ -44,6 +44,10 @@ export type SecurityEvidence = {
   honeypot: boolean | null;
   rugRisk: boolean | null;
   sellRouteExecutable: boolean | null;
+  /** Deployer history clear — null is UNKNOWN and fail-closed. */
+  deployerHistoryOk: boolean | null;
+  /** Bundler / insider clear — null is UNKNOWN and fail-closed on live/paper gates. */
+  bundlerOrInsiderOk: boolean | null;
   contradictory: boolean;
   missing: boolean;
 };
@@ -319,6 +323,10 @@ export function reviewTradeTicket(input: TradeTicketInput): TradeTicket {
   if (security.rugRisk === true) vetoes.push("Rug-pull risk is present.");
   if (security.sellRouteExecutable !== true) vetoes.push("Executable sell route is missing.");
   if (security.rugRisk == null && security.missing) vetoes.push("Rug-pull status is UNKNOWN.");
+  if (security.deployerHistoryOk === false) vetoes.push("Deployer history is unsafe.");
+  if (security.deployerHistoryOk == null) vetoes.push("Deployer history is UNKNOWN.");
+  if (security.bundlerOrInsiderOk === false) vetoes.push("Bundler or insider risk is present.");
+  if (security.bundlerOrInsiderOk == null) vetoes.push("Bundler or insider status is UNKNOWN.");
   if (vetoes.length) {
     ticket.securityFindings.push(...vetoes);
     record(decisions, "challenger", "veto", false, vetoes);
