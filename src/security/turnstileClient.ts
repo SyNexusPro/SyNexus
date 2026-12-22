@@ -14,6 +14,7 @@ declare global {
           "expired-callback"?: () => void;
           theme?: "dark" | "light" | "auto";
           size?: "normal" | "compact" | "flexible";
+          appearance?: "always" | "execute" | "interaction-only";
         },
       ) => string;
       reset: (widgetId?: string) => void;
@@ -99,6 +100,8 @@ export async function mountTurnstile(
     sitekey,
     theme: "dark",
     size: "normal",
+    // Always show the widget so members see a clear challenge (and Retry) instead of a blank box.
+    appearance: "always",
     callback: (token) => opts.onToken?.(token),
     "error-callback": (code) => opts.onError?.(code),
     "expired-callback": () => opts.onExpire?.(),
