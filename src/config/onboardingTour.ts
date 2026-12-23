@@ -25,15 +25,15 @@ function scanStep(android: boolean): OnboardingStep {
   return android
     ? {
         id: "scan",
-        title: "Analyze a token",
-        body: "Open Scan and enter a token or mint address. SyNexus returns a risk read for you to review.",
+        title: "SynScan",
+        body: "Open SynScan and enter a token or mint address. SyNexus returns a risk read for you to review.",
         target: "android-scan-card",
         route: "/",
         interactHint: "Tap Scan to open it, or press Next.",
       }
     : {
         id: "scan",
-        title: "Analyze a token",
+        title: "SynScan",
         body: "Enter a token or mint address. You review the risk read, and you approve every trade in your own wallet.",
         target: "scan-input",
         route: "/",

@@ -228,18 +228,10 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
       <div className="should-i-buy__scan-ring" aria-hidden />
       <div className="should-i-buy__head">
         <ResearchTokenTutorialButton />
-        <p className="should-i-buy__eyebrow">{synscan ? "SyNexus" : "Instant read"}</p>
+        <p className="should-i-buy__eyebrow">SyNexus</p>
         <h2 className="should-i-buy__title" id="should-i-buy-title">
-          {synscan ? (
-            <>
-              <span className="synscan-title__ultra">SyN</span>
-              <span className="synscan-title__white">Scan</span>
-            </>
-          ) : isSimple ? (
-            "Token analysis"
-          ) : (
-            "Scan a token"
-          )}
+          <span className="synscan-title__ultra">SyN</span>
+          <span className="synscan-title__white">Scan</span>
         </h2>
         <p className="should-i-buy__lede">
           {synscan

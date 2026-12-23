@@ -7,7 +7,7 @@ import { enableHeraWakeWordFromUi } from "../lib/hera/wakeWord";
  * Flat black + static links — first paint stays responsive in WebView.
  */
 const LINKS: { id: string; title: string; body: string; to?: string; titan?: boolean }[] = [
-  { id: "scan", title: "Scan", body: "Analyze a token before you act.", to: "/pulse" },
+  { id: "scan", title: "SynScan", body: "Run SynScan before you act.", to: "/pulse" },
   { id: "markets", title: "Markets", body: "Prices and movers.", to: "/markets" },
   { id: "titan", title: "AI Assistant", body: "Say “Hera” to talk to her.", titan: true },
   { id: "security", title: "Cybersecurity", body: "Risk checks and alerts.", to: "/pulse" },
