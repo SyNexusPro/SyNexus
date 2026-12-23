@@ -187,6 +187,9 @@ export function MfaSetup() {
   return (
     <div className="page synexus-sec">
       <section className="synexus-sec__card synexus-sec__phone-card" aria-labelledby="mfa-setup-title">
+        <div className="synexus-sec__shield" aria-hidden="true">
+          <img src="/synexus-x.png" alt="" draggable={false} />
+        </div>
         <p className="synexus-sec__eyebrow">SyNexus Security</p>
 
         {step === "phone" ? (

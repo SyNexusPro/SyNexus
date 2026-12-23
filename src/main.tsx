@@ -15,6 +15,7 @@ import { migrateLegacyStorageKeys } from "./lib/legacyStorageMigrate";
 import { installReownDeepLinks } from "./lib/reown/capacitorDeepLinks";
 import "./i18n";
 import "./index.css";
+import "./styles/synFuturistic.css";
 
 migrateLegacyStorageKeys();
 initSecurityBot();
