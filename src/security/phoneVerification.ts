@@ -1,6 +1,19 @@
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabaseClient";
 import { recordSecurityEvent } from "./securityEvents";
+import {
+  isDuplicatePhoneRegistration,
+  normalizePhoneNumber,
+  phonesMatch,
+} from "./phoneVerificationHelpers";
+
+export {
+  isDuplicatePhoneRegistration,
+  maskPhoneNumber,
+  normalizePhoneNumber,
+  phoneDigits,
+  phonesMatch,
+} from "./phoneVerificationHelpers";
 
 export const PHONE_RESEND_SECONDS = 60;
 const AUTH_REQUEST_TIMEOUT_MS = 18_000;
@@ -58,18 +71,6 @@ export async function getFreshAuthUser(): Promise<User | null> {
   return freshUserRequest;
 }
 
-export function normalizePhoneNumber(value: string): string | null {
-  const compact = value.trim().replace(/[\s().-]/g, "");
-  if (!/^\+[1-9]\d{7,14}$/.test(compact)) return null;
-  return compact;
-}
-
-export function maskPhoneNumber(phone: string | null | undefined): string {
-  const digits = phone?.replace(/\D/g, "") ?? "";
-  const last = digits.slice(-4);
-  return last ? `••• ••• ${last}` : "your phone";
-}
-
 function phoneError(message: string, fallback: string, kind: "send" | "verify"): Error {
   const text = message.trim();
   if (/rate|limit|too many/i.test(text)) {
@@ -81,7 +82,25 @@ function phoneError(message: string, fallback: string, kind: "send" | "verify"):
       return new Error("That verification code is invalid.");
     }
   }
+  if (kind === "send" && isDuplicatePhoneRegistration(text)) {
+    return new Error(
+      "This mobile number is already verified on another SyNexus account. Sign in with that account, or use a different number.",
+    );
+  }
   return new Error(text || fallback);
+}
+
+async function resendPhoneChangeSms(phone: string): Promise<void> {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  const { error } = await withAuthTimeout(
+    supabase.auth.resend({
+      type: "phone_change",
+      phone,
+    }),
+  );
+  if (error) {
+    throw phoneError(error.message, "Could not send the verification code.", "send");
+  }
 }
 
 export async function listPhoneMfaFactors(verifiedOnly = true): Promise<PhoneMfaFactor[]> {
@@ -108,8 +127,41 @@ export async function sendPhoneVerificationSms(value: string): Promise<string> {
   const phone = normalizePhoneNumber(value);
   if (!phone) throw new Error("Enter a valid mobile number including country code, such as +1 555 123 4567.");
 
+  freshUserCache = null;
+  const current = await getFreshAuthUser();
+  if (current && phonesMatch(current.phone, phone) && isPhoneVerified(current)) {
+    return phone;
+  }
+  if (current && (phonesMatch(current.phone, phone) || phonesMatch(current.new_phone, phone))) {
+    try {
+      await resendPhoneChangeSms(phone);
+      void recordSecurityEvent({ eventType: "phone_verification_sent", success: true });
+      return phone;
+    } catch (err) {
+      void recordSecurityEvent({ eventType: "phone_verification_failure", success: false });
+      throw err instanceof Error ? err : new Error("Could not send the verification code.");
+    }
+  }
+
   const { error } = await withAuthTimeout(supabase.auth.updateUser({ phone }));
   if (error) {
+    if (isDuplicatePhoneRegistration(error.message)) {
+      freshUserCache = null;
+      const refreshed = await getFreshAuthUser();
+      if (refreshed && phonesMatch(refreshed.phone, phone) && isPhoneVerified(refreshed)) {
+        return phone;
+      }
+      if (refreshed && (phonesMatch(refreshed.phone, phone) || phonesMatch(refreshed.new_phone, phone))) {
+        try {
+          await resendPhoneChangeSms(phone);
+          void recordSecurityEvent({ eventType: "phone_verification_sent", success: true });
+          return phone;
+        } catch (resendErr) {
+          void recordSecurityEvent({ eventType: "phone_verification_failure", success: false });
+          throw resendErr instanceof Error ? resendErr : new Error("Could not send the verification code.");
+        }
+      }
+    }
     void recordSecurityEvent({ eventType: "phone_verification_failure", success: false });
     throw phoneError(error.message, "Could not send the verification code.", "send");
   }

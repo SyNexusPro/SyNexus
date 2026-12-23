@@ -35,4 +35,12 @@ describe("LOCKED box titles and SynScan search bar", () => {
     assert.match(panel, /handleAnalyze/);
     assert.match(panel, /initialScan/);
   });
+
+  it("labels the token scanner SyN Scan, never Token analysis", () => {
+    const panel = readText("src/components/ShouldIBuyPanel.tsx");
+    assert.match(panel, /synscan-title__ultra">SyN/);
+    assert.match(panel, /synscan-title__white">Scan/);
+    assert.doesNotMatch(panel, /Token analysis/);
+    assert.doesNotMatch(panel, /Scan a token/);
+  });
 });
