@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-12-16T14:32:25.801Z",
+  "endsAt": "2026-12-17T09:23:37.285Z",
+  "intervalMs": 120000,
+  "budgetUsd": 1000,
+  "solUsd": 54.52,
+  "budgetSol": 18.342,
+  "targetWinRate": 0.72,
+  "dailyProfitTarget": 0.25,
+  "liveTrading": false,
+  "copyTrading": false,
+  "futuresExecution": false,
+  "note": "Paper spot desk only with ~$1000 book. Owner targets ≥72% win rate and ≥25% daily book profit (measured, never invented). Copy off. Futures intel-only."
+}

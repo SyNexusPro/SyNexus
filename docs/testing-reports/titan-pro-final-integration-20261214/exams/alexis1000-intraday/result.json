@@ -1,0 +1,238 @@
+{
+  "generatedAt": "2026-12-14T10:02:43.946Z",
+  "liveTrading": false,
+  "hardOffAssumed": true,
+  "methodology": "Coinbase 1h candles; OOS last 40% only; next-open entry; fee 0.25% + slip 0.10% each side; 12% stop / 25% TP; 10% equity sizing; no look-ahead; no parameter fitting",
+  "requestedSimulations": 1000,
+  "completedSimulations": 266,
+  "untestedShortfall": 734,
+  "aggregate": {
+    "winRate": 21.428571428571427,
+    "netReturnPctAfterFees": -22.912194807079633,
+    "maxDrawdownPct": 25.93135185053673,
+    "profitFactor": 0.3391,
+    "riskAdjustedSharpeLike": -0.4141,
+    "endingEquity": 0.7708780519292037,
+    "byRegime": {
+      "bullish": {
+        "trades": 6,
+        "winRate": 0
+      },
+      "bearish": {
+        "trades": 95,
+        "winRate": 28.42105263157895
+      },
+      "sideways": {
+        "trades": 161,
+        "winRate": 18.012422360248447
+      },
+      "volatile": {
+        "trades": 4,
+        "winRate": 25
+      },
+      "unknown": {
+        "trades": 0,
+        "winRate": 0
+      }
+    },
+    "exits": {
+      "stop": 0,
+      "take": 0,
+      "signal_exit": 248,
+      "timeout": 18
+    }
+  },
+  "perSymbol": {
+    "SOL-USD": {
+      "bars": 5040,
+      "trades": 46,
+      "winRate": 10.869565217391305,
+      "netReturnPctAfterFees": -6.814374928557432,
+      "maxDrawdownPct": 6.857941140816673,
+      "profitFactor": 0.1222,
+      "riskAdjustedSharpeLike": -0.9376,
+      "endingEquity": 0.9318562507144257,
+      "byRegime": {
+        "bullish": {
+          "trades": 2,
+          "winRate": 0
+        },
+        "bearish": {
+          "trades": 17,
+          "winRate": 23.529411764705884
+        },
+        "sideways": {
+          "trades": 26,
+          "winRate": 3.8461538461538463
+        },
+        "volatile": {
+          "trades": 1,
+          "winRate": 0
+        },
+        "unknown": {
+          "trades": 0,
+          "winRate": 0
+        }
+      },
+      "exits": {
+        "stop": 0,
+        "take": 0,
+        "signal_exit": 45,
+        "timeout": 1
+      }
+    },
+    "BTC-USD": {
+      "bars": 5040,
+      "trades": 40,
+      "winRate": 15,
+      "netReturnPctAfterFees": -4.571989084486605,
+      "maxDrawdownPct": 5.110831750346301,
+      "profitFactor": 0.1801,
+      "riskAdjustedSharpeLike": -0.6569,
+      "endingEquity": 0.954280109155134,
+      "byRegime": {
+        "bullish": {
+          "trades": 1,
+          "winRate": 0
+        },
+        "bearish": {
+          "trades": 12,
+          "winRate": 25
+        },
+        "sideways": {
+          "trades": 27,
+          "winRate": 11.11111111111111
+        },
+        "volatile": {
+          "trades": 0,
+          "winRate": 0
+        },
+        "unknown": {
+          "trades": 0,
+          "winRate": 0
+        }
+      },
+      "exits": {
+        "stop": 0,
+        "take": 0,
+        "signal_exit": 37,
+        "timeout": 3
+      }
+    },
+    "ETH-USD": {
+      "bars": 5040,
+      "trades": 42,
+      "winRate": 11.904761904761905,
+      "netReturnPctAfterFees": -4.794817171896792,
+      "maxDrawdownPct": 5.022062383845927,
+      "profitFactor": 0.1955,
+      "riskAdjustedSharpeLike": -0.6676,
+      "endingEquity": 0.9520518282810321,
+      "byRegime": {
+        "bullish": {
+          "trades": 0,
+          "winRate": 0
+        },
+        "bearish": {
+          "trades": 14,
+          "winRate": 14.285714285714286
+        },
+        "sideways": {
+          "trades": 26,
+          "winRate": 7.6923076923076925
+        },
+        "volatile": {
+          "trades": 2,
+          "winRate": 50
+        },
+        "unknown": {
+          "trades": 0,
+          "winRate": 0
+        }
+      },
+      "exits": {
+        "stop": 0,
+        "take": 0,
+        "signal_exit": 39,
+        "timeout": 3
+      }
+    },
+    "BNB-USD": {
+      "bars": 5040,
+      "trades": 38,
+      "winRate": 21.05263157894737,
+      "netReturnPctAfterFees": -3.9612486648570644,
+      "maxDrawdownPct": 4.144971322032687,
+      "profitFactor": 0.1291,
+      "riskAdjustedSharpeLike": -0.9079,
+      "endingEquity": 0.9603875133514294,
+      "byRegime": {
+        "bullish": {
+          "trades": 0,
+          "winRate": 0
+        },
+        "bearish": {
+          "trades": 10,
+          "winRate": 30
+        },
+        "sideways": {
+          "trades": 28,
+          "winRate": 17.857142857142858
+        },
+        "volatile": {
+          "trades": 0,
+          "winRate": 0
+        },
+        "unknown": {
+          "trades": 0,
+          "winRate": 0
+        }
+      },
+      "exits": {
+        "stop": 0,
+        "take": 0,
+        "signal_exit": 36,
+        "timeout": 2
+      }
+    },
+    "AVAX-USD": {
+      "bars": 5040,
+      "trades": 45,
+      "winRate": 20,
+      "netReturnPctAfterFees": -8.196459133388,
+      "maxDrawdownPct": 8.196459133388,
+      "profitFactor": 0.1001,
+      "riskAdjustedSharpeLike": -0.8868,
+      "endingEquity": 0.91803540866612,
+      "byRegime": {
+        "bullish": {
+          "trades": 3,
+          "winRate": 0
+        },
+        "bearish": {
+          "trades": 23,
+          "winRate": 26.08695652173913
+        },
+        "sideways": {
+          "trades": 18,
+          "winRate": 16.666666666666668
+        },
+        "volatile": {
+          "trades": 1,
+          "winRate": 0
+        },
+        "unknown": {
+          "trades": 0,
+          "winRate": 0
+        }
+      },
+      "exits": {
+        "stop": 0,
+        "take": 0,
+        "signal_exit": 44,
+        "timeout": 1
+      }
+    }
+  },
+  "note": "Paper/historical only. Shortfall is UNTESTED."
+}

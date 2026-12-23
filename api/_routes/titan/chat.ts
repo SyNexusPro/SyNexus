@@ -25,6 +25,7 @@ import { formatMemoryHits, recallMemory, rememberText } from "../../../lib/serve
 import { coordinateResearch } from "../../../lib/server/hera/researchAgents.js";
 import { planHeraResearch, researchHeraQuestion } from "../../../lib/server/hera/intelligenceRouter.js";
 import { saveOwnerDecision } from "../../../lib/server/hera/systemAwareness.js";
+import { readOwnerInstructions } from "../../../lib/server/owner/heraDirect.js";
 import { fetchVenueDeskBrief, needsVenueDesk } from "../../../lib/server/hera/venueDesk.js";
 import {
   HERA_CHAT_MODEL,
@@ -181,7 +182,12 @@ function resolveChatEndpoint(
   body: TitanChatRequestBody,
 ): { primary: LlmEndpoint; fallback: LlmEndpoint | null } {
   const openai = resolveHeraOpenAi(env, body.plan) ?? resolveLlmConfig(env, body.plan, body.fastMode === true);
-  return { primary: openai, fallback: null };
+  // Resilient fallback if the configured tip model is unavailable or transiently fails; never called on normal success.
+  const fallback =
+    openai.apiKey && openai.model !== "gpt-4o"
+      ? { ...openai, model: "gpt-4o" }
+      : null;
+  return { primary: openai, fallback };
 }
 
 /** Grounded temperature: analytical/market turns stay sharp; open conversation stays warm. */
@@ -387,8 +393,8 @@ function samplingFields(model: string, temperature: number): Record<string, numb
   if (!supportsCustomSampling(model)) return {};
   return {
     temperature,
-    presence_penalty: 0.1,
-    frequency_penalty: 0.15,
+    presence_penalty: 0.2,
+    frequency_penalty: 0.28,
   };
 }
 
@@ -600,12 +606,22 @@ export async function handleTitanChatStream(
     parsed.heraMind = mind.context;
     const note = personalNoteFromUtterance(parsed.message);
     if (note && mind.personalMemory) void savePersonalNote(env, auth.userId, note).catch(() => undefined);
-    if (auth.owner) saveOwnerDecision(parsed.message);
+    if (auth.owner) saveOwnerDecision(parsed.message, env, auth.userId);
   }
   parsed.ownerBrief = null;
   if (auth.owner) {
     try {
-      parsed.ownerBrief = (await collectOwnerBrief(env)).prompt;
+      const [brief, instructions] = await Promise.all([
+        collectOwnerBrief(env),
+        auth.userId ? readOwnerInstructions(env, auth.userId).catch(() => []) : Promise.resolve([]),
+      ]);
+      const instructionBlock = instructions.length
+        ? `\n\nSYNCHRONIZED OWNER INSTRUCTIONS (persist across phone and computer):\n${instructions
+            .slice(0, 12)
+            .map((row) => `- ${row.instruction}`)
+            .join("\n")}`
+        : "";
+      parsed.ownerBrief = `${brief.prompt}${instructionBlock}`;
     } catch {
       parsed.ownerBrief =
         "OWNER BRIEFING FACTS. Data unavailable. Do not estimate trading activity, revenue, fees, profit, or member counts.";
@@ -727,7 +743,10 @@ export async function handleTitanChatStream(
     /\b0x[a-fA-F0-9]{40}\b/.test(parsed.message)
   ) {
     try {
-      const combined = await researchHeraQuestion(parsed.message, env);
+      const combined = await researchHeraQuestion(parsed.message, env, {
+        owner: Boolean(auth.owner),
+        userId: auth.userId,
+      });
       parsed.researchBrief = [parsed.researchBrief, combined].filter(Boolean).join("\n");
       parsed.fastMode = false;
     } catch {

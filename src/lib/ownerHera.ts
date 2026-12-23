@@ -43,6 +43,26 @@ export async function pullOwnerHeraThread(): Promise<void> {
   if (chosen !== local) saveConversationHistory(asConversation(chosen));
 }
 
+export async function pullOwnerInstructions(): Promise<string[]> {
+  const response = await fetch("/api/owner/hera/instructions", { headers: await authHeaders(), cache: "no-store" });
+  if (!response.ok) return [];
+  const body = (await response.json().catch(() => null)) as { instructions?: Array<{ instruction?: string }> } | null;
+  return Array.isArray(body?.instructions)
+    ? body.instructions.map((item) => String(item.instruction ?? "").trim()).filter(Boolean)
+    : [];
+}
+
+export async function saveOwnerInstructionClient(instruction: string): Promise<boolean> {
+  const trimmed = instruction.trim();
+  if (trimmed.length < 8) return false;
+  const response = await fetch("/api/owner/hera/instructions", {
+    method: "POST",
+    headers: await authHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ instruction: trimmed, source: "companion" }),
+  });
+  return response.ok;
+}
+
 export function watchOwnerHeraThread(): () => void {
   let timer = 0;
   setConversationThreadSink((turns) => {

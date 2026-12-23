@@ -3,6 +3,10 @@ import { isAlwaysOnLoginEmail } from "../config/googlePlayReview";
 import { isEmailVerified } from "../lib/emailVerification";
 import { hasStoredOwnerGrant } from "../lib/ownerAccess";
 import { supabase } from "../lib/supabaseClient";
+import {
+  ownerGrantBypassesInteractiveMfaPolicy,
+  privilegedTotpRequired,
+} from "./mfaPolicy";
 import { getFreshAuthUser, isPhoneVerified } from "./phoneVerification";
 import { recordSecurityEvent } from "./securityEvents";
 
@@ -49,6 +53,39 @@ export function isMfaPolicyExemptEmail(email: string | null | undefined): boolea
   return isAlwaysOnLoginEmail(email);
 }
 
+/** Hera companion shell uses device-bound owner grant instead of interactive TOTP each open. */
+export function isHeraCompanionShell(): boolean {
+  return typeof document !== "undefined" && document.documentElement.classList.contains("hera-companion");
+}
+
+/**
+ * Owner / administrator web sessions must use authenticator TOTP at aal2.
+ * Phone-only MFA is not enough for privileged desks. Companion shells stay device-bound.
+ */
+export function requiresPrivilegedTotp(user: User | null | undefined): boolean {
+  if (!user) return false;
+  const role = String(
+    (user.app_metadata as { role?: string } | undefined)?.role ??
+      (user.user_metadata as { role?: string } | undefined)?.role ??
+      "",
+  );
+  return privilegedTotpRequired({
+    email: user.email,
+    role,
+    hasOwnerGrant: hasStoredOwnerGrant(),
+    companionShell: isHeraCompanionShell(),
+    policyExempt: isMfaPolicyExemptEmail(user.email),
+  });
+}
+
+/** Owner grant bypasses interactive MFA only inside the companion shell. */
+export function ownerGrantBypassesInteractiveMfa(): boolean {
+  return ownerGrantBypassesInteractiveMfaPolicy({
+    companionShell: isHeraCompanionShell(),
+    hasOwnerGrant: hasStoredOwnerGrant(),
+  });
+}
+
 export function isMfaVerifyBusy(): boolean {
   return Date.now() - lastVerifyAt < VERIFY_COOLDOWN_MS;
 }
@@ -84,6 +121,15 @@ export async function getVerifiedSessionUser(): Promise<User | null> {
 async function resolveMfaForUser(sessionUser: User): Promise<MfaContinue> {
   if (!sessionUser) return { action: "unsigned" };
   if (isMfaPolicyExemptEmail(sessionUser.email)) return { action: "ok" };
+
+  if (requiresPrivilegedTotp(sessionUser)) {
+    const totpFactors = await listVerifiedTotpFactors();
+    const { currentLevel } = await getAssurance();
+    if (!totpFactors.length) return { action: "setup", path: MFA_SETUP_PATH };
+    if (currentLevel !== "aal2") return { action: "verify", path: MFA_VERIFY_PATH };
+    return { action: "ok" };
+  }
+
   if (!isPhoneVerified(sessionUser)) {
     const fresh = await getFreshAuthUser();
     if (fresh) sessionUser = fresh;
@@ -132,15 +178,16 @@ export async function resolveMfaContinue(user?: User | null): Promise<MfaContinu
  * three auth round trips; the guard on the destination still enforces the same policy.
  */
 export function mfaPathForNewSignup(user: User | null | undefined): string | null {
-  if (!user || hasStoredOwnerGrant()) return null;
+  if (!user || ownerGrantBypassesInteractiveMfa()) return null;
   if (isMfaPolicyExemptEmail(user.email)) return null;
+  if (requiresPrivilegedTotp(user)) return MFA_SETUP_PATH;
   if (isPhoneVerified(user)) return null;
   return MFA_SETUP_PATH;
 }
 
 /** After password / OAuth / biometric session is established. */
 export async function continueMfaAfterAuth(user?: User | null): Promise<string | null> {
-  if (hasStoredOwnerGrant()) return null;
+  if (ownerGrantBypassesInteractiveMfa()) return null;
   try {
     const next = await resolveMfaContinue(user);
     if (next.action === "setup" || next.action === "verify") return next.path;
@@ -152,7 +199,7 @@ export async function continueMfaAfterAuth(user?: User | null): Promise<string |
 }
 
 export async function sessionSatisfiesProtectedAccess(): Promise<boolean> {
-  if (hasStoredOwnerGrant()) return true;
+  if (ownerGrantBypassesInteractiveMfa()) return true;
   const user = await getVerifiedSessionUser();
   if (!user || !isEmailVerified(user)) return false;
   return (await resolveMfaContinue(user)).action === "ok";

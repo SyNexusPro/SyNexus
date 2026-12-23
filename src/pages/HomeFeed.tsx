@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { ShouldIBuyPanel } from "../components/ShouldIBuyPanel";
 import { useSynexusUIMode } from "../hooks/useSynexusUIMode";
 import { useAppIsActive } from "../hooks/useAppIsActive";
@@ -9,7 +9,8 @@ import { isNativeAndroid } from "../lib/bootExperience";
 import { sampleTokens } from "../data/tokens";
 import { EnterSynexusButton } from "../community/EnterSynexusButton";
 import { useHeraWakeWordSetting } from "../hooks/useHeraWakeWordSetting";
-import { openTitanChat } from "../lib/openOracleLogin";
+import { openOracleLogin, openTitanChat } from "../lib/openOracleLogin";
+import { getOperatorAuthSnapshot, subscribeOperatorAuth } from "../lib/operatorAuthStore";
 import { COMMUNITY_PATH, isCommunityEnabled } from "../config/community";
 import { SYNEXUS_PRICING_PATH } from "../config/proPricing";
 import { SYN_IS_LIVE, SYN_TOKEN_ID } from "../config/synToken";
@@ -31,20 +32,26 @@ export function HomeFeed() {
   const appActive = useAppIsActive();
   const nativeAndroid = isNativeAndroid();
   const { enabled: listenEnabled } = useHeraWakeWordSetting();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const scanQuery = searchParams.get("scan")?.trim() ?? "";
   const [toolsReady, setToolsReady] = useState(!nativeAndroid);
+  const [signedIn, setSignedIn] = useState(() => Boolean(getOperatorAuthSnapshot().userId));
+
+  useEffect(() => {
+    return subscribeOperatorAuth(() => setSignedIn(Boolean(getOperatorAuthSnapshot().userId)));
+  }, []);
 
   useEffect(() => {
     function scrollToScan() {
-      const hash = window.location.hash;
+      const hash = location.hash || window.location.hash;
       if (hash !== "#synscan" && hash !== "#scan") return;
       document.getElementById("synscan")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     scrollToScan();
     window.addEventListener("hashchange", scrollToScan);
     return () => window.removeEventListener("hashchange", scrollToScan);
-  }, [searchParams]);
+  }, [location.hash, location.key, searchParams]);
 
   useEffect(() => {
     if (!nativeAndroid) return;
@@ -108,6 +115,11 @@ export function HomeFeed() {
             <button type="button" className="syn-button" onClick={openScan}>
               SynScan
             </button>
+            {!signedIn ? (
+              <button type="button" className="syn-button" onClick={() => openOracleLogin()}>
+                Sign In / Sign Up
+              </button>
+            ) : null}
           </div>
           {communityOn && listenEnabled && !nativeAndroid ? <EnterSynexusButton /> : null}
         </header>

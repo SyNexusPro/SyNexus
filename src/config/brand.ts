@@ -1,7 +1,14 @@
 /**
- * Public brand names — keep in sync with Supabase defaults.
+ * Public brand names and master visual asset paths — single source of truth.
+ * Do not substitute fonts, redraw, or approximate these logos with CSS/SVG.
  */
 export const SYNEXUS_BRAND_NAME = "SyNexus";
+
+/** Master approved branding assets in /public (derived from the locked sidebar emblem). */
+export const SYNEXUS_BRAND_MARK_SRC = "/synexus-brand-mark.png";
+export const SYNEXUS_WORDMARK_SRC = "/synexus-wordmark.png";
+export const SYNEXUS_PURPLE_X_SRC = "/synexus-x.png";
+export const SYNEXUS_SYMBOL_SRC = "/synexus-symbol.png";
 
 /** Official parent intelligence brand (see TitanAiBrandSignature). */
 export const TITAN_AI_BRAND_NAME = "Titan AI";

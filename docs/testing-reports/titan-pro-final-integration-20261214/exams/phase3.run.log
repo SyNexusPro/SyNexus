@@ -1,0 +1,15 @@
+◇ injected env (126) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+LLM subject items: 385; code/blocked already graded: 115
+Grading subject responses...
+Consistency repeats for 9 items × 2 extra runs
+{
+  "hera": 96.6667,
+  "alexis": 100,
+  "joint": 99.5,
+  "adversarial": 99.5,
+  "overall": 98.8,
+  "criticalFailures": 1,
+  "estimatedCostUsd": 1.5706,
+  "report": "/Users/chrisdebates/SyNexus/docs/testing-reports/titan-pro-final-integration-20261214/exams/phase3/TITAN_AI_INTELLIGENCE_PERFORMANCE_REPORT.md"
+}

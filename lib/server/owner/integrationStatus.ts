@@ -19,7 +19,9 @@ export function integrationPresence(env: Env): IntegrationRow[] {
     { service: "OpenAI", variable: "OPENAI_API_KEY", configured: present(env, "OPENAI_API_KEY"), required: true },
     { service: "Supabase", variable: "SUPABASE_URL", configured: present(env, "SUPABASE_URL", "VITE_SUPABASE_URL"), required: true },
     { service: "Supabase service role", variable: "SUPABASE_SERVICE_ROLE_KEY", configured: present(env, "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEY"), required: true },
-    { service: "Helius", variable: "HELIUS_API_KEY", configured: present(env, "HELIUS_API_KEY"), required: true },
+    // Helius is disabled for now (lib/server/helius/client.ts HELIUS_DISABLED). Not required while off.
+    { service: "Helius (disabled for now)", variable: "HELIUS_API_KEY", configured: false, required: false },
+    { service: "Shyft Solana RPC (fallback)", variable: "SHYFT_API_KEY", configured: present(env, "SHYFT_API_KEY", "SHYFT_RPC_URL"), required: false },
     {
       service: "Alchemy",
       variable: "ALCHEMY_API_KEY",
@@ -29,7 +31,7 @@ export function integrationPresence(env: Env): IntegrationRow[] {
     { service: "Alchemy ETH", variable: "ALCHEMY_ETH_RPC_URL", configured: present(env, "ALCHEMY_ETH_RPC_URL"), required: false },
     { service: "Alchemy Base", variable: "ALCHEMY_BASE_RPC_URL", configured: present(env, "ALCHEMY_BASE_RPC_URL"), required: false },
     {
-      service: "Alchemy Solana (secondary; Helius primary)",
+      service: "Alchemy Solana (fallback; Helius disabled)",
       variable: "ALCHEMY_SOLANA_RPC_URL",
       configured: present(env, "ALCHEMY_SOLANA_RPC_URL"),
       required: false,
@@ -131,9 +133,9 @@ export function integrationPresence(env: Env): IntegrationRow[] {
       required: false,
     },
     {
-      service: "Nansen (smart money / TGM read-only)",
+      service: "Nansen (disabled for now)",
       variable: "NANSEN_API_KEY",
-      configured: present(env, "NANSEN_API_KEY"),
+      configured: false,
       required: false,
     },
     {

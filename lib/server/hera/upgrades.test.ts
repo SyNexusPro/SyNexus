@@ -101,7 +101,7 @@ test("memory text does not invent a hit when nothing was stored", () => {
   assert.equal(lessonTextFromSnapshot({}), "");
 });
 
-test("MCP lists only approved tools and refuses a swap", async () => {
+test("MCP lists only public approved tools, isolates owner-only tools, and refuses a swap", async () => {
   const runners = {
     venueDesk: async () => "desk",
     alexusLearning: async () => "lessons",
@@ -119,6 +119,15 @@ test("MCP lists only approved tools and refuses a swap", async () => {
     santimentOnchain: async () => "santiment ok",
     arkhamIntel: async () => "arkham ok",
     alexisOversight: async () => "alexis ok",
+    developerStatus: async () => "developer ok",
+    systemInvestigation: async () => "system ok",
+    synscanCheck: async () => "synscan ok",
+    wireNews: async () => "wire ok",
+    ownerBrief: async () => "brief ok",
+    ownerDiagnostics: async () => "diag ok",
+    ownerDeploymentStatus: async () => "deploy ok",
+    ownerDevTask: async () => "devtask ok",
+    ownerInstructions: async () => "instructions ok",
   };
   const listed = await dispatchMcp({ jsonrpc: "2.0", id: 1, method: "tools/list" }, runners);
   const tools = (listed.json as { result: { tools: { name: string }[] } }).result.tools.map((tool) => tool.name);
@@ -138,10 +147,22 @@ test("MCP lists only approved tools and refuses a swap", async () => {
     "coinalyze_derivatives",
     "santiment_onchain",
     "arkham_intel",
-    "alexis_oversight",
+    "synscan_check",
+    "wire_news",
   ]);
   const refused = await callApprovedTool("swap", {}, runners);
   assert.equal(refused.ok, false);
+  const ownerDenied = await callApprovedTool("owner_diagnostics", {}, runners, { owner: false });
+  assert.deepEqual(ownerDenied, { ok: false, error: "owner_only_tool" });
+  const ownerAllowed = await callApprovedTool("owner_diagnostics", {}, runners, { owner: true, userId: "owner-1" });
+  assert.deepEqual(ownerAllowed, { ok: true, text: "diag ok" });
+  const watchlistMutateDenied = await callApprovedTool(
+    "alchemy_watchlist",
+    { action: "add", address: "0x0000000000000000000000000000000000000001" },
+    runners,
+    { owner: false },
+  );
+  assert.deepEqual(watchlistMutateDenied, { ok: false, error: "owner_only_tool" });
   const called = await dispatchMcp({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "swap" } }, runners);
   assert.equal((called.json as { result: { isError: boolean } }).result.isError, true);
 });

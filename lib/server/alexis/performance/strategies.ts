@@ -38,6 +38,47 @@ export type AssetStrategy = {
   allowBearEntries: false;
   allowVolatileEntries: boolean;
   version: string;
+  // ---- Risk-optimization extensions (all optional; undefined/0 = legacy behavior) ----
+  /** Evaluate stop/trail on bar high/low (stop checked first = pessimistic) instead of close only. */
+  intrabarExits?: boolean;
+  /** Volatility-adjusted stop: stop% = clamp(mult * ATR% * 100, volStopMinPct, volStopMaxPct) set at entry. */
+  volStopAtrMult?: number;
+  volStopMinPct?: number;
+  volStopMaxPct?: number;
+  /** Fee-aware profit trail: arms only after peak gain >= mult x round-trip cost (fees + slippage). */
+  trailArmCostMultiple?: number;
+  /** Once armed, exit when this % of the peak open profit has been given back. */
+  trailGivebackOfProfitPct?: number;
+  /** Legacy desk giveback: exit when price <= peak*(1-pct) while above entry (replicates paperPositions.ts). */
+  legacyGivebackPct?: number;
+  /** Bars to wait after any exit before a new entry (entries only; exits are never delayed). */
+  cooldownBars?: number;
+  /** Extra wait after a stop-out. */
+  cooldownAfterStopBars?: number;
+  /** "structure" = SMA structure (default). "always" = enter whenever flat (replicates the desk's unfiltered entries). */
+  entryMode?: "structure" | "always";
+  /** Expected move = ATR% x this (default keeps legacy formula). Used with minEdgeMultiple. */
+  edgeAtrMult?: number;
+  /** Replicates the observed desk bug: force exit on the bar after entry. */
+  forceExitAfterBars?: number;
+  /** Specialist weighting: "assumed" (legacy default priors) or "verified" (measured lift only). */
+  specialistWeighting?: "assumed" | "verified";
+  // ---- Dynamic stop, net-trail, and volatility-targeted sizing extensions (paper only) ----
+  /** Once net unrealized gain >= breakevenArmPct, ratchet stop floor up to breakevenFloorPct (net %). */
+  breakevenArmPct?: number;
+  breakevenFloorPct?: number;
+  /** Override net-profit trail arming threshold (% net after estimated round-trip costs). */
+  netTrailArmPct?: number;
+  /** Override net-profit trail retention fraction (0..1, e.g. 0.65 retains 65% of peak open net profit). */
+  netTrailRetain?: number;
+  /** Fixed-fractional risk budget per trade (% of equity risked to initial stop), strictly <= 50% Aegis cap. */
+  riskPerTradePct?: number;
+  /** Volatility-targeting ATR% reference (e.g. 0.015 = 1.5% hourly ATR); scales size inversely to ATR. */
+  targetVolAtrPct?: number;
+  /** Minimum exposure % floor when dynamic sizing is enabled. */
+  minExposurePct?: number;
+  /** When true, rely on stops + dynamic breakeven + profit trail instead of fast-SMA streak trend exit. */
+  disableTrendExit?: boolean;
 };
 
 export const BASELINE_STRATEGY: AssetStrategy = {

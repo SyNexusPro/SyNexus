@@ -1,0 +1,236 @@
+{
+  "probedAt": "2026-12-17T17:48:52.714Z",
+  "checks": [
+    {
+      "name": "DexScreener",
+      "consumers": [
+        "Hera",
+        "Alexis",
+        "SynScan"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 246,
+      "detail": "OK"
+    },
+    {
+      "name": "GeckoTerminal",
+      "consumers": [
+        "Hera",
+        "Alexis",
+        "SynScan"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 581,
+      "detail": "OK"
+    },
+    {
+      "name": "CoinGecko",
+      "consumers": [
+        "Hera",
+        "Alexis",
+        "Markets"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 231,
+      "detail": "OK"
+    },
+    {
+      "name": "RugCheck",
+      "consumers": [
+        "Hera",
+        "Alexis",
+        "SynScan"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 470,
+      "detail": "OK"
+    },
+    {
+      "name": "GoPlus (Solana)",
+      "consumers": [
+        "Hera",
+        "Alexis",
+        "SynScan"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 346,
+      "detail": "OK"
+    },
+    {
+      "name": "Jupiter Quote",
+      "consumers": [
+        "Hera",
+        "Alexis",
+        "SynScan"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 167,
+      "detail": "OK"
+    },
+    {
+      "name": "Raydium",
+      "consumers": [
+        "Hera",
+        "Alexis"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 298,
+      "detail": "OK"
+    },
+    {
+      "name": "Birdeye",
+      "consumers": [
+        "Hera",
+        "Alexis",
+        "SynScan"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 180,
+      "detail": "OK"
+    },
+    {
+      "name": "Pyth DouroLabs",
+      "consumers": [
+        "Hera",
+        "Alexis"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 432,
+      "detail": "OK"
+    },
+    {
+      "name": "Helius Solana RPC",
+      "consumers": [
+        "Hera",
+        "Alexis",
+        "SynScan"
+      ],
+      "status": 429,
+      "ok": false,
+      "ms": 282,
+      "detail": "max usage reached"
+    },
+    {
+      "name": "Alchemy Solana RPC",
+      "consumers": [
+        "Hera",
+        "Alexis",
+        "Wallets"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 387,
+      "detail": "OK"
+    },
+    {
+      "name": "Alchemy Ethereum RPC",
+      "consumers": [
+        "Hera",
+        "Wallets",
+        "SynScan"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 418,
+      "detail": "OK"
+    },
+    {
+      "name": "Coinalyze (Intel)",
+      "consumers": [
+        "Hera",
+        "Alexis"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 352,
+      "detail": "OK"
+    },
+    {
+      "name": "Arkham Intel",
+      "consumers": [
+        "Hera",
+        "Alexis"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 469,
+      "detail": "OK"
+    },
+    {
+      "name": "Nansen",
+      "consumers": [
+        "Hera",
+        "Alexis"
+      ],
+      "status": 403,
+      "ok": false,
+      "ms": 554,
+      "detail": "{\"error\":\"Insufficient credits\",\"message\":\"Insufficient credits remaining to call this endpoint.\",\"c"
+    },
+    {
+      "name": "Santiment",
+      "consumers": [
+        "Hera",
+        "Alexis"
+      ],
+      "status": 429,
+      "ok": false,
+      "ms": 465,
+      "detail": "{\"error\": {\"status_code\": 429, \"status\": \"Rate Limit Reached\"}}"
+    },
+    {
+      "name": "OpenAI API",
+      "consumers": [
+        "Hera",
+        "Alexis"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 1145,
+      "detail": "OK"
+    },
+    {
+      "name": "Coinbase Exchange Public",
+      "consumers": [
+        "Alexis Risk Guard"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 276,
+      "detail": "OK"
+    },
+    {
+      "name": "Supabase Auth Health",
+      "consumers": [
+        "Auth",
+        "RLS",
+        "Sync"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 348,
+      "detail": "OK"
+    },
+    {
+      "name": "Production Web & Turnstile",
+      "consumers": [
+        "Web",
+        "iOS Shell",
+        "Auth"
+      ],
+      "status": 200,
+      "ok": true,
+      "ms": 1890,
+      "detail": "OK"
+    }
+  ]
+}

@@ -37,7 +37,7 @@ export function watchlistCapabilitySnapshot(env: Record<string, string | undefin
     liveTrading: false,
     networks: listConfiguredAddressWebhooks(env),
     installed: listInstalledAddressWebhooks(env),
-    note: "Only installed shared webhooks are synced. Solana stays on Helius. Testnets/Optimism/UTXO Address Activity are not installed.",
+    note: "Only installed shared webhooks are synced. Solana is not installed here (Helius disabled for now). Testnets/Optimism/UTXO Address Activity are not installed.",
   };
 }
 

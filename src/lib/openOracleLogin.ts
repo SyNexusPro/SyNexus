@@ -59,3 +59,16 @@ export function openTitanGateInPlace(): void {
 export function openOracleLogin(): void {
   window.dispatchEvent(new Event(ORACLE_OPEN_LOGIN_EVENT));
 }
+
+let pendingRedirectLogin = false;
+
+/** Arm a one-shot login sheet open across an AuthGuard redirect without polluting history.state. */
+export function armPostRedirectLogin(): void {
+  pendingRedirectLogin = true;
+}
+
+export function consumePostRedirectLogin(): boolean {
+  if (!pendingRedirectLogin) return false;
+  pendingRedirectLogin = false;
+  return true;
+}

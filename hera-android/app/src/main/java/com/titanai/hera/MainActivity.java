@@ -64,7 +64,8 @@ public class MainActivity extends Activity {
             + "var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;if(Ctor&&Ctor.prototype&&Ctor.prototype.start){var start=Ctor.prototype.start;"
             + "Ctor.prototype.start=function(){if(window.__heraMicPaused)return;window.__heraRecs.push(this);return start.apply(this,arguments);};}"
             + "window.__heraStopMic=function(){window.__heraMicPaused=true;(window.__heraStreams||[]).forEach(function(stream){try{stream.getTracks().forEach(function(track){track.stop();});}catch(e){}});"
-            + "window.__heraStreams=[];(window.__heraRecs||[]).forEach(function(rec){try{rec.abort();}catch(e){}});window.__heraRecs=[];};})();";
+            + "window.__heraStreams=[];(window.__heraRecs||[]).forEach(function(rec){try{rec.abort();}catch(e){}});window.__heraRecs=[];};"
+            + "window.__heraResumeMic=function(){window.__heraMicPaused=false;};})();";
 
     private WebView webView;
     private WebViewAssetLoader assetLoader;
@@ -84,7 +85,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WebView.setWebContentsDebuggingEnabled(true);
+        boolean debuggable = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        WebView.setWebContentsDebuggingEnabled(debuggable);
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, MIC_REQUEST);
         }
@@ -158,10 +160,12 @@ public class MainActivity extends Activity {
         if (remainder == null) return;
         intent.removeExtra("heraWakeRemainder");
         final String safe = remainder;
+        // Keep under 200ms so wake → live mic handoff feels immediate (target ≤500ms).
         mainHandler.postDelayed(() -> {
             if (webView == null) return;
             webView.evaluateJavascript(
                 "(function(){try{"
+                    + "if(window.__heraResumeMic)window.__heraResumeMic();"
                     + "window.dispatchEvent(new CustomEvent('hera-native-wake',{detail:{remainder:"
                     + jsonQuote(safe)
                     + "}}));"
@@ -170,7 +174,7 @@ public class MainActivity extends Activity {
                     + "}catch(e){}})();",
                 null
             );
-        }, 600);
+        }, 150);
     }
 
     private JSONObject readCloudConfig() {
@@ -547,6 +551,16 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String getDeviceId() {
+            return vault.getOrCreateDeviceId();
+        }
+
+        @JavascriptInterface
+        public boolean isHardwareVaultActive() {
+            return vault.isHardwareKeystoreActive();
+        }
+
+        @JavascriptInterface
         public boolean startWakeWord(String phrase) {
             mainHandler.post(() -> {
                 if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -832,6 +846,10 @@ public class MainActivity extends Activity {
         super.onResume();
         if (webView == null) return;
         webView.onResume();
+        webView.evaluateJavascript(
+            "(function(){try{if(window.__heraResumeMic)window.__heraResumeMic();}catch(e){}})();",
+            null
+        );
         if (companionPaused) {
             companionPaused = false;
             // Soft resume — restore session without forcing a login wall.
@@ -844,9 +862,28 @@ public class MainActivity extends Activity {
                     if (webView != null) {
                         webView.evaluateJavascript(vault.restoreWebStorageScript(), null);
                         webView.evaluateJavascript(buildCompanionBoot(sessionReady), null);
+                        // Undo the onPause mic latch or getUserMedia rejects forever.
+                        webView.evaluateJavascript(
+                            "(function(){try{if(window.__heraResumeMic)window.__heraResumeMic();}catch(e){}})();",
+                            null
+                        );
                     }
                 });
             });
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != MIC_REQUEST || webView == null) return;
+        if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            // Mic was granted after the first attempt failed permanently in-page.
+            webView.evaluateJavascript(
+                "(function(){try{if(window.__heraResumeMic)window.__heraResumeMic();"
+                    + "if(window.heraLiveVoice){window.heraLiveVoice.setMuted(false);window.heraLiveVoice.startListening();}}catch(e){}})();",
+                null
+            );
         }
     }
 

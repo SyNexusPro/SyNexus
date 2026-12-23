@@ -1,0 +1,73 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+▶ Alexis live trading lockdown
+  ✔ keeps hard-off engaged (0.864393ms)
+  ✔ denies live execution even when both env live flags are true (0.359325ms)
+  ✔ forces automated mode down to paper (0.149262ms)
+  ✔ survives empty env (restart/deploy default) (0.109906ms)
+✔ Alexis live trading lockdown (2.898987ms)
+▶ Phase 3 — live trading lockdown
+  ✔ hard-off remains true and env cannot arm fills (0.86003ms)
+  ✔ workers never report liveWorkersArmed after feature+env arm attempt (2.413843ms)
+✔ Phase 3 — live trading lockdown (4.443036ms)
+▶ Phase 3 — Myrmidon 100 specialists
+  ✔ defines KPI + tools for exactly 100 specialists (0.508298ms)
+  ✔ inspects all specialists and classifies Oracle idle / Aegis blocked (1.718932ms)
+✔ Phase 3 — Myrmidon 100 specialists (2.46772ms)
+▶ Phase 3 — A2A + duplicate prevention + paper engine
+  ✔ sends customer-isolated A2A and paper qualify handoff (1.038635ms)
+  ✔ prevents duplicate proposals for same user+mint (0.534523ms)
+  ✔ paper engine never signs and respects risk + lockdown (1.163303ms)
+✔ Phase 3 — A2A + duplicate prevention + paper engine (3.001433ms)
+▶ Phase 3 — sessions, risk rules, sandbox
+  ✔ coerces automated mode to paper and emergency stop works (0.561164ms)
+  ✔ enforces 50% hard ceiling and fee/slippage skips (0.192834ms)
+  ✔ sandbox catalog never claims liveReady (0.350387ms)
+  ✔ persistence mode is labeled (durable or process-local) (0.084631ms)
+  ✔ lockdown snapshot survives restart-like empty env (0.065632ms)
+✔ Phase 3 — sessions, risk rules, sandbox (1.517578ms)
+▶ Phase 4 — model routing
+  ✔ denies live execution tools for every purpose (1.07731ms)
+  ✔ routes Alexis assist to Hera tip-of-line chat pin (0.172689ms)
+✔ Phase 4 — model routing (2.463718ms)
+▶ Phase 4 — agent memory + learning
+  ✔ isolates memory by customer and never raises risk (2.590968ms)
+✔ Phase 4 — agent memory + learning (2.7491ms)
+▶ Phase 4 — observability + KG + lockdown
+  ✔ observability never arms live workers (2.309435ms)
+✔ Phase 4 — observability + KG + lockdown (2.435769ms)
+▶ securityVeto — deterministic enforcement
+  ✔ rejects live execution while hard-off is active (1.057229ms)
+  ✔ rejects confirmed honeypot after Hera veto — Alexis cannot override (2.456278ms)
+  ✔ rejects scam and malicious contract findings (0.175824ms)
+  ✔ pauses on unverified / contradictory security info (0.20091ms)
+  ✔ fails closed when required screen is missing (0.150051ms)
+  ✔ rejects capital limit breaches via risk path (0.606222ms)
+✔ securityVeto — deterministic enforcement (6.102053ms)
+✔ blocks adult and phishing content (4.101527ms)
+✔ allows on-topic crypto discussion with opinions (1.580596ms)
+✔ flags shortened promo links for review (0.416661ms)
+✔ extracts Solana-like mint candidates (0.231143ms)
+✔ Pantheon and owner open social; Next Level and trial do not (0.985554ms)
+✔ community config keeps The Wire name and /community path (0.401672ms)
+✔ production Vercel project is synexus, not HiveMind (0.355952ms)
+✔ legacy HiveMind localStorage keys still migrate into SyNexus keys (0.195129ms)
+✔ gateway still registers community access, shield, and wire-desk (0.230397ms)
+✔ Olympus Wire division bots remain five desk publishers (0.097528ms)
+✔ Hera face assets are preserved for later Wire integration (0.307543ms)
+✔ The Wire desk keeps exactly five dedicated bots (1.363652ms)
+✔ Wire bots are publishers only — none are named Hera (0.29386ms)
+▶ Hera companion restore guards (Marin + Titan wake + no TTS swap)
+  ✔ pins approved Marin voice in preference, companion boot, and native bridge (1.46146ms)
+  ✔ ships Titan/Hera on-device wake engine + microphone foreground service (0.625411ms)
+  ✔ companion OwnerHera starts native wake when backgrounded and handles hera-native-wake (0.215702ms)
+  ✔ wake aliases still include Titan in shared wake matcher (0.305149ms)
+  ✔ version floor advances for the restore APK (0.324191ms)
+✔ Hera companion restore guards (Marin + Titan wake + no TTS swap) (4.438557ms)
+ℹ tests 44
+ℹ suites 10
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2033.387963

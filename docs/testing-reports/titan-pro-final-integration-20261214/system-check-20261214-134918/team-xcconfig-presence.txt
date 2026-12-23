@@ -1,0 +1,3 @@
+// Example: APPLE_DEVELOPMENT_TEAM = ***
+APPLE_DEVELOPMENT_TEAM = ***
+TEAM_SET=yes len=10

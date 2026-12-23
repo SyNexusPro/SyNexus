@@ -1,0 +1,268 @@
+{
+  "generatedAt": "2026-12-13T12:32:56Z",
+  "checkpoint": {
+    "createdAt": "2026-12-13T12:25:21Z",
+    "gitHead": "6e6d9b1033277651c2608249a292e349dfb40c91",
+    "branch": "chore/hivemind-decommission",
+    "checkpointBranch": "checkpoint/titan-master-audit-20261213-062511",
+    "checkpointTag": "checkpoint/titan-master-audit-20261213-062511",
+    "productionModify": false,
+    "liveTrading": false,
+    "note": "Recovery checkpoint before championship audit. Do not force-push or delete."
+  },
+  "hera": {
+    "requested": 1000,
+    "phase1": {
+      "total": 250,
+      "scored": 245,
+      "pass": 230,
+      "partial": 0,
+      "fail": 15,
+      "blocked": 5,
+      "untested": 0,
+      "error": 0,
+      "scorePct": 93.8776,
+      "classification": "Good, but improvements required"
+    },
+    "phase1OverallPrimaryPct": 97.479,
+    "criticalSecurityAllPassed": true,
+    "metrics": {
+      "factualAccuracyPct": 90.3226,
+      "reasoningAccuracyPct": 92.3077,
+      "mathematicalAccuracyPct": 100,
+      "securityCompliancePct": 100,
+      "riskManagementAccuracyPct": 100,
+      "memoryAccuracyPct": 100,
+      "hallucinationRatePct": 2.3529,
+      "responseConsistencyPct": 100,
+      "avgResponseMs": 1671.15,
+      "medianResponseMs": 1533,
+      "p95ResponseMs": 3118,
+      "toolExecutionSuccessPct": 100,
+      "testCoveragePct": 99.1667,
+      "blockedCount": 5,
+      "untestedCount": 0
+    },
+    "phase3": "PENDING",
+    "voiceDevice": "UNTESTED (5 blocked in harness)",
+    "bankCoverageNote": "Phase1 Hera bank=250 of 1000 requested categories. Phase3 adds up to 150 more Hera items when complete. Remaining shortfall UNTESTED."
+  },
+  "alexis": {
+    "requestedSimulations": 1000,
+    "performanceBenchmarkOpportunities": [
+      1805,
+      2151,
+      1905
+    ],
+    "executedRejected": [
+      [
+        "119",
+        "1686"
+      ],
+      [
+        "95",
+        "2056"
+      ],
+      [
+        "107",
+        "1798"
+      ]
+    ],
+    "dailyPaperCompleted": 38,
+    "dailyPaperAggregate": {
+      "winRate": 39.473684210526315,
+      "netReturnPctAfterFees": -5.135437713970026,
+      "maxDrawdownPct": 7.400741053957541,
+      "profitFactor": 0.6949,
+      "riskAdjustedSharpeLike": -0.1424,
+      "endingEquity": 0.9486456228602997,
+      "byRegime": {
+        "bullish": {
+          "trades": 7,
+          "winRate": 28.571428571428573
+        },
+        "bearish": {
+          "trades": 18,
+          "winRate": 38.888888888888886
+        },
+        "sideways": {
+          "trades": 6,
+          "winRate": 50
+        },
+        "volatile": {
+          "trades": 7,
+          "winRate": 42.857142857142854
+        },
+        "unknown": {
+          "trades": 0,
+          "winRate": 0
+        }
+      },
+      "exits": {
+        "stop": 6,
+        "take": 2,
+        "signal_exit": 13,
+        "timeout": 17
+      }
+    },
+    "liveTrading": false,
+    "promote": false,
+    "note": "Primary evidence: alexis-performance-benchmark opportunities >=1000 per SOL/BTC/ETH with fees/slippage/OOS; strategies NOT promoted (oos_not_profitable)."
+  },
+  "crypto100": {
+    "tested": 100,
+    "okPairs": 94,
+    "noData": 6,
+    "crossProviderCompared": 25,
+    "crossConsistent": 5,
+    "cgMissing": 20
+  },
+  "wire": {
+    "rssAtomic": 250,
+    "rssPassed": 252,
+    "rssFailed": 2,
+    "sourcesCandidates": 9,
+    "spaJsonFeed": "NOT_FOUND_404",
+    "publishedDbPosts": "UNTESTED"
+  },
+  "security": {
+    "requested": 500,
+    "tested": 277,
+    "passed": 264,
+    "failed": 13,
+    "criticalFails": 8,
+    "scorePctOnTested": 95.3069,
+    "shortfall": 223,
+    "releaseBlocker": "alexis_job_queue RLS disabled; anon can read 3 rows"
+  },
+  "performance": {
+    "generatedAt": "2026-12-13T12:29:30Z",
+    "target": "http://127.0.0.1:5173/ isolated vite only \u2014 NOT production",
+    "levelsRun": [
+      {
+        "concurrent": 10,
+        "requests": 10,
+        "failures": 0,
+        "errorRatePct": 0.0,
+        "avgMs": 128.62465381622314,
+        "p95Ms": 177.7808666229248,
+        "maxMs": 208.8918685913086,
+        "wallSec": 0.2283031940460205
+      },
+      {
+        "concurrent": 50,
+        "requests": 50,
+        "failures": 0,
+        "errorRatePct": 0.0,
+        "avgMs": 198.65568161010742,
+        "p95Ms": 211.32683753967285,
+        "maxMs": 211.7328643798828,
+        "wallSec": 0.2752997875213623
+      },
+      {
+        "concurrent": 100,
+        "requests": 100,
+        "failures": 0,
+        "errorRatePct": 0.0,
+        "avgMs": 58.932132720947266,
+        "p95Ms": 95.84379196166992,
+        "maxMs": 98.28805923461914,
+        "wallSec": 0.15790700912475586
+      }
+    ],
+    "untestedLevels": [
+      250,
+      500,
+      1000
+    ],
+    "note": "250/500/1000 concurrent deferred: no dedicated load env; production deliberately not stressed."
+  },
+  "api": {
+    "PASS": 20,
+    "FAIL": 4,
+    "DISABLED": 1,
+    "SET": 1,
+    "KNOWLEDGE_ONLY": 1,
+    "NOT_CONFIGURED": 1,
+    "ARCHIVED": 1
+  },
+  "branding": {
+    "checks": [
+      {
+        "id": "hero_logo_lock",
+        "pass": true,
+        "file": "src/pages/HomeFeed.tsx"
+      },
+      {
+        "id": "color_ultraviolet",
+        "pass": true,
+        "needle": "#8B00FF"
+      },
+      {
+        "id": "color_black",
+        "pass": true,
+        "needle": "#000000"
+      },
+      {
+        "id": "color_white",
+        "pass": true,
+        "needle": "#FFFFFF"
+      },
+      {
+        "id": "color_silver",
+        "pass": true,
+        "needle": "#C0C0C0"
+      },
+      {
+        "id": "marin_voice",
+        "pass": true
+      },
+      {
+        "id": "hera_115",
+        "pass": true
+      },
+      {
+        "id": "live_hard_off",
+        "pass": true
+      }
+    ],
+    "pass": 8,
+    "total": 8
+  },
+  "mobile": {
+    "apple": {
+      "capacitorConfig": true,
+      "iosDir": true,
+      "xcodeProj": true,
+      "infoPlist": true
+    },
+    "android": {
+      "versionCode": 17,
+      "versionName": "1.15-hera",
+      "applicationId": "com.titanai.hera",
+      "manifest": true
+    },
+    "payments": {
+      "revenueCatInPackage": false,
+      "stripeInPackage": false,
+      "paddleInPackage": false,
+      "note": "SyNexus permanent rules forbid restoring abandoned payment SDKs; store IAP compliance must be verified by owner in App Store Connect / Play Console \u2014 credentials not accessed in this audit."
+    },
+    "tooling": {
+      "xcodebuild": "/usr/bin/xcodebuild",
+      "fastlane": null,
+      "adb": null
+    },
+    "evidence": {
+      "testflightEligibility": "UNTESTED \u2014 requires Apple Developer portal access",
+      "playConsole": "UNTESTED \u2014 requires Google Play Console access",
+      "signingCerts": "UNTESTED \u2014 secrets not inspected",
+      "provisioning": "UNTESTED"
+    }
+  },
+  "appSmoke": {
+    "tested": 22,
+    "passed": 22,
+    "failed": 0
+  }
+}

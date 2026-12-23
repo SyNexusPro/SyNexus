@@ -2,7 +2,7 @@
  * Measurable Myrmidon Legion health — reads engine agents.json when present.
  * Does not spawn LLM processes. Live trading remains gated elsewhere.
  */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { CORPS_DIVISIONS, buildMyrmidonRoster } from "./inventory.js";
 import { HARD_MAX_EXPOSURE_PCT } from "../riskEngine.js";
@@ -27,7 +27,12 @@ export type MyrmidonHealthSnapshot = {
   notes: string[];
 };
 
+/** The engine rewrites agents.json every tick. Older than this means it is not running. */
+export const AGENTS_STALE_MS = 60 * 60 * 1000;
+let staleSince: string | null = null;
+
 function loadAgentsJson(): Array<Record<string, unknown>> | null {
+  staleSince = null;
   const candidates = [
     resolve(process.cwd(), "vendor/alexus-engine/data/corps/agents.json"),
     resolve(process.env.HOME || "", "Alexus/data/corps/agents.json"),
@@ -35,6 +40,11 @@ function loadAgentsJson(): Array<Record<string, unknown>> | null {
   for (const path of candidates) {
     if (!existsSync(path)) continue;
     try {
+      const writtenAt = statSync(path).mtimeMs;
+      if (Date.now() - writtenAt > AGENTS_STALE_MS) {
+        staleSince = new Date(writtenAt).toISOString();
+        continue;
+      }
       const raw = JSON.parse(readFileSync(path, "utf8"));
       if (Array.isArray(raw)) return raw as Array<Record<string, unknown>>;
       if (raw && Array.isArray(raw.agents)) return raw.agents as Array<Record<string, unknown>>;
@@ -51,7 +61,8 @@ export function buildMyrmidonHealthSnapshot(): MyrmidonHealthSnapshot {
   const live = loadAgentsJson();
   const byId = new Map((live || []).map((a) => [String(a.id), a]));
   const notes: string[] = [];
-  if (!live) notes.push("agents.json not readable — falling back to static roster with unknown runtime state.");
+  if (staleSince) notes.push(`agents.json was last written ${staleSince}. The engine is not running, so no role is reported as working.`);
+  else if (!live) notes.push("agents.json not readable — falling back to static roster with unknown runtime state.");
   else notes.push(`Loaded ${live.length} runtime rows from corps agents.json.`);
 
   const agents: MyrmidonAgentHealth[] = roster.map((row) => {

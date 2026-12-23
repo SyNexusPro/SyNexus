@@ -154,7 +154,11 @@ export class HeraVoice {
         try {
           await this.playFallbackMp3(spoken, gen);
         } catch {
-          await this.playBrowserSpeech(spoken, gen);
+          try {
+            await this.playBrowserSpeech(spoken, gen);
+          } catch {
+            // Browser speech synthesis is best-effort; never leak an unhandled rejection.
+          }
         }
       }
     } finally {

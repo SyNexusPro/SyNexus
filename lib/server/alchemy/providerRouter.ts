@@ -1,6 +1,6 @@
 /**
  * Intelligent multi-provider selection for Titan AI chain reads.
- * Solana primary: Helius (+ Birdeye market data where keyed on client).
+ * Solana primary: Helius when enabled and keyed (currently disabled for now); otherwise Alchemy Solana fallback.
  * EVM / UTXO: Alchemy Token + Transfers APIs.
  * Optimism excluded. Never signs or executes trades.
  */

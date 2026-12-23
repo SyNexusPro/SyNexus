@@ -3,7 +3,7 @@
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL: string;
   readonly VITE_SUPABASE_ANON_KEY: string;
-  readonly VITE_BIRDEYE_API_KEY?: string;
+  // Server-only Birdeye keys stay in BIRDEYE_API_KEY on the server, never VITE_.
   readonly VITE_SOLANA_RPC_URL?: string;
   /** Reown AppKit / WalletConnect Cloud project ID (public, domain-allowlisted). Required for SyN Wallet. */
   readonly VITE_WALLETCONNECT_PROJECT_ID?: string;
@@ -21,6 +21,8 @@ interface ImportMetaEnv {
   readonly VITE_ADSENSE_HOME_SLOT?: string;
   /** Optional WebAuthn passkeys. Supabase phone MFA is the required AAL2 method. */
   readonly VITE_SYNEXUS_PASSKEYS?: string;
+  /** Cloudflare Turnstile site key (public). Secret stays TURNSTILE_SECRET_KEY server-only. */
+  readonly VITE_TURNSTILE_SITE_KEY?: string;
 }
 
 interface ImportMeta {

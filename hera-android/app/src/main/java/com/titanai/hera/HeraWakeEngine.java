@@ -31,10 +31,10 @@ public final class HeraWakeEngine {
     }
 
     private static final String TAG = "HeraWakeEngine";
-    private static final long RESTART_BASE_MS = 900L;
-    private static final long RESTART_MAX_MS = 5000L;
+    private static final long RESTART_BASE_MS = 1200L;
+    private static final long RESTART_MAX_MS = 6000L;
     /** Brief window only — never leave STREAM_NOTIFICATION muted for the session. */
-    private static final long BEEP_PULSE_MUTE_MS = 280L;
+    private static final long BEEP_PULSE_MUTE_MS = 480L;
     private static final Pattern WAKE = Pattern.compile(
         "(?:(?:hey|hi|ok|okay|yo)\\s+)?(?:hera|hara|heera|heira|hira|haira|titan|tighten|tyton|titen|tytan)\\b[,.!?]?",
         Pattern.CASE_INSENSITIVE
@@ -178,13 +178,16 @@ public final class HeraWakeEngine {
                 muteDepth--;
             }
             // Only touch notification/system streams for the pulse; restore promptly.
+            // OS SpeechRecognizer start chirp rides notification/system (and sometimes DTMF).
             if (Build.VERSION.SDK_INT >= 23) {
                 int adj = mute ? AudioManager.ADJUST_MUTE : AudioManager.ADJUST_UNMUTE;
                 am.adjustStreamVolume(AudioManager.STREAM_NOTIFICATION, adj, 0);
                 am.adjustStreamVolume(AudioManager.STREAM_SYSTEM, adj, 0);
+                am.adjustStreamVolume(AudioManager.STREAM_DTMF, adj, 0);
             } else {
                 am.setStreamMute(AudioManager.STREAM_NOTIFICATION, mute);
                 am.setStreamMute(AudioManager.STREAM_SYSTEM, mute);
+                am.setStreamMute(AudioManager.STREAM_DTMF, mute);
             }
         } catch (Exception error) {
             Log.w(TAG, "recognizer beep mute failed", error);
@@ -211,7 +214,10 @@ public final class HeraWakeEngine {
         @Override public void onBeginningOfSpeech() {}
         @Override public void onRmsChanged(float rmsdB) {}
         @Override public void onBufferReceived(byte[] buffer) {}
-        @Override public void onEndOfSpeech() {}
+        @Override public void onEndOfSpeech() {
+            // Suppress OS end-of-speech recognition chirp with a brief pulse mute.
+            if (running) pulseMuteRecognizerBeep();
+        }
 
         @Override
         public void onError(int error) {

@@ -1,3 +1,4 @@
+import { isTickerImpostor } from "./token/canonicalTokens";
 import type { Token } from "../data/tokens";
 import { tokenRiskLabel } from "../data/tokens";
 import type { TitanMemoryProfile } from "./titanMemory";
@@ -131,7 +132,8 @@ export function buildTitanWatchlistBrief(symbols: string[], tokens: Token[]): st
   const lines: string[] = [`Tracking ${unique.length} watchlist symbol(s): ${unique.join(", ")}`];
 
   for (const sym of unique) {
-    const hit = tokens.find((t) => t.symbol.toUpperCase() === sym) ?? searchOracleTokens(sym, tokens)[0];
+    const genuine = tokens.filter((t) => !isTickerImpostor(sym, t.mintAddress));
+    const hit = genuine.find((t) => t.symbol.toUpperCase() === sym) ?? searchOracleTokens(sym, genuine)[0];
     if (hit) {
       lines.push(
         `${hit.symbol}: ${tokenRiskLabel(hit)} ${formatPct(hit.change24hPct)} · liq ${formatUsd(hit.liquidityUsd)}`,

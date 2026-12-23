@@ -28,4 +28,14 @@ export function migrateLegacyStorageKeys(): void {
       /* ignore quota / private mode */
     }
   }
+  for (const stale of [
+    "synexus_hera_walkthrough_invite",
+    "synexus_hera_awakening_after_walkthrough",
+  ]) {
+    try {
+      localStorage.removeItem(stale);
+    } catch {
+      /* ignore */
+    }
+  }
 }

@@ -68,6 +68,8 @@ export type DeveloperProposal = {
 
 type Env = Record<string, string | undefined>;
 
+const readyDeveloperUrls = new Set<string>();
+
 function databaseUrl(env: Env): string {
   return (env.SUPABASE_DB_URL || env.POSTGRES_URL || env.DATABASE_URL || "").trim();
 }
@@ -78,8 +80,11 @@ function connect(env: Env): postgres.Sql | null {
   return postgres(url, { max: 1, idle_timeout: 1, connect_timeout: 8, onnotice: () => undefined });
 }
 
-async function ensureSchema(sql: postgres.Sql): Promise<void> {
+async function ensureSchema(sql: postgres.Sql, env?: Env): Promise<void> {
+  const key = env ? databaseUrl(env) : "default";
+  if (readyDeveloperUrls.has(key)) return;
   await sql.unsafe(SCHEMA_SQL);
+  readyDeveloperUrls.add(key);
 }
 
 function rowToProposal(row: Record<string, unknown>): DeveloperProposal {

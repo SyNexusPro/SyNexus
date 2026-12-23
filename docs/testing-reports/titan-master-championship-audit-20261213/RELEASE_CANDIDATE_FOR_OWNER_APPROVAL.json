@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-13T12:41:00Z",
+  "actionTaken": "none_awaiting_owner_approval",
+  "production": {
+    "domains": ["www.synexus.pro", "synexus.pro"],
+    "deploymentId": "dpl_D7QbvAp9oSqbMujPNNqnKjtTpZ8Z",
+    "sha": "2183d8fe9b55799b80fef37a354a922497525126",
+    "branch": "chore/hivemind-decommission",
+    "message": "Remove embedded OTA payload from companion WebView assets."
+  },
+  "releaseCandidate": {
+    "sha": "6e6d9b1033277651c2608249a292e349dfb40c91",
+    "branch": "chore/hivemind-decommission",
+    "remoteTipWithoutLocal": "5e842ecbdac3b1d4033c6924534aefda62e969cc",
+    "deltaFromProduction": [
+      "5e842ec docs/baseline/PRODUCTION-PROTECTION.md",
+      "6e6d9b1 .github/workflows/certified-regression.yml (unpushed; needs workflow scope)"
+    ],
+    "productRuntimeDeltaFromProduction": "none",
+    "localGates": {
+      "forwardOnly": "PASS",
+      "companionProtectedHashes": "PASS",
+      "regressionGate": "PASS 353/353"
+    }
+  },
+  "failedBaselineDeployments": [
+    {
+      "id": "dpl_7D5vHritB9tXzrfa6T22We9LdfBx",
+      "sha": "430170be753bb3ce073387e99240625d40891b46",
+      "branch": "baseline/SYNEXUS-LOCKED-V1",
+      "error": "Hobby cron */10 * * * * on hera-jobs",
+      "fixedInProductionLineage": true,
+      "fixCommit": "d8b75c2 (hera-jobs -> 40 14 * * *)"
+    },
+    {
+      "id": "dpl_EazN2rPionTAySRJ3GRiVPAzP8Et",
+      "sha": "ca48d2b496de8ace7f71fd9f606f18ee9816c80e",
+      "branch": "docs/baseline-lock-report",
+      "error": "Hobby cron */10 * * * * on hera-jobs",
+      "fixedInProductionLineage": true,
+      "fixCommit": "d8b75c2"
+    }
+  ],
+  "modulesOnProduction": {
+    "heraMarin": true,
+    "heraCompanion115": true,
+    "otaUpdateJson": true,
+    "alexisLiveHardOff": true,
+    "wireFiveBots": true,
+    "platformCanonIncludeFiles": true
+  },
+  "ownerApprovalRequiredFor": [
+    "gh auth refresh -s workflow and push 6e6d9b1",
+    "merge PR #4 into main (forward-only)",
+    "optional production promote of 6e6d9b1/5e842ec (docs+CI only)",
+    "separate RLS fix for alexis_job_queue before audit-clean claim"
+  ],
+  "doNot": [
+    "promote ui/ultraviolet-plasma",
+    "deploy bare 430170b without cron fix",
+    "force-push main or baseline",
+    "rollback production",
+    "enable live trading",
+    "change Marin voice, artwork, or env secrets"
+  ]
+}

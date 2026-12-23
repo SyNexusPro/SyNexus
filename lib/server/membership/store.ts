@@ -11,8 +11,21 @@ create table if not exists public.membership_accounts (
   store_product_id text,
   store_status text,
   store_expires_at timestamptz,
+  stripe_customer_id text,
+  stripe_subscription_id text,
+  stripe_price_id text,
+  billing_provider text,
+  cancel_at_period_end boolean not null default false,
+  current_period_end timestamptz,
   updated_at timestamptz not null default now()
 );
+alter table public.membership_accounts
+  add column if not exists stripe_customer_id text,
+  add column if not exists stripe_subscription_id text,
+  add column if not exists stripe_price_id text,
+  add column if not exists billing_provider text,
+  add column if not exists cancel_at_period_end boolean not null default false,
+  add column if not exists current_period_end timestamptz;
 create table if not exists public.membership_webhook_events (
   event_id text primary key,
   user_id uuid,
@@ -29,6 +42,12 @@ export type MembershipRecord = {
   storeProductId: string | null;
   storeStatus: string | null;
   storeExpiresAt: string | null;
+  stripeCustomerId: string | null;
+  stripeSubscriptionId: string | null;
+  stripePriceId: string | null;
+  billingProvider: "stripe" | "apple" | "complimentary" | null;
+  cancelAtPeriodEnd: boolean;
+  currentPeriodEnd: string | null;
 };
 
 export type ApplyWebhookInput = {
@@ -40,7 +59,12 @@ export type ApplyWebhookInput = {
   expiresAt: string | null;
   /** When true, permanently consume the one-shot free-trial eligibility for this account. */
   markTrialUsed?: boolean;
-  provider?: "store";
+  provider?: "store" | "stripe" | "apple";
+  stripeCustomerId?: string | null;
+  stripeSubscriptionId?: string | null;
+  stripePriceId?: string | null;
+  cancelAtPeriodEnd?: boolean;
+  currentPeriodEnd?: string | null;
 };
 
 export type ApplyWebhookResult = "applied" | "duplicate" | "unavailable" | "failed";
@@ -56,12 +80,23 @@ async function ready(sql: postgres.Sql): Promise<void> {
 }
 
 function mapRow(row: Record<string, unknown> | undefined): MembershipRecord {
+  const providerRaw = row?.billing_provider ? String(row.billing_provider) : null;
+  const billingProvider =
+    providerRaw === "stripe" || providerRaw === "apple" || providerRaw === "complimentary"
+      ? providerRaw
+      : null;
   return {
     trialStartedAt: row?.trial_started_at ? new Date(String(row.trial_started_at)).toISOString() : null,
     trialUsed: Boolean(row?.trial_used),
     storeProductId: row?.store_product_id ? String(row.store_product_id) : null,
     storeStatus: row?.store_status ? String(row.store_status) : null,
     storeExpiresAt: row?.store_expires_at ? new Date(String(row.store_expires_at)).toISOString() : null,
+    stripeCustomerId: row?.stripe_customer_id ? String(row.stripe_customer_id) : null,
+    stripeSubscriptionId: row?.stripe_subscription_id ? String(row.stripe_subscription_id) : null,
+    stripePriceId: row?.stripe_price_id ? String(row.stripe_price_id) : null,
+    billingProvider,
+    cancelAtPeriodEnd: Boolean(row?.cancel_at_period_end),
+    currentPeriodEnd: row?.current_period_end ? new Date(String(row.current_period_end)).toISOString() : null,
   };
 }
 
@@ -78,7 +113,10 @@ export function storeStatusGrantsAccess(status: string | null | undefined, expir
 }
 
 function profileValues(status: string, productId: string | null): { plan: "FREE" | "BASIC" | "PRO"; tier: "free" | "next_level" | "pantheon" } {
-  if (status === "expired") return { plan: "FREE", tier: "free" };
+  const normalized = (status || "").trim().toLowerCase();
+  if (normalized === "expired" || normalized === "canceled" || normalized === "cancelled") {
+    return { plan: "FREE", tier: "free" };
+  }
   const mapped = productId ? productTier(productId) : null;
   if (!mapped) return { plan: "FREE", tier: "free" };
   const plan = profilePlanForTier(mapped, false);
@@ -92,12 +130,54 @@ export async function readMembershipRecord(env: Env, userId: string): Promise<Me
   try {
     await ready(sql);
     const rows = await sql<Record<string, unknown>[]>`
-      select trial_started_at, trial_used, store_product_id, store_status, store_expires_at
+      select trial_started_at, trial_used, store_product_id, store_status, store_expires_at,
+             stripe_customer_id, stripe_subscription_id, stripe_price_id, billing_provider,
+             cancel_at_period_end, current_period_end
       from public.membership_accounts
       where user_id = ${userId}
       limit 1
     `;
     return mapRow(rows[0]);
+  } finally {
+    await sql.end({ timeout: 2 }).catch(() => undefined);
+  }
+}
+
+export async function findUserIdByStripeCustomerId(env: Env, stripeCustomerId: string): Promise<string | null> {
+  const cid = stripeCustomerId.trim();
+  if (!cid) return null;
+  const sql = connect(env);
+  if (!sql) return null;
+  try {
+    await ready(sql);
+    const rows = await sql<{ user_id: string }[]>`
+      select user_id
+      from public.membership_accounts
+      where stripe_customer_id = ${cid}
+      limit 1
+    `;
+    return rows[0]?.user_id ?? null;
+  } finally {
+    await sql.end({ timeout: 2 }).catch(() => undefined);
+  }
+}
+
+export async function saveStripeCustomerId(env: Env, userId: string, stripeCustomerId: string): Promise<void> {
+  const cid = stripeCustomerId.trim();
+  if (!userId || !cid) return;
+  const sql = connect(env);
+  if (!sql) return;
+  try {
+    await ready(sql);
+    await sql`
+      insert into public.membership_accounts (user_id, stripe_customer_id, updated_at)
+      values (${userId}, ${cid}, now())
+      on conflict (user_id) do update
+        set stripe_customer_id = coalesce(public.membership_accounts.stripe_customer_id, excluded.stripe_customer_id),
+            updated_at = now()
+    `;
+  } catch (error) {
+    console.error("[membership] saveStripeCustomerId failed", error);
   } finally {
     await sql.end({ timeout: 2 }).catch(() => undefined);
   }
@@ -175,22 +255,41 @@ export async function applyWebhookEvent(env: Env, input: ApplyWebhookInput): Pro
       `;
       if (!claimed.length) return "duplicate" as const;
 
+      const billingProvider =
+        input.provider === "stripe" ? "stripe" : input.provider === "apple" ? "apple" : null;
+      const stripeCustomerId = input.stripeCustomerId ?? null;
+      const stripeSubscriptionId = input.stripeSubscriptionId ?? null;
+      const stripePriceId = input.stripePriceId ?? null;
+      const cancelAtPeriodEnd = Boolean(input.cancelAtPeriodEnd);
+      const currentPeriodEnd = input.currentPeriodEnd ?? input.expiresAt ?? null;
+
       await tx`
         insert into public.membership_accounts (
           user_id, store_product_id, store_status, store_expires_at,
-          trial_used, trial_started_at, updated_at
+          trial_used, trial_started_at,
+          stripe_customer_id, stripe_subscription_id, stripe_price_id,
+          billing_provider, cancel_at_period_end, current_period_end,
+          updated_at
         )
         values (
           ${input.userId}, ${input.productId}, ${input.status}, ${input.expiresAt},
           ${markTrial}, ${markTrial ? new Date().toISOString() : null},
+          ${stripeCustomerId}, ${stripeSubscriptionId}, ${stripePriceId},
+          ${billingProvider}, ${cancelAtPeriodEnd}, ${currentPeriodEnd},
           now()
         )
         on conflict (user_id) do update
-          set store_product_id = excluded.store_product_id,
+          set store_product_id = coalesce(excluded.store_product_id, public.membership_accounts.store_product_id),
               store_status = excluded.store_status,
               store_expires_at = excluded.store_expires_at,
               trial_used = public.membership_accounts.trial_used or excluded.trial_used,
               trial_started_at = coalesce(public.membership_accounts.trial_started_at, excluded.trial_started_at),
+              stripe_customer_id = coalesce(excluded.stripe_customer_id, public.membership_accounts.stripe_customer_id),
+              stripe_subscription_id = coalesce(excluded.stripe_subscription_id, public.membership_accounts.stripe_subscription_id),
+              stripe_price_id = coalesce(excluded.stripe_price_id, public.membership_accounts.stripe_price_id),
+              billing_provider = coalesce(excluded.billing_provider, public.membership_accounts.billing_provider),
+              cancel_at_period_end = excluded.cancel_at_period_end,
+              current_period_end = coalesce(excluded.current_period_end, public.membership_accounts.current_period_end),
               updated_at = now()
       `;
 
@@ -274,9 +373,20 @@ export function createMemoryWebhookLedger() {
       accounts.set(input.userId, {
         trialStartedAt: prior?.trialStartedAt ?? (input.markTrialUsed ? new Date().toISOString() : null),
         trialUsed: Boolean(prior?.trialUsed || input.markTrialUsed),
-        storeProductId: input.productId,
+        storeProductId: input.productId ?? prior?.storeProductId ?? null,
         storeStatus: input.status,
         storeExpiresAt: input.expiresAt,
+        stripeCustomerId: input.stripeCustomerId ?? prior?.stripeCustomerId ?? null,
+        stripeSubscriptionId: input.stripeSubscriptionId ?? prior?.stripeSubscriptionId ?? null,
+        stripePriceId: input.stripePriceId ?? prior?.stripePriceId ?? null,
+        billingProvider:
+          input.provider === "stripe"
+            ? "stripe"
+            : input.provider === "apple"
+              ? "apple"
+              : prior?.billingProvider ?? null,
+        cancelAtPeriodEnd: Boolean(input.cancelAtPeriodEnd),
+        currentPeriodEnd: input.currentPeriodEnd ?? input.expiresAt ?? prior?.currentPeriodEnd ?? null,
       });
       return "applied";
     },

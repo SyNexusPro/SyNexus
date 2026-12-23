@@ -1,10 +1,10 @@
 {
   "apiOrigin": "https://www.synexus.pro",
   "supabaseUrl": "https://zyroyqcyjmcgdcywnjxn.supabase.co",
-  "supabaseAnonKey": "sb_publishable_dqXl24Q5Z9XWXgA7kQ3IGg_LVzlJ21S",
+  "supabaseAnonKey": "sb_publishable_JsU8KjQ98T3ccIhc6DIGVg_8fvnMhxC",
   "updateManifestUrl": "https://www.synexus.pro/hera-companion/update.json",
-  "versionCode": 17,
-  "versionName": "1.15-hera",
+  "versionCode": 22,
+  "versionName": "1.20-hera",
   "standalone": true,
   "requiresUsb": false,
   "requiresLocalDevServer": false

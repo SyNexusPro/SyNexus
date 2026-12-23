@@ -4,7 +4,7 @@
  */
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { useApiRoute, type ViteDevServer } from "../viteDevServer.js";
-import { fetchVerifiedTokenSnapshot, SYN_MINT_DEFAULT } from "../../../lib/server/titan/liveTokenIntel.js";
+import { extractSolanaMint, fetchVerifiedTokenSnapshot, SYN_MINT_DEFAULT } from "../../../lib/server/titan/liveTokenIntel.js";
 
 function sendJson(res: ServerResponse, status: number, body: unknown): void {
   res.statusCode = status;
@@ -37,8 +37,10 @@ export async function handleHeraLiveToken(req: IncomingMessage, res: ServerRespo
   }
 
   const params = query(req);
-  const symbol = params.get("symbol")?.trim() || undefined;
-  const requestedMint = params.get("mint")?.trim() || undefined;
+  const free = params.get("query")?.trim() || undefined;
+  const freeMint = free ? extractSolanaMint(free) ?? undefined : undefined;
+  const symbol = params.get("symbol")?.trim() || (freeMint ? undefined : free);
+  const requestedMint = params.get("mint")?.trim() || freeMint;
   const mint =
     requestedMint ||
     (!symbol || symbol.toUpperCase() === "SYN" ? SYN_MINT_DEFAULT : undefined);

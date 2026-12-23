@@ -1,0 +1,73 @@
+▶ Alexis live trading lockdown
+  ✔ keeps hard-off engaged (0.798345ms)
+  ✔ denies live execution even when both env live flags are true (0.508577ms)
+  ✔ forces automated mode down to paper (0.146961ms)
+  ✔ survives empty env (restart/deploy default) (0.143006ms)
+✔ Alexis live trading lockdown (3.269362ms)
+▶ Phase 3 lockdown bypass attempts
+  ✔ env flags cannot arm live execution (1.004412ms)
+  ✔ automated mode coerces to paper (0.119619ms)
+  ✔ feature flag on still cannot request live fills (0.382007ms)
+  ✔ Hera honeypot veto blocks paper path even if caller insists (5.383786ms)
+✔ Phase 3 lockdown bypass attempts (8.437959ms)
+▶ Phase 3 — live trading lockdown
+  ✔ hard-off remains true and env cannot arm fills (0.920546ms)
+  ✔ workers never report liveWorkersArmed after feature+env arm attempt (2.009067ms)
+✔ Phase 3 — live trading lockdown (4.111266ms)
+▶ Phase 3 — Myrmidon 100 specialists
+  ✔ defines KPI + tools for exactly 100 specialists (0.458895ms)
+  ✔ inspects all specialists and classifies Oracle idle / Aegis blocked (2.852408ms)
+✔ Phase 3 — Myrmidon 100 specialists (3.611267ms)
+▶ Phase 3 — A2A + duplicate prevention + paper engine
+  ✔ sends customer-isolated A2A and paper qualify handoff (1.084578ms)
+  ✔ prevents duplicate proposals for same user+mint (0.52904ms)
+  ✔ paper engine never signs and respects risk + lockdown (1.19622ms)
+✔ Phase 3 — A2A + duplicate prevention + paper engine (3.122743ms)
+▶ Phase 3 — sessions, risk rules, sandbox
+  ✔ coerces automated mode to paper and emergency stop works (0.687936ms)
+  ✔ enforces 50% hard ceiling and fee/slippage skips (0.269117ms)
+  ✔ sandbox catalog never claims liveReady (0.321225ms)
+  ✔ persistence mode is labeled (durable or process-local) (0.089373ms)
+  ✔ lockdown snapshot survives restart-like empty env (0.06955ms)
+✔ Phase 3 — sessions, risk rules, sandbox (4.03194ms)
+▶ Phase 4 — model routing
+  ✔ denies live execution tools for every purpose (0.956444ms)
+  ✔ routes Alexis assist to Hera tip-of-line chat pin (0.249061ms)
+✔ Phase 4 — model routing (2.554463ms)
+▶ Phase 4 — agent memory + learning
+  ✔ isolates memory by customer and never raises risk (2.847923ms)
+✔ Phase 4 — agent memory + learning (3.04659ms)
+▶ Phase 4 — observability + KG + lockdown
+  ✔ observability never arms live workers (2.613078ms)
+✔ Phase 4 — observability + KG + lockdown (2.768874ms)
+▶ securityVeto — deterministic enforcement
+  ✔ rejects live execution while hard-off is active (1.342436ms)
+  ✔ rejects confirmed honeypot after Hera veto — Alexis cannot override (2.560706ms)
+  ✔ rejects scam and malicious contract findings (0.192981ms)
+  ✔ pauses on unverified / contradictory security info (0.242052ms)
+  ✔ fails closed when required screen is missing (0.161335ms)
+  ✔ rejects capital limit breaches via risk path (0.753313ms)
+✔ securityVeto — deterministic enforcement (6.918378ms)
+✔ blocks adult and phishing content (3.526972ms)
+✔ allows on-topic crypto discussion with opinions (1.563378ms)
+✔ flags shortened promo links for review (0.419268ms)
+✔ extracts Solana-like mint candidates (0.221565ms)
+✔ Pantheon and owner open social; Next Level and trial do not (0.966108ms)
+✔ community config keeps The Wire name and /community path (0.369556ms)
+✔ production Vercel project is synexus, not HiveMind (0.471257ms)
+✔ legacy HiveMind localStorage keys still migrate into SyNexus keys (0.186287ms)
+✔ gateway still registers community access, shield, and wire-desk (0.233351ms)
+✔ Olympus Wire division bots remain five desk publishers (0.128772ms)
+✔ Hera face assets are preserved for later Wire integration (0.393898ms)
+✔ The Wire desk keeps exactly five dedicated bots (1.407374ms)
+✔ Wire bots are publishers only — none are named Hera (0.276719ms)
+ℹ tests 43
+ℹ suites 10
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2193.15918
+
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.

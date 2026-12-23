@@ -1,10 +1,10 @@
 /**
- * Legacy WalletConnect Solana adapter helpers.
- * Public SyN Wallet now connects through Reown AppKit (`lib/reown/appkitConfig.ts`).
- * Kept for name/icon constants and optional adapter diagnostics.
+ * WalletConnect name/icon helpers for SyN Wallet discovery.
+ * Public connect path is Reown AppKit (`lib/reown/appkitConfig.ts`).
+ * The legacy `@walletconnect/solana-adapter` package (nested AppKit 1.8.x +
+ * vulnerable zod) is intentionally not loaded — keeps wallet UX on AppKit.
  */
 import type { VersionedTransaction } from "@solana/web3.js";
-import type { WalletConnectWalletAdapter } from "@walletconnect/solana-adapter";
 import { isAppKitConfigured, walletConnectProjectId as appKitProjectId } from "./reown/appkitMeta";
 import type { SolanaWalletProvider } from "./solanaWallet";
 
@@ -24,61 +24,24 @@ export function isWalletConnectConfigured(): boolean {
   return isAppKitConfigured();
 }
 
-let adapterPromise: Promise<WalletConnectWalletAdapter> | null = null;
-
-async function loadAdapter(): Promise<WalletConnectWalletAdapter> {
-  if (!adapterPromise) {
-    adapterPromise = (async () => {
-      const [{ WalletConnectWalletAdapter }, { WalletAdapterNetwork }] = await Promise.all([
-        import("@walletconnect/solana-adapter"),
-        import("@solana/wallet-adapter-base"),
-      ]);
-      const origin = window.location.origin;
-      return new WalletConnectWalletAdapter({
-        network: WalletAdapterNetwork.Mainnet,
-        options: {
-          projectId: walletConnectProjectId(),
-          metadata: {
-            name: "SyNexus",
-            description: "SyNexus Solana intelligence and swaps",
-            url: origin,
-            icons: [`${origin}/synexus-symbol.png`],
-          },
-        },
-      });
-    })().catch((err) => {
-      adapterPromise = null;
-      throw err;
-    });
-  }
-  return adapterPromise;
-}
+const LEGACY_RETIRED =
+  "Use SyN Wallet (Reown AppKit) to connect. The legacy WalletConnect adapter was retired for security.";
 
 /** @deprecated Prefer Reown AppKit via ConnectedWalletProvider. */
 export function createWalletConnectProvider(): SolanaWalletProvider {
-  let adapter: WalletConnectWalletAdapter | null = null;
-
   return {
     get publicKey() {
-      return adapter?.publicKey ?? null;
+      return null;
     },
     get isConnected() {
-      return Boolean(adapter?.connected);
+      return false;
     },
-    connect: async (opts) => {
-      if (opts?.onlyIfTrusted) throw new Error("WalletConnect needs an explicit tap to reconnect.");
-      adapter = await loadAdapter();
-      if (!adapter.connected) await adapter.connect();
-      const key = adapter.publicKey;
-      if (!key) throw new Error("WalletConnect did not return an account.");
-      return { publicKey: key };
+    connect: async () => {
+      throw new Error(LEGACY_RETIRED);
     },
-    disconnect: async () => {
-      await adapter?.disconnect();
-    },
-    signTransaction: async (tx: VersionedTransaction) => {
-      if (!adapter?.connected) throw new Error("WalletConnect is not connected.");
-      return adapter.signTransaction(tx);
+    disconnect: async () => undefined,
+    signTransaction: async (_tx: VersionedTransaction) => {
+      throw new Error(LEGACY_RETIRED);
     },
   };
 }

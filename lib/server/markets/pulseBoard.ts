@@ -117,7 +117,7 @@ function num(value: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-function geckoBaseAndHeaders(apiKey: string | undefined): { base: string; headers: Record<string, string> } {
+export function geckoBaseAndHeaders(apiKey: string | undefined): { base: string; headers: Record<string, string> } {
   const key = apiKey?.trim() ?? "";
   if (!key) {
     return { base: "https://api.coingecko.com/api/v3", headers: {} };
@@ -141,6 +141,17 @@ export function resolveBinancePair(geckoId: string, symbol: string): string | nu
   const sym = symbol.trim().toUpperCase();
   if (!sym || sym === "USDT" || sym.length > 12) return null;
   return `${sym}USDT`;
+}
+
+/**
+ * A venue pair is matched by ticker, so it can be a different asset or a stale, thin market.
+ * CoinGecko is matched by id. When the two disagree badly, keep CoinGecko.
+ */
+export function venueQuoteAgrees(geckoUsd: number, venueUsd: number): boolean {
+  if (!(geckoUsd > 0)) return true;
+  const gap = Math.abs(venueUsd - geckoUsd) / geckoUsd;
+  const dollarPegged = Math.abs(geckoUsd - 1) < 0.01;
+  return gap <= (dollarPegged ? 0.005 : 0.2);
 }
 
 export function mergePulsePrices(
@@ -168,7 +179,7 @@ export function mergePulsePrices(
     }
     const pair = resolveBinancePair(row.id, row.symbol);
     const live = pair ? binanceByPair.get(pair) : undefined;
-    if (live && live.priceUsd > 0) {
+    if (live && live.priceUsd > 0 && venueQuoteAgrees(row.priceUsd, live.priceUsd)) {
       return {
         ...row,
         priceUsd: live.priceUsd,

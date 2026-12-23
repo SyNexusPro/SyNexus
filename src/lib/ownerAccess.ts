@@ -98,10 +98,11 @@ async function postOwnerUnlock(body: Record<string, unknown>, authorization?: st
 export async function unlockOwnerAccess(
   email: string,
   password: string,
+  turnstileToken?: string,
 ): Promise<{ ok: boolean; message: string }> {
   let token: string | null = null;
   try {
-    const signedIn = await signInWithEmail(email, password);
+    const signedIn = await signInWithEmail(email, password, turnstileToken);
     token = signedIn.session?.access_token ?? null;
   } catch (error) {
     const message = error instanceof Error ? error.message : "Sign-in failed.";
@@ -114,7 +115,10 @@ export async function unlockOwnerAccess(
     };
   }
 
-  const { response, data } = await postOwnerUnlock({}, `Bearer ${token}`);
+  const { response, data } = await postOwnerUnlock(
+    turnstileToken ? { turnstileToken } : {},
+    `Bearer ${token}`,
+  );
   if (!response) {
     return { ok: false, message: data.error ?? "Could not reach owner unlock service." };
   }

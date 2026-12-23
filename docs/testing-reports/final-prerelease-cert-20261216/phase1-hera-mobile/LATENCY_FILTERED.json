@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-16T07:23:12.928Z",
+  "device": "5A191JEA311990",
+  "turnsRequested": 50,
+  "turnsCompleted": 50,
+  "baseline": {
+    "approvedVoice": "marin",
+    "companion": true,
+    "opening": false,
+    "face": true,
+    "hasLive": true,
+    "wake": true,
+    "binding": true
+  },
+  "cold": {
+    "connectMs": 2184,
+    "ok": true
+  },
+  "measured": 24,
+  "timedOut": 0,
+  "medianMs": 171,
+  "p95Ms": 2781,
+  "minMs": 1,
+  "maxMs": 4616,
+  "targetFirstAudioMs": 1000,
+  "medianUnderTarget": true,
+  "interruptTrials": 3,
+  "interruptObserved": 3,
+  "openingOverlayPresent": false,
+  "approvedVoiceMarin": true,
+  "filter": "exclude toFirstSpeakMs < 150ms (likely residual mouth/state)",
+  "filtered": {
+    "n": 14,
+    "medianMs": 420,
+    "p95Ms": 4616,
+    "minMs": 169,
+    "maxMs": 4616,
+    "shareUnder1000Ms": 0.8571428571428571
+  },
+  "cdpErrors": 26
+}

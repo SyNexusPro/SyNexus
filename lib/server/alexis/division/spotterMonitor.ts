@@ -9,7 +9,7 @@ import { fetchBirdeyePriceUsd } from "../../market/birdeye.js";
 import { fetchRugcheckSummary } from "../../market/rugcheck.js";
 import { fetchNansenTokenBrief } from "../../market/nansen.js";
 import { fetchArkhamAddressBrief } from "../../market/arkham.js";
-import { probeHelius, recentSignatures } from "../../helius/client.js";
+import { probeHelius, probeShyft, recentSignatures } from "../../helius/client.js";
 import { probeFluxHealth } from "../../market/fluxRpc.js";
 import { compareSolanaRoute } from "../../hera/routeCompare.js";
 import { assessSwap } from "../../market/buyGate.js";
@@ -89,7 +89,7 @@ export async function scanMint(input: {
   const fetchImpl = input.fetchImpl ?? fetch;
   const observedAt = now.toISOString();
 
-  const [dex, raydium, birdeye, rug, nansen, arkham, holders, route, screen, helius, flux, activity] = await Promise.all([
+  const [dex, raydium, birdeye, rug, nansen, arkham, holders, route, screen, helius, shyft, flux, activity] = await Promise.all([
     buildDexMarketBrief({ address: input.mint, chainId: input.chain, env: input.env, fetchImpl }).catch(() => null),
     input.chain === "solana" ? fetchRaydiumMarket(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? fetchBirdeyePriceUsd(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
@@ -100,6 +100,7 @@ export async function scanMint(input: {
     input.chain === "solana" ? compareSolanaRoute(input.mint, input.env, fetchImpl).catch(() => null) : Promise.resolve(null),
     input.chain === "solana" ? assessSwap(input.mint, fetchImpl, now, input.env).catch(() => null) : Promise.resolve(null),
     probeHelius(input.env, fetchImpl).catch(() => null),
+    probeShyft(input.env, fetchImpl).catch(() => null),
     probeFluxHealth(input.env, fetchImpl).catch(() => null),
     input.chain === "solana" ? recentSignatures(input.env, input.mint, fetchImpl).catch(() => null) : Promise.resolve(null),
   ]);
@@ -242,6 +243,20 @@ export async function scanMint(input: {
     detail: helius
       ? `Helius ${helius.reason} via ${helius.source}; slot ${helius.slot ?? "unavailable"}.`
       : "Helius did not return a reading.",
+  });
+  sources.push({
+    source: "shyft",
+    upstream: "shyft",
+    status: shyft?.ok ? "live" : shyft?.configured === false ? "missing" : "unavailable",
+    priceUsd: null,
+    liquidityUsd: null,
+    volumeUsd: null,
+    buys: null,
+    sells: null,
+    observedAt,
+    detail: shyft
+      ? `Shyft ${shyft.reason}; slot ${shyft.slot ?? "unavailable"}.`
+      : "Shyft did not return a reading.",
   });
   sources.push({
     source: "flux",

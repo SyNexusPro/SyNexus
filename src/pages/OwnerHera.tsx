@@ -104,6 +104,8 @@ export function OwnerHera() {
         return;
       }
       if (isCompanionShell()) stopCompanionWakeWord();
+      // Sync latest cross-device conversation turns when returning to foreground.
+      void pullOwnerHeraThread();
     };
     const onPageHide = () => {
       stopMic();
@@ -167,11 +169,23 @@ export function OwnerHera() {
       void enterReady();
     };
 
+    const onLiveConnecting = () => {
+      if (isCompanionShell()) stopCompanionWakeWord();
+    };
+    const onLiveIdle = () => {
+      // Only resume wake when the companion is backgrounded (or intentionally sleeping).
+      if (isCompanionShell() && (document.hidden || !isOwnerScreen())) {
+        startCompanionWakeWord();
+      }
+    };
+
     document.addEventListener("visibilitychange", onHide);
     window.addEventListener("pagehide", onPageHide);
     window.addEventListener("titan-hera-sleep", onSleep);
     window.addEventListener("titan-hera-wake", onWake as EventListener);
     window.addEventListener("hera-native-wake", onWake as EventListener);
+    window.addEventListener("titan-hera-live-connecting", onLiveConnecting);
+    window.addEventListener("titan-hera-live-idle", onLiveIdle);
     window.addEventListener(OWNER_ACCESS_CHANGED, onOwnerAccess);
     const stopUpdateWatch = watchHeraSelfUpdate();
 
@@ -182,7 +196,7 @@ export function OwnerHera() {
       stopCompanionWakeWord();
     }
     // Give the Android vault a beat to restore localStorage before the first verify.
-    const bootDelay = isCompanionShell() ? 350 : 0;
+    const bootDelay = isCompanionShell() ? 120 : 0;
     const bootTimer = window.setTimeout(() => {
       void enterReady();
     }, bootDelay);
@@ -199,6 +213,8 @@ export function OwnerHera() {
       window.removeEventListener("titan-hera-sleep", onSleep);
       window.removeEventListener("titan-hera-wake", onWake as EventListener);
       window.removeEventListener("hera-native-wake", onWake as EventListener);
+      window.removeEventListener("titan-hera-live-connecting", onLiveConnecting);
+      window.removeEventListener("titan-hera-live-idle", onLiveIdle);
       window.removeEventListener(OWNER_ACCESS_CHANGED, onOwnerAccess);
       stopUpdateWatch();
     };

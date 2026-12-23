@@ -3,7 +3,7 @@
 **Date:** 2026-12-08  
 **Repo:** `/Users/chrisdebates/SyNexus` (additive; no separate project)  
 **Live trading:** off  
-**Product note:** “SyncScan” in external wording maps to **SyNScan**.
+**Product note:** “SyncScan” in external wording maps to **SynScan**.
 
 ## What changed
 

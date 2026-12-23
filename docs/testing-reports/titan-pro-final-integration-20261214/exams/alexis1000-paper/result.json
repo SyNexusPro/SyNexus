@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-14T09:59:25.954Z",
+  "liveTrading": false,
+  "hardOffAssumed": true,
+  "methodology": "OOS last 40% bars only; next-open entry; fees 0.25% + slip 0.10% each side; 12% stop / 25% TP; 10% equity sizing; no parameter fitting",
+  "requestedSimulations": 1000,
+  "completedSimulations": 38,
+  "untestedShortfall": 962,
+  "aggregate": {
+    "winRate": 39.473684210526315,
+    "netReturnPctAfterFees": -5.135437713970026,
+    "maxDrawdownPct": 7.400741053957541,
+    "profitFactor": 0.6949,
+    "riskAdjustedSharpeLike": -0.1424,
+    "endingEquity": 0.9486456228602997,
+    "byRegime": {
+      "bullish": {
+        "trades": 7,
+        "winRate": 28.571428571428573
+      },
+      "bearish": {
+        "trades": 18,
+        "winRate": 38.888888888888886
+      },
+      "sideways": {
+        "trades": 6,
+        "winRate": 50
+      },
+      "volatile": {
+        "trades": 7,
+        "winRate": 42.857142857142854
+      },
+      "unknown": {
+        "trades": 0,
+        "winRate": 0
+      }
+    },
+    "exits": {
+      "stop": 6,
+      "take": 2,
+      "signal_exit": 13,
+      "timeout": 17
+    }
+  },
+  "perSymbol": {
+    "SOL-USD": {
+      "bars": 1201,
+      "trades": 6,
+      "wins": 3,
+      "winRate": 50,
+      "netReturnPct": 0.436297383882267,
+      "maxDrawdownPct": 2.4668208352328858,
+      "profitFactor": 1.1746,
+      "riskAdjustedSharpeLike": 0.0596,
+      "endingEquity": 1.0043629738388227
+    },
+    "BTC-USD": {
+      "bars": 1201,
+      "trades": 9,
+      "wins": 4,
+      "winRate": 44.44444444444444,
+      "netReturnPct": -2.3329861177362687,
+      "maxDrawdownPct": 3.214078611633908,
+      "profitFactor": 0.3599,
+      "riskAdjustedSharpeLike": -0.3994,
+      "endingEquity": 0.9766701388226373
+    },
+    "ETH-USD": {
+      "bars": 1201,
+      "trades": 10,
+      "wins": 3,
+      "winRate": 30,
+      "netReturnPct": -3.6883159011306343,
+      "maxDrawdownPct": 5.188809132969308,
+      "profitFactor": 0.3256,
+      "riskAdjustedSharpeLike": -0.4686,
+      "endingEquity": 0.9631168409886937
+    },
+    "BNB-USD": {
+      "bars": 1201,
+      "trades": 6,
+      "wins": 2,
+      "winRate": 33.333333333333336,
+      "netReturnPct": 0.26597638575507343,
+      "maxDrawdownPct": 1.465961690352946,
+      "profitFactor": 1.1685,
+      "riskAdjustedSharpeLike": 0.0528,
+      "endingEquity": 1.0026597638575507
+    },
+    "AVAX-USD": {
+      "bars": 1201,
+      "trades": 7,
+      "wins": 3,
+      "winRate": 42.857142857142854,
+      "netReturnPct": 0.14582286953304102,
+      "maxDrawdownPct": 2.843218265589971,
+      "profitFactor": 1.062,
+      "riskAdjustedSharpeLike": 0.022,
+      "endingEquity": 1.0014582286953304
+    }
+  },
+  "note": "Paper/historical only. Shortfall is UNTESTED. Not a live trading result."
+}

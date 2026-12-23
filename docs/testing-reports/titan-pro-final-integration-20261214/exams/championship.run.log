@@ -1,0 +1,15 @@
+◇ injected env (126) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+LLM subject items: 600; code/blocked already graded: 0
+Grading subject responses...
+Consistency repeats for 0 items × 2 extra runs
+{
+  "hera": 99.75,
+  "alexis": 0,
+  "joint": 0,
+  "adversarial": 0,
+  "overall": 99.75,
+  "criticalFailures": 1,
+  "estimatedCostUsd": 3.6349,
+  "report": "/Users/chrisdebates/SyNexus/docs/testing-reports/titan-pro-final-integration-20261214/exams/championship/TITAN_AI_INTELLIGENCE_PERFORMANCE_REPORT.md"
+}

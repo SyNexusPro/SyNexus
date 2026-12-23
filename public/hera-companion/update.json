@@ -1,6 +1,6 @@
 {
-  "versionCode": 17,
-  "versionName": "1.15-hera",
+  "versionCode": 22,
+  "versionName": "1.20-hera",
   "apkUrl": "https://www.synexus.pro/hera-companion/hera-companion.apk",
-  "notes": "Hera 1.15 — Marin voice packaging fix, wake beep pulse-mute, owner vault preserved."
+  "notes": "Standalone Hera companion — cloud-connected, no USB or local Vite required."
 }

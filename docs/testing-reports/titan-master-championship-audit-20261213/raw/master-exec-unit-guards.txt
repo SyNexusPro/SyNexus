@@ -1,0 +1,68 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+▶ Alexis live trading lockdown
+  ✔ keeps hard-off engaged (0.759363ms)
+  ✔ denies live execution even when both env live flags are true (0.342942ms)
+  ✔ forces automated mode down to paper (0.134504ms)
+  ✔ survives empty env (restart/deploy default) (0.107402ms)
+✔ Alexis live trading lockdown (2.751233ms)
+✔ baseline paperRisk rules remain unchanged and functional (1.71951ms)
+✔ diagnostics classify losses without look-ahead (0.961776ms)
+✔ specialist consensus requires independent upstreams and allows risk veto (0.541763ms)
+✔ market features mark look-ahead guard and never use future bars (0.533793ms)
+✔ candidate strategies are independent per asset and baseline is retained (0.155393ms)
+✔ improved engine rejects on insufficient evidence and journals decisions (8.906622ms)
+✔ walk-forward retains baseline comparison and does not auto-promote weak candidates (13.722129ms)
+✔ regression: performance upgrade must not remove baseline strategy helper (0.26815ms)
+✔ Pantheon and owner open social; Next Level and trial do not (1.554422ms)
+✔ community config keeps The Wire name and /community path (0.517855ms)
+✔ production Vercel project is synexus, not HiveMind (1.340427ms)
+✔ legacy HiveMind localStorage keys still migrate into SyNexus keys (0.215698ms)
+✔ gateway still registers community access, shield, and wire-desk (0.563308ms)
+✔ Olympus Wire division bots remain five desk publishers (0.1213ms)
+✔ Hera face assets are preserved for later Wire integration (0.60895ms)
+▶ Hera companion face + voice regression guards
+  ✔ restores hologram motion under native-android and hides face circle overlays (4.855935ms)
+  ✔ keeps companion blinks enabled even when the OS prefers reduced motion (0.265042ms)
+  ✔ retries silent owner auth in the companion instead of instantly forcing God-mode (0.242166ms)
+  ✔ Android shell injects circle/opening kill CSS and keeps approved Marin voice path intact (4.079522ms)
+✔ Hera companion face + voice regression guards (11.054364ms)
+▶ standalone Hera regression guards
+  ✔ keeps the approved face and permanently disables the mouth-circle overlay (3.708648ms)
+  ✔ stops companion speech when the owner starts talking (0.412625ms)
+  ✔ keeps listening through an unfinished sentence (2.351704ms)
+  ✔ queues daily reports silently in the companion until the owner asks (0.323695ms)
+  ✖ keeps the verified companion voice and face files unchanged without owner approval (2.203977ms)
+✖ standalone Hera regression guards (10.731835ms)
+ℹ tests 28
+ℹ suites 3
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1683.748197
+
+✖ failing tests:
+
+test at tests/hera-voice/standaloneRegression.test.ts:42:3
+✖ keeps the verified companion voice and face files unchanged without owner approval (2.203977ms)
+  AssertionError [ERR_ASSERTION]: src/components/hera/HeraHologramPortrait.tsx changed; owner approval is required before replacing a verified Hera component
+  + actual - expected
+  
+  + 'e5e5e8ea061beb3e1b94f163b2f7414377dee674a7699a75d7c66fa6726bf06b'
+  - 'affe3a01ae6906cc8d295b494519dab09236f0cb77a9de61714b3d19c9db7cbd'
+  
+      at TestContext.<anonymous> (/Users/chrisdebates/SyNexus/tests/hera-voice/standaloneRegression.test.ts:50:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'e5e5e8ea061beb3e1b94f163b2f7414377dee674a7699a75d7c66fa6726bf06b',
+    expected: 'affe3a01ae6906cc8d295b494519dab09236f0cb77a9de61714b3d19c9db7cbd',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

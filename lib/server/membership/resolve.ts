@@ -11,6 +11,7 @@ import {
   type MembershipTier,
 } from "./policy.js";
 import { readMembershipRecord, storeStatusGrantsAccess, syncProfilePlan, trialEndsAt } from "./store.js";
+import { stripeReadiness } from "./stripeBilling.js";
 
 type Env = Record<string, string | undefined>;
 
@@ -28,7 +29,10 @@ export type MembershipSnapshot = {
   trialEligible: boolean;
   storeProductId: string | null;
   storeStatus: string | null;
-  webCheckout: "disabled";
+  billingProvider: "stripe" | "apple" | "complimentary" | null;
+  cancelAtPeriodEnd: boolean;
+  currentPeriodEnd: string | null;
+  webCheckout: "disabled" | "stripe_test" | "stripe_live";
   manageSubscription: boolean;
   verification: "live" | "unavailable";
 };
@@ -38,17 +42,35 @@ const FEE_DISCLOSURE_PAID =
 const FEE_DISCLOSURE_NONE =
   "SyNexus charges no swap fee on this membership. Solana network fees and fees charged by other venues still apply, and SyNexus does not keep those.";
 
+function resolveWebCheckoutMode(env: Env): MembershipSnapshot["webCheckout"] {
+  const ready = stripeReadiness(env);
+  if (!ready.configured) return "disabled";
+  return ready.mode === "live" ? "stripe_live" : "stripe_test";
+}
+
 function snapshot(
   partial: Omit<
     MembershipSnapshot,
-    "feeDisclosure" | "webCheckout" | "developer" | "social" | "feeBps" | "manageSubscription" | "trialEligible"
+    | "feeDisclosure"
+    | "webCheckout"
+    | "developer"
+    | "social"
+    | "feeBps"
+    | "manageSubscription"
+    | "trialEligible"
+    | "billingProvider"
+    | "cancelAtPeriodEnd"
+    | "currentPeriodEnd"
   > & {
     developer?: boolean;
     trialEligible?: boolean;
     manageSubscription?: boolean;
-    webCheckout?: "disabled";
+    billingProvider?: "stripe" | "apple" | "complimentary" | null;
+    cancelAtPeriodEnd?: boolean;
+    currentPeriodEnd?: string | null;
+    webCheckout?: MembershipSnapshot["webCheckout"];
   },
-  _env: Env,
+  env: Env,
 ): MembershipSnapshot {
   const owner = partial.owner;
   return {
@@ -59,7 +81,10 @@ function snapshot(
     feeDisclosure: membershipFeeBps(partial.tier, owner) === 0 ? FEE_DISCLOSURE_NONE : FEE_DISCLOSURE_PAID,
     trialEligible: partial.trialEligible ?? false,
     manageSubscription: partial.manageSubscription ?? false,
-    webCheckout: "disabled",
+    billingProvider: partial.billingProvider ?? null,
+    cancelAtPeriodEnd: partial.cancelAtPeriodEnd ?? false,
+    currentPeriodEnd: partial.currentPeriodEnd ?? null,
+    webCheckout: partial.webCheckout ?? resolveWebCheckoutMode(env),
   };
 }
 
@@ -120,7 +145,7 @@ export async function resolveMembership(req: IncomingMessage, env: Env, now = Da
     resolvedSource = "complimentary_trial";
   }
 
-  if (resolvedSource === "complimentary_trial" || (ledgerActive && (pantheon || nextLevel))) {
+  if (ledgerKnown) {
     await syncProfilePlan(env, auth.userId, profilePlanForTier(tier, false));
   }
 
@@ -136,12 +161,17 @@ export async function resolveMembership(req: IncomingMessage, env: Env, now = Da
       trialEndsAt:
         resolvedSource === "complimentary_trial"
           ? trialEndsAt(record?.trialStartedAt ?? null)
-          : record?.storeExpiresAt ?? null,
+          : record?.storeExpiresAt ?? record?.currentPeriodEnd ?? null,
       storeProductId: record?.storeProductId ?? null,
       storeStatus: record?.storeStatus ?? null,
+      billingProvider:
+        record?.billingProvider ??
+        (resolvedSource === "complimentary_trial" ? "complimentary" : null),
+      cancelAtPeriodEnd: record?.cancelAtPeriodEnd ?? false,
+      currentPeriodEnd: record?.currentPeriodEnd ?? record?.storeExpiresAt ?? null,
       verification: ledgerKnown ? "live" : "unavailable",
       trialEligible,
-      manageSubscription: false,
+      manageSubscription: Boolean(record?.stripeCustomerId),
     },
     env,
   );

@@ -1,0 +1,6 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+{"at":"2026-12-16T15:50:36.742Z","cycle":1,"fills":0,"skipped":2,"open":0}
+{"started":true,"until":"2026-12-16T15:53:20.702Z","intervalMs":60000,"outDir":"/Users/chrisdebates/SyNexus/docs/testing-reports/alexis-risk-opt-20261216/smoke-guard-095029","liveTrading":false}
+{"at":"2026-12-16T15:51:38.255Z","cycle":2,"fills":0,"skipped":4,"open":0}
+{"at":"2026-12-16T15:52:40.748Z","cycle":3,"fills":0,"skipped":6,"open":0}
+{"done":true,"cycles":3,"paperFills":0,"skipped":6,"lessons":0,"protectedExits":0,"spotterScans":6,"errors":0}

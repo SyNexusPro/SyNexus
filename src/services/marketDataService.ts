@@ -8,6 +8,7 @@ import { dedupeInFlight, readMoversCache, writeMoversCache } from "../lib/movers
 import type { MoverTimeframe } from "../lib/moverTimeframes";
 import { loadGuardianConfigOverride } from "./guardianConfigService";
 import { noteProviderHealth } from "../lib/synexus/eventBus";
+import { canonicalSolanaMint, canonicalToken } from "../lib/token/canonicalTokens";
 import { isSolanaMint, resolveTokens } from "../lib/token/resolveTokens";
 import { universalToToken } from "../lib/token/universalToken";
 
@@ -246,24 +247,6 @@ function patchFromDexPair(pair: DexPair): TokenPatch {
   });
 }
 
-function readHistoryPrice(item: Record<string, unknown>): number | undefined {
-  return (
-    toFiniteNumber(item.value as number | string | undefined) ??
-    toFiniteNumber(item.price as number | string | undefined) ??
-    toFiniteNumber(item.close as number | string | undefined) ??
-    toFiniteNumber(item.c as number | string | undefined)
-  );
-}
-
-function readHistoryTimestamp(item: Record<string, unknown>): number | undefined {
-  const raw =
-    toFiniteNumber(item.unixTime as number | string | undefined) ??
-    toFiniteNumber(item.timestamp as number | string | undefined) ??
-    toFiniteNumber(item.time as number | string | undefined);
-  if (!raw) return undefined;
-  return raw > 10_000_000_000 ? raw : raw * 1000;
-}
-
 async function fetchDexPairByAddress(address: string): Promise<DexPair | null> {
   let response: Response;
   try {
@@ -301,6 +284,20 @@ async function fetchDexPairBySearch(symbol: string, name: string): Promise<DexPa
   return best ?? null;
 }
 
+type PulseRow = { id?: string; priceUsd?: number; change24hPct?: number; marketCapUsd?: number };
+
+/** Prices for assets that do not live on Solana, matched by CoinGecko id rather than ticker. */
+async function fetchPulseRows(): Promise<PulseRow[]> {
+  try {
+    const response = await fetch("/api/markets/pulse", { signal: AbortSignal.timeout(12_000) });
+    if (!response.ok) return [];
+    const json = (await response.json()) as { rows?: PulseRow[]; tokens?: PulseRow[]; coins?: PulseRow[] };
+    return json.rows ?? json.tokens ?? json.coins ?? [];
+  } catch {
+    return [];
+  }
+}
+
 async function fetchDexScreenerPatches(baseTokens: Token[]): Promise<{
   patches: Record<string, TokenPatch>;
   source: FeedSource;
@@ -310,9 +307,24 @@ async function fetchDexScreenerPatches(baseTokens: Token[]): Promise<{
     const patches: Record<string, TokenPatch> = {};
     let liveCount = 0;
     const dexConcurrency = isNativeAndroid() ? 2 : 6;
+    let pulse: Promise<PulseRow[]> | null = null;
     await mapWithConcurrency(baseTokens, dexConcurrency, async (token) => {
-      const pair = token.mintAddress
-        ? await fetchDexPairByAddress(token.mintAddress)
+      const canonical = token.mintAddress ? null : canonicalToken(token.symbol);
+      if (canonical?.kind === "other") {
+        pulse ??= fetchPulseRows();
+        const row = (await pulse).find((entry) => entry.id === canonical.coingeckoId);
+        if (!row) return;
+        patches[token.symbol.toUpperCase()] = compactPatch({
+          priceUsd: toFiniteNumber(row.priceUsd),
+          change24hPct: toFiniteNumber(row.change24hPct),
+          marketCapUsd: toFiniteNumber(row.marketCapUsd),
+        });
+        liveCount += 1;
+        return;
+      }
+      const mint = token.mintAddress ?? canonicalSolanaMint(token.symbol);
+      const pair = mint
+        ? await fetchDexPairByAddress(mint)
         : await fetchDexPairBySearch(token.symbol, token.name);
       if (!pair) return;
       patches[token.symbol.toUpperCase()] = patchFromDexPair(pair);
@@ -328,31 +340,9 @@ async function fetchDexScreenerPatches(baseTokens: Token[]): Promise<{
 }
 
 async function fetchBirdeyePatches(): Promise<Record<string, TokenPatch>> {
-  const apiKey = import.meta.env.VITE_BIRDEYE_API_KEY;
-  if (!apiKey) return {};
-
-  try {
-    // Prefer low-CU /defi/price over token_overview to conserve Birdeye compute units.
-    const response = await fetchProvider(
-      "birdeye",
-      `https://public-api.birdeye.so/defi/price?address=${SYN_MINT}`,
-      { headers: { "X-API-KEY": apiKey, "x-chain": "solana" } },
-    );
-    if (!response.ok) throw new Error("Birdeye request failed");
-    const data = (await response.json()) as {
-      data?: { value?: number; price?: number };
-    };
-    const price = data.data?.value ?? data.data?.price;
-    if (typeof price !== "number" || !Number.isFinite(price)) return {};
-    return {
-      SYN: {
-        priceUsd: price,
-        mintAddress: SYN_MINT,
-      },
-    };
-  } catch {
-    return {};
-  }
+  // Server-only secret policy: Birdeye API keys must never be bundled into VITE_ client code.
+  // Live SYN/Solana pricing is supplied by DexScreener, GeckoTerminal, and server-side Birdeye routes.
+  return {};
 }
 
 async function fetchSolanaRpcPatch(): Promise<TokenPatch> {
@@ -534,52 +524,8 @@ export async function fetchTokenPriceHistory(
     /* Birdeye can still supply a close series. */
   }
 
-  const apiKey = import.meta.env.VITE_BIRDEYE_API_KEY;
-  if (apiKey) {
-    try {
-      const from = Math.floor((now - config.seconds * 1000) / 1000);
-      const to = Math.floor(now / 1000);
-      const params = new URLSearchParams({
-        address: mint,
-        address_type: "token",
-        type: config.type,
-        time_from: String(from),
-        time_to: String(to),
-      });
-      const response = await fetchProvider("birdeye", `https://public-api.birdeye.so/defi/history_price?${params}`, {
-        headers: {
-          "X-API-KEY": apiKey,
-          "x-chain": "solana",
-        },
-      });
-      if (!response.ok) throw new Error("Birdeye history request failed");
-      const data = (await response.json()) as {
-        data?: { items?: Record<string, unknown>[] };
-      };
-      const points = uniqueAscending(
-        (data.data?.items ?? [])
-          .map((item) => {
-            const timestamp = readHistoryTimestamp(item);
-            const priceUsd = readHistoryPrice(item);
-            return timestamp && priceUsd ? { timestamp, priceUsd } : null;
-          })
-          .filter((point): point is PriceHistoryPoint => Boolean(point)),
-      );
-      if (points.length >= 2) {
-        return {
-          range,
-          points,
-          source: "live",
-          provider: "Birdeye",
-          intervalLabel: config.intervalLabel,
-          windowLabel: config.windowLabel,
-          updatedAt: now,
-        };
-      }
-    } catch {
-      /* Leave the chart empty rather than drawing a fake series. */
-    }
-  }
+  // Server-only secret policy: never bundle Birdeye API keys via VITE_ in browser code.
+  // Primary OHLCV history is served by GeckoTerminal above; otherwise leave the chart empty rather than fabricating points.
 
   return empty;
 }
@@ -647,8 +593,13 @@ export async function lookupTokenByQuery(query: string, pool?: Token[]): Promise
   const apiGuard = guardApiFetch("dex-lookup");
   if (!apiGuard.allowed) return null;
 
+  // BTC, ETH and similar are not Solana tokens. A Solana copy of the ticker is not an answer.
+  if (canonicalToken(q)?.kind === "other") return null;
+
   const hits = await resolvedSolanaTokens(q, pool);
   if (!hits.length) return null;
+  const verifiedMint = canonicalSolanaMint(q);
+  if (verifiedMint) return hits.find((token) => token.mintAddress === verifiedMint) ?? null;
   if (isSolanaMint(q)) return hits.find((token) => token.mintAddress === q) ?? null;
 
   const exact = hits.filter((token) => token.symbol.toUpperCase() === q.toUpperCase());
@@ -872,39 +823,9 @@ async function mapWithConcurrency<T>(
   await Promise.all(workers);
 }
 
-async function fetchPeriodChangePct(mintAddress: string, seconds: number, type: string): Promise<number | null> {
-  const apiKey = import.meta.env.VITE_BIRDEYE_API_KEY;
-  if (!apiKey) return null;
-
-  const now = Math.floor(Date.now() / 1000);
-  const from = now - seconds;
-  const params = new URLSearchParams({
-    address: mintAddress,
-    address_type: "token",
-    type,
-    time_from: String(from),
-    time_to: String(now),
-  });
-
-  try {
-    const response = await fetchProvider("birdeye", `https://public-api.birdeye.so/defi/history_price?${params}`, {
-      headers: {
-        "X-API-KEY": apiKey,
-        "x-chain": "solana",
-      },
-    });
-    if (!response.ok) return null;
-    const data = (await response.json()) as { data?: { items?: Record<string, unknown>[] } };
-    const items = data.data?.items ?? [];
-    if (items.length < 2) return null;
-
-    const firstPrice = readHistoryPrice(items[0]!);
-    const lastPrice = readHistoryPrice(items[items.length - 1]!);
-    if (!firstPrice || !lastPrice || firstPrice <= 0) return null;
-    return ((lastPrice - firstPrice) / firstPrice) * 100;
-  } catch {
-    return null;
-  }
+async function fetchPeriodChangePct(_mintAddress: string, _seconds: number, _type: string): Promise<number | null> {
+  // Server-only secret policy: do not expose Birdeye API keys via VITE_ in browser bundles.
+  return null;
 }
 
 async function fetchHistoricalMovers(

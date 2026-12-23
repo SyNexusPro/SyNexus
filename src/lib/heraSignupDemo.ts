@@ -1,13 +1,23 @@
 import { markOnboardingTourComplete } from "./onboardingTour";
-import { hasHeraWalkthroughBeenShown, queueHeraWalkthroughInvite } from "./heraWalkthrough";
-import { HERA_AWAKENING_EVENT } from "./hera/awakening/types";
-import { FIRST_RUN_PLAYLIST } from "./hera/awakening/registry";
+import { hasHeraWalkthroughBeenShown } from "./heraWalkthrough";
+import {
+  HERA_SIGNUP_DEMO_DONE_KEY,
+  HERA_SIGNUP_DEMO_PENDING_KEY,
+  releaseHeraOnboardingOverlays,
+} from "./heraOnboardingSequence";
 
-export const HERA_SIGNUP_DEMO_PENDING_KEY = "synexus_hera_signup_demo_pending";
-export const HERA_SIGNUP_DEMO_DONE_KEY = "synexus_hera_signup_demo_done";
+export { HERA_SIGNUP_DEMO_DONE_KEY, HERA_SIGNUP_DEMO_PENDING_KEY };
 export const HERA_SIGNUP_DEMO_EVENT = "synexus-hera-signup-demo";
+export const HERA_SIGNUP_WALKTHROUGH_EVENT = "synexus-hera-signup-walkthrough";
+
+let dismissedInSession = false;
+
+export function resetHeraSignupWalkthroughSessionForTests(): void {
+  dismissedInSession = false;
+}
 
 export function hasHeraSignupDemoBeenShown(): boolean {
+  if (dismissedInSession) return true;
   try {
     return localStorage.getItem(HERA_SIGNUP_DEMO_DONE_KEY) === "1" || hasHeraWalkthroughBeenShown();
   } catch {
@@ -15,7 +25,17 @@ export function hasHeraSignupDemoBeenShown(): boolean {
   }
 }
 
+export function hasPendingHeraSignupWalkthrough(): boolean {
+  if (hasHeraSignupDemoBeenShown()) return false;
+  try {
+    return localStorage.getItem(HERA_SIGNUP_DEMO_PENDING_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function markHeraSignupDemoComplete(): void {
+  dismissedInSession = true;
   try {
     localStorage.setItem(HERA_SIGNUP_DEMO_DONE_KEY, "1");
     localStorage.removeItem(HERA_SIGNUP_DEMO_PENDING_KEY);
@@ -25,17 +45,29 @@ export function markHeraSignupDemoComplete(): void {
   markOnboardingTourComplete();
 }
 
-/** After sign-up: offer Hera's full tour — never auto-hijack the screen. */
+/**
+ * Fires ONLY on brand-new sign-up (never on normal sign-in).
+ * Opens the new non-blocking HeraSignupWalkthrough once.
+ */
 export function queueHeraSignupDemo(): boolean {
   if (hasHeraSignupDemoBeenShown()) return false;
-  queueHeraWalkthroughInvite();
-  markOnboardingTourComplete();
+  releaseHeraOnboardingOverlays();
+  try {
+    localStorage.setItem(HERA_SIGNUP_DEMO_PENDING_KEY, "1");
+  } catch {
+    /* ignore */
+  }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(
-      new CustomEvent(HERA_AWAKENING_EVENT, { detail: { playlist: [...FIRST_RUN_PLAYLIST] } }),
-    );
+    window.dispatchEvent(new CustomEvent(HERA_SIGNUP_WALKTHROUGH_EVENT, { detail: { force: false } }));
   }
   return true;
+}
+
+/** Manual replay from Settings or QuickStart — always opens cleanly. */
+export function startHeraSignupWalkthrough(): void {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(HERA_SIGNUP_WALKTHROUGH_EVENT, { detail: { force: true } }));
+  }
 }
 
 export function consumeHeraSignupDemoPending(): boolean {

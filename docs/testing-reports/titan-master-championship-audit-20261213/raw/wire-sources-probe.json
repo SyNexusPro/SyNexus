@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-13T12:29:21.589Z",
+  "ms": 1370,
+  "requestedAtomicTests": 250,
+  "candidatesCollected": 9,
+  "atomicTestsRun": 36,
+  "deskTests": [
+    {
+      "id": "five_bots",
+      "pass": true
+    },
+    {
+      "id": "no_hera_bot",
+      "pass": true
+    },
+    {
+      "id": "unique_slugs",
+      "pass": true
+    },
+    {
+      "id": "provider_outage_no_throw",
+      "pass": true
+    }
+  ],
+  "passed": 37,
+  "failed": 3,
+  "total": 40,
+  "untestedShortfall": 214,
+  "duplicates": 0,
+  "withUrl": 8,
+  "withoutUrl": 1,
+  "linksCheckedOk": 6,
+  "linksFailed": 2,
+  "byBot": {
+    "pulse-wire": 1,
+    "chain-wire": 2,
+    "globe-wire": 2,
+    "macro-wire": 2,
+    "shield-wire": 2
+  },
+  "sample": [
+    {
+      "bot": "pulse-wire",
+      "body": "Market heat (24h): QNT +3.9% · $117.6 · LEO +3.9% · $9.66 · XMR +3.8% · $346.09. Snapshot only — not advice.",
+      "tags": [
+        "markets",
+        "movers"
+      ],
+      "sourceUrl": null
+    },
+    {
+      "bot": "chain-wire",
+      "body": "Crypto: Bitcoin staking pioneer Babylon sees deposits plunge 92% in 17 days as Kraken exits. Staked BTC dropped from roughly 41,600 to 5,400",
+      "tags": [
+        "crypto",
+        "news"
+      ],
+      "sourceUrl": "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits"
+    },
+    {
+      "bot": "chain-wire",
+      "body": "Crypto: A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error. Galaxy Digital's Alex Thorn highlighted the e",
+      "tags": [
+        "crypto",
+        "news"
+      ],
+      "sourceUrl": "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error"
+    },
+    {
+      "bot": "globe-wire",
+      "body": "World: Smoke rises from site of Serbia blast as cause remains unclear. The blast killed 13 people and injured almost 1,800 others, with resi",
+      "tags": [
+        "world",
+        "news"
+      ],
+      "sourceUrl": "https://www.bbc.co.uk/news/videos/cq39gmk09wk7o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "bot": "globe-wire",
+      "body": "World: What we know about the deadly Serbia factory blast. Authorities have not ruled out the possibility of sabotage triggering multiple ex",
+      "tags": [
+        "world",
+        "news"
+      ],
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6jrevxpgnrgo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "bot": "macro-wire",
+      "body": "Macro: Here’s what happened in crypto today. <p style=\"float:right; margin:0 0 10px 15px; width:240px;\"><img src=\"https://s3-images.ctmedia.",
+      "tags": [
+        "macro",
+        "policy"
+      ],
+      "sourceUrl": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "bot": "macro-wire",
+      "body": "Macro: Coinbase chief Armstrong says crypto will become preferred currency of AI. <p style=\"float:right; margin:0 0 10px 15px; width:240px;\"",
+      "tags": [
+        "macro",
+        "policy"
+      ],
+      "sourceUrl": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    },
+    {
+      "bot": "shield-wire",
+      "body": "Security: Australian PM to discuss wave of cyberattacks with AI chiefs at G-20. <p style=\"float:right; margin:0 0 10px 15px; width:240px;\"><",
+      "tags": [
+        "security",
+        "alert"
+      ],
+      "sourceUrl": "https://cointelegraph.com/news/australian-pm-to-discuss-wave-of-cyberattacks-with-ai-chiefs-at-g-20?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    }
+  ],
+  "note": "SPA /community renders client-side; public JSON feed endpoints returned 404. This probe validates Wire source collectors + desk structure. Published DB posts not fully enumerated without authenticated feed API."
+}

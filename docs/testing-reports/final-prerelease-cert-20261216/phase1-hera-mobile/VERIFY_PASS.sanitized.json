@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-16T06:54:20Z",
+  "device": "5A191JEA311990",
+  "model": "Pixel 10a",
+  "installedBefore": { "versionName": "1.15-hera", "versionCode": 17, "lastUpdateTime": "2026-12-13 01:42:31" },
+  "installedAfter": { "versionName": "1.16-hera", "versionCode": 18, "lastUpdateTime": "2026-12-16 00:54:03" },
+  "ui": {
+    "face": true,
+    "openingHidden": true,
+    "approvedVoice": "marin",
+    "nativeApproved": "marin",
+    "hasNativeWake": true,
+    "wakeAvailable": true,
+    "hasBinding": true,
+    "companion": true,
+    "synthLocked": true,
+    "grant": true
+  },
+  "api": {
+    "ownerHeraStatus": 200,
+    "realtimeSessionStatus": 200,
+    "sessionVoice": "marin",
+    "sessionMode": "realtime",
+    "note": "Ephemeral session secrets redacted from evidence files."
+  },
+  "verify": "PASS"
+}

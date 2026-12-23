@@ -1,0 +1,908 @@
+{
+ "at": "2026-12-22T10:05:40.882Z",
+ "pass": 100,
+ "fail": 0,
+ "notWorking": 0,
+ "roles": [
+  {
+   "id": "D01-W01",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "Lead — schedule roster refresh",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D01-W02",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "Smart-money feed reader",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D01-W03",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "KOL feed reader",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D01-W04",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "Maker extractor",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D01-W05",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "300-wallet cap enforcer",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D01-W06",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "Duplicate-address merger",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D01-W07",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "Insider-pattern flagger",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D01-W08",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "Coordinated-wallet flagger",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D01-W09",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "Persist roster.json",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D01-W10",
+   "division": "Discovery",
+   "myrmidon": "Recon",
+   "role": "Publish monitored count",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W01",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Lead — RPC poller",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W02",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Signature bootstrap (no backfill buys)",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W03",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Parsed-swap decoder",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W04",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Stale-event dropper",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W05",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Duplicate-signature filter",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W06",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Buy-event packer",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W07",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Sell-event packer",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W08",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Multi-wallet overlap scorer",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W09",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Seen-set persistence",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D02-W10",
+   "division": "Tape",
+   "myrmidon": "Recon",
+   "role": "Tape health reporter",
+   "result": "pass",
+   "code": "legion/recon",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W01",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "Lead — qualify gate",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W02",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "Realized-PnL checker",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W03",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "Win-rate checker",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W04",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "Sample-size checker",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W05",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "Fee-adjusted return reader",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W06",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "Drawdown / losing-style reject",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W07",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "High-frequency wash reject",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W08",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "Rug-rate reject",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W09",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "Copy-score floor (55)",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D03-W10",
+   "division": "Quality",
+   "myrmidon": "Oracle",
+   "role": "Operator COPY_WALLETS keeper",
+   "result": "pass",
+   "code": "legion/qualifyGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W01",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Lead — hard security veto",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W02",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Honeypot / blocked-sell",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W03",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Mint authority",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W04",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Freeze authority",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W05",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Rug ratio",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W06",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Top-10 concentration",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W07",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Deployer history",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W08",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Transfer-hook / restrictions",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W09",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Bundler / insider unknown fail-closed on live",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D04-W10",
+   "division": "Security",
+   "myrmidon": "Sentinel",
+   "role": "Never-bypass-on-KOL-buy",
+   "result": "pass",
+   "code": "division/permissions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W01",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Lead — market structure",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W02",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Liquidity USD floor",
+   "result": "pass",
+   "code": "riskEngine",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W03",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Liquidity-pull risk",
+   "result": "pass",
+   "code": "division/positions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W04",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Buy impact",
+   "result": "pass",
+   "code": "execution/plan",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W05",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Sell-route quote",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W06",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Round-trip cost",
+   "result": "pass",
+   "code": "execution/plan",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W07",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Priority-fee budget",
+   "result": "pass",
+   "code": "execution/plan",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W08",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Slippage ceiling",
+   "result": "pass",
+   "code": "execution/plan",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W09",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Dead-pool reject",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D05-W10",
+   "division": "Liquidity",
+   "myrmidon": "Sentinel",
+   "role": "Price freshness",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W01",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "Lead — Alexis execution",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W02",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "Proposal builder",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W03",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "Jupiter route picker",
+   "result": "pass",
+   "code": "execution/plan",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W04",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "Min-size live validator",
+   "result": "pass",
+   "code": "liveLockdown",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W05",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "Simulation booker",
+   "result": "pass",
+   "code": "division/orderOperator",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W06",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "Duplicate-mint blocker",
+   "result": "pass",
+   "code": "execution/plan",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W07",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "One-order / pause respect",
+   "result": "pass",
+   "code": "division/freeze",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W08",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "Submit only if armed",
+   "result": "pass",
+   "code": "securityVeto",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W09",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "Record tx / failure",
+   "result": "pass",
+   "code": "execution/simulate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D06-W10",
+   "division": "Execution",
+   "myrmidon": "Vanguard",
+   "role": "No agent override of vetoes",
+   "result": "pass",
+   "code": "division/permissions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W01",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "Lead — capital desk",
+   "result": "pass",
+   "code": "division/reservations",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W02",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "Spendable SOL (minus fee reserve)",
+   "result": "pass",
+   "code": "legion/capitalGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W03",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "Open-position notional",
+   "result": "pass",
+   "code": "riskEngine",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W04",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "Pending-order reserve",
+   "result": "pass",
+   "code": "division/reservations",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W05",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "10% owner ceiling",
+   "result": "pass",
+   "code": "riskEngine",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W06",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "50% hard ceiling",
+   "result": "pass",
+   "code": "riskEngine",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W07",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "45% alert",
+   "result": "pass",
+   "code": "legion/capitalGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W08",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "Atomic reservation lock",
+   "result": "pass",
+   "code": "division/reservations",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W09",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "Reject over-cap buys",
+   "result": "pass",
+   "code": "execution/plan",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D07-W10",
+   "division": "Capital",
+   "myrmidon": "Aegis",
+   "role": "No leverage / no foreign wallets",
+   "result": "pass",
+   "code": "division/pipeline",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W01",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Lead — inventory protection",
+   "result": "pass",
+   "code": "division/paperPositions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W02",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Copy-sell when held",
+   "result": "pass",
+   "code": "liveLockdown",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W03",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Stop loss",
+   "result": "pass",
+   "code": "division/paperPositions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W04",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Take profit",
+   "result": "pass",
+   "code": "division/paperPositions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W05",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Trailing / break-even",
+   "result": "pass",
+   "code": "division/paperPositions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W06",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Time-limit exit",
+   "result": "pass",
+   "code": "division/positions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W07",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Emergency flatten on kill",
+   "result": "pass",
+   "code": "execution/plan",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W08",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Ignore sells of tokens not held",
+   "result": "pass",
+   "code": "division/paperPositions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W09",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Fee-aware PnL",
+   "result": "pass",
+   "code": "division/netProfitTrail",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D08-W10",
+   "division": "Exits",
+   "myrmidon": "Spartan",
+   "role": "Do not send funds to followed wallets",
+   "result": "pass",
+   "code": "division/orderOperator",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W01",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "Lead — truth book",
+   "result": "pass",
+   "code": "division/journal",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W02",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "Sim-fill log",
+   "result": "pass",
+   "code": "division/orderOperator",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W03",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "Live-fill log",
+   "result": "pass",
+   "code": "division/journal",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W04",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "Reject reasons",
+   "result": "pass",
+   "code": "division/journal",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W05",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "Threat log",
+   "result": "pass",
+   "code": "division/journal",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W06",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "After-fee realized PnL",
+   "result": "pass",
+   "code": "legion/recommendations",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W07",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "No fabricated wins",
+   "result": "pass",
+   "code": "teamLearningStore",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W08",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "Journal 200-trade size cap",
+   "result": "pass",
+   "code": "division/journal",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W09",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "Session 3% drawdown",
+   "result": "pass",
+   "code": "riskEngine",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D09-W10",
+   "division": "Audit",
+   "myrmidon": "Athena",
+   "role": "Dashboard numbers",
+   "result": "pass",
+   "code": "teamLearningStore",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W01",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Lead — Hera liaison",
+   "result": "pass",
+   "code": "division/oversight",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W02",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Heartbeat publisher",
+   "result": "pass",
+   "code": "legion/heartbeat",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W03",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Owner dashboard",
+   "result": "pass",
+   "code": "division/oversight",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W04",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Private Hera snapshot",
+   "result": "pass",
+   "code": "division/oversight",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W05",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Hera intel approve/veto only — never place orders",
+   "result": "pass",
+   "code": "division/permissions",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W06",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Division health roll-up",
+   "result": "pass",
+   "code": "myrmidon/health",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W07",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Copy-signal summary",
+   "result": "pass",
+   "code": "legion/recommendations",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W08",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Capital utilization summary",
+   "result": "pass",
+   "code": "legion/capitalGate",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W09",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Recommended improvements (from data only)",
+   "result": "pass",
+   "code": "legion/recommendations",
+   "detail": "Did its job in the drill."
+  },
+  {
+   "id": "D10-W10",
+   "division": "Command",
+   "myrmidon": "Hermes",
+   "role": "Emergency-stop status",
+   "result": "pass",
+   "code": "riskEngine",
+   "detail": "Did its job in the drill."
+  }
+ ]
+}

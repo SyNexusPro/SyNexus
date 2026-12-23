@@ -16,7 +16,9 @@ export function useAppIsActive(): boolean {
     };
 
     const onVis = () => sync(typeof document === "undefined" || !document.hidden);
+    const onPageHide = () => sync(false);
     document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("pagehide", onPageHide);
 
     void bindNativeAppLifecycle((next) => {
       sync(next);
@@ -27,6 +29,7 @@ export function useAppIsActive(): boolean {
     return () => {
       disposed = true;
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("pagehide", onPageHide);
       cleanup?.();
     };
   }, []);

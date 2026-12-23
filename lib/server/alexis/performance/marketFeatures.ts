@@ -34,10 +34,10 @@ function sma(values: number[], period: number): number | null {
   return Number.isFinite(mean) ? mean : null;
 }
 
-function atr(bars: Candle[], period: number): number | null {
-  if (bars.length < period + 1) return null;
+function atr(bars: Candle[], period: number, end: number = bars.length): number | null {
+  if (end < period + 1 || end > bars.length) return null;
   let sum = 0;
-  for (let i = bars.length - period; i < bars.length; i += 1) {
+  for (let i = end - period; i < end; i += 1) {
     const cur = bars[i]!;
     const prev = bars[i - 1]!;
     const tr = Math.max(cur.h - cur.l, Math.abs(cur.h - prev.c), Math.abs(cur.l - prev.c));
@@ -72,6 +72,12 @@ export function computeMarketFeatures(
     atrWindow: number;
     volumeWindow: number;
     higherTfBars?: number;
+    /** "legacy" keeps the original thresholds. "v2" classifies against each asset's own recent volatility. */
+    regimeMode?: "legacy" | "v2";
+    /** v2: trend must exceed k x noise (ATR% x sqrt(trendWindow)). */
+    regimeTrendK?: number;
+    /** v2: ATR% percentile (0-1) at or above which the market is high-volatility. */
+    regimeVolRank?: number;
   },
 ): MarketFeatures | null {
   if (history.length < 2) return null;
@@ -109,12 +115,12 @@ export function computeMarketFeatures(
   // Relative ATR vs recent history so "volatile" actually fires on hourly crypto
   // (absolute atrPct > 6% almost never happens on 1h SOL/BTC/ETH).
   const atrSeries: number[] = [];
-  const lookback = Math.min(history.length, Math.max(opts.atrWindow * 4, 60));
+  const v2 = opts.regimeMode === "v2";
+  const lookback = v2 ? Math.min(history.length, 336) : Math.min(history.length, Math.max(opts.atrWindow * 4, 60));
   const start = Math.max(opts.atrWindow + 1, history.length - lookback);
   for (let end = start; end <= history.length; end += 1) {
-    const slice = history.slice(0, end);
-    const a = atr(slice, opts.atrWindow);
-    const c = slice[slice.length - 1]!.c;
+    const a = atr(history, opts.atrWindow, end);
+    const c = history[end - 1]!.c;
     if (a != null && c > 0) atrSeries.push(a / c);
   }
   const sorted = [...atrSeries].sort((a, b) => a - b);
@@ -134,6 +140,25 @@ export function computeMarketFeatures(
 
   let regime: Regime = "sideways";
   const slopeAbs = Math.abs(trendSlopePct ?? 0);
+
+  if (v2) {
+    // Per-asset, volatility-relative classification. Absolute floors (e.g. 2.8% hourly ATR) never fire on
+    // majors, and fixed trend thresholds mean different things for BTC and BONK.
+    const n = sorted.length;
+    const rank = atrPct != null && n >= 48 ? sorted.filter((x) => x <= atrPct).length / n : null;
+    const median = n ? sorted[Math.floor(n / 2)]! : null;
+    const volRank = opts.regimeVolRank ?? 0.85;
+    const k = opts.regimeTrendK ?? 0.6;
+    if (rank != null && median != null && rank >= volRank && atrPct! >= 1.35 * median) {
+      regime = "volatile";
+    } else if (smaFast != null && smaTrend != null && smaTrend !== 0 && trendSlopePct != null && atrPct != null) {
+      const spread = (smaFast - smaTrend) / smaTrend;
+      const noise = atrPct * Math.sqrt(opts.trendWindow);
+      if (spread > 0 && trendSlopePct >= k * noise) regime = "bull";
+      else if (spread < 0 && trendSlopePct <= -k * noise) regime = "bear";
+      else regime = "sideways";
+    }
+  } else {
   // Volatile = extreme relative ATR (top decile) or high ATR with flat trend (chop).
   // Keep threshold high enough that hourly SOL/BTC still trade; absolute 6% never fired.
   const elevatedVol =
@@ -148,6 +173,7 @@ export function computeMarketFeatures(
     if (spread > 0.008 && (trendSlopePct ?? 0) > 0.015) regime = "bull";
     else if (spread < -0.008 && (trendSlopePct ?? 0) < -0.015) regime = "bear";
     else regime = "sideways";
+  }
   }
 
   // Liquidity / whale proxies from available candle volume only (no paid APIs).

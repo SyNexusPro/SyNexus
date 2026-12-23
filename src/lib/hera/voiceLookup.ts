@@ -20,6 +20,12 @@ export type VoiceLookup =
   | { tool: "coinalyze_derivatives"; arguments: { query: string } }
   | { tool: "santiment_onchain"; arguments: { asset: string; metric?: string } }
   | { tool: "arkham_intel"; arguments: { address?: string; query?: string; chain?: string } }
+  | { tool: "synscan_check"; arguments: { address?: string; query?: string; chainId?: string } }
+  | { tool: "wire_news"; arguments: { category?: string } }
+  | { tool: "owner_diagnostics"; arguments: Record<string, never> }
+  | { tool: "owner_deployment_status"; arguments: Record<string, never> }
+  | { tool: "owner_brief"; arguments: Record<string, never> }
+  | { tool: "owner_instructions"; arguments: { action: "list" | "save"; instruction?: string } }
   | { tool: "research"; arguments: { query: string } };
 
 export function voiceLookupForTranscript(text: string): VoiceLookup | null {
@@ -72,6 +78,24 @@ export function voiceLookupForTranscript(text: string): VoiceLookup | null {
   }
   if (/\b(sentinel(?:s)?(?: status)?|aegis|leviathan|cipher|helix lane|pulse (?:health|status))\b/.test(lower)) {
     return { tool: "sentinel_status", arguments: {} };
+  }
+  if (/\b(run|check|give me|show)\b.*\b(system diagnostics?|diagnostics report|system health report)\b/.test(lower)) {
+    return { tool: "owner_diagnostics", arguments: {} };
+  }
+  if (/\b(deployment status|vercel status|production status|ota version|what(?:'s| is) deployed)\b/.test(lower)) {
+    return { tool: "owner_deployment_status", arguments: {} };
+  }
+  if (/\b(owner brief|executive brief|daily owner report)\b/.test(lower)) {
+    return { tool: "owner_brief", arguments: {} };
+  }
+  if (/\b(my instructions|owner instructions|what instructions have i given)\b/.test(lower)) {
+    return { tool: "owner_instructions", arguments: { action: "list" } };
+  }
+  if (/\b(synscan)\b/.test(lower) && mint) {
+    return { tool: "synscan_check", arguments: { address: mint, chainId: "solana" } };
+  }
+  if (/\b(the wire|wire headlines|wire news)\b/.test(lower)) {
+    return { tool: "wire_news", arguments: { category: "all" } };
   }
   if (/\b(synexus|titan ai|codebase|deployment|database|system state|investigate|what should i know|anything important|look up|research|where is|implemented)\b/.test(lower)) {
     return { tool: "research", arguments: { query: said.slice(0, 240) } };

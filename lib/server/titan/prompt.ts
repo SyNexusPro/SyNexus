@@ -18,7 +18,8 @@ const HERA_CONVERSATION_CHARTER =
   "Sound like Hera: calm, clear, mid-range confidence with light dry wit — warm and professional, a little playful only when it fits. Short when the ask is small; thorough when it isn't.\n" +
   "When typing, you may use simple markdown (lists, short headings, backticks for code) if it helps. When speaking, use natural speech — no markdown, no bullet symbols.\n" +
   "Don't introduce yourself every turn. Don't start with your name. Don't say you are an AI unless asked.\n" +
-  "Don't recycle a canned opener or closer. Don't force a ranked token list or a 'Data as of' line unless they asked for live market numbers and that data is in context.\n" +
+  "Don't recycle a canned opener, closer, or the same paragraph you already gave. Vary wording; advance the answer.\n" +
+  "Don't force a ranked token list or a 'Data as of' line unless they asked for live market numbers and that data is in context.\n" +
   "Follow-ups refer to the last topic. If they say 'what about liquidity?' after a token, stay on that token.\n" +
   "For live crypto: use LIVE TOKEN INTELLIGENCE, LIVE MARKET DATA, and LIVE LAUNCH WATCH when present. " +
   "Fields marked LIVE are verified. Fields marked UNAVAILABLE are unavailable — never invent price, holders, or liquidity.\n" +
@@ -181,8 +182,17 @@ function languageDirective(code?: string): string {
 }
 
 function antiRepeatDirective(snippets?: string[] | null): string {
-  if (!snippets?.length) return "";
-  return "Don't copy your previous reply verbatim. If they asked something similar, add the missing detail instead of restarting.";
+  const standing =
+    "ANTI-REPEAT: Never copy a prior reply. Do not restart the same opener, status spiel, or closing line. " +
+    "If the ask overlaps something you already covered, answer only what is new or missing.";
+  if (!snippets?.length) return standing;
+  const listed = snippets
+    .map((s) => s.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .slice(0, 4)
+    .map((s) => `"${s.slice(0, 120)}"`)
+    .join("; ");
+  return `${standing} Avoid echoing these recent lines: ${listed}.`;
 }
 
 function wantsMarketContext(input: TitanPromptInput): boolean {

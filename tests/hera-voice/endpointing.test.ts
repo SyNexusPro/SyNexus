@@ -100,15 +100,16 @@ describe("recorderSilenceMs", () => {
 });
 
 describe("liveTurnQuietMs", () => {
-  it("ends the turn soon after speech stops", () => {
-    assert.ok(liveTurnQuietMs("natural") < 700);
+  it("waits through a normal pause but not forever", () => {
+    assert.ok(liveTurnQuietMs("natural") >= 700, "natural must not cut in on a short pause");
+    assert.ok(liveTurnQuietMs("natural") <= 1000);
     assert.ok(liveTurnQuietMs("quick") < liveTurnQuietMs("natural"));
     assert.ok(liveTurnQuietMs("patient") > liveTurnQuietMs("natural"));
   });
 });
 
 describe("vadEagernessForPatience", () => {
-  it("waits through a natural pause and stays quick when asked", () => {
+  it("commits quickly for natural/quick and stays patient when asked", () => {
     assert.equal(vadEagernessForPatience("natural"), "medium");
     assert.equal(vadEagernessForPatience("quick"), "high");
     assert.equal(vadEagernessForPatience(null), "medium");

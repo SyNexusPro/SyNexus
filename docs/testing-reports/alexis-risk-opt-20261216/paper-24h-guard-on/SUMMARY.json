@@ -1,0 +1,177 @@
+{
+  "cycles": 720,
+  "paperFills": 0,
+  "skipped": 1440,
+  "lessons": 0,
+  "protectedExits": 0,
+  "spotterScans": 1440,
+  "errors": 0,
+  "startedAt": "2026-12-16T15:54:40.469Z",
+  "endsAt": "2026-12-17T15:54:40.469Z",
+  "updatedAt": "2026-12-17T15:54:43.545Z",
+  "budgetUsd": 1000,
+  "budgetSol": 18.619,
+  "solUsd": 53.71,
+  "targetWinRate": 0.72,
+  "dailyProfitTarget": 0.25,
+  "winRate": null,
+  "dailyBookPnlPct": null,
+  "behindDailyProfitTarget": true,
+  "liveHardOff": true,
+  "copyTrading": false,
+  "futuresExecution": false,
+  "openPositions": 0,
+  "simulatedExits": 0,
+  "runningSessions": 1,
+  "team": {
+    "samples": 0,
+    "closedWins": 0,
+    "closedTotal": 0,
+    "winRate": null,
+    "targetWinRate": 0.72,
+    "dailyProfitTarget": 0.25,
+    "dailyBookPnlPct": null,
+    "dailyClosedCount": 0,
+    "dailyPnlSol": 0,
+    "dailyNotionalSol": 0,
+    "dayKey": "2026-12-17",
+    "behindDailyProfitTarget": true,
+    "blockedRegimes": [],
+    "preferredRegimes": [],
+    "specialistAccuracy": {
+      "technical": 0.55,
+      "sentiment": 0.5,
+      "whale": 0.5,
+      "security": 0.9,
+      "liquidity": 0.7,
+      "risk": 0.75,
+      "validation": 0.6
+    },
+    "cycles": 508,
+    "lastCycleAt": "2026-12-17T15:48:44.130Z",
+    "recent": [
+      {
+        "at": "2026-12-17T15:52:48.815Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:48:17.306Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:43:46.609Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:38:52.279Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:34:22.664Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:29:50.106Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:25:02.369Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:20:31.233Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:16:01.485Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:10:49.349Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:06:18.673Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.86% expectedMove=2.58% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-17T15:01:47.106Z",
+        "userId": "owner-paper-24h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:weak_volume; regime=sideways atr=0.87% expectedMove=2.60% vs roundTripCost=0.70%",
+        "pnlPct": null
+      }
+    ],
+    "liveTrading": false,
+    "simulationOnly": true,
+    "note": "Team learning is paper-only and cannot raise customer risk limits. Win rate and daily PnL are measured from closed outcomes only — never invented."
+  },
+  "lockdown": {
+    "hardOff": true,
+    "envAlexisLive": false,
+    "envGatewayLive": false,
+    "liveWorkersArmed": false,
+    "maySignOrBroadcast": false,
+    "mayExecuteRealFills": false,
+    "modeAllowed": "paper",
+    "automatedModeForcedToPaper": true,
+    "note": "Olympus hard lockdown: live trading is forbidden even if ALEXIS_LIVE_TRADING_ENABLED or TITAN_GATEWAY_LIVE_ENABLED is true. Paper/simulation only."
+  }
+}

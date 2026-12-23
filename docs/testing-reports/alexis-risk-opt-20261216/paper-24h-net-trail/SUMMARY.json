@@ -1,0 +1,198 @@
+{
+  "cycles": 719,
+  "paperFills": 3,
+  "skipped": 1435,
+  "lessons": 182,
+  "protectedExits": 2,
+  "spotterScans": 1438,
+  "errors": 0,
+  "startedAt": "2026-12-17T03:32:10.485Z",
+  "endsAt": "2026-12-18T03:32:10.485Z",
+  "updatedAt": "2026-12-18T03:32:06.518Z",
+  "profitTrail": {
+    "armPct": 5,
+    "retain": 0.6,
+    "stopPct": 8,
+    "roundTripCostPct": 0.7000000000000001
+  },
+  "closedBook": {
+    "scored": 1,
+    "wins": 0,
+    "losses": 1,
+    "flat": 0,
+    "unpriced": 0,
+    "winRatePct": 0,
+    "netSol": -0.033711937612869176,
+    "realizedMaxDrawdownPct": 0.18622293328656914,
+    "profitFactor": 0,
+    "avgWinSol": null,
+    "avgLossSol": -0.033711937612869176,
+    "feesSol": 0.004525750000000001,
+    "slippageSol": 0.0018103000000000004
+  },
+  "budgetUsd": 1000,
+  "budgetSol": 18.103,
+  "solUsd": 55.24,
+  "targetWinRate": 0.72,
+  "dailyProfitTarget": 0.25,
+  "winRate": 0,
+  "dailyBookPnlPct": -0.03724458665731555,
+  "behindDailyProfitTarget": true,
+  "liveHardOff": true,
+  "copyTrading": false,
+  "futuresExecution": false,
+  "openPositions": 0,
+  "simulatedExits": 1,
+  "runningSessions": 1,
+  "team": {
+    "samples": 1,
+    "closedWins": 0,
+    "closedTotal": 1,
+    "winRate": 0,
+    "targetWinRate": 0.72,
+    "dailyProfitTarget": 0.25,
+    "dailyBookPnlPct": -0.03724458665731555,
+    "dailyClosedCount": 1,
+    "dailyPnlSol": -0.033711937612869176,
+    "dailyNotionalSol": 0.9051500000000001,
+    "dayKey": "2026-12-18",
+    "behindDailyProfitTarget": true,
+    "blockedRegimes": [],
+    "preferredRegimes": [],
+    "specialistAccuracy": {
+      "technical": 0.55,
+      "sentiment": 0.5,
+      "whale": 0.5,
+      "security": 0.9,
+      "liquidity": 0.7,
+      "risk": 0.75,
+      "validation": 0.6
+    },
+    "cycles": 310,
+    "lastCycleAt": "2026-12-18T03:31:44.544Z",
+    "recent": [
+      {
+        "at": "2026-12-18T03:31:19.247Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: anti-churn cooldown 71.6h left after the last exit (exits are never delayed)",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T03:26:48.260Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: anti-churn cooldown 71.7h left after the last exit (exits are never delayed)",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T03:21:50.842Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: anti-churn cooldown 71.8h left after the last exit (exits are never delayed)",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T03:17:18.514Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: anti-churn cooldown 71.8h left after the last exit (exits are never delayed)",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T03:12:47.638Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: anti-churn cooldown 71.9h left after the last exit (exits are never delayed)",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T03:07:48.903Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: anti-churn cooldown 72.0h left after the last exit (exits are never delayed)",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T03:07:48.902Z",
+        "userId": "desk",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": false,
+        "source": "protect_exit",
+        "note": "Knowledge-based paper exit was simulated. trigger: trend exit: 4 consecutive hourly closes below the 14-bar fast SMA. mark -3.02%",
+        "pnlPct": -0.03724458665731555
+      },
+      {
+        "at": "2026-12-18T03:03:17.413Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:no_entry_signal; regime=sideways atr=1.37% expectedMove=4.10% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T02:58:46.560Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:no_entry_signal; regime=sideways atr=1.37% expectedMove=4.10% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T02:53:52.151Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:no_entry_signal; regime=sideways atr=1.37% expectedMove=4.10% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T02:49:21.053Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:no_entry_signal; regime=sideways atr=1.37% expectedMove=4.10% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-18T02:44:48.828Z",
+        "userId": "owner-paper-net-trail-20261216",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:no_entry_signal; regime=sideways atr=1.37% expectedMove=4.10% vs roundTripCost=0.70%",
+        "pnlPct": null
+      }
+    ],
+    "liveTrading": false,
+    "simulationOnly": true,
+    "note": "Team learning is paper-only and cannot raise customer risk limits. Win rate and daily PnL are measured from closed outcomes only — never invented."
+  },
+  "lockdown": {
+    "hardOff": true,
+    "envAlexisLive": false,
+    "envGatewayLive": false,
+    "liveWorkersArmed": false,
+    "maySignOrBroadcast": false,
+    "mayExecuteRealFills": false,
+    "modeAllowed": "paper",
+    "automatedModeForcedToPaper": true,
+    "note": "Olympus hard lockdown: live trading is forbidden even if ALEXIS_LIVE_TRADING_ENABLED or TITAN_GATEWAY_LIVE_ENABLED is true. Paper/simulation only."
+  }
+}

@@ -1,6 +1,6 @@
 /**
  * Alchemy → Hera / Alexis / SynScan briefing helpers (read-only, multi-network).
- * Solana wallet intel stays on Helius as primary.
+ * Solana wallet intel: Helius is disabled for now; Solana reads use the fallback RPC chain.
  */
 import {
   alchemyConfigured,
@@ -28,7 +28,7 @@ export type AlchemyChainBrief = {
   ok: boolean;
   summary: string;
   freshness: "LIVE" | "CACHED" | "UNAVAILABLE";
-  solanaPrimary: "helius";
+  solanaPrimary: "helius" | "none";
   heliusConfigured: boolean;
   multichain: ReturnType<typeof multichainStatus>;
   lane: "mainnet" | "testnet";
@@ -77,18 +77,17 @@ export async function buildAlchemyWalletBrief(input: {
       network,
       ok: false,
       freshness: "UNAVAILABLE",
-      solanaPrimary: "helius",
+      solanaPrimary: helius ? "helius" : "none",
       heliusConfigured: helius,
       multichain: multi,
       lane: def.lane,
       summary: clip(
         [
-          "[Alchemy Solana secondary] Solana remains Titan's primary network via Helius (Birdeye where keyed).",
+          "[Alchemy Solana secondary] Helius is disabled for now; Solana reads use the Flux/Alchemy/public RPC fallback chain.",
           multi.configured["solana-mainnet"]
             ? "ALCHEMY_SOLANA_RPC_URL is present for secondary probes only."
             : "ALCHEMY_SOLANA_RPC_URL is not configured.",
-          helius ? "Helius is configured." : "Helius is not configured — Solana reads are limited.",
-          "No Alchemy Solana balances are returned through this brief (preserves Helius primacy).",
+          "No Alchemy Solana balances are returned through this brief (Solana wallet reads go through the owner Solana paths).",
         ].join(" "),
       ),
     };
@@ -106,7 +105,7 @@ export async function buildAlchemyWalletBrief(input: {
         network,
         ok: probe.ok,
         freshness: probe.ok ? "LIVE" : "UNAVAILABLE",
-        solanaPrimary: "helius",
+        solanaPrimary: helius ? "helius" : "none",
         heliusConfigured: helius,
         multichain: multi,
         lane: def.lane,
@@ -131,7 +130,7 @@ export async function buildAlchemyWalletBrief(input: {
       network,
       ok: wallet.ok,
       freshness: wallet.cached ? "CACHED" : wallet.ok ? "LIVE" : "UNAVAILABLE",
-      solanaPrimary: "helius",
+      solanaPrimary: helius ? "helius" : "none",
       heliusConfigured: helius,
       multichain: multi,
       lane: def.lane,
@@ -158,7 +157,7 @@ export async function buildAlchemyWalletBrief(input: {
       network,
       ok: false,
       freshness: "UNAVAILABLE",
-      solanaPrimary: "helius",
+      solanaPrimary: helius ? "helius" : "none",
       heliusConfigured: helius,
       multichain: multi,
       lane: def.lane,
@@ -175,7 +174,7 @@ export async function buildAlchemyWalletBrief(input: {
       network,
       ok: probe.ok,
       freshness: probe.ok ? "LIVE" : "UNAVAILABLE",
-      solanaPrimary: "helius",
+      solanaPrimary: helius ? "helius" : "none",
       heliusConfigured: helius,
       multichain: multi,
       lane: def.lane,
@@ -213,7 +212,7 @@ export async function buildAlchemyWalletBrief(input: {
       network,
       ok: portfolio.ok,
       freshness: portfolio.freshness,
-      solanaPrimary: "helius",
+      solanaPrimary: helius ? "helius" : "none",
       heliusConfigured: helius,
       multichain: multi,
       lane: def.lane,
@@ -241,7 +240,7 @@ export async function buildAlchemyWalletBrief(input: {
       network,
       ok: false,
       freshness: "UNAVAILABLE",
-      solanaPrimary: "helius",
+      solanaPrimary: helius ? "helius" : "none",
       heliusConfigured: helius,
       multichain: multi,
       lane: def.lane,
@@ -266,7 +265,7 @@ export async function alchemyEvmTokenAssist(input: {
   if (def.family !== "evm") {
     return {
       ok: false,
-      note: "Alchemy EVM assist skipped — use Helius + SynScan/GoPlus for Solana; UTXO has no ERC metadata.",
+      note: "Alchemy EVM assist skipped — use SynScan/GoPlus for Solana; UTXO has no ERC metadata.",
     };
   }
   try {

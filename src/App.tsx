@@ -90,7 +90,10 @@ const OwnerIntelligence = lazy(() => import("./pages/OwnerIntelligence").then((m
 const ResetPassword = lazy(() =>
   import("./pages/ResetPassword").then((m) => ({ default: m.ResetPassword })),
 );
-const Pricing = lazy(() => import("./pages/Pricing").then((m) => ({ default: m.Pricing })));
+const Pricing = lazyWithRetry(
+  () => import("./pages/Pricing").then((m) => ({ default: m.Pricing })),
+  "Pricing",
+);
 const Welcome = lazy(() => import("./pages/Welcome").then((m) => ({ default: m.Welcome })));
 const RefundPolicy = lazy(() =>
   import("./pages/RefundPolicy").then((m) => ({ default: m.RefundPolicy })),

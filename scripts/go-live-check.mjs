@@ -61,7 +61,7 @@ check(
     "Supabase anon key",
   ),
 );
-check(status(hasKey(mergedApp, "SUPABASE_SERVICE_ROLE_KEY"), "Service role (analytics API)", "Vercel server env"));
+check(status(hasKey(mergedApp, "SUPABASE_SECRET_KEY") || hasKey(mergedApp, "SUPABASE_SERVICE_ROLE_KEY"), "Service role (analytics API)", "Vercel server env"));
 check(status(hasKey(mergedApp, "VITE_APP_ORIGIN") || true, "App origin", mergedApp.VITE_APP_ORIGIN || "defaults to synexus.pro"));
 
 section("Payments");

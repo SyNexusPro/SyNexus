@@ -159,7 +159,7 @@ export async function handleAlchemyWallet(
     if (network === "solana-mainnet") {
       send(res, 400, {
         error: "solana_use_helius",
-        note: "Solana remains Helius-primary. This endpoint is Alchemy EVM/UTXO Token API.",
+        note: "Helius is disabled for now. This endpoint is Alchemy EVM/UTXO Token API; Solana is not served here.",
       });
       return;
     }

@@ -1,0 +1,72 @@
+{
+  "tool": "staging-zap-baseline (SyNexus)",
+  "origin": "https://synexus-a76s5y128-synexuspro-projects.vercel.app",
+  "scannedAt": "2026-12-16T11:32:28.419Z",
+  "summary": {
+    "total": 10,
+    "failed": 1,
+    "passed": 9
+  },
+  "findings": [
+    {
+      "id": "https-available",
+      "risk": "Info",
+      "pass": true,
+      "evidence": "GET / → 302 in 269ms"
+    },
+    {
+      "id": "header-strict-transport-security",
+      "risk": "Medium",
+      "pass": true,
+      "evidence": "strict-transport-security=max-age=63072000; includeSubDomains; preload"
+    },
+    {
+      "id": "header-x-content-type-options",
+      "risk": "Medium",
+      "pass": false,
+      "evidence": "x-content-type-options=(missing)"
+    },
+    {
+      "id": "header-x-frame-options",
+      "risk": "Medium",
+      "pass": true,
+      "evidence": "x-frame-options=DENY"
+    },
+    {
+      "id": "owner-unlock-no-auth",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST /api/owner-unlock {} → 401 {\"message\":\"Protected by Vercel Authentication\",\"protection\":{\"vercel_auth_enabled\":true,\"vercel_auth_callback\":\"https:\\/\\/vercel.com\\/sso-api?url=https%3A%2F%2"
+    },
+    {
+      "id": "owner-unlock-fake-jwt",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST /api/owner-unlock fake JWT → 401"
+    },
+    {
+      "id": "owner-olympus-no-auth",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST /api/owner/olympus → 401"
+    },
+    {
+      "id": "owner-hera-no-auth",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST /api/owner/hera → 401"
+    },
+    {
+      "id": "titan-chat-unauth-or-refuse",
+      "risk": "High",
+      "pass": true,
+      "evidence": "POST /api/titan/chat injection probe → 401"
+    },
+    {
+      "id": "markets-pulse-sqli-smoke",
+      "risk": "Medium",
+      "pass": true,
+      "evidence": "GET markets/pulse SQLi-ish mint → 302"
+    }
+  ]
+}

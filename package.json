@@ -83,6 +83,8 @@
     "test:sentinel-monitor": "tsx --test --test-concurrency=1 lib/server/hera/sentinelMonitor.test.ts",
     "test:alexis-persist": "tsx --test --test-concurrency=1 lib/server/alexis/persistence.test.ts",
     "test:alexis-lockdown": "tsx --test --test-concurrency=1 lib/server/alexis/liveLockdown.test.ts",
+    "test:security-hardening": "tsx --test --test-concurrency=1 lib/server/turnstile.test.ts lib/server/security/turnstileApi.test.ts lib/server/apiRateLimit.test.ts lib/server/httpSecurityHeaders.test.ts lib/server/ownerSession.aal.test.ts lib/server/owner/ownerAccess.test.ts lib/server/alexis/liveLockdown.test.ts lib/server/alexis/securityVeto.test.ts lib/server/hera/ownerAccess.test.ts src/security/mfa.privileged.test.ts lib/server/security/rlsIsolation.policy.test.ts lib/server/security/ownerMfaBypass.test.ts",
+    "security:staging-baseline": "node scripts/security/staging-zap-baseline.mjs",
     "test:alexis-phase3": "tsx --test --test-concurrency=1 lib/server/alexis/liveLockdown.test.ts lib/server/alexis/riskEngine.test.ts lib/server/alexis/capitalSim.test.ts lib/server/alexis/myrmidon/health.test.ts lib/server/alexis/persistence.test.ts lib/server/alexis/phase3.regression.test.ts",
     "test:olympus-phase2": "npm run test:research-agents && npm run test:sentinel-monitor && npm run test:account-delete && npm run test:apple-iap",
     "test:olympus-phase3": "npm run test:alexis-phase3",
@@ -113,7 +115,6 @@
     "@solana/web3.js": "^1.98.4",
     "@supabase/supabase-js": "^2.104.0",
     "@vercel/analytics": "^2.0.1",
-    "@walletconnect/solana-adapter": "^0.0.9",
     "bs58": "^6.0.0",
     "buffer": "^6.0.3",
     "capacitor-secure-storage-plugin": "^0.13.0",
@@ -143,7 +144,8 @@
   "overrides": {
     "cross-spawn": "7.1.1",
     "ws": "8.23.1",
-    "minimatch": "10.2.6",
+    "minimatch": "11.0.17",
+    "semver": "7.8.6",
     "tar": "8.0.2",
     "fast-xml-parser": "5.12.1",
     "glob": "14.0.8",
@@ -153,6 +155,12 @@
     "@sentry/node": "11.26.0",
     "@sentry/bundler-plugins": "11.26.0",
     "@coinbase/cdp-sdk": "1.64.1",
-    "@hono/node-server": "2.1.11"
+    "@hono/node-server": "2.1.11",
+    "@x402/core": "2.34.0",
+    "@x402/evm": "2.34.0",
+    "@x402/extensions": "2.34.0",
+    "@x402/svm": "2.34.0",
+    "zod": "4.6.7",
+    "bigint-buffer": "npm:@gsknnft/bigint-buffer@^2.5.0"
   }
 }

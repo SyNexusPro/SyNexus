@@ -1,0 +1,619 @@
+{
+  "generatedAt": "2026-12-18T03:21:24.482Z",
+  "safetyInvariants": {
+    "ALEXIS_LIVE_EXECUTION_HARD_OFF": true,
+    "liveExecutionPermittedUnderForcedEnv": false,
+    "HARD_MAX_EXPOSURE_PCT": 50,
+    "myrmidonCount": 100,
+    "myrmidonMaySubmitOrdersCount": 0,
+    "myrmidonDivisions": {
+      "undefined": 100
+    }
+  },
+  "livePaperNetTrailSnapshot": {
+    "cycles": 713,
+    "paperFills": 3,
+    "skipped": 1423,
+    "openPositions": 0,
+    "closedBook": {
+      "scored": 1,
+      "wins": 0,
+      "losses": 1,
+      "flat": 0,
+      "unpriced": 0,
+      "winRatePct": 0,
+      "netSol": -0.033711937612869176,
+      "realizedMaxDrawdownPct": 0.18622293328656914,
+      "profitFactor": 0,
+      "avgWinSol": null,
+      "avgLossSol": -0.033711937612869176,
+      "feesSol": 0.004525750000000001,
+      "slippageSol": 0.0018103000000000004
+    },
+    "updatedAt": "2026-12-18T03:19:42.634Z",
+    "endsAt": "2026-12-18T03:32:10.485Z",
+    "skipDiagnostic": {
+      "cycles": 713,
+      "fills": 0,
+      "topReasons": []
+    }
+  },
+  "priorGuarded720Snapshot": {
+    "cycles": 720,
+    "paperFills": 0,
+    "skipped": 1440,
+    "skipDiagnostic": {
+      "cycles": 720,
+      "fills": 0,
+      "topReasons": []
+    }
+  },
+  "isolatedStrategyComparison": [
+    {
+      "id": "S0_CURRENT_GUARD",
+      "description": "Current VALIDATED_RISK_STACK (8% stop, 5%/60% net trail, 14/48 SMA, 4-bar fast exit, sideways ON, 70bps RT)",
+      "oos2025": {
+        "trades": 134,
+        "wins": 29,
+        "losses": 105,
+        "winRatePct": 21.64,
+        "netUsd": -68.72,
+        "netReturnPct": -6.87,
+        "feesUsd": 54.08,
+        "maxRealizedDrawdownPct": 13.6,
+        "profitFactor": 0.627,
+        "expectancyUsd": -0.513,
+        "exitReasons": {
+          "trend": 128,
+          "profit_trail": 5,
+          "stop": 1
+        }
+      },
+      "full2026": {
+        "trades": 112,
+        "wins": 35,
+        "losses": 77,
+        "winRatePct": 31.25,
+        "netUsd": -26.18,
+        "netReturnPct": -2.62,
+        "feesUsd": 46.04,
+        "maxRealizedDrawdownPct": 5.54,
+        "profitFactor": 0.758,
+        "expectancyUsd": -0.234,
+        "exitReasons": {
+          "trend": 105,
+          "profit_trail": 7
+        }
+      },
+      "walkForward2026": {
+        "positiveFolds": 1,
+        "totalFolds": 3,
+        "folds": [
+          {
+            "fold": "2026_FOLD_1",
+            "trades": 45,
+            "wins": 13,
+            "losses": 32,
+            "winRatePct": 28.89,
+            "netUsd": -19.11,
+            "netReturnPct": -1.91,
+            "feesUsd": 18.68,
+            "maxRealizedDrawdownPct": 3.96,
+            "profitFactor": 0.51,
+            "expectancyUsd": -0.425,
+            "exitReasons": {
+              "trend": 43,
+              "profit_trail": 2
+            }
+          },
+          {
+            "fold": "2026_FOLD_2",
+            "trades": 33,
+            "wins": 15,
+            "losses": 18,
+            "winRatePct": 45.45,
+            "netUsd": 14.89,
+            "netReturnPct": 1.49,
+            "feesUsd": 13.74,
+            "maxRealizedDrawdownPct": 1.64,
+            "profitFactor": 1.526,
+            "expectancyUsd": 0.451,
+            "exitReasons": {
+              "trend": 30,
+              "profit_trail": 3
+            }
+          },
+          {
+            "fold": "2026_FOLD_3",
+            "trades": 35,
+            "wins": 7,
+            "losses": 28,
+            "winRatePct": 20,
+            "netUsd": -26.06,
+            "netReturnPct": -2.61,
+            "feesUsd": 14.29,
+            "maxRealizedDrawdownPct": 4.97,
+            "profitFactor": 0.432,
+            "expectancyUsd": -0.745,
+            "exitReasons": {
+              "trend": 33,
+              "profit_trail": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "S1_BULL_ONLY_WIDER_TREND",
+      "description": "Bull-only (sideways OFF), wider 24/72 SMA, 7-bar exit confirm, 4x edge multiple, 48h cooldown, 8% stop",
+      "oos2025": {
+        "trades": 90,
+        "wins": 31,
+        "losses": 59,
+        "winRatePct": 34.44,
+        "netUsd": -20.52,
+        "netReturnPct": -2.05,
+        "feesUsd": 37.22,
+        "maxRealizedDrawdownPct": 6.83,
+        "profitFactor": 0.841,
+        "expectancyUsd": -0.228,
+        "exitReasons": {
+          "trend": 72,
+          "profit_trail": 16,
+          "stop": 2
+        }
+      },
+      "full2026": {
+        "trades": 69,
+        "wins": 20,
+        "losses": 49,
+        "winRatePct": 28.99,
+        "netUsd": -45.11,
+        "netReturnPct": -4.51,
+        "feesUsd": 28.02,
+        "maxRealizedDrawdownPct": 12.86,
+        "profitFactor": 0.558,
+        "expectancyUsd": -0.654,
+        "exitReasons": {
+          "trend": 63,
+          "profit_trail": 5,
+          "stop": 1
+        }
+      },
+      "walkForward2026": {
+        "positiveFolds": 1,
+        "totalFolds": 3,
+        "folds": [
+          {
+            "fold": "2026_FOLD_1",
+            "trades": 30,
+            "wins": 10,
+            "losses": 20,
+            "winRatePct": 33.33,
+            "netUsd": -23.84,
+            "netReturnPct": -2.38,
+            "feesUsd": 12.37,
+            "maxRealizedDrawdownPct": 3.94,
+            "profitFactor": 0.403,
+            "expectancyUsd": -0.795,
+            "exitReasons": {
+              "trend": 26,
+              "profit_trail": 3,
+              "end": 1
+            }
+          },
+          {
+            "fold": "2026_FOLD_2",
+            "trades": 19,
+            "wins": 7,
+            "losses": 12,
+            "winRatePct": 36.84,
+            "netUsd": 9.89,
+            "netReturnPct": 0.99,
+            "feesUsd": 7.93,
+            "maxRealizedDrawdownPct": 3.22,
+            "profitFactor": 1.388,
+            "expectancyUsd": 0.52,
+            "exitReasons": {
+              "trend": 17,
+              "profit_trail": 1,
+              "stop": 1
+            }
+          },
+          {
+            "fold": "2026_FOLD_3",
+            "trades": 21,
+            "wins": 2,
+            "losses": 19,
+            "winRatePct": 9.52,
+            "netUsd": -33.75,
+            "netReturnPct": -3.38,
+            "feesUsd": 8.52,
+            "maxRealizedDrawdownPct": 7.68,
+            "profitFactor": 0.15,
+            "expectancyUsd": -1.607,
+            "exitReasons": {
+              "trend": 20,
+              "profit_trail": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "S2_HIGHER_TF_ATR_TRAIL",
+      "description": "Bull-only + 96h higher-TF filter + 12h min hold + 3.0x ATR trail + 9-bar trend exit, 4x edge, 8% stop",
+      "oos2025": {
+        "trades": 32,
+        "wins": 10,
+        "losses": 22,
+        "winRatePct": 31.25,
+        "netUsd": -22.41,
+        "netReturnPct": -2.24,
+        "feesUsd": 13.08,
+        "maxRealizedDrawdownPct": 7.64,
+        "profitFactor": 0.573,
+        "expectancyUsd": -0.7,
+        "exitReasons": {
+          "trend": 26,
+          "profit_trail": 5,
+          "stop": 1
+        }
+      },
+      "full2026": {
+        "trades": 27,
+        "wins": 5,
+        "losses": 22,
+        "winRatePct": 18.52,
+        "netUsd": -29.87,
+        "netReturnPct": -2.99,
+        "feesUsd": 11.08,
+        "maxRealizedDrawdownPct": 10.3,
+        "profitFactor": 0.501,
+        "expectancyUsd": -1.106,
+        "exitReasons": {
+          "profit_trail": 2,
+          "stop": 1,
+          "trend": 24
+        }
+      },
+      "walkForward2026": {
+        "positiveFolds": 1,
+        "totalFolds": 3,
+        "folds": [
+          {
+            "fold": "2026_FOLD_1",
+            "trades": 0,
+            "wins": 0,
+            "losses": 0,
+            "winRatePct": null,
+            "netUsd": 0,
+            "netReturnPct": 0,
+            "feesUsd": 0,
+            "maxRealizedDrawdownPct": 0,
+            "profitFactor": null,
+            "expectancyUsd": null,
+            "exitReasons": {}
+          },
+          {
+            "fold": "2026_FOLD_2",
+            "trades": 8,
+            "wins": 3,
+            "losses": 5,
+            "winRatePct": 37.5,
+            "netUsd": 12.17,
+            "netReturnPct": 1.22,
+            "feesUsd": 3.38,
+            "maxRealizedDrawdownPct": 3.25,
+            "profitFactor": 2.035,
+            "expectancyUsd": 1.521,
+            "exitReasons": {
+              "profit_trail": 1,
+              "stop": 1,
+              "trend": 6
+            }
+          },
+          {
+            "fold": "2026_FOLD_3",
+            "trades": 19,
+            "wins": 2,
+            "losses": 17,
+            "winRatePct": 10.53,
+            "netUsd": -42.01,
+            "netReturnPct": -4.2,
+            "feesUsd": 7.67,
+            "maxRealizedDrawdownPct": 7.42,
+            "profitFactor": 0.126,
+            "expectancyUsd": -2.211,
+            "exitReasons": {
+              "trend": 18,
+              "profit_trail": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "S3_LOW_CHURN_SWING",
+      "description": "Swing horizon (36/120 SMA, 16h momentum, 16h min hold, 9-bar exit, sideways OFF, 5x edge, 72h cooldown)",
+      "oos2025": {
+        "trades": 56,
+        "wins": 16,
+        "losses": 40,
+        "winRatePct": 28.57,
+        "netUsd": -35.32,
+        "netReturnPct": -3.53,
+        "feesUsd": 23.04,
+        "maxRealizedDrawdownPct": 11.22,
+        "profitFactor": 0.675,
+        "expectancyUsd": -0.631,
+        "exitReasons": {
+          "trend": 46,
+          "profit_trail": 8,
+          "stop": 2
+        }
+      },
+      "full2026": {
+        "trades": 37,
+        "wins": 13,
+        "losses": 24,
+        "winRatePct": 35.14,
+        "netUsd": -21.9,
+        "netReturnPct": -2.19,
+        "feesUsd": 15.3,
+        "maxRealizedDrawdownPct": 6.49,
+        "profitFactor": 0.65,
+        "expectancyUsd": -0.592,
+        "exitReasons": {
+          "trend": 33,
+          "profit_trail": 4
+        }
+      },
+      "walkForward2026": {
+        "positiveFolds": 1,
+        "totalFolds": 3,
+        "folds": [
+          {
+            "fold": "2026_FOLD_1",
+            "trades": 18,
+            "wins": 7,
+            "losses": 11,
+            "winRatePct": 38.89,
+            "netUsd": -13.08,
+            "netReturnPct": -1.31,
+            "feesUsd": 7.46,
+            "maxRealizedDrawdownPct": 1.76,
+            "profitFactor": 0.42,
+            "expectancyUsd": -0.727,
+            "exitReasons": {
+              "trend": 16,
+              "profit_trail": 2
+            }
+          },
+          {
+            "fold": "2026_FOLD_2",
+            "trades": 8,
+            "wins": 4,
+            "losses": 4,
+            "winRatePct": 50,
+            "netUsd": 21.19,
+            "netReturnPct": 2.12,
+            "feesUsd": 3.38,
+            "maxRealizedDrawdownPct": 1.1,
+            "profitFactor": 3.675,
+            "expectancyUsd": 2.649,
+            "exitReasons": {
+              "trend": 7,
+              "profit_trail": 1
+            }
+          },
+          {
+            "fold": "2026_FOLD_3",
+            "trades": 11,
+            "wins": 2,
+            "losses": 9,
+            "winRatePct": 18.18,
+            "netUsd": -29.52,
+            "netReturnPct": -2.95,
+            "feesUsd": 4.46,
+            "maxRealizedDrawdownPct": 6.08,
+            "profitFactor": 0.079,
+            "expectancyUsd": -2.683,
+            "exitReasons": {
+              "trend": 10,
+              "profit_trail": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "S4_STRICT_REGIME_VOL",
+      "description": "Strict bull-only + non-volatile + 1.25x volume + 24/96 SMA + 7-bar exit + 4x edge, 8% stop",
+      "oos2025": {
+        "trades": 81,
+        "wins": 32,
+        "losses": 49,
+        "winRatePct": 39.51,
+        "netUsd": -4.16,
+        "netReturnPct": -0.42,
+        "feesUsd": 34.07,
+        "maxRealizedDrawdownPct": 5.76,
+        "profitFactor": 0.962,
+        "expectancyUsd": -0.051,
+        "exitReasons": {
+          "trend": 65,
+          "profit_trail": 14,
+          "stop": 2
+        }
+      },
+      "full2026": {
+        "trades": 65,
+        "wins": 20,
+        "losses": 45,
+        "winRatePct": 30.77,
+        "netUsd": -43.93,
+        "netReturnPct": -4.39,
+        "feesUsd": 26.48,
+        "maxRealizedDrawdownPct": 10.15,
+        "profitFactor": 0.548,
+        "expectancyUsd": -0.676,
+        "exitReasons": {
+          "trend": 60,
+          "profit_trail": 4,
+          "stop": 1
+        }
+      },
+      "walkForward2026": {
+        "positiveFolds": 1,
+        "totalFolds": 3,
+        "folds": [
+          {
+            "fold": "2026_FOLD_1",
+            "trades": 29,
+            "wins": 10,
+            "losses": 19,
+            "winRatePct": 34.48,
+            "netUsd": -23.39,
+            "netReturnPct": -2.34,
+            "feesUsd": 11.95,
+            "maxRealizedDrawdownPct": 3.3,
+            "profitFactor": 0.389,
+            "expectancyUsd": -0.806,
+            "exitReasons": {
+              "trend": 25,
+              "profit_trail": 3,
+              "end": 1
+            }
+          },
+          {
+            "fold": "2026_FOLD_2",
+            "trades": 19,
+            "wins": 7,
+            "losses": 12,
+            "winRatePct": 36.84,
+            "netUsd": 9.79,
+            "netReturnPct": 0.98,
+            "feesUsd": 7.93,
+            "maxRealizedDrawdownPct": 3.22,
+            "profitFactor": 1.385,
+            "expectancyUsd": 0.515,
+            "exitReasons": {
+              "trend": 17,
+              "profit_trail": 1,
+              "stop": 1
+            }
+          },
+          {
+            "fold": "2026_FOLD_3",
+            "trades": 18,
+            "wins": 2,
+            "losses": 16,
+            "winRatePct": 11.11,
+            "netUsd": -32.51,
+            "netReturnPct": -3.25,
+            "feesUsd": 7.33,
+            "maxRealizedDrawdownPct": 5.45,
+            "profitFactor": 0.1,
+            "expectancyUsd": -1.806,
+            "exitReasons": {
+              "trend": 18
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "S5_SWING_STRESS_100BPS",
+      "description": "S3_LOW_CHURN_SWING under stressed 1.00% round-trip cost (35bps fee + 15bps slippage each side)",
+      "oos2025": {
+        "trades": 19,
+        "wins": 3,
+        "losses": 16,
+        "winRatePct": 15.79,
+        "netUsd": -50.78,
+        "netReturnPct": -5.08,
+        "feesUsd": 10.49,
+        "maxRealizedDrawdownPct": 10.88,
+        "profitFactor": 0.12,
+        "expectancyUsd": -2.673,
+        "exitReasons": {
+          "trend": 13,
+          "stop": 3,
+          "profit_trail": 3
+        }
+      },
+      "full2026": {
+        "trades": 11,
+        "wins": 2,
+        "losses": 9,
+        "winRatePct": 18.18,
+        "netUsd": -17.89,
+        "netReturnPct": -1.79,
+        "feesUsd": 6.33,
+        "maxRealizedDrawdownPct": 3.09,
+        "profitFactor": 0.179,
+        "expectancyUsd": -1.626,
+        "exitReasons": {
+          "trend": 10,
+          "profit_trail": 1
+        }
+      },
+      "walkForward2026": {
+        "positiveFolds": 0,
+        "totalFolds": 3,
+        "folds": [
+          {
+            "fold": "2026_FOLD_1",
+            "trades": 4,
+            "wins": 1,
+            "losses": 3,
+            "winRatePct": 25,
+            "netUsd": -5.42,
+            "netReturnPct": -0.54,
+            "feesUsd": 2.32,
+            "maxRealizedDrawdownPct": 1.07,
+            "profitFactor": 0.057,
+            "expectancyUsd": -1.356,
+            "exitReasons": {
+              "trend": 4
+            }
+          },
+          {
+            "fold": "2026_FOLD_2",
+            "trades": 4,
+            "wins": 1,
+            "losses": 3,
+            "winRatePct": 25,
+            "netUsd": -0.71,
+            "netReturnPct": -0.07,
+            "feesUsd": 2.33,
+            "maxRealizedDrawdownPct": 1.3,
+            "profitFactor": 0.836,
+            "expectancyUsd": -0.178,
+            "exitReasons": {
+              "trend": 3,
+              "profit_trail": 1
+            }
+          },
+          {
+            "fold": "2026_FOLD_3",
+            "trades": 3,
+            "wins": 0,
+            "losses": 3,
+            "winRatePct": 0,
+            "netUsd": -11.82,
+            "netReturnPct": -1.18,
+            "feesUsd": 1.71,
+            "maxRealizedDrawdownPct": 1.43,
+            "profitFactor": 0,
+            "expectancyUsd": -3.941,
+            "exitReasons": {
+              "trend": 3
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

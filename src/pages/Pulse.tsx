@@ -61,6 +61,9 @@ import { notifySynexusPlanChanged, SYNEXUS_PLAN_CHANGED } from "../hooks/useSyne
 import { useSynexusUIMode } from "../hooks/useSynexusUIMode";
 import { useBiometricLogin } from "../hooks/useBiometricLogin";
 import { PulseOperatorLink } from "../components/PulseOperatorLink";
+import { TurnstileField } from "../components/TurnstileField";
+import { assertTurnstilePassed } from "../security/assertTurnstile";
+import { turnstileEnabled } from "../security/turnstileClient";
 import {
   clearBiometricLogin,
   enableBiometricLogin,
@@ -196,6 +199,8 @@ export function Pulse() {
   const [paidSignals, setPaidSignals] = useState<PaidSignal[]>([]);
   const [sentinelIdle, setSentinelIdle] = useState(getSentinelIdleMessage(Date.now()));
   const [authBusy, setAuthBusy] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [authLoadPhrase, setAuthLoadPhrase] = useState<"synexus" | "sentinel">("synexus");
   const appActive = useAppIsActive();
   const [authMessage, setAuthMessage] = useState<AuthMessage>(() => {
@@ -634,7 +639,8 @@ export function Pulse() {
         return;
       }
       pendingAuthMethod.current = "signup";
-      const result = await withTimeout(signUpWithEmail(signupEmailInput, password));
+      const captchaToken = await assertTurnstilePassed(turnstileToken);
+      const result = await withTimeout(signUpWithEmail(signupEmailInput, password, undefined, captchaToken));
       localStorage.removeItem(DEMO_SESSION_KEY);
       const signupUser = result.session?.user ?? result.user ?? null;
       const signupEmail = signupUser?.email ?? signupEmailInput;
@@ -697,6 +703,8 @@ export function Pulse() {
     } catch (err) {
       console.error("SIGNUP ERROR:", err);
       pendingAuthMethod.current = null;
+      setTurnstileToken("");
+      setTurnstileReset((n) => n + 1);
       const friendlyMessage =
         (err as Error).message?.toLowerCase().includes("rate")
           ? "Too many sign-up attempts. Please wait a minute before trying again."
@@ -731,7 +739,8 @@ export function Pulse() {
         return;
       }
       pendingAuthMethod.current = "password";
-      const alwaysOn = await withTimeout(signInAlwaysOnAccount(signInEmail, password));
+      const captchaToken = await assertTurnstilePassed(turnstileToken);
+      const alwaysOn = await withTimeout(signInAlwaysOnAccount(signInEmail, password, captchaToken));
       if (!alwaysOn.ok) {
         pendingAuthMethod.current = null;
         setAuthMessage({ tone: "error", text: alwaysOn.message });
@@ -782,6 +791,8 @@ export function Pulse() {
       if (mfaPath) navigate(mfaPath, { replace: true });
     } catch (err) {
       pendingAuthMethod.current = null;
+      setTurnstileToken("");
+      setTurnstileReset((n) => n + 1);
       const message = describeAuthError(err);
       setAuthMessage({ tone: "error", text: message });
     } finally {
@@ -905,15 +916,20 @@ export function Pulse() {
         });
         return;
       }
-      await signInWithMagicLink(email);
+      const captchaToken = await assertTurnstilePassed(turnstileToken);
+      await signInWithMagicLink(email, captchaToken);
       saveRememberedEmail(email);
       setPassword("");
+      setTurnstileToken("");
+      setTurnstileReset((n) => n + 1);
       trackSiteEvent("magic_link_sent", { path: "/pulse" });
       setAuthMessage({
         tone: "success",
         text: "Check your email for a one-time sign-in link. It expires quickly for your security.",
       });
     } catch (err) {
+      setTurnstileToken("");
+      setTurnstileReset((n) => n + 1);
       setAuthMessage({ tone: "error", text: describeAuthError(err) });
     } finally {
       setAuthBusy(false);
@@ -1304,6 +1320,16 @@ export function Pulse() {
         onContinueToSignIn={handleContinueToSignIn}
         onOauthError={(text) => setAuthMessage({ tone: "error", text })}
         ownerUnlocked={ownerUnlocked}
+        turnstileSlot={
+          turnstileEnabled() ? (
+            <TurnstileField
+              disabled={authBusy}
+              resetKey={turnstileReset}
+              onToken={setTurnstileToken}
+              onExpire={() => setTurnstileToken("")}
+            />
+          ) : null
+        }
         />
         )}
       </div>

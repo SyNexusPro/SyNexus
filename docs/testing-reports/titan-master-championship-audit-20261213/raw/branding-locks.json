@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "id": "hero_logo_lock",
+      "pass": true,
+      "file": "src/pages/HomeFeed.tsx"
+    },
+    {
+      "id": "color_ultraviolet",
+      "pass": true,
+      "needle": "#8B00FF"
+    },
+    {
+      "id": "color_black",
+      "pass": true,
+      "needle": "#000000"
+    },
+    {
+      "id": "color_white",
+      "pass": true,
+      "needle": "#FFFFFF"
+    },
+    {
+      "id": "color_silver",
+      "pass": true,
+      "needle": "#C0C0C0"
+    },
+    {
+      "id": "marin_voice",
+      "pass": true
+    },
+    {
+      "id": "hera_115",
+      "pass": true
+    },
+    {
+      "id": "live_hard_off",
+      "pass": true
+    }
+  ],
+  "pass": 8,
+  "total": 8
+}

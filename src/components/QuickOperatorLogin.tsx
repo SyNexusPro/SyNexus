@@ -34,8 +34,11 @@ import { LanguagePicker } from "./LanguagePicker";
 import { PasswordRevealToggle } from "./PasswordRevealToggle";
 import { GoogleAuthOption } from "./GoogleSignInButton";
 import { continueMfaAfterAuth, mfaPathForNewSignup } from "../security/mfa";
+import { assertTurnstilePassed } from "../security/assertTurnstile";
+import { turnstileEnabled } from "../security/turnstileClient";
 import { readGoogleAuthError } from "../lib/googleAuthReturn";
 import { recordSecurityEvent } from "../security/securityEvents";
+import { TurnstileField } from "./TurnstileField";
 
 const DEMO_SESSION_KEY = "synexus_demo_session";
 
@@ -81,6 +84,8 @@ export function QuickOperatorLogin({
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [recovering, setRecovering] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const submittingRef = useRef(false);
   /** Keeps the form mounted while a submit runs, so auth events cannot swap it mid-flight. */
   const [formLocked, setFormLocked] = useState(false);
@@ -186,6 +191,8 @@ export function QuickOperatorLogin({
         return;
       }
 
+      const captchaToken = await assertTurnstilePassed(turnstileToken);
+
       if (mode === "signup") {
         const check = validateSignupPassword(password);
         if (!check.ok) {
@@ -193,7 +200,7 @@ export function QuickOperatorLogin({
           return;
         }
         const result = await withTimeout(
-          signUpWithEmail(trimmedEmail, password, normalizedUsername),
+          signUpWithEmail(trimmedEmail, password, normalizedUsername, captchaToken),
         );
         saveRememberedEmail(trimmedEmail);
         const user = result.session?.user ?? result.user;
@@ -237,7 +244,7 @@ export function QuickOperatorLogin({
         return;
       }
 
-      const alwaysOn = await withTimeout(signInAlwaysOnAccount(trimmedEmail, password));
+      const alwaysOn = await withTimeout(signInAlwaysOnAccount(trimmedEmail, password, captchaToken));
       if (!alwaysOn.ok) {
         throw new Error(alwaysOn.message);
       }
@@ -271,6 +278,8 @@ export function QuickOperatorLogin({
     } catch (err) {
       console.error(mode === "signup" ? "SIGNUP ERROR:" : "SIGNIN ERROR:", err);
       void recordSecurityEvent({ eventType: "login_failure", success: false });
+      setTurnstileToken("");
+      setTurnstileReset((n) => n + 1);
       setMessage({ tone: "error", text: describeAuthError(err) });
     } finally {
       submittingRef.current = false;
@@ -446,6 +455,14 @@ export function QuickOperatorLogin({
             <span>{t("footer.language")}</span>
             <LanguagePicker embedded />
           </label>
+        ) : null}
+        {turnstileEnabled() ? (
+          <TurnstileField
+            disabled={busy}
+            resetKey={turnstileReset}
+            onToken={setTurnstileToken}
+            onExpire={() => setTurnstileToken("")}
+          />
         ) : null}
       <button type="submit" className="quick-login__submit" disabled={busy}>
         {busy ? "Working…" : mode === "signup" ? "Create account" : "Sign in"}

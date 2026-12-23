@@ -1,0 +1,2 @@
+-rw-r--r--  1 chrisdebates  staff  571623 Dec  6 05:15 ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+-rw-r--r--  1 chrisdebates  staff    3323 Dec 12 00:12 ios/App/App/PrivacyInfo.xcprivacy

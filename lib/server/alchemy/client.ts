@@ -1,10 +1,11 @@
 /**
  * Server-only Alchemy multi-network client for Titan AI (Hera / Alexis / SynScan).
  * Read-only — never signs, broadcasts, or places orders.
- * Solana primary remains Helius; Alchemy Solana is secondary.
+ * Helius is disabled for now; Alchemy Solana is a fallback read path.
  * Optimism is not supported.
  */
 import type { HeraIntelEnv } from "../hera/partnerAuth.js";
+import { heliusConfigured } from "../helius/client.js";
 import {
   ALCHEMY_NETWORKS,
   getNetworkDef,
@@ -705,7 +706,7 @@ export async function getUtxoWallet(
 
 export function multichainStatus(env: HeraIntelEnv): {
   primaryNetwork: "solana";
-  solanaPrimaryProvider: "helius";
+  solanaPrimaryProvider: "helius" | "none";
   optimism: "excluded";
   configured: Record<AlchemyNetworkId, boolean>;
   mainnetConfigured: number;
@@ -723,12 +724,12 @@ export function multichainStatus(env: HeraIntelEnv): {
   }
   return {
     primaryNetwork: "solana",
-    solanaPrimaryProvider: "helius",
+    solanaPrimaryProvider: heliusConfigured(env) ? "helius" : "none",
     optimism: "excluded",
     configured,
     mainnetConfigured,
     testnetConfigured,
-    note: "Solana remains Titan's primary network via Helius (+ Birdeye where keyed). Alchemy expands EVM/UTXO read-only intel. Testnets stay isolated. Optimism is not configured.",
+    note: "Helius is disabled for now; Solana reads use the Flux/Alchemy/public RPC fallback chain. Alchemy expands EVM/UTXO read-only intel. Testnets stay isolated. Optimism is not configured.",
   };
 }
 

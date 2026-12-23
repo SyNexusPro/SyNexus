@@ -1,22 +1,33 @@
-import { signOwnerGrant } from "../../lib/server/ownerGrant.js";
+import { signOwnerGrant, verifyOwnerGrantRecord } from "../../lib/server/ownerGrant.js";
 import {
+  isOwnerDeviceRevoked,
+  upsertOwnerBoundDevice,
+} from "../../lib/server/owner/heraDirect.js";
+import {
+  emailsMatch,
   ownerFromAccessToken,
   ownerFromPassword,
   type OwnerCheck,
   type OwnerEnv,
 } from "../../lib/server/ownerSession.js";
+import { verifyTurnstileToken } from "../../lib/server/turnstile.js";
 import { useApiRoute, type ConnectHandler, type ViteDevServer } from "./viteDevServer.js";
 
 type UnlockPayload = {
   email?: string;
   password?: string;
   grant?: string;
+  deviceId?: string;
+  deviceLabel?: string;
+  platform?: string;
+  turnstileToken?: string;
 };
 
 type JsonBody = {
   ok?: boolean;
   grant?: string;
   expiresAt?: number;
+  deviceBound?: boolean;
   error?: string;
 };
 
@@ -47,9 +58,13 @@ function bearerFrom(authorization: string | null | undefined): string | null {
   return match?.[1]?.trim() || null;
 }
 
-function issueGrant(email: string, env: OwnerEnv): { grant: string; expiresAt: number } | null {
+function issueGrant(
+  email: string,
+  env: OwnerEnv,
+  deviceId?: string | null,
+): { grant: string; expiresAt: number } | null {
   const expiresAt = Date.now() + GRANT_TTL_MS;
-  const grant = signOwnerGrant(email, expiresAt, env);
+  const grant = signOwnerGrant(email, expiresAt, env, deviceId);
   return grant ? { grant, expiresAt } : null;
 }
 
@@ -58,10 +73,29 @@ export async function handleOwnerUnlock(
   env: OwnerEnv,
   authorization?: string | null,
   deps: OwnerUnlockDeps = defaultDeps,
+  remoteip?: string | null,
 ): Promise<{ statusCode: number; body: JsonBody }> {
   const token = bearerFrom(authorization);
   const email = payload.email?.trim() ?? "";
   const password = payload.password ?? "";
+
+  // Bot check on password/email unlock only — bearer refresh / companion must stay low-latency.
+  if (!token && (email || password)) {
+    const turnstile = await verifyTurnstileToken(payload.turnstileToken, env, remoteip);
+    if (!turnstile.ok) {
+      return { statusCode: 403, body: { error: turnstile.error } };
+    }
+    // Fail closed in production when TURNSTILE_SECRET_KEY is missing (same as /api/auth/turnstile).
+    if (
+      turnstile.skipped &&
+      (env.VERCEL_ENV === "production" || env.NODE_ENV === "production")
+    ) {
+      return {
+        statusCode: 503,
+        body: { error: "Bot protection is not configured on this server." },
+      };
+    }
+  }
 
   let check: OwnerCheck | null = null;
   if (token) check = await deps.verifyAccessToken(token, env);
@@ -71,19 +105,66 @@ export async function handleOwnerUnlock(
   if (check && !check.ok) return { statusCode: check.status, body: { error: check.error } };
   if (!check) return { statusCode: 401, body: { error: "Sign in with the owner account." } };
 
-  const issued = issueGrant(check.email, env);
+  const deviceId = typeof payload.deviceId === "string" ? payload.deviceId.trim().slice(0, 128) : "";
+  if (deviceId) {
+    const revoked = await isOwnerDeviceRevoked(env, deviceId);
+    if (revoked) {
+      return {
+        statusCode: 401,
+        body: { error: "This device binding was revoked. Re-bind with your owner account and authenticator." },
+      };
+    }
+  }
+
+  // Existing signed grants may refresh without interactive aal2 (companion / cold start).
+  // If the prior grant was bound to a deviceId, the caller must match that deviceId.
+  // First-time unlock still requires authenticator aal2.
+  const priorRecord = payload.grant ? verifyOwnerGrantRecord(payload.grant, env) : null;
+  const deviceMatches = !priorRecord?.deviceId || (Boolean(deviceId) && priorRecord.deviceId === deviceId);
+  const refreshingTrustedGrant = Boolean(
+    priorRecord && deviceMatches && check.ok && emailsMatch(priorRecord.email, check.email),
+  );
+  if (check.ok && !refreshingTrustedGrant && (check.aal ?? "aal1") !== "aal2") {
+    return {
+      statusCode: 401,
+      body: { error: "Confirm your authenticator code, then unlock owner access again." },
+    };
+  }
+
+  const issued = issueGrant(check.email, env, deviceId || null);
   if (!issued) {
     return { statusCode: 503, body: { error: "Owner signing key is not configured on this server." } };
   }
 
+  let deviceBound = false;
+  if (deviceId && check.ok) {
+    deviceBound = await upsertOwnerBoundDevice(env, {
+      deviceId,
+      userId: check.userId,
+      deviceLabel: typeof payload.deviceLabel === "string" ? payload.deviceLabel : "Hera Companion",
+      platform: typeof payload.platform === "string" ? payload.platform : "android",
+      grant: issued.grant,
+    });
+  }
+
   return {
     statusCode: 200,
-    body: { ok: true, grant: issued.grant, expiresAt: issued.expiresAt },
+    body: { ok: true, grant: issued.grant, expiresAt: issued.expiresAt, ...(deviceId ? { deviceBound } : {}) },
   };
 }
 
+function remoteIpFrom(
+  headers?: { [key: string]: string | string[] | undefined },
+): string | null {
+  const forwarded = headers?.["x-forwarded-for"];
+  const raw = Array.isArray(forwarded) ? forwarded[0] : forwarded;
+  if (typeof raw === "string" && raw.trim()) return raw.split(",")[0]?.trim() || null;
+  const real = headers?.["x-real-ip"];
+  return typeof real === "string" ? real.trim() : null;
+}
+
 async function respondJson(
-  req: NodeJS.ReadableStream & { headers?: { authorization?: string | string[] } },
+  req: NodeJS.ReadableStream & { headers?: { authorization?: string | string[]; [key: string]: string | string[] | undefined } },
   res: { statusCode: number; setHeader: (k: string, v: string) => void; end: (b: string) => void },
   env: OwnerEnv,
 ) {
@@ -92,7 +173,7 @@ async function respondJson(
     const authorization = Array.isArray(rawAuth) ? rawAuth[0] : rawAuth;
     const raw = await readRequestBody(req);
     const payload = (raw.trim() ? JSON.parse(raw) : {}) as UnlockPayload;
-    const result = await handleOwnerUnlock(payload, env, authorization);
+    const result = await handleOwnerUnlock(payload, env, authorization, defaultDeps, remoteIpFrom(req.headers));
     res.statusCode = result.statusCode;
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify(result.body));
@@ -118,7 +199,7 @@ export function configureOwnerUnlockApi(server: ViteDevServer, env: OwnerEnv) {
 type ServerlessRequest = NodeJS.ReadableStream & {
   method?: string;
   body?: unknown;
-  headers?: { authorization?: string | string[] };
+  headers?: { authorization?: string | string[]; [key: string]: string | string[] | undefined };
 };
 
 type ServerlessResponse = {
@@ -168,6 +249,12 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
 
   const rawAuth = req.headers?.authorization;
   const authorization = Array.isArray(rawAuth) ? rawAuth[0] : rawAuth;
-  const result = await handleOwnerUnlock(payload, process.env, authorization);
+  const result = await handleOwnerUnlock(
+    payload,
+    process.env,
+    authorization,
+    defaultDeps,
+    remoteIpFrom(req.headers),
+  );
   sendUnlockResult(res, result);
 }

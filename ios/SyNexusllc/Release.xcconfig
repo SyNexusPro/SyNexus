@@ -1,2 +1,4 @@
-// SyNexusllc Release — set APPLE_DEVELOPMENT_TEAM in ios/App/Team.xcconfig before Archive.
+// SyNexusllc Release — Team ID from ios/App/Team.xcconfig (gitignored local file).
+// CODE_SIGN_STYLE stays Automatic in the project; do not force Apple Distribution here
+// (that conflicts with Automatic development signing). Xcode picks Distribution on Archive.
 #include? "../App/Team.xcconfig"

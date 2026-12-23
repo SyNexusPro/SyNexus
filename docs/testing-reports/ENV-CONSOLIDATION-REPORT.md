@@ -103,7 +103,7 @@ Format: reply with `USE other for KEY` or `KEEP master for KEY`.
 - Phase5 providers → PASS 7 / QUOTA 2 / NOT_CONFIGURED 6 (Nansen, Flux, Gemini)
 - Alexis lockdown → hardOff=true mayExecute=false
 - RugCheck public → PASS (key optional)
-- SyncScan/SyNScan → uses RugCheck + Helius + Birdeye + DexScreener env names above
+- SynScan → uses RugCheck + Helius + Birdeye + DexScreener env names above
 
 ## Open master for paste
 - `/Users/chrisdebates/SyNexus/.env.local`

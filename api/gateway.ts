@@ -1,4 +1,11 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import {
+  clientKeyFromRequest,
+  isAuthSensitiveRoute,
+  ruleForRoute,
+  takeApiRateLimit,
+} from "../lib/server/apiRateLimit.js";
+import { applySecurityHeaders } from "../lib/server/httpSecurityHeaders.js";
 
 type ApiHandler = (
   req: IncomingMessage,
@@ -16,6 +23,10 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/membership/trial": () => import("./_routes/membership/index.js"),
   "/api/membership/restore": () => import("./_routes/membership/index.js"),
   "/api/membership/apple-webhook": () => import("./_routes/membership/apple-webhook.js"),
+  "/api/membership/stripe/status": () => import("./_routes/membership/stripe.js"),
+  "/api/membership/stripe/checkout": () => import("./_routes/membership/stripe.js"),
+  "/api/membership/stripe/portal": () => import("./_routes/membership/stripe.js"),
+  "/api/membership/stripe/webhook": () => import("./_routes/membership/stripe.js"),
   "/api/account/delete": () => import("./_routes/account/delete.js"),
   "/api/alexis": () => import("./_routes/alexis/index.js"),
   "/api/alexis/session": () => import("./_routes/alexis/index.js"),
@@ -24,17 +35,6 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/alexis/screen": () => import("./_routes/alexis/index.js"),
   "/api/alexis/legion": () => import("./_routes/alexis/index.js"),
   "/api/alexis/workers": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/lockdown": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/specialists": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/sandbox": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/briefing": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/paper": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/a2a": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/observability": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/division": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/memory": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/learn": () => import("./_routes/alexis/index.js"),
-  "/api/alexis/desk": () => import("./_routes/alexis/index.js"),
   "/api/alexis/lockdown": () => import("./_routes/alexis/index.js"),
   "/api/alexis/specialists": () => import("./_routes/alexis/index.js"),
   "/api/alexis/sandbox": () => import("./_routes/alexis/index.js"),
@@ -64,6 +64,7 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/cron/titan-discovery": () => import("./_routes/cron/titan-discovery.js"),
   "/api/cron/titan-launch-watch": () => import("./_routes/cron/titan-launch-watch.js"),
   "/api/cron/wire-desk": () => import("./_routes/cron/wire-desk.js"),
+  "/api/wire/news": () => import("./_routes/wire/news.js"),
   "/api/hera/ingest": () => import("./_routes/hera/ingest.js"),
   "/api/hera/intel": () => import("./_routes/hera/intel.js"),
   "/api/hera/mcp": () => import("./_routes/hera/mcp.js"),
@@ -87,6 +88,7 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/invite": () => import("./_routes/invite.js"),
   "/api/ownerUnlock": () => import("./_routes/ownerUnlock.js"),
   "/api/owner-unlock": () => import("./_routes/ownerUnlock.js"),
+  "/api/auth/turnstile": () => import("./_routes/auth/turnstile.js"),
   "/api/owner/brief": () => import("./_routes/owner/brief.js"),
   "/api/owner/helius": () => import("./_routes/owner/helius.js"),
   "/api/owner/alchemy": () => import("./_routes/owner/alchemy.js"),
@@ -94,6 +96,9 @@ const loaders: Record<string, () => Promise<RouteModule>> = {
   "/api/owner/intelligence": () => import("./_routes/owner/intelligence.js"),
   "/api/owner/hera": () => import("./_routes/owner/hera.js"),
   "/api/owner/hera/thread": () => import("./_routes/owner/hera.js"),
+  "/api/owner/hera/instructions": () => import("./_routes/owner/hera.js"),
+  "/api/owner/hera/devices": () => import("./_routes/owner/hera.js"),
+  "/api/owner/hera/diagnostics": () => import("./_routes/owner/hera.js"),
   "/api/owner/hera/push": () => import("./_routes/owner/hera.js"),
   "/api/owner/hera/jobs": () => import("./_routes/owner/heraJobs.js"),
   "/api/owner/hera/jobs/decide": () => import("./_routes/owner/heraJobs.js"),
@@ -151,7 +156,22 @@ export const config = {
 };
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  applySecurityHeaders(res);
   const route = resolveRoute(req);
+
+  if (isAuthSensitiveRoute(route) || route.startsWith("/api/")) {
+    const rule = ruleForRoute(route);
+    const key = `${route}:${clientKeyFromRequest(req)}`;
+    const limited = takeApiRateLimit(key, rule);
+    if (!limited.ok) {
+      res.statusCode = 429;
+      res.setHeader("Content-Type", "application/json");
+      res.setHeader("Retry-After", String(limited.retryAfterSec));
+      res.end(JSON.stringify({ error: "Too many requests. Try again shortly." }));
+      return;
+    }
+  }
+
   const load = loaders[route];
   if (!load) {
     res.statusCode = 404;

@@ -1,0 +1,16 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+▶ Hera companion restore guards (Marin + Titan wake + no TTS swap)
+  ✔ pins approved Marin voice in preference, companion boot, and native bridge (1.879954ms)
+  ✔ ships Titan/Hera on-device wake engine + microphone foreground service (1.19773ms)
+  ✔ companion OwnerHera starts native wake when backgrounded and handles hera-native-wake (0.215232ms)
+  ✔ wake aliases still include Titan in shared wake matcher (0.328349ms)
+  ✔ version floor advances for the restore APK (0.335694ms)
+✔ Hera companion restore guards (Marin + Titan wake + no TTS swap) (5.381644ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 223.297579

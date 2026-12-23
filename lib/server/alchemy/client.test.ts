@@ -45,7 +45,7 @@ describe("alchemy client multi-network", () => {
     );
   });
 
-  test("solana requires explicit URL; multichain keeps helius primary", () => {
+  test("solana requires explicit URL; multichain has no Helius primary while disabled", () => {
     resetAlchemyClientState();
     assert.equal(alchemyHttpEndpoint(env, "solana-mainnet"), null);
     assert.ok(
@@ -56,7 +56,7 @@ describe("alchemy client multi-network", () => {
       ALCHEMY_SOLANA_RPC_URL: "https://solana-mainnet.g.alchemy.com/v2/x",
       ALCHEMY_POLYGON_RPC_URL: "https://polygon-mainnet.g.alchemy.com/v2/x",
     });
-    assert.equal(multi.solanaPrimaryProvider, "helius");
+    assert.equal(multi.solanaPrimaryProvider, "none");
     assert.equal(multi.primaryNetwork, "solana");
     assert.equal(multi.optimism, "excluded");
     assert.equal(multi.configured["polygon-mainnet"], true);

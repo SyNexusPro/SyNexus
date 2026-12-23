@@ -56,7 +56,7 @@ const env = { ...fileEnv, ...process.env };
 
 const url = env.VITE_SUPABASE_URL || env.SUPABASE_URL || "";
 const serviceKey =
-  [env.SUPABASE_SERVICE_ROLE_KEY, env.SUPABASE_SECRET_KEY].find(looksLikeApiKey) || "";
+  [env.SUPABASE_SECRET_KEY, env.SUPABASE_SERVICE_ROLE_KEY].find(looksLikeApiKey) || "";
 const publishable =
   [env.VITE_SUPABASE_ANON_KEY, env.SUPABASE_ANON_KEY, env.NEXT_PUBLIC_SUPABASE_ANON_KEY].find(
     looksLikeApiKey,

@@ -157,9 +157,17 @@ export function PostCard({
           <span className="cx-post__wire-tag">Olympus News</span>
         </div>
       ) : null}
-      {post.sourceUrl ? (
+      {post.sourceUrl && /^https:\/\//i.test(post.sourceUrl) ? (
         <p className="cx-post__source">
-          Source linked — open carefully. Never connect your wallet from a news link.
+          <a
+            href={post.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "#FFFFFF", textDecoration: "underline", marginRight: "0.5rem" }}
+          >
+            Original source ↗
+          </a>
+          <span>Open carefully — never connect your wallet from a news link.</span>
         </p>
       ) : null}
       {hasLink && !post.sourceUrl ? (

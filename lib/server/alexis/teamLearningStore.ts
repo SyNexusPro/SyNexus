@@ -61,6 +61,33 @@ export function resetTeamLearningForTests(): void {
   dayPnlSol = 0;
 }
 
+export type TeamLearningState = {
+  lesson: AlexisLesson;
+  events: TeamLearningEvent[];
+  cycles: number;
+  lastCycleAt: string | null;
+  day: { key: string; pnlPctSum: number; closed: number; notionalSol: number; pnlSol: number };
+};
+
+export function exportTeamLearning(): TeamLearningState {
+  return {
+    lesson, events: [...events], cycles, lastCycleAt,
+    day: { key: dayKey, pnlPctSum: dayRealizedPnlPctSum, closed: dayClosedCount, notionalSol: dayNotionalSol, pnlSol: dayPnlSol },
+  };
+}
+
+export function importTeamLearning(state: TeamLearningState): void {
+  lesson = { ...state.lesson, mode: "paper", liveTrading: false };
+  events.splice(0, events.length, ...state.events.slice(0, MAX_EVENTS));
+  cycles = state.cycles;
+  lastCycleAt = state.lastCycleAt;
+  dayKey = state.day.key;
+  dayRealizedPnlPctSum = state.day.pnlPctSum;
+  dayClosedCount = state.day.closed;
+  dayNotionalSol = state.day.notionalSol;
+  dayPnlSol = state.day.pnlSol;
+}
+
 export function getTeamLesson(): AlexisLesson {
   return lesson;
 }

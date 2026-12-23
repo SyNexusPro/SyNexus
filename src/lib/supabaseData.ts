@@ -100,6 +100,7 @@ export async function signUpWithEmail(
   email: string,
   password: string,
   normalizedUsername?: string,
+  captchaToken?: string,
 ) {
   const normalizedEmail = email.trim().toLowerCase();
   const authGuard = guardAuthAttempt("sign_up", normalizedEmail, password);
@@ -117,6 +118,7 @@ export async function signUpWithEmail(
     options: {
       emailRedirectTo: emailAuthRedirectUrl(SIGNUP_CONFIRM_REDIRECT),
       ...(normalizedUsername ? { data: { username: normalizedUsername } } : {}),
+      ...(captchaToken ? { captchaToken } : {}),
     },
   }), "Sign-up");
   if (error) throwIfStructuralDbFailure(error);
@@ -143,7 +145,7 @@ export async function resendSignupVerificationEmail(email: string) {
   return data;
 }
 
-export async function signInWithEmail(email: string, password: string) {
+export async function signInWithEmail(email: string, password: string, captchaToken?: string) {
   const authGuard = isAlwaysOnLoginEmail(email)
     ? { allowed: true as const }
     : guardAuthAttempt("sign_in", email, password);
@@ -152,7 +154,13 @@ export async function signInWithEmail(email: string, password: string) {
   }
   if (!supabase) throw new Error("Supabase env vars are missing.");
   const { data, error } = await withAuthTimeout(
-    supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password }),
+    supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+      ...(captchaToken
+        ? { options: { captchaToken } }
+        : {}),
+    }),
     "Sign-in",
   );
   if (error) throwIfStructuralDbFailure(error);
@@ -166,7 +174,7 @@ export async function signInWithEmail(email: string, password: string) {
   return { ...data, session, user };
 }
 
-export async function signInWithMagicLink(email: string) {
+export async function signInWithMagicLink(email: string, captchaToken?: string) {
   const authGuard = guardAuthAttempt("sign_in", email);
   if (!authGuard.allowed) {
     throw new Error(authGuard.message ?? "Sign-in blocked by SyNexus security.");
@@ -177,6 +185,7 @@ export async function signInWithMagicLink(email: string) {
     options: {
       emailRedirectTo: emailAuthRedirectUrl("/pulse"),
       shouldCreateUser: false,
+      ...(captchaToken ? { captchaToken } : {}),
     },
   });
   if (error) throwIfStructuralDbFailure(error);
@@ -217,14 +226,16 @@ export async function signInWithOAuth(provider: "google") {
  * Emails a recovery code. No `redirectTo` is passed on purpose — the operator finishes
  * the reset inside SyNexus by typing the code, so the mail never links out to another host.
  */
-export async function requestPasswordReset(email: string) {
+export async function requestPasswordReset(email: string, captchaToken?: string) {
   const authGuard = guardAuthAttempt("sign_in", email);
   if (!authGuard.allowed) {
     throw new Error(authGuard.message ?? "Reset blocked by SyNexus security.");
   }
   if (!supabase) throw new Error("Supabase env vars are missing.");
   const { data, error } = await withAuthTimeout(
-    supabase.auth.resetPasswordForEmail(email.trim().toLowerCase()),
+    supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+      ...(captchaToken ? { captchaToken } : {}),
+    }),
     "Recovery code",
   );
   if (error) throwIfStructuralDbFailure(error);

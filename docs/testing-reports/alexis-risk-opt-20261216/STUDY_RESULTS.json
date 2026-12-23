@@ -1,0 +1,5278 @@
+{
+  "generatedAt": "2026-12-16T15:48:55.454Z",
+  "buyAndHoldPct": {
+    "SOL": {
+      "dev": -50.34,
+      "val": 63.87,
+      "holdout": -50.1
+    },
+    "BTC": {
+      "dev": -35.78,
+      "val": 34.64,
+      "holdout": -46.4
+    },
+    "ETH": {
+      "dev": -49.25,
+      "val": 62.98,
+      "holdout": -48.69
+    },
+    "LINK": {
+      "dev": -46.32,
+      "val": 66.29,
+      "holdout": -43.53
+    },
+    "AVAX": {
+      "dev": -55.98,
+      "val": 55.97,
+      "holdout": -42.43
+    },
+    "DOGE": {
+      "dev": -50.37,
+      "val": 15.74,
+      "holdout": -49.64
+    },
+    "ADA": {
+      "dev": -65.22,
+      "val": 57.19,
+      "holdout": -46.32
+    },
+    "XRP": {
+      "dev": -51.82,
+      "val": 30.96,
+      "holdout": -47.38
+    },
+    "LTC": {
+      "dev": -50.98,
+      "val": 42.19,
+      "holdout": -29.29
+    },
+    "DOT": {
+      "dev": -59.95,
+      "val": 27.34,
+      "holdout": -51.37
+    },
+    "BONK": {
+      "dev": -64.64,
+      "val": -27.07,
+      "holdout": -40.67
+    },
+    "UNI": {
+      "dev": -51.71,
+      "val": 213.91,
+      "holdout": -57.63
+    }
+  },
+  "costSensitivityHoldout": {
+    "repo cost model (fee 0.25%/side + slip 0.10%) | BASE12": {
+      "trades": 516,
+      "wins": 86,
+      "winRate": 16.666666666666664,
+      "expectancyPct": -1.3048242248062016,
+      "avgWinPct": 2.4905081395348847,
+      "avgLossPct": -2.0638906976744185,
+      "profitFactor": 0.24134108868664184,
+      "meanReturnPct": -13.107416666666666,
+      "worstAssetReturnPct": -21.4514,
+      "meanMaxDdPct": 15.914133333333334,
+      "worstMaxDdPct": 23.3025,
+      "feesPaid": 0.602952,
+      "slippagePaid": 0.24129899999999999,
+      "exits": {
+        "trend": 510,
+        "end": 1,
+        "giveback": 4,
+        "stop": 1
+      },
+      "rejected": 0
+    },
+    "repo cost model (fee 0.25%/side + slip 0.10%) | FINAL": {
+      "trades": 149,
+      "wins": 37,
+      "winRate": 24.832214765100673,
+      "expectancyPct": -0.7725966442953018,
+      "avgWinPct": 3.193756756756757,
+      "avgLossPct": -2.0829098214285713,
+      "profitFactor": 0.5065415440881769,
+      "meanReturnPct": -2.3744416666666672,
+      "worstAssetReturnPct": -6.0325,
+      "meanMaxDdPct": 5.274166666666666,
+      "worstMaxDdPct": 8.7459,
+      "feesPaid": 0.184568,
+      "slippagePaid": 0.07386400000000001,
+      "exits": {
+        "trend": 147,
+        "giveback": 2
+      },
+      "rejected": 3173
+    },
+    "lower-cost venue (fee 0.10%/side + slip 0.05%) | BASE12": {
+      "trades": 516,
+      "wins": 111,
+      "winRate": 21.511627906976745,
+      "expectancyPct": -0.9089040697674426,
+      "avgWinPct": 2.2954783783783794,
+      "avgLossPct": -1.7871422222222217,
+      "profitFactor": 0.3520319218516467,
+      "meanReturnPct": -9.330274999999999,
+      "worstAssetReturnPct": -17.3258,
+      "meanMaxDdPct": 12.497216666666667,
+      "worstMaxDdPct": 19.5191,
+      "feesPaid": 0.246492,
+      "slippagePaid": 0.123275,
+      "exits": {
+        "trend": 510,
+        "end": 1,
+        "giveback": 4,
+        "stop": 1
+      },
+      "rejected": 0
+    },
+    "lower-cost venue (fee 0.10%/side + slip 0.05%) | FINAL": {
+      "trades": 161,
+      "wins": 51,
+      "winRate": 31.67701863354037,
+      "expectancyPct": -0.4298111801242238,
+      "avgWinPct": 2.652925490196078,
+      "avgLossPct": -1.859080000000001,
+      "profitFactor": 0.6616136622806584,
+      "meanReturnPct": -1.4407333333333334,
+      "worstAssetReturnPct": -4.3502,
+      "meanMaxDdPct": 4.595175,
+      "worstMaxDdPct": 6.7136,
+      "feesPaid": 0.08026399999999999,
+      "slippagePaid": 0.040143,
+      "exits": {
+        "trend": 159,
+        "giveback": 2
+      },
+      "rejected": 3015
+    },
+    "very low cost (fee 0.05%/side + slip 0.02%) | BASE12": {
+      "trades": 516,
+      "wins": 127,
+      "winRate": 24.612403100775193,
+      "expectancyPct": -0.7502591085271324,
+      "avgWinPct": 2.1588118110236207,
+      "avgLossPct": -1.7000071979434455,
+      "profitFactor": 0.41458935301649974,
+      "meanReturnPct": -7.7715749999999995,
+      "worstAssetReturnPct": -15.6172,
+      "meanMaxDdPct": 11.107925000000002,
+      "worstMaxDdPct": 17.9557,
+      "feesPaid": 0.124337,
+      "slippagePaid": 0.04973899999999999,
+      "exits": {
+        "trend": 510,
+        "end": 1,
+        "giveback": 4,
+        "stop": 1
+      },
+      "rejected": 0
+    },
+    "very low cost (fee 0.05%/side + slip 0.02%) | FINAL": {
+      "trades": 162,
+      "wins": 54,
+      "winRate": 33.33333333333333,
+      "expectancyPct": -0.27316666666666684,
+      "avgWinPct": 2.6676037037037044,
+      "avgLossPct": -1.743551851851851,
+      "profitFactor": 0.7649912163123812,
+      "meanReturnPct": -0.9272999999999999,
+      "worstAssetReturnPct": -3.8562,
+      "meanMaxDdPct": 4.2318500000000006,
+      "worstMaxDdPct": 6.2523,
+      "feesPaid": 0.04050000000000001,
+      "slippagePaid": 0.016203,
+      "exits": {
+        "trend": 160,
+        "giveback": 2
+      },
+      "rejected": 3000
+    }
+  },
+  "selected": {
+    "label": "stack + cooldown 72, no profit trail",
+    "regime": "legacy",
+    "consensus": false,
+    "strategy": {
+      "asset": "SOL",
+      "exposurePct": 25,
+      "stopLossPct": 12,
+      "takeProfitPct": 1000000000,
+      "feeRate": 0.0025,
+      "slippageRate": 0.001,
+      "fastWindow": 14,
+      "trendWindow": 48,
+      "momentumWindow": 8,
+      "minMomentumPct": 0.01,
+      "atrWindow": 14,
+      "maxAtrPct": 1,
+      "minAtrPct": 0,
+      "volumeWindow": 24,
+      "minVolumeRatio": 1,
+      "confirmExitBars": 3,
+      "atrTrailMult": 0,
+      "partialTakeProfitPct": 0,
+      "higherTfBars": 0,
+      "minHoldBars": 0,
+      "minEdgeMultiple": 3,
+      "allowSidewaysEntries": true,
+      "allowBearEntries": false,
+      "allowVolatileEntries": true,
+      "intrabarExits": true,
+      "version": "lab-stack-cooldown-72-no-profit-trail",
+      "edgeAtrMult": 3,
+      "legacyGivebackPct": 10,
+      "cooldownBars": 72
+    }
+  },
+  "stages": [
+    {
+      "stage": "S1 fixed stop-loss (1% / 2% / 3% vs 12%)",
+      "adopted": "BASELINE 12% stop + 10% price giveback (intended desk design)",
+      "rows": [
+        {
+          "label": "(current) BASELINE 12% stop + 10% price giveback (intended desk design)",
+          "dev": {
+            "trades": 1030,
+            "wins": 213,
+            "winRate": 20.679611650485437,
+            "expectancyPct": -1.0870933009708725,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.0020399020807833,
+            "profitFactor": 0.31544356288744885,
+            "meanReturnPct": -20.849683333333335,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.843499999999995,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.1363699999999999,
+            "slippagePaid": 0.454775,
+            "exits": {
+              "trend": 1025,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 559,
+            "wins": 122,
+            "winRate": 21.82468694096601,
+            "expectancyPct": -0.14717298747763846,
+            "avgWinPct": 6.227457377049181,
+            "avgLossPct": -1.9268180778032038,
+            "profitFactor": 0.9022947805840601,
+            "meanReturnPct": -2.0091250000000005,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.369649999999998,
+            "worstMaxDdPct": 13.3598,
+            "feesPaid": 0.6831160000000001,
+            "slippagePaid": 0.273384,
+            "exits": {
+              "trend": 544,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "stop 1% + 10% giveback",
+          "dev": {
+            "trades": 1573,
+            "wins": 205,
+            "winRate": 13.032422123331214,
+            "expectancyPct": -0.8839792752702033,
+            "avgWinPct": 2.4806078048780487,
+            "avgLossPct": -1.3881754385965162,
+            "profitFactor": 0.2677820817430379,
+            "meanReturnPct": -25.148974999999997,
+            "worstAssetReturnPct": -31.1457,
+            "meanMaxDdPct": 25.755341666666666,
+            "worstMaxDdPct": 31.1457,
+            "feesPaid": 1.6989969999999999,
+            "slippagePaid": 0.679941,
+            "exits": {
+              "trend": 389,
+              "stop": 1181,
+              "giveback": 3
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 838,
+            "wins": 116,
+            "winRate": 13.842482100238662,
+            "expectancyPct": -0.29556646778043394,
+            "avgWinPct": 6.323644827586207,
+            "avgLossPct": -1.3590408587257763,
+            "profitFactor": 0.7475766832869974,
+            "meanReturnPct": -5.328016666666666,
+            "worstAssetReturnPct": -9.6456,
+            "meanMaxDdPct": 10.082241666666667,
+            "worstMaxDdPct": 13.167,
+            "feesPaid": 1.002527,
+            "slippagePaid": 0.401211,
+            "exits": {
+              "stop": 592,
+              "trend": 234,
+              "giveback": 12
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "stop 2% + 10% giveback",
+          "dev": {
+            "trades": 1134,
+            "wins": 217,
+            "winRate": 19.1358024691358,
+            "expectancyPct": -1.0352475308641997,
+            "avgWinPct": 2.3901889400921648,
+            "avgLossPct": -1.845847001090506,
+            "profitFactor": 0.30642693016484324,
+            "meanReturnPct": -21.751625,
+            "worstAssetReturnPct": -27.4643,
+            "meanMaxDdPct": 22.733766666666668,
+            "worstMaxDdPct": 27.9663,
+            "feesPaid": 1.246256,
+            "slippagePaid": 0.498753,
+            "exits": {
+              "trend": 659,
+              "stop": 470,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 613,
+            "wins": 123,
+            "winRate": 20.0652528548124,
+            "expectancyPct": -0.12995187601957658,
+            "avgWinPct": 6.208957723577236,
+            "avgLossPct": -1.7211475510204155,
+            "profitFactor": 0.9055441534438956,
+            "meanReturnPct": -1.9493333333333336,
+            "worstAssetReturnPct": -7.9264,
+            "meanMaxDdPct": 8.8962,
+            "worstMaxDdPct": 11.8344,
+            "feesPaid": 0.7493170000000001,
+            "slippagePaid": 0.29987600000000003,
+            "exits": {
+              "trend": 388,
+              "stop": 213,
+              "giveback": 12
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "stop 3% + 10% giveback",
+          "dev": {
+            "trades": 1047,
+            "wins": 214,
+            "winRate": 20.43935052531041,
+            "expectancyPct": -1.075225214899717,
+            "avgWinPct": 2.415796728971961,
+            "avgLossPct": -1.9720783913565512,
+            "profitFactor": 0.31470597348468526,
+            "meanReturnPct": -20.948241666666668,
+            "worstAssetReturnPct": -27.3143,
+            "meanMaxDdPct": 21.956741666666662,
+            "worstMaxDdPct": 27.6823,
+            "feesPaid": 1.15495,
+            "slippagePaid": 0.462212,
+            "exits": {
+              "trend": 853,
+              "stop": 189,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 577,
+            "wins": 123,
+            "winRate": 21.317157712305026,
+            "expectancyPct": -0.16299220103986056,
+            "avgWinPct": 6.195173170731708,
+            "avgLossPct": -1.8855788546255563,
+            "profitFactor": 0.8901393699080219,
+            "meanReturnPct": -2.2481416666666667,
+            "worstAssetReturnPct": -7.6291,
+            "meanMaxDdPct": 9.285908333333333,
+            "worstMaxDdPct": 13.0943,
+            "feesPaid": 0.705554,
+            "slippagePaid": 0.28236300000000003,
+            "exits": {
+              "trend": 451,
+              "giveback": 12,
+              "stop": 112,
+              "end": 2
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "stop 5% + 10% giveback",
+          "dev": {
+            "trades": 1032,
+            "wins": 213,
+            "winRate": 20.63953488372093,
+            "expectancyPct": -1.1204402131782938,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.041825152625153,
+            "profitFactor": 0.3085417963817473,
+            "meanReturnPct": -21.460583333333332,
+            "worstAssetReturnPct": -29.121,
+            "meanMaxDdPct": 22.464175,
+            "worstMaxDdPct": 29.4798,
+            "feesPaid": 1.1322339999999997,
+            "slippagePaid": 0.453119,
+            "exits": {
+              "trend": 989,
+              "stop": 38,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 562,
+            "wins": 122,
+            "winRate": 21.70818505338078,
+            "expectancyPct": -0.17401298932384338,
+            "avgWinPct": 6.235454918032788,
+            "avgLossPct": -1.9511836363636341,
+            "profitFactor": 0.8860886072882579,
+            "meanReturnPct": -2.318208333333333,
+            "worstAssetReturnPct": -8.5327,
+            "meanMaxDdPct": 9.591849999999999,
+            "worstMaxDdPct": 14.0829,
+            "feesPaid": 0.6866690000000001,
+            "slippagePaid": 0.274805,
+            "exits": {
+              "trend": 514,
+              "giveback": 12,
+              "stop": 33,
+              "end": 3
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "stop 8% + 10% giveback",
+          "dev": {
+            "trades": 1030,
+            "wins": 213,
+            "winRate": 20.679611650485437,
+            "expectancyPct": -1.0902960194174744,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.006077600979192,
+            "profitFactor": 0.31480865916998596,
+            "meanReturnPct": -20.90191666666667,
+            "worstAssetReturnPct": -29.3891,
+            "meanMaxDdPct": 21.895049999999998,
+            "worstMaxDdPct": 29.7466,
+            "feesPaid": 1.1356169999999999,
+            "slippagePaid": 0.454474,
+            "exits": {
+              "trend": 1022,
+              "stop": 3,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 559,
+            "wins": 122,
+            "winRate": 21.82468694096601,
+            "expectancyPct": -0.1489989266547405,
+            "avgWinPct": 6.227457377049181,
+            "avgLossPct": -1.9291537757437072,
+            "profitFactor": 0.9012023388683007,
+            "meanReturnPct": -2.030741666666667,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.388499999999999,
+            "worstMaxDdPct": 13.5324,
+            "feesPaid": 0.682999,
+            "slippagePaid": 0.27333599999999997,
+            "exits": {
+              "trend": 540,
+              "giveback": 12,
+              "stop": 4,
+              "end": 3
+            },
+            "rejected": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S2 trailing protection (armed only after profit covers fees+slippage)",
+      "adopted": "BASELINE 12% stop + 10% price giveback (intended desk design)",
+      "rows": [
+        {
+          "label": "(current) BASELINE 12% stop + 10% price giveback (intended desk design)",
+          "dev": {
+            "trades": 1030,
+            "wins": 213,
+            "winRate": 20.679611650485437,
+            "expectancyPct": -1.0870933009708725,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.0020399020807833,
+            "profitFactor": 0.31544356288744885,
+            "meanReturnPct": -20.849683333333335,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.843499999999995,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.1363699999999999,
+            "slippagePaid": 0.454775,
+            "exits": {
+              "trend": 1025,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 559,
+            "wins": 122,
+            "winRate": 21.82468694096601,
+            "expectancyPct": -0.14717298747763846,
+            "avgWinPct": 6.227457377049181,
+            "avgLossPct": -1.9268180778032038,
+            "profitFactor": 0.9022947805840601,
+            "meanReturnPct": -2.0091250000000005,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.369649999999998,
+            "worstMaxDdPct": 13.3598,
+            "feesPaid": 0.6831160000000001,
+            "slippagePaid": 0.273384,
+            "exits": {
+              "trend": 544,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + legacy giveback 5%",
+          "dev": {
+            "trades": 1056,
+            "wins": 217,
+            "winRate": 20.549242424242426,
+            "expectancyPct": -1.1151146780303023,
+            "avgWinPct": 2.462449769585253,
+            "avgLossPct": -2.0404203814064354,
+            "profitFactor": 0.3121371784904687,
+            "meanReturnPct": -21.820608333333336,
+            "worstAssetReturnPct": -29.2426,
+            "meanMaxDdPct": 22.396708333333336,
+            "worstMaxDdPct": 29.6008,
+            "feesPaid": 1.1604899999999998,
+            "slippagePaid": 0.46442599999999995,
+            "exits": {
+              "trend": 1008,
+              "giveback": 47,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 601,
+            "wins": 152,
+            "winRate": 25.291181364392678,
+            "expectancyPct": -0.3056653910149752,
+            "avgWinPct": 4.50571907894737,
+            "avgLossPct": -1.9344636971046776,
+            "profitFactor": 0.7884983228836407,
+            "meanReturnPct": -3.9330000000000003,
+            "worstAssetReturnPct": -10.6174,
+            "meanMaxDdPct": 8.949375000000002,
+            "worstMaxDdPct": 12.2621,
+            "feesPaid": 0.728716,
+            "slippagePaid": 0.29163,
+            "exits": {
+              "trend": 530,
+              "giveback": 67,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + legacy giveback 3%",
+          "dev": {
+            "trades": 1195,
+            "wins": 252,
+            "winRate": 21.08786610878661,
+            "expectancyPct": -1.232776652719665,
+            "avgWinPct": 1.7936115079365074,
+            "avgLossPct": -2.041525132555673,
+            "profitFactor": 0.23478075723854794,
+            "meanReturnPct": -26.416866666666667,
+            "worstAssetReturnPct": -34.6194,
+            "meanMaxDdPct": 26.890291666666666,
+            "worstMaxDdPct": 34.9504,
+            "feesPaid": 1.2717340000000001,
+            "slippagePaid": 0.508948,
+            "exits": {
+              "trend": 959,
+              "giveback": 235,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 727,
+            "wins": 212,
+            "winRate": 29.160935350756535,
+            "expectancyPct": -0.7402653370013762,
+            "avgWinPct": 2.429386792452829,
+            "avgLossPct": -2.045054174757281,
+            "profitFactor": 0.4890130857026693,
+            "meanReturnPct": -10.653574999999998,
+            "worstAssetReturnPct": -16.8128,
+            "meanMaxDdPct": 12.666333333333334,
+            "worstMaxDdPct": 19.0405,
+            "feesPaid": 0.854301,
+            "slippagePaid": 0.34189,
+            "exits": {
+              "giveback": 210,
+              "trend": 509,
+              "stop": 4,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + profit trail arm 2x cost, give back 35%",
+          "dev": {
+            "trades": 1800,
+            "wins": 794,
+            "winRate": 44.111111111111114,
+            "expectancyPct": -0.9659010555555548,
+            "avgWinPct": 0.857364987405542,
+            "avgLossPct": -2.404940059642146,
+            "profitFactor": 0.28137402894646507,
+            "meanReturnPct": -30.431241666666665,
+            "worstAssetReturnPct": -38.4247,
+            "meanMaxDdPct": 30.878066666666673,
+            "worstMaxDdPct": 38.5979,
+            "feesPaid": 1.8822490000000003,
+            "slippagePaid": 0.753275,
+            "exits": {
+              "profit_trail": 793,
+              "trend": 1006,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 1148,
+            "wins": 617,
+            "winRate": 53.745644599303134,
+            "expectancyPct": -0.5573906794425081,
+            "avgWinPct": 0.9946927066450568,
+            "avgLossPct": -2.3608472693032017,
+            "profitFactor": 0.4895664911389101,
+            "meanReturnPct": -12.574116666666669,
+            "worstAssetReturnPct": -16.3563,
+            "meanMaxDdPct": 13.778116666666667,
+            "worstMaxDdPct": 17.5758,
+            "feesPaid": 1.329444,
+            "slippagePaid": 0.532045,
+            "exits": {
+              "profit_trail": 615,
+              "trend": 526,
+              "stop": 3,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + profit trail arm 2x cost, give back 50%",
+          "dev": {
+            "trades": 1792,
+            "wins": 790,
+            "winRate": 44.08482142857143,
+            "expectancyPct": -1.0974788504464272,
+            "avgWinPct": 0.5545493670886071,
+            "avgLossPct": -2.399976147704591,
+            "profitFactor": 0.1821766275870754,
+            "meanReturnPct": -33.62510833333334,
+            "worstAssetReturnPct": -41.0947,
+            "meanMaxDdPct": 33.91809166666666,
+            "worstMaxDdPct": 41.21,
+            "feesPaid": 1.827274,
+            "slippagePaid": 0.731275,
+            "exits": {
+              "profit_trail": 789,
+              "trend": 1002,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 1135,
+            "wins": 611,
+            "winRate": 53.83259911894274,
+            "expectancyPct": -0.7300142731277538,
+            "avgWinPct": 0.6718757774140758,
+            "avgLossPct": -2.3646608778625953,
+            "profitFactor": 0.3313065645437759,
+            "meanReturnPct": -15.9246,
+            "worstAssetReturnPct": -19.3569,
+            "meanMaxDdPct": 16.510933333333334,
+            "worstMaxDdPct": 21.168,
+            "feesPaid": 1.289107,
+            "slippagePaid": 0.5159,
+            "exits": {
+              "profit_trail": 608,
+              "trend": 520,
+              "stop": 3,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + profit trail arm 2x cost, give back 65%",
+          "dev": {
+            "trades": 1721,
+            "wins": 729,
+            "winRate": 42.35909355026148,
+            "expectancyPct": -1.18832190586868,
+            "avgWinPct": 0.3371246913580246,
+            "avgLossPct": -2.3093406249999995,
+            "profitFactor": 0.10727991542411976,
+            "meanReturnPct": -34.67225,
+            "worstAssetReturnPct": -42.812,
+            "meanMaxDdPct": 34.85324166666667,
+            "worstMaxDdPct": 43.3907,
+            "feesPaid": 1.7368350000000001,
+            "slippagePaid": 0.695078,
+            "exits": {
+              "profit_trail": 752,
+              "trend": 968,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 1072,
+            "wins": 556,
+            "winRate": 51.865671641791046,
+            "expectancyPct": -0.8491864738805973,
+            "avgWinPct": 0.4944624100719417,
+            "avgLossPct": -2.296994186046512,
+            "profitFactor": 0.23195218894932584,
+            "meanReturnPct": -17.2853,
+            "worstAssetReturnPct": -25.8865,
+            "meanMaxDdPct": 18.4193,
+            "worstMaxDdPct": 27.3192,
+            "feesPaid": 1.203104,
+            "slippagePaid": 0.481483,
+            "exits": {
+              "profit_trail": 553,
+              "trend": 512,
+              "stop": 3,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + profit trail arm 3x cost, give back 35%",
+          "dev": {
+            "trades": 1518,
+            "wins": 512,
+            "winRate": 33.72859025032938,
+            "expectancyPct": -1.0556009881422925,
+            "avgWinPct": 1.3439308593750006,
+            "avgLossPct": -2.2768338966202792,
+            "profitFactor": 0.30041219476192677,
+            "meanReturnPct": -28.404991666666664,
+            "worstAssetReturnPct": -37.2262,
+            "meanMaxDdPct": 28.874858333333336,
+            "worstMaxDdPct": 37.4027,
+            "feesPaid": 1.6053040000000003,
+            "slippagePaid": 0.6424429999999999,
+            "exits": {
+              "profit_trail": 501,
+              "trend": 1016,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 978,
+            "wins": 437,
+            "winRate": 44.68302658486707,
+            "expectancyPct": -0.6116550102249494,
+            "avgWinPct": 1.4636729977116696,
+            "avgLossPct": -2.2880290203327163,
+            "profitFactor": 0.5167336026931783,
+            "meanReturnPct": -11.809600000000001,
+            "worstAssetReturnPct": -15.8659,
+            "meanMaxDdPct": 13.209191666666669,
+            "worstMaxDdPct": 16.4914,
+            "feesPaid": 1.1405759999999998,
+            "slippagePaid": 0.456457,
+            "exits": {
+              "profit_trail": 433,
+              "trend": 537,
+              "stop": 4,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + profit trail arm 3x cost, give back 50%",
+          "dev": {
+            "trades": 1486,
+            "wins": 498,
+            "winRate": 33.51278600269179,
+            "expectancyPct": -1.172723014804844,
+            "avgWinPct": 1.0018730923694774,
+            "avgLossPct": -2.2688251012145755,
+            "profitFactor": 0.22257895166986122,
+            "meanReturnPct": -30.41858333333333,
+            "worstAssetReturnPct": -38.8937,
+            "meanMaxDdPct": 30.769783333333336,
+            "worstMaxDdPct": 39.0133,
+            "feesPaid": 1.5451940000000002,
+            "slippagePaid": 0.6183850000000001,
+            "exits": {
+              "profit_trail": 482,
+              "trend": 1003,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 951,
+            "wins": 424,
+            "winRate": 44.58464773922187,
+            "expectancyPct": -0.7757491062039972,
+            "avgWinPct": 1.1072332547169823,
+            "avgLossPct": -2.2907102466793163,
+            "profitFactor": 0.38888769697059616,
+            "meanReturnPct": -14.3115,
+            "worstAssetReturnPct": -17.7181,
+            "meanMaxDdPct": 15.363741666666664,
+            "worstMaxDdPct": 18.8211,
+            "feesPaid": 1.092303,
+            "slippagePaid": 0.43713899999999994,
+            "exits": {
+              "profit_trail": 416,
+              "trend": 527,
+              "stop": 4,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + profit trail arm 3x cost, give back 65%",
+          "dev": {
+            "trades": 1396,
+            "wins": 466,
+            "winRate": 33.3810888252149,
+            "expectancyPct": -1.2182137535816626,
+            "avgWinPct": 0.7924504291845499,
+            "avgLossPct": -2.225707849462365,
+            "profitFactor": 0.17840495639347903,
+            "meanReturnPct": -29.78510833333333,
+            "worstAssetReturnPct": -37.3411,
+            "meanMaxDdPct": 30.11515,
+            "worstMaxDdPct": 37.4637,
+            "feesPaid": 1.455235,
+            "slippagePaid": 0.582384,
+            "exits": {
+              "profit_trail": 432,
+              "trend": 963,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 841,
+            "wins": 348,
+            "winRate": 41.37931034482759,
+            "expectancyPct": -0.7810024970273489,
+            "avgWinPct": 1.2662140804597704,
+            "avgLossPct": -2.2260965517241367,
+            "profitFactor": 0.4015091680322375,
+            "meanReturnPct": -12.788241666666664,
+            "worstAssetReturnPct": -21.9824,
+            "meanMaxDdPct": 15.085391666666666,
+            "worstMaxDdPct": 23.7079,
+            "feesPaid": 0.9688100000000002,
+            "slippagePaid": 0.387717,
+            "exits": {
+              "profit_trail": 312,
+              "trend": 523,
+              "end": 4,
+              "stop": 2
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + profit trail arm 4x cost, give back 35%",
+          "dev": {
+            "trades": 1380,
+            "wins": 387,
+            "winRate": 28.043478260869563,
+            "expectancyPct": -1.1054684782608697,
+            "avgWinPct": 1.7555669250645998,
+            "avgLossPct": -2.220494360523665,
+            "profitFactor": 0.3081267705326229,
+            "meanReturnPct": -27.260208333333335,
+            "worstAssetReturnPct": -35.1562,
+            "meanMaxDdPct": 27.73651666666667,
+            "worstMaxDdPct": 35.4844,
+            "feesPaid": 1.464672,
+            "slippagePaid": 0.586162,
+            "exits": {
+              "trend": 1023,
+              "profit_trail": 356,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 868,
+            "wins": 338,
+            "winRate": 38.94009216589861,
+            "expectancyPct": -0.6747913594470056,
+            "avgWinPct": 1.8673455621301758,
+            "avgLossPct": -2.296003207547169,
+            "profitFactor": 0.5186722752096605,
+            "meanReturnPct": -11.584174999999997,
+            "worstAssetReturnPct": -16.1286,
+            "meanMaxDdPct": 13.1376,
+            "worstMaxDdPct": 18.0776,
+            "feesPaid": 1.014928,
+            "slippagePaid": 0.406175,
+            "exits": {
+              "profit_trail": 322,
+              "trend": 536,
+              "stop": 6,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + profit trail arm 4x cost, give back 50%",
+          "dev": {
+            "trades": 1340,
+            "wins": 374,
+            "winRate": 27.91044776119403,
+            "expectancyPct": -1.206603656716417,
+            "avgWinPct": 1.3801262032085557,
+            "avgLossPct": -2.208091200828157,
+            "profitFactor": 0.2419893595739854,
+            "meanReturnPct": -28.583950000000005,
+            "worstAssetReturnPct": -35.4565,
+            "meanMaxDdPct": 28.985950000000003,
+            "worstMaxDdPct": 35.7833,
+            "feesPaid": 1.405985,
+            "slippagePaid": 0.562675,
+            "exits": {
+              "trend": 1003,
+              "profit_trail": 336,
+              "stop": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 834,
+            "wins": 322,
+            "winRate": 38.60911270983213,
+            "expectancyPct": -0.7958357314148696,
+            "avgWinPct": 1.5318472049689433,
+            "avgLossPct": -2.259730078125,
+            "profitFactor": 0.42632891891644253,
+            "meanReturnPct": -12.963275000000001,
+            "worstAssetReturnPct": -18.678,
+            "meanMaxDdPct": 14.435116666666666,
+            "worstMaxDdPct": 21.0596,
+            "feesPaid": 0.9668590000000001,
+            "slippagePaid": 0.38693600000000006,
+            "exits": {
+              "profit_trail": 298,
+              "trend": 527,
+              "stop": 5,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "12% stop + profit trail arm 4x cost, give back 65%",
+          "dev": {
+            "trades": 1235,
+            "wins": 332,
+            "winRate": 26.88259109311741,
+            "expectancyPct": -1.2183829959514187,
+            "avgWinPct": 1.2809524096385556,
+            "avgLossPct": -2.137297009966778,
+            "profitFactor": 0.2203527374802798,
+            "meanReturnPct": -26.875766666666667,
+            "worstAssetReturnPct": -35.2339,
+            "meanMaxDdPct": 27.477891666666665,
+            "worstMaxDdPct": 35.5617,
+            "feesPaid": 1.307787,
+            "slippagePaid": 0.5233749999999999,
+            "exits": {
+              "trend": 965,
+              "profit_trail": 270
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 731,
+            "wins": 257,
+            "winRate": 35.15731874145007,
+            "expectancyPct": -0.7117738714090287,
+            "avgWinPct": 1.9748260700389113,
+            "avgLossPct": -2.168432489451477,
+            "profitFactor": 0.49378481218325493,
+            "meanReturnPct": -10.297550000000001,
+            "worstAssetReturnPct": -22.1637,
+            "meanMaxDdPct": 13.540241666666667,
+            "worstMaxDdPct": 23.3464,
+            "feesPaid": 0.856441,
+            "slippagePaid": 0.342747,
+            "exits": {
+              "trend": 522,
+              "profit_trail": 203,
+              "end": 4,
+              "stop": 2
+            },
+            "rejected": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S2b exit patience / ATR trail",
+      "adopted": "BASELINE 12% stop + 10% price giveback (intended desk design)",
+      "rows": [
+        {
+          "label": "(current) BASELINE 12% stop + 10% price giveback (intended desk design)",
+          "dev": {
+            "trades": 1030,
+            "wins": 213,
+            "winRate": 20.679611650485437,
+            "expectancyPct": -1.0870933009708725,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.0020399020807833,
+            "profitFactor": 0.31544356288744885,
+            "meanReturnPct": -20.849683333333335,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.843499999999995,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.1363699999999999,
+            "slippagePaid": 0.454775,
+            "exits": {
+              "trend": 1025,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 559,
+            "wins": 122,
+            "winRate": 21.82468694096601,
+            "expectancyPct": -0.14717298747763846,
+            "avgWinPct": 6.227457377049181,
+            "avgLossPct": -1.9268180778032038,
+            "profitFactor": 0.9022947805840601,
+            "meanReturnPct": -2.0091250000000005,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.369649999999998,
+            "worstMaxDdPct": 13.3598,
+            "feesPaid": 0.6831160000000001,
+            "slippagePaid": 0.273384,
+            "exits": {
+              "trend": 544,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "trend-exit confirm 6 bars",
+          "dev": {
+            "trades": 797,
+            "wins": 170,
+            "winRate": 21.329987452948558,
+            "expectancyPct": -1.2014805520702634,
+            "avgWinPct": 2.8270858823529403,
+            "avgLossPct": -2.2937553429027124,
+            "profitFactor": 0.33417448636287694,
+            "meanReturnPct": -18.148524999999996,
+            "worstAssetReturnPct": -24.3206,
+            "meanMaxDdPct": 19.74078333333333,
+            "worstMaxDdPct": 24.9949,
+            "feesPaid": 0.8889639999999999,
+            "slippagePaid": 0.35576399999999997,
+            "exits": {
+              "trend": 787,
+              "end": 1,
+              "giveback": 9
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 427,
+            "wins": 116,
+            "winRate": 27.166276346604217,
+            "expectancyPct": 0.057600000000000144,
+            "avgWinPct": 6.445768103448275,
+            "avgLossPct": -2.325125080385852,
+            "profitFactor": 1.0340128989361148,
+            "meanReturnPct": 0.20489166666666656,
+            "worstAssetReturnPct": -6.0801,
+            "meanMaxDdPct": 9.120175000000001,
+            "worstMaxDdPct": 14.2074,
+            "feesPaid": 0.529818,
+            "slippagePaid": 0.21203500000000003,
+            "exits": {
+              "trend": 411,
+              "giveback": 12,
+              "end": 4
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "trend-exit confirm 12 bars",
+          "dev": {
+            "trades": 494,
+            "wins": 116,
+            "winRate": 23.481781376518217,
+            "expectancyPct": -1.6842706477732794,
+            "avgWinPct": 3.21613275862069,
+            "avgLossPct": -3.188098148148147,
+            "profitFactor": 0.3095768479507654,
+            "meanReturnPct": -15.986583333333334,
+            "worstAssetReturnPct": -21.5553,
+            "meanMaxDdPct": 17.610783333333334,
+            "worstMaxDdPct": 22.7152,
+            "feesPaid": 0.556967,
+            "slippagePaid": 0.222896,
+            "exits": {
+              "trend": 482,
+              "end": 1,
+              "giveback": 11
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 249,
+            "wins": 82,
+            "winRate": 32.93172690763052,
+            "expectancyPct": 0.8728028112449796,
+            "avgWinPct": 8.699087804878046,
+            "avgLossPct": -2.9700437125748502,
+            "profitFactor": 1.4381634738737485,
+            "meanReturnPct": 4.3082666666666665,
+            "worstAssetReturnPct": -4.4947,
+            "meanMaxDdPct": 7.464233333333333,
+            "worstMaxDdPct": 12.5006,
+            "feesPaid": 0.313019,
+            "slippagePaid": 0.125271,
+            "exits": {
+              "trend": 222,
+              "giveback": 18,
+              "end": 9
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "trend-exit confirm 24 bars",
+          "dev": {
+            "trades": 200,
+            "wins": 52,
+            "winRate": 26,
+            "expectancyPct": -3.997369499999995,
+            "avgWinPct": 4.936790384615384,
+            "avgLossPct": -7.136398648648643,
+            "profitFactor": 0.2430564852625531,
+            "meanReturnPct": -15.569633333333336,
+            "worstAssetReturnPct": -19.9908,
+            "meanMaxDdPct": 17.216083333333334,
+            "worstMaxDdPct": 22.7716,
+            "feesPaid": 0.22171699999999997,
+            "slippagePaid": 0.08872999999999999,
+            "exits": {
+              "stop": 43,
+              "trend": 125,
+              "giveback": 31,
+              "end": 1
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 92,
+            "wins": 47,
+            "winRate": 51.08695652173913,
+            "expectancyPct": 4.430728260869565,
+            "avgWinPct": 14.400234042553192,
+            "avgLossPct": -5.981866666666666,
+            "profitFactor": 2.514306199476938,
+            "meanReturnPct": 8.588408333333334,
+            "worstAssetReturnPct": -0.2213,
+            "meanMaxDdPct": 6.185058333333334,
+            "worstMaxDdPct": 11.5233,
+            "feesPaid": 0.120979,
+            "slippagePaid": 0.04841499999999999,
+            "exits": {
+              "trend": 50,
+              "giveback": 27,
+              "end": 10,
+              "stop": 5
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "ATR trail 3x, trend confirm 3",
+          "dev": {
+            "trades": 1089,
+            "wins": 215,
+            "winRate": 19.742883379247015,
+            "expectancyPct": -1.074508264462809,
+            "avgWinPct": 2.485653023255813,
+            "avgLossPct": -1.9502916475972532,
+            "profitFactor": 0.3135219640036235,
+            "meanReturnPct": -21.688766666666666,
+            "worstAssetReturnPct": -28.9933,
+            "meanMaxDdPct": 22.5592,
+            "worstMaxDdPct": 29.3528,
+            "feesPaid": 1.196298,
+            "slippagePaid": 0.478758,
+            "exits": {
+              "trend": 625,
+              "trail": 461,
+              "giveback": 3
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 595,
+            "wins": 135,
+            "winRate": 22.689075630252102,
+            "expectancyPct": -0.17511294117647053,
+            "avgWinPct": 5.490768888888891,
+            "avgLossPct": -1.8379260869565222,
+            "profitFactor": 0.876760668333637,
+            "meanReturnPct": -2.4067166666666666,
+            "worstAssetReturnPct": -7.3986,
+            "meanMaxDdPct": 9.197991666666665,
+            "worstMaxDdPct": 13.1579,
+            "feesPaid": 0.724892,
+            "slippagePaid": 0.290101,
+            "exits": {
+              "trail": 252,
+              "trend": 330,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "ATR trail 3x, trend confirm 12",
+          "dev": {
+            "trades": 853,
+            "wins": 183,
+            "winRate": 21.45369284876905,
+            "expectancyPct": -1.2481552168815953,
+            "avgWinPct": 2.7393262295081984,
+            "avgLossPct": -2.33727328358209,
+            "profitFactor": 0.3201183340888807,
+            "meanReturnPct": -19.965100000000003,
+            "worstAssetReturnPct": -26.0714,
+            "meanMaxDdPct": 21.008975000000003,
+            "worstMaxDdPct": 26.5349,
+            "feesPaid": 0.9460849999999998,
+            "slippagePaid": 0.3786219999999999,
+            "exits": {
+              "trail": 832,
+              "trend": 18,
+              "giveback": 3
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 440,
+            "wins": 127,
+            "winRate": 28.863636363636363,
+            "expectancyPct": 0.03293545454545459,
+            "avgWinPct": 5.67584251968504,
+            "avgLossPct": -2.256678594249202,
+            "profitFactor": 1.0205164535399645,
+            "meanReturnPct": 0.05609166666666665,
+            "worstAssetReturnPct": -7.8988,
+            "meanMaxDdPct": 8.577125,
+            "worstMaxDdPct": 14.1755,
+            "feesPaid": 0.543639,
+            "slippagePaid": 0.21756499999999998,
+            "exits": {
+              "trail": 416,
+              "giveback": 12,
+              "trend": 11,
+              "end": 1
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "ATR trail 4x, trend confirm 3",
+          "dev": {
+            "trades": 1040,
+            "wins": 211,
+            "winRate": 20.28846153846154,
+            "expectancyPct": -1.1033628846153833,
+            "avgWinPct": 2.4778606635071077,
+            "avgLossPct": -2.0148685162846793,
+            "profitFactor": 0.31300991542968254,
+            "meanReturnPct": -21.313275,
+            "worstAssetReturnPct": -28.92,
+            "meanMaxDdPct": 22.228049999999996,
+            "worstMaxDdPct": 29.2798,
+            "feesPaid": 1.142862,
+            "slippagePaid": 0.457374,
+            "exits": {
+              "trend": 898,
+              "trail": 137,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 567,
+            "wins": 124,
+            "winRate": 21.869488536155202,
+            "expectancyPct": -0.17519559082892394,
+            "avgWinPct": 6.044941935483872,
+            "avgLossPct": -1.9162724604966141,
+            "profitFactor": 0.8829840005173702,
+            "meanReturnPct": -2.303116666666667,
+            "worstAssetReturnPct": -7.8435,
+            "meanMaxDdPct": 9.399358333333332,
+            "worstMaxDdPct": 13.5851,
+            "feesPaid": 0.6914640000000001,
+            "slippagePaid": 0.27672399999999997,
+            "exits": {
+              "trail": 90,
+              "trend": 463,
+              "giveback": 12,
+              "end": 2
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "ATR trail 4x, trend confirm 12",
+          "dev": {
+            "trades": 644,
+            "wins": 147,
+            "winRate": 22.82608695652174,
+            "expectancyPct": -1.4007760869565218,
+            "avgWinPct": 2.9271843537414965,
+            "avgLossPct": -2.680877062374245,
+            "profitFactor": 0.3229491324613053,
+            "meanReturnPct": -17.201466666666665,
+            "worstAssetReturnPct": -22.7425,
+            "meanMaxDdPct": 18.44210833333333,
+            "worstMaxDdPct": 23.3369,
+            "feesPaid": 0.7246360000000001,
+            "slippagePaid": 0.289997,
+            "exits": {
+              "trail": 557,
+              "trend": 80,
+              "giveback": 7
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 341,
+            "wins": 101,
+            "winRate": 29.61876832844575,
+            "expectancyPct": 0.21453020527859246,
+            "avgWinPct": 6.952701980198016,
+            "avgLossPct": -2.621117083333333,
+            "profitFactor": 1.1162907481717794,
+            "meanReturnPct": 1.2746583333333332,
+            "worstAssetReturnPct": -7.204,
+            "meanMaxDdPct": 8.319616666666667,
+            "worstMaxDdPct": 13.5281,
+            "feesPaid": 0.423323,
+            "slippagePaid": 0.16941599999999998,
+            "exits": {
+              "trail": 294,
+              "trend": 32,
+              "giveback": 13,
+              "end": 2
+            },
+            "rejected": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S3 volatility-adjusted stop (per asset)",
+      "adopted": "BASELINE 12% stop + 10% price giveback (intended desk design)",
+      "rows": [
+        {
+          "label": "(current) BASELINE 12% stop + 10% price giveback (intended desk design)",
+          "dev": {
+            "trades": 1030,
+            "wins": 213,
+            "winRate": 20.679611650485437,
+            "expectancyPct": -1.0870933009708725,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.0020399020807833,
+            "profitFactor": 0.31544356288744885,
+            "meanReturnPct": -20.849683333333335,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.843499999999995,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.1363699999999999,
+            "slippagePaid": 0.454775,
+            "exits": {
+              "trend": 1025,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 559,
+            "wins": 122,
+            "winRate": 21.82468694096601,
+            "expectancyPct": -0.14717298747763846,
+            "avgWinPct": 6.227457377049181,
+            "avgLossPct": -1.9268180778032038,
+            "profitFactor": 0.9022947805840601,
+            "meanReturnPct": -2.0091250000000005,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.369649999999998,
+            "worstMaxDdPct": 13.3598,
+            "feesPaid": 0.6831160000000001,
+            "slippagePaid": 0.273384,
+            "exits": {
+              "trend": 544,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "vol stop 1xATR clamp[1,4]%",
+          "dev": {
+            "trades": 1448,
+            "wins": 209,
+            "winRate": 14.433701657458563,
+            "expectancyPct": -0.9349493784530478,
+            "avgWinPct": 2.465803349282296,
+            "avgLossPct": -1.5086033898305204,
+            "profitFactor": 0.27571369507451143,
+            "meanReturnPct": -24.624391666666668,
+            "worstAssetReturnPct": -31.3726,
+            "meanMaxDdPct": 25.300875000000005,
+            "worstMaxDdPct": 31.3726,
+            "feesPaid": 1.5647529999999998,
+            "slippagePaid": 0.6262130000000001,
+            "exits": {
+              "trend": 425,
+              "stop": 1018,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 753,
+            "wins": 119,
+            "winRate": 15.803452855245684,
+            "expectancyPct": -0.2788904382470137,
+            "avgWinPct": 6.320042857142858,
+            "avgLossPct": -1.5174914826498471,
+            "profitFactor": 0.7817204343545525,
+            "meanReturnPct": -4.580416666666666,
+            "worstAssetReturnPct": -9.1305,
+            "meanMaxDdPct": 10.253758333333332,
+            "worstMaxDdPct": 13.7501,
+            "feesPaid": 0.903303,
+            "slippagePaid": 0.361503,
+            "exits": {
+              "trend": 255,
+              "stop": 486,
+              "giveback": 12
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "vol stop 1xATR clamp[1,8]%",
+          "dev": {
+            "trades": 1448,
+            "wins": 209,
+            "winRate": 14.433701657458563,
+            "expectancyPct": -0.9340421961326059,
+            "avgWinPct": 2.465803349282296,
+            "avgLossPct": -1.50754317998387,
+            "profitFactor": 0.2759075962365183,
+            "meanReturnPct": -24.602441666666664,
+            "worstAssetReturnPct": -31.3726,
+            "meanMaxDdPct": 25.27991666666667,
+            "worstMaxDdPct": 31.3726,
+            "feesPaid": 1.5650689999999998,
+            "slippagePaid": 0.6263390000000001,
+            "exits": {
+              "trend": 426,
+              "stop": 1017,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 752,
+            "wins": 119,
+            "winRate": 15.824468085106384,
+            "expectancyPct": -0.2764317819148953,
+            "avgWinPct": 6.320042857142858,
+            "avgLossPct": -1.5165273301737805,
+            "profitFactor": 0.7834531540734202,
+            "meanReturnPct": -4.540416666666666,
+            "worstAssetReturnPct": -9.1541,
+            "meanMaxDdPct": 10.214991666666666,
+            "worstMaxDdPct": 13.7501,
+            "feesPaid": 0.902185,
+            "slippagePaid": 0.361054,
+            "exits": {
+              "trend": 257,
+              "stop": 483,
+              "giveback": 12
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "vol stop 1.5xATR clamp[1,4]%",
+          "dev": {
+            "trades": 1262,
+            "wins": 212,
+            "winRate": 16.798732171156892,
+            "expectancyPct": -1.0045291600633939,
+            "avgWinPct": 2.4403051886792446,
+            "avgLossPct": -1.7000576190476233,
+            "profitFactor": 0.28981914058374975,
+            "meanReturnPct": -23.286366666666666,
+            "worstAssetReturnPct": -27.8635,
+            "meanMaxDdPct": 24.162325,
+            "worstMaxDdPct": 28.2287,
+            "feesPaid": 1.375921,
+            "slippagePaid": 0.550643,
+            "exits": {
+              "trend": 520,
+              "stop": 737,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 668,
+            "wins": 123,
+            "winRate": 18.41317365269461,
+            "expectancyPct": -0.21994745508982064,
+            "avgWinPct": 6.137029268292684,
+            "avgLossPct": -1.6546412844036706,
+            "profitFactor": 0.8370722554682155,
+            "meanReturnPct": -3.3153583333333336,
+            "worstAssetReturnPct": -8.1799,
+            "meanMaxDdPct": 9.5316,
+            "worstMaxDdPct": 12.5007,
+            "feesPaid": 0.8075699999999999,
+            "slippagePaid": 0.32319099999999995,
+            "exits": {
+              "trend": 284,
+              "stop": 372,
+              "giveback": 12
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "vol stop 1.5xATR clamp[1,8]%",
+          "dev": {
+            "trades": 1261,
+            "wins": 212,
+            "winRate": 16.812053925455988,
+            "expectancyPct": -1.0057237113402087,
+            "avgWinPct": 2.4403051886792446,
+            "avgLossPct": -1.702156625357488,
+            "profitFactor": 0.2897376921544538,
+            "meanReturnPct": -23.293908333333334,
+            "worstAssetReturnPct": -27.8635,
+            "meanMaxDdPct": 24.16903333333333,
+            "worstMaxDdPct": 28.2287,
+            "feesPaid": 1.3746230000000002,
+            "slippagePaid": 0.550123,
+            "exits": {
+              "trend": 520,
+              "stop": 736,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 666,
+            "wins": 123,
+            "winRate": 18.46846846846847,
+            "expectancyPct": -0.22199549549549577,
+            "avgWinPct": 6.137029268292684,
+            "avgLossPct": -1.6624375690607738,
+            "profitFactor": 0.8362153424446297,
+            "meanReturnPct": -3.3361749999999994,
+            "worstAssetReturnPct": -8.0534,
+            "meanMaxDdPct": 9.533366666666668,
+            "worstMaxDdPct": 12.817,
+            "feesPaid": 0.804914,
+            "slippagePaid": 0.322129,
+            "exits": {
+              "trend": 289,
+              "stop": 365,
+              "giveback": 12
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "vol stop 2xATR clamp[1,4]%",
+          "dev": {
+            "trades": 1143,
+            "wins": 210,
+            "winRate": 18.37270341207349,
+            "expectancyPct": -1.0309427821522315,
+            "avgWinPct": 2.441123809523809,
+            "avgLossPct": -1.8124368703108262,
+            "profitFactor": 0.30315488388079104,
+            "meanReturnPct": -21.82903333333333,
+            "worstAssetReturnPct": -27.196,
+            "meanMaxDdPct": 22.722458333333332,
+            "worstMaxDdPct": 27.6999,
+            "feesPaid": 1.2535550000000002,
+            "slippagePaid": 0.501673,
+            "exits": {
+              "trend": 658,
+              "stop": 480,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 608,
+            "wins": 123,
+            "winRate": 20.230263157894736,
+            "expectancyPct": -0.14999917763157883,
+            "avgWinPct": 6.215107317073173,
+            "avgLossPct": -1.7642426804123732,
+            "profitFactor": 0.8934159068515358,
+            "meanReturnPct": -2.1781583333333336,
+            "worstAssetReturnPct": -9.13,
+            "meanMaxDdPct": 9.1335,
+            "worstMaxDdPct": 11.7749,
+            "feesPaid": 0.741147,
+            "slippagePaid": 0.296609,
+            "exits": {
+              "trend": 325,
+              "stop": 270,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "vol stop 2xATR clamp[1,8]%",
+          "dev": {
+            "trades": 1140,
+            "wins": 210,
+            "winRate": 18.421052631578945,
+            "expectancyPct": -1.0278851754385967,
+            "avgWinPct": 2.441123809523809,
+            "avgLossPct": -1.8112097849462376,
+            "profitFactor": 0.30433885127928784,
+            "meanReturnPct": -21.719291666666667,
+            "worstAssetReturnPct": -26.8155,
+            "meanMaxDdPct": 22.590550000000004,
+            "worstMaxDdPct": 27.186,
+            "feesPaid": 1.2516180000000001,
+            "slippagePaid": 0.500896,
+            "exits": {
+              "trend": 660,
+              "stop": 475,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 606,
+            "wins": 122,
+            "winRate": 20.13201320132013,
+            "expectancyPct": -0.15779884488448834,
+            "avgWinPct": 6.258252459016395,
+            "avgLossPct": -1.775067975206613,
+            "profitFactor": 0.8886946361849252,
+            "meanReturnPct": -2.2736583333333336,
+            "worstAssetReturnPct": -9.0048,
+            "meanMaxDdPct": 9.174491666666666,
+            "worstMaxDdPct": 12.2201,
+            "feesPaid": 0.738234,
+            "slippagePaid": 0.29544099999999995,
+            "exits": {
+              "trend": 333,
+              "stop": 260,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "vol stop 3xATR clamp[1,4]%",
+          "dev": {
+            "trades": 1056,
+            "wins": 214,
+            "winRate": 20.265151515151516,
+            "expectancyPct": -1.069470643939393,
+            "avgWinPct": 2.4155588785046715,
+            "avgLossPct": -1.955214489311164,
+            "profitFactor": 0.31399656901400014,
+            "meanReturnPct": -21.027716666666667,
+            "worstAssetReturnPct": -27.9131,
+            "meanMaxDdPct": 21.987058333333334,
+            "worstMaxDdPct": 28.4599,
+            "feesPaid": 1.1627120000000002,
+            "slippagePaid": 0.465315,
+            "exits": {
+              "trend": 803,
+              "stop": 248,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 573,
+            "wins": 123,
+            "winRate": 21.465968586387437,
+            "expectancyPct": -0.11349598603839421,
+            "avgWinPct": 6.199957723577238,
+            "avgLossPct": -1.8391733333333355,
+            "profitFactor": 0.9214221848463311,
+            "meanReturnPct": -1.6429666666666665,
+            "worstAssetReturnPct": -7.4856,
+            "meanMaxDdPct": 8.925525000000002,
+            "worstMaxDdPct": 12.2618,
+            "feesPaid": 0.700575,
+            "slippagePaid": 0.28037100000000004,
+            "exits": {
+              "trend": 421,
+              "stop": 137,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "vol stop 3xATR clamp[1,8]%",
+          "dev": {
+            "trades": 1053,
+            "wins": 214,
+            "winRate": 20.322886989553655,
+            "expectancyPct": -1.0680807217473867,
+            "avgWinPct": 2.4155588785046715,
+            "avgLossPct": -1.9566371871275325,
+            "profitFactor": 0.31489019434843135,
+            "meanReturnPct": -20.955849999999998,
+            "worstAssetReturnPct": -27.1021,
+            "meanMaxDdPct": 21.8788,
+            "worstMaxDdPct": 27.655,
+            "feesPaid": 1.160416,
+            "slippagePaid": 0.46440000000000015,
+            "exits": {
+              "trend": 817,
+              "stop": 231,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 570,
+            "wins": 122,
+            "winRate": 21.403508771929825,
+            "expectancyPct": -0.11729491228070164,
+            "avgWinPct": 6.242978688524591,
+            "avgLossPct": -1.8493337053571426,
+            "profitFactor": 0.9193023790542326,
+            "meanReturnPct": -1.6844583333333334,
+            "worstAssetReturnPct": -7.3581,
+            "meanMaxDdPct": 9.0326,
+            "worstMaxDdPct": 12.1796,
+            "feesPaid": 0.6963850000000001,
+            "slippagePaid": 0.278694,
+            "exits": {
+              "trend": 435,
+              "stop": 120,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S4 expected-return gate (must exceed fees + slippage)",
+      "adopted": "edge gate: 3xATR >= 3x round-trip cost",
+      "rows": [
+        {
+          "label": "(current) BASELINE 12% stop + 10% price giveback (intended desk design)",
+          "dev": {
+            "trades": 1030,
+            "wins": 213,
+            "winRate": 20.679611650485437,
+            "expectancyPct": -1.0870933009708725,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.0020399020807833,
+            "profitFactor": 0.31544356288744885,
+            "meanReturnPct": -20.849683333333335,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.843499999999995,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.1363699999999999,
+            "slippagePaid": 0.454775,
+            "exits": {
+              "trend": 1025,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 559,
+            "wins": 122,
+            "winRate": 21.82468694096601,
+            "expectancyPct": -0.14717298747763846,
+            "avgWinPct": 6.227457377049181,
+            "avgLossPct": -1.9268180778032038,
+            "profitFactor": 0.9022947805840601,
+            "meanReturnPct": -2.0091250000000005,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.369649999999998,
+            "worstMaxDdPct": 13.3598,
+            "feesPaid": 0.6831160000000001,
+            "slippagePaid": 0.273384,
+            "exits": {
+              "trend": 544,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 0
+          }
+        },
+        {
+          "label": "edge gate: 3xATR >= 1x round-trip cost",
+          "dev": {
+            "trades": 1029,
+            "wins": 213,
+            "winRate": 20.699708454810494,
+            "expectancyPct": -1.0878254616132155,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.0040844362745096,
+            "profitFactor": 0.3155079311374459,
+            "meanReturnPct": -20.843700000000002,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.837525,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.1352849999999999,
+            "slippagePaid": 0.454341,
+            "exits": {
+              "trend": 1024,
+              "giveback": 5
+            },
+            "rejected": 20
+          },
+          "val": {
+            "trades": 554,
+            "wins": 121,
+            "winRate": 21.841155234657037,
+            "expectancyPct": -0.1475254512635378,
+            "avgWinPct": 6.27872479338843,
+            "avgLossPct": -1.9433136258660513,
+            "profitFactor": 0.9028716693992356,
+            "meanReturnPct": -1.997975,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.388941666666666,
+            "worstMaxDdPct": 13.3598,
+            "feesPaid": 0.677076,
+            "slippagePaid": 0.270966,
+            "exits": {
+              "trend": 539,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 63
+          }
+        },
+        {
+          "label": "edge gate: 3xATR >= 1.5x round-trip cost",
+          "dev": {
+            "trades": 1024,
+            "wins": 213,
+            "winRate": 20.80078125,
+            "expectancyPct": -1.097860351562499,
+            "avgWinPct": 2.41987276995305,
+            "avgLossPct": -2.0217532675709,
+            "profitFactor": 0.3143569946584066,
+            "meanReturnPct": -20.927833333333332,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.909991666666667,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.1292659999999999,
+            "slippagePaid": 0.45193099999999997,
+            "exits": {
+              "trend": 1019,
+              "giveback": 5
+            },
+            "rejected": 169
+          },
+          "val": {
+            "trades": 542,
+            "wins": 122,
+            "winRate": 22.509225092250922,
+            "expectancyPct": -0.14455738007380056,
+            "avgWinPct": 6.154255737704919,
+            "avgLossPct": -1.974212619047619,
+            "profitFactor": 0.9055077171815215,
+            "meanReturnPct": -1.921175,
+            "worstAssetReturnPct": -7.5004,
+            "meanMaxDdPct": 9.213733333333332,
+            "worstMaxDdPct": 12.8297,
+            "feesPaid": 0.662837,
+            "slippagePaid": 0.265268,
+            "exits": {
+              "trend": 527,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 212
+          }
+        },
+        {
+          "label": "edge gate: 3xATR >= 2x round-trip cost",
+          "dev": {
+            "trades": 990,
+            "wins": 206,
+            "winRate": 20.80808080808081,
+            "expectancyPct": -1.102540606060605,
+            "avgWinPct": 2.465370873786407,
+            "avgLossPct": -2.040027551020409,
+            "profitFactor": 0.3175392289119742,
+            "meanReturnPct": -20.380875,
+            "worstAssetReturnPct": -28.9706,
+            "meanMaxDdPct": 21.389299999999995,
+            "worstMaxDdPct": 29.3302,
+            "feesPaid": 1.096582,
+            "slippagePaid": 0.43885100000000005,
+            "exits": {
+              "trend": 985,
+              "giveback": 5
+            },
+            "rejected": 476
+          },
+          "val": {
+            "trades": 502,
+            "wins": 115,
+            "winRate": 22.90836653386454,
+            "expectancyPct": -0.155534262948207,
+            "avgWinPct": 6.2651582608695655,
+            "avgLossPct": -2.0634919896640835,
+            "profitFactor": 0.9022276530314004,
+            "meanReturnPct": -1.8778583333333334,
+            "worstAssetReturnPct": -7.3715,
+            "meanMaxDdPct": 9.040999999999999,
+            "worstMaxDdPct": 12.7248,
+            "feesPaid": 0.6138850000000001,
+            "slippagePaid": 0.24567699999999998,
+            "exits": {
+              "trend": 487,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 679
+          }
+        },
+        {
+          "label": "edge gate: 3xATR >= 3x round-trip cost",
+          "dev": {
+            "trades": 846,
+            "wins": 186,
+            "winRate": 21.98581560283688,
+            "expectancyPct": -1.093273995271868,
+            "avgWinPct": 2.556411827956989,
+            "avgLossPct": -2.1218218181818176,
+            "profitFactor": 0.3395399779377699,
+            "meanReturnPct": -17.532308333333333,
+            "worstAssetReturnPct": -25.0738,
+            "meanMaxDdPct": 18.620858333333334,
+            "worstMaxDdPct": 25.6421,
+            "feesPaid": 0.951096,
+            "slippagePaid": 0.38062599999999996,
+            "exits": {
+              "trend": 841,
+              "giveback": 5
+            },
+            "rejected": 2021
+          },
+          "val": {
+            "trades": 385,
+            "wins": 101,
+            "winRate": 26.233766233766232,
+            "expectancyPct": 0.03133844155844165,
+            "avgWinPct": 6.678553465346535,
+            "avgLossPct": -2.332635915492958,
+            "profitFactor": 1.0182126367951627,
+            "meanReturnPct": -0.026750000000000124,
+            "worstAssetReturnPct": -4.4967,
+            "meanMaxDdPct": 8.190866666666667,
+            "worstMaxDdPct": 12.3256,
+            "feesPaid": 0.4762990000000001,
+            "slippagePaid": 0.190615,
+            "exits": {
+              "trend": 370,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 1980
+          }
+        },
+        {
+          "label": "edge gate: 5xATR >= 1x round-trip cost",
+          "dev": {
+            "trades": 1030,
+            "wins": 213,
+            "winRate": 20.679611650485437,
+            "expectancyPct": -1.0870933009708725,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.0020399020807833,
+            "profitFactor": 0.31544356288744885,
+            "meanReturnPct": -20.849683333333335,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.843499999999995,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.1363699999999999,
+            "slippagePaid": 0.454775,
+            "exits": {
+              "trend": 1025,
+              "giveback": 5
+            },
+            "rejected": 0
+          },
+          "val": {
+            "trades": 557,
+            "wins": 122,
+            "winRate": 21.903052064631957,
+            "expectancyPct": -0.1445481149012565,
+            "avgWinPct": 6.227457377049181,
+            "avgLossPct": -1.931639310344828,
+            "profitFactor": 0.9041808452614425,
+            "meanReturnPct": -1.9738833333333334,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.335424999999999,
+            "worstMaxDdPct": 13.3598,
+            "feesPaid": 0.6808820000000001,
+            "slippagePaid": 0.27249,
+            "exits": {
+              "trend": 542,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 11
+          }
+        },
+        {
+          "label": "edge gate: 5xATR >= 1.5x round-trip cost",
+          "dev": {
+            "trades": 1030,
+            "wins": 213,
+            "winRate": 20.679611650485437,
+            "expectancyPct": -1.087334271844659,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.002343696450428,
+            "profitFactor": 0.3153957039816497,
+            "meanReturnPct": -20.85415,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.847949999999997,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.1363109999999998,
+            "slippagePaid": 0.45475099999999996,
+            "exits": {
+              "trend": 1025,
+              "giveback": 5
+            },
+            "rejected": 6
+          },
+          "val": {
+            "trades": 554,
+            "wins": 121,
+            "winRate": 21.841155234657037,
+            "expectancyPct": -0.1438261732851983,
+            "avgWinPct": 6.27872479338843,
+            "avgLossPct": -1.938580600461894,
+            "profitFactor": 0.9050760216696246,
+            "meanReturnPct": -1.9568166666666669,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.366183333333334,
+            "worstMaxDdPct": 13.3598,
+            "feesPaid": 0.6772210000000001,
+            "slippagePaid": 0.271025,
+            "exits": {
+              "trend": 539,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 53
+          }
+        },
+        {
+          "label": "edge gate: 5xATR >= 2x round-trip cost",
+          "dev": {
+            "trades": 1028,
+            "wins": 213,
+            "winRate": 20.719844357976655,
+            "expectancyPct": -1.0895084630350182,
+            "avgWinPct": 2.4223497652582147,
+            "avgLossPct": -2.007331533742331,
+            "profitFactor": 0.31538405961166144,
+            "meanReturnPct": -20.853408333333334,
+            "worstAssetReturnPct": -29.1258,
+            "meanMaxDdPct": 21.839891666666663,
+            "worstMaxDdPct": 29.4846,
+            "feesPaid": 1.134048,
+            "slippagePaid": 0.453845,
+            "exits": {
+              "trend": 1023,
+              "giveback": 5
+            },
+            "rejected": 44
+          },
+          "val": {
+            "trades": 550,
+            "wins": 121,
+            "winRate": 22,
+            "expectancyPct": -0.14464799999999975,
+            "avgWinPct": 6.257480165289257,
+            "avgLossPct": -1.9503764568764574,
+            "profitFactor": 0.9049177643668097,
+            "meanReturnPct": -1.9492333333333336,
+            "worstAssetReturnPct": -7.7281,
+            "meanMaxDdPct": 9.319983333333331,
+            "worstMaxDdPct": 13.3598,
+            "feesPaid": 0.672413,
+            "slippagePaid": 0.2691,
+            "exits": {
+              "trend": 535,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 94
+          }
+        },
+        {
+          "label": "edge gate: 5xATR >= 3x round-trip cost",
+          "dev": {
+            "trades": 1007,
+            "wins": 212,
+            "winRate": 21.052631578947366,
+            "expectancyPct": -1.095569116186692,
+            "avgWinPct": 2.4222693396226402,
+            "avgLossPct": -2.033659371069182,
+            "profitFactor": 0.3176237376598814,
+            "meanReturnPct": -20.57175833333333,
+            "worstAssetReturnPct": -28.6786,
+            "meanMaxDdPct": 21.58288333333333,
+            "worstMaxDdPct": 29.0396,
+            "feesPaid": 1.113225,
+            "slippagePaid": 0.445512,
+            "exits": {
+              "trend": 1002,
+              "giveback": 5
+            },
+            "rejected": 331
+          },
+          "val": {
+            "trades": 527,
+            "wins": 117,
+            "winRate": 22.2011385199241,
+            "expectancyPct": -0.14957077798861462,
+            "avgWinPct": 6.3211692307692315,
+            "avgLossPct": -1.9960990243902441,
+            "profitFactor": 0.9036855544827314,
+            "meanReturnPct": -1.922866666666667,
+            "worstAssetReturnPct": -6.7337,
+            "meanMaxDdPct": 9.210883333333333,
+            "worstMaxDdPct": 12.781,
+            "feesPaid": 0.6443749999999999,
+            "slippagePaid": 0.25788000000000005,
+            "exits": {
+              "trend": 512,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 416
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S4b entry confirmation",
+      "adopted": "momentum >= 1% and volume >= 1.0",
+      "rows": [
+        {
+          "label": "(current) edge gate: 3xATR >= 3x round-trip cost",
+          "dev": {
+            "trades": 846,
+            "wins": 186,
+            "winRate": 21.98581560283688,
+            "expectancyPct": -1.093273995271868,
+            "avgWinPct": 2.556411827956989,
+            "avgLossPct": -2.1218218181818176,
+            "profitFactor": 0.3395399779377699,
+            "meanReturnPct": -17.532308333333333,
+            "worstAssetReturnPct": -25.0738,
+            "meanMaxDdPct": 18.620858333333334,
+            "worstMaxDdPct": 25.6421,
+            "feesPaid": 0.951096,
+            "slippagePaid": 0.38062599999999996,
+            "exits": {
+              "trend": 841,
+              "giveback": 5
+            },
+            "rejected": 2021
+          },
+          "val": {
+            "trades": 385,
+            "wins": 101,
+            "winRate": 26.233766233766232,
+            "expectancyPct": 0.03133844155844165,
+            "avgWinPct": 6.678553465346535,
+            "avgLossPct": -2.332635915492958,
+            "profitFactor": 1.0182126367951627,
+            "meanReturnPct": -0.026750000000000124,
+            "worstAssetReturnPct": -4.4967,
+            "meanMaxDdPct": 8.190866666666667,
+            "worstMaxDdPct": 12.3256,
+            "feesPaid": 0.4762990000000001,
+            "slippagePaid": 0.190615,
+            "exits": {
+              "trend": 370,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 1980
+          }
+        },
+        {
+          "label": "entry needs momentum >= 1%",
+          "dev": {
+            "trades": 636,
+            "wins": 144,
+            "winRate": 22.641509433962266,
+            "expectancyPct": -0.978668710691825,
+            "avgWinPct": 2.851392361111111,
+            "avgLossPct": -2.099662195121953,
+            "profitFactor": 0.39747053775007124,
+            "meanReturnPct": -12.181758333333333,
+            "worstAssetReturnPct": -17.992,
+            "meanMaxDdPct": 13.86235,
+            "worstMaxDdPct": 19.7604,
+            "feesPaid": 0.7446119999999999,
+            "slippagePaid": 0.297993,
+            "exits": {
+              "trend": 632,
+              "giveback": 4
+            },
+            "rejected": 3570
+          },
+          "val": {
+            "trades": 292,
+            "wins": 91,
+            "winRate": 31.164383561643838,
+            "expectancyPct": 0.40211815068493145,
+            "avgWinPct": 6.6325230769230785,
+            "avgLossPct": -2.418612437810945,
+            "profitFactor": 1.2415317281340752,
+            "meanReturnPct": 2.2361999999999997,
+            "worstAssetReturnPct": -3.6455,
+            "meanMaxDdPct": 6.6526749999999995,
+            "worstMaxDdPct": 9.8387,
+            "feesPaid": 0.365466,
+            "slippagePaid": 0.146261,
+            "exits": {
+              "trend": 277,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 2750
+          }
+        },
+        {
+          "label": "entry needs momentum >= 2%",
+          "dev": {
+            "trades": 486,
+            "wins": 104,
+            "winRate": 21.39917695473251,
+            "expectancyPct": -1.0558286008230455,
+            "avgWinPct": 3.0111999999999997,
+            "avgLossPct": -2.1630824607329857,
+            "profitFactor": 0.37899763704960954,
+            "meanReturnPct": -10.142958333333333,
+            "worstAssetReturnPct": -18.4066,
+            "meanMaxDdPct": 11.857941666666667,
+            "worstMaxDdPct": 20.1661,
+            "feesPaid": 0.5742409999999999,
+            "slippagePaid": 0.22981,
+            "exits": {
+              "trend": 483,
+              "giveback": 3
+            },
+            "rejected": 5281
+          },
+          "val": {
+            "trades": 229,
+            "wins": 76,
+            "winRate": 33.18777292576419,
+            "expectancyPct": 0.6844733624454146,
+            "avgWinPct": 7.37024605263158,
+            "avgLossPct": -2.636564052287582,
+            "profitFactor": 1.3885637451991761,
+            "meanReturnPct": 3.0980000000000003,
+            "worstAssetReturnPct": -3.3406,
+            "meanMaxDdPct": 6.293816666666667,
+            "worstMaxDdPct": 10.2905,
+            "feesPaid": 0.28907499999999997,
+            "slippagePaid": 0.115687,
+            "exits": {
+              "trend": 214,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 3424
+          }
+        },
+        {
+          "label": "entry needs volume ratio >= 1",
+          "dev": {
+            "trades": 626,
+            "wins": 150,
+            "winRate": 23.961661341853034,
+            "expectancyPct": -0.9702998402555916,
+            "avgWinPct": 2.481615999999999,
+            "avgLossPct": -2.058088445378152,
+            "profitFactor": 0.3799748502041696,
+            "meanReturnPct": -11.888058333333333,
+            "worstAssetReturnPct": -18.6619,
+            "meanMaxDdPct": 13.447116666666666,
+            "worstMaxDdPct": 20.6487,
+            "feesPaid": 0.731333,
+            "slippagePaid": 0.292678,
+            "exits": {
+              "trend": 622,
+              "giveback": 4
+            },
+            "rejected": 3745
+          },
+          "val": {
+            "trades": 305,
+            "wins": 91,
+            "winRate": 29.836065573770494,
+            "expectancyPct": 0.33429540983606554,
+            "avgWinPct": 6.582697802197805,
+            "avgLossPct": -2.322735514018692,
+            "profitFactor": 1.205124114452545,
+            "meanReturnPct": 1.91005,
+            "worstAssetReturnPct": -3.2186,
+            "meanMaxDdPct": 6.691700000000001,
+            "worstMaxDdPct": 9.9356,
+            "feesPaid": 0.381716,
+            "slippagePaid": 0.152764,
+            "exits": {
+              "trend": 290,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 2737
+          }
+        },
+        {
+          "label": "entry needs volume ratio >= 1.25",
+          "dev": {
+            "trades": 545,
+            "wins": 140,
+            "winRate": 25.688073394495415,
+            "expectancyPct": -0.8788102752293588,
+            "avgWinPct": 2.33752,
+            "avgLossPct": -1.990628148148148,
+            "profitFactor": 0.4059179036978712,
+            "meanReturnPct": -9.512383333333332,
+            "worstAssetReturnPct": -17.4498,
+            "meanMaxDdPct": 11.376475,
+            "worstMaxDdPct": 19.4662,
+            "feesPaid": 0.6457630000000001,
+            "slippagePaid": 0.258436,
+            "exits": {
+              "trend": 541,
+              "giveback": 4
+            },
+            "rejected": 4424
+          },
+          "val": {
+            "trades": 281,
+            "wins": 89,
+            "winRate": 31.672597864768683,
+            "expectancyPct": 0.5039733096085407,
+            "avgWinPct": 6.458376404494382,
+            "avgLossPct": -2.2561406250000005,
+            "profitFactor": 1.3269237428407192,
+            "meanReturnPct": 2.769258333333333,
+            "worstAssetReturnPct": -3.2689,
+            "meanMaxDdPct": 6.14845,
+            "worstMaxDdPct": 9.0941,
+            "feesPaid": 0.353776,
+            "slippagePaid": 0.14158099999999998,
+            "exits": {
+              "trend": 266,
+              "giveback": 12,
+              "end": 3
+            },
+            "rejected": 2950
+          }
+        },
+        {
+          "label": "momentum >= 1% and volume >= 1.0",
+          "dev": {
+            "trades": 497,
+            "wins": 117,
+            "winRate": 23.541247484909455,
+            "expectancyPct": -0.9166981891348092,
+            "avgWinPct": 2.7694068376068373,
+            "avgLossPct": -2.05163052631579,
+            "profitFactor": 0.41561371725390156,
+            "meanReturnPct": -9.079433333333334,
+            "worstAssetReturnPct": -14.9188,
+            "meanMaxDdPct": 11.284066666666668,
+            "worstMaxDdPct": 18.4453,
+            "feesPaid": 0.5937310000000001,
+            "slippagePaid": 0.237612,
+            "exits": {
+              "trend": 493,
+              "giveback": 4
+            },
+            "rejected": 4893
+          },
+          "val": {
+            "trades": 250,
+            "wins": 84,
+            "winRate": 33.6,
+            "expectancyPct": 0.6682207999999997,
+            "avgWinPct": 6.727828571428573,
+            "avgLossPct": -2.3980867469879525,
+            "profitFactor": 1.4196498011466971,
+            "meanReturnPct": 3.3248166666666665,
+            "worstAssetReturnPct": -2.2725,
+            "meanMaxDdPct": 5.891416666666667,
+            "worstMaxDdPct": 8.7528,
+            "feesPaid": 0.315029,
+            "slippagePaid": 0.126078,
+            "exits": {
+              "trend": 237,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3240
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S5 regime classification + gating",
+      "adopted": "momentum >= 1% and volume >= 1.0",
+      "rows": [
+        {
+          "label": "(current) momentum >= 1% and volume >= 1.0",
+          "dev": {
+            "trades": 497,
+            "wins": 117,
+            "winRate": 23.541247484909455,
+            "expectancyPct": -0.9166981891348092,
+            "avgWinPct": 2.7694068376068373,
+            "avgLossPct": -2.05163052631579,
+            "profitFactor": 0.41561371725390156,
+            "meanReturnPct": -9.079433333333334,
+            "worstAssetReturnPct": -14.9188,
+            "meanMaxDdPct": 11.284066666666668,
+            "worstMaxDdPct": 18.4453,
+            "feesPaid": 0.5937310000000001,
+            "slippagePaid": 0.237612,
+            "exits": {
+              "trend": 493,
+              "giveback": 4
+            },
+            "rejected": 4893
+          },
+          "val": {
+            "trades": 250,
+            "wins": 84,
+            "winRate": 33.6,
+            "expectancyPct": 0.6682207999999997,
+            "avgWinPct": 6.727828571428573,
+            "avgLossPct": -2.3980867469879525,
+            "profitFactor": 1.4196498011466971,
+            "meanReturnPct": 3.3248166666666665,
+            "worstAssetReturnPct": -2.2725,
+            "meanMaxDdPct": 5.891416666666667,
+            "worstMaxDdPct": 8.7528,
+            "feesPaid": 0.315029,
+            "slippagePaid": 0.126078,
+            "exits": {
+              "trend": 237,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3240
+          }
+        },
+        {
+          "label": "legacy regime, sideways entries off",
+          "dev": {
+            "trades": 324,
+            "wins": 69,
+            "winRate": 21.296296296296298,
+            "expectancyPct": -1.043405246913581,
+            "avgWinPct": 2.94252463768116,
+            "avgLossPct": -2.121950980392156,
+            "profitFactor": 0.37522664584478793,
+            "meanReturnPct": -6.837891666666665,
+            "worstAssetReturnPct": -12.1106,
+            "meanMaxDdPct": 8.794624999999998,
+            "worstMaxDdPct": 14.0208,
+            "feesPaid": 0.39063899999999996,
+            "slippagePaid": 0.156334,
+            "exits": {
+              "trend": 320,
+              "giveback": 4
+            },
+            "rejected": 7352
+          },
+          "val": {
+            "trades": 162,
+            "wins": 61,
+            "winRate": 37.65432098765432,
+            "expectancyPct": 1.4355987654320987,
+            "avgWinPct": 7.601945901639346,
+            "avgLossPct": -2.2886306930693063,
+            "profitFactor": 2.006122818910699,
+            "meanReturnPct": 4.784108333333333,
+            "worstAssetReturnPct": -1.018,
+            "meanMaxDdPct": 4.623224999999999,
+            "worstMaxDdPct": 6.2082,
+            "feesPaid": 0.207931,
+            "slippagePaid": 0.083214,
+            "exits": {
+              "trend": 149,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 4364
+          }
+        },
+        {
+          "label": "v2 regime, all entries (bear off)",
+          "dev": {
+            "trades": 497,
+            "wins": 117,
+            "winRate": 23.541247484909455,
+            "expectancyPct": -0.9166981891348092,
+            "avgWinPct": 2.7694068376068373,
+            "avgLossPct": -2.05163052631579,
+            "profitFactor": 0.41561371725390156,
+            "meanReturnPct": -9.079433333333334,
+            "worstAssetReturnPct": -14.9188,
+            "meanMaxDdPct": 11.284066666666668,
+            "worstMaxDdPct": 18.4453,
+            "feesPaid": 0.5937310000000001,
+            "slippagePaid": 0.237612,
+            "exits": {
+              "trend": 493,
+              "giveback": 4
+            },
+            "rejected": 4893
+          },
+          "val": {
+            "trades": 250,
+            "wins": 84,
+            "winRate": 33.6,
+            "expectancyPct": 0.6682207999999997,
+            "avgWinPct": 6.727828571428573,
+            "avgLossPct": -2.3980867469879525,
+            "profitFactor": 1.4196498011466971,
+            "meanReturnPct": 3.3248166666666665,
+            "worstAssetReturnPct": -2.2725,
+            "meanMaxDdPct": 5.891416666666667,
+            "worstMaxDdPct": 8.7528,
+            "feesPaid": 0.315029,
+            "slippagePaid": 0.126078,
+            "exits": {
+              "trend": 237,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3240
+          }
+        },
+        {
+          "label": "v2 regime, volatile entries off",
+          "dev": {
+            "trades": 444,
+            "wins": 115,
+            "winRate": 25.900900900900904,
+            "expectancyPct": -0.7762671171171183,
+            "avgWinPct": 2.740021739130434,
+            "avgLossPct": -2.0053650455927046,
+            "profitFactor": 0.4775980117772219,
+            "meanReturnPct": -6.936566666666667,
+            "worstAssetReturnPct": -13.2325,
+            "meanMaxDdPct": 9.669608333333334,
+            "worstMaxDdPct": 15.4971,
+            "feesPaid": 0.53789,
+            "slippagePaid": 0.21526399999999996,
+            "exits": {
+              "trend": 440,
+              "giveback": 4
+            },
+            "rejected": 5444
+          },
+          "val": {
+            "trades": 225,
+            "wins": 71,
+            "winRate": 31.555555555555554,
+            "expectancyPct": 0.26678133333333337,
+            "avgWinPct": 5.93935633802817,
+            "avgLossPct": -2.3484967532467533,
+            "profitFactor": 1.1659691125989686,
+            "meanReturnPct": 1.1595083333333334,
+            "worstAssetReturnPct": -4.4158,
+            "meanMaxDdPct": 5.493408333333334,
+            "worstMaxDdPct": 7.4329,
+            "feesPaid": 0.28072,
+            "slippagePaid": 0.11234400000000001,
+            "exits": {
+              "trend": 215,
+              "giveback": 9,
+              "end": 1
+            },
+            "rejected": 3849
+          }
+        },
+        {
+          "label": "v2 regime, sideways entries off",
+          "dev": {
+            "trades": 317,
+            "wins": 65,
+            "winRate": 20.50473186119874,
+            "expectancyPct": -1.1791776025236596,
+            "avgWinPct": 3.026184615384616,
+            "avgLossPct": -2.2638940476190483,
+            "profitFactor": 0.34478799610097294,
+            "meanReturnPct": -7.535066666666668,
+            "worstAssetReturnPct": -12.9678,
+            "meanMaxDdPct": 9.856091666666666,
+            "worstMaxDdPct": 15.6775,
+            "feesPaid": 0.380013,
+            "slippagePaid": 0.152082,
+            "exits": {
+              "trend": 313,
+              "giveback": 4
+            },
+            "rejected": 7484
+          },
+          "val": {
+            "trades": 159,
+            "wins": 56,
+            "winRate": 35.22012578616352,
+            "expectancyPct": 1.1674257861635218,
+            "avgWinPct": 7.720978571428573,
+            "avgLossPct": -2.3956708737864076,
+            "profitFactor": 1.7522497093260054,
+            "meanReturnPct": 3.7625499999999996,
+            "worstAssetReturnPct": -0.5186,
+            "meanMaxDdPct": 5.050358333333333,
+            "worstMaxDdPct": 8.2172,
+            "feesPaid": 0.201921,
+            "slippagePaid": 0.08081,
+            "exits": {
+              "trend": 146,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 4577
+          }
+        },
+        {
+          "label": "v2 regime, sideways+volatile off (bull only)",
+          "dev": {
+            "trades": 239,
+            "wins": 58,
+            "winRate": 24.267782426778243,
+            "expectancyPct": -0.9830774058577411,
+            "avgWinPct": 3.051677586206896,
+            "avgLossPct": -2.275982320441989,
+            "profitFactor": 0.42965431962108275,
+            "meanReturnPct": -4.794199999999999,
+            "worstAssetReturnPct": -10.9628,
+            "meanMaxDdPct": 7.348108333333333,
+            "worstMaxDdPct": 13.8311,
+            "feesPaid": 0.290849,
+            "slippagePaid": 0.11639700000000001,
+            "exits": {
+              "trend": 236,
+              "giveback": 3
+            },
+            "rejected": 8317
+          },
+          "val": {
+            "trades": 120,
+            "wins": 40,
+            "winRate": 33.33333333333333,
+            "expectancyPct": 0.37005583333333336,
+            "avgWinPct": 5.90587,
+            "avgLossPct": -2.3978512499999995,
+            "profitFactor": 1.2314921536521501,
+            "meanReturnPct": 0.9215499999999999,
+            "worstAssetReturnPct": -3.326,
+            "meanMaxDdPct": 4.074516666666667,
+            "worstMaxDdPct": 6.3514,
+            "feesPaid": 0.15049799999999997,
+            "slippagePaid": 0.060230000000000006,
+            "exits": {
+              "trend": 112,
+              "giveback": 7,
+              "end": 1
+            },
+            "rejected": 5473
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S6 anti-churn (entries wait; stops and emergency exits never delayed)",
+      "adopted": "cooldown 24 bars (+0 after stop)",
+      "rows": [
+        {
+          "label": "(current) momentum >= 1% and volume >= 1.0",
+          "dev": {
+            "trades": 497,
+            "wins": 117,
+            "winRate": 23.541247484909455,
+            "expectancyPct": -0.9166981891348092,
+            "avgWinPct": 2.7694068376068373,
+            "avgLossPct": -2.05163052631579,
+            "profitFactor": 0.41561371725390156,
+            "meanReturnPct": -9.079433333333334,
+            "worstAssetReturnPct": -14.9188,
+            "meanMaxDdPct": 11.284066666666668,
+            "worstMaxDdPct": 18.4453,
+            "feesPaid": 0.5937310000000001,
+            "slippagePaid": 0.237612,
+            "exits": {
+              "trend": 493,
+              "giveback": 4
+            },
+            "rejected": 4893
+          },
+          "val": {
+            "trades": 250,
+            "wins": 84,
+            "winRate": 33.6,
+            "expectancyPct": 0.6682207999999997,
+            "avgWinPct": 6.727828571428573,
+            "avgLossPct": -2.3980867469879525,
+            "profitFactor": 1.4196498011466971,
+            "meanReturnPct": 3.3248166666666665,
+            "worstAssetReturnPct": -2.2725,
+            "meanMaxDdPct": 5.891416666666667,
+            "worstMaxDdPct": 8.7528,
+            "feesPaid": 0.315029,
+            "slippagePaid": 0.126078,
+            "exits": {
+              "trend": 237,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3240
+          }
+        },
+        {
+          "label": "cooldown 3 bars (+0 after stop)",
+          "dev": {
+            "trades": 495,
+            "wins": 118,
+            "winRate": 23.83838383838384,
+            "expectancyPct": -0.8982157575757578,
+            "avgWinPct": 2.7560059322033896,
+            "avgLossPct": -2.0419774535809028,
+            "profitFactor": 0.422444696882605,
+            "meanReturnPct": -8.878208333333335,
+            "worstAssetReturnPct": -13.9792,
+            "meanMaxDdPct": 11.089208333333334,
+            "worstMaxDdPct": 17.8431,
+            "feesPaid": 0.591896,
+            "slippagePaid": 0.236877,
+            "exits": {
+              "trend": 491,
+              "giveback": 4
+            },
+            "rejected": 4920
+          },
+          "val": {
+            "trades": 246,
+            "wins": 84,
+            "winRate": 34.146341463414636,
+            "expectancyPct": 0.7387621951219514,
+            "avgWinPct": 6.691877380952382,
+            "avgLossPct": -2.348038271604939,
+            "profitFactor": 1.4777707789691525,
+            "meanReturnPct": 3.645666666666667,
+            "worstAssetReturnPct": -2.2725,
+            "meanMaxDdPct": 5.5488333333333335,
+            "worstMaxDdPct": 7.4533,
+            "feesPaid": 0.31032599999999994,
+            "slippagePaid": 0.124195,
+            "exits": {
+              "trend": 233,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3254
+          }
+        },
+        {
+          "label": "cooldown 3 bars (+12 after stop)",
+          "dev": {
+            "trades": 495,
+            "wins": 118,
+            "winRate": 23.83838383838384,
+            "expectancyPct": -0.8982157575757578,
+            "avgWinPct": 2.7560059322033896,
+            "avgLossPct": -2.0419774535809028,
+            "profitFactor": 0.422444696882605,
+            "meanReturnPct": -8.878208333333335,
+            "worstAssetReturnPct": -13.9792,
+            "meanMaxDdPct": 11.089208333333334,
+            "worstMaxDdPct": 17.8431,
+            "feesPaid": 0.591896,
+            "slippagePaid": 0.236877,
+            "exits": {
+              "trend": 491,
+              "giveback": 4
+            },
+            "rejected": 4920
+          },
+          "val": {
+            "trades": 246,
+            "wins": 84,
+            "winRate": 34.146341463414636,
+            "expectancyPct": 0.7387621951219514,
+            "avgWinPct": 6.691877380952382,
+            "avgLossPct": -2.348038271604939,
+            "profitFactor": 1.4777707789691525,
+            "meanReturnPct": 3.645666666666667,
+            "worstAssetReturnPct": -2.2725,
+            "meanMaxDdPct": 5.5488333333333335,
+            "worstMaxDdPct": 7.4533,
+            "feesPaid": 0.31032599999999994,
+            "slippagePaid": 0.124195,
+            "exits": {
+              "trend": 233,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3254
+          }
+        },
+        {
+          "label": "cooldown 6 bars (+0 after stop)",
+          "dev": {
+            "trades": 486,
+            "wins": 115,
+            "winRate": 23.662551440329217,
+            "expectancyPct": -0.9063016460905353,
+            "avgWinPct": 2.7553443478260866,
+            "avgLossPct": -2.04131320754717,
+            "profitFactor": 0.4183985468896402,
+            "meanReturnPct": -8.807308333333333,
+            "worstAssetReturnPct": -13.5306,
+            "meanMaxDdPct": 11.114033333333333,
+            "worstMaxDdPct": 18.0842,
+            "feesPaid": 0.5820919999999999,
+            "slippagePaid": 0.23295200000000002,
+            "exits": {
+              "trend": 482,
+              "giveback": 4
+            },
+            "rejected": 5070
+          },
+          "val": {
+            "trades": 245,
+            "wins": 84,
+            "winRate": 34.285714285714285,
+            "expectancyPct": 0.762507346938776,
+            "avgWinPct": 6.693786904761906,
+            "avgLossPct": -2.3320732919254663,
+            "profitFactor": 1.4975560892954263,
+            "meanReturnPct": 3.75825,
+            "worstAssetReturnPct": -2.3781,
+            "meanMaxDdPct": 5.456724999999999,
+            "worstMaxDdPct": 7.4533,
+            "feesPaid": 0.30931299999999995,
+            "slippagePaid": 0.12378799999999998,
+            "exits": {
+              "trend": 232,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3274
+          }
+        },
+        {
+          "label": "cooldown 6 bars (+12 after stop)",
+          "dev": {
+            "trades": 486,
+            "wins": 115,
+            "winRate": 23.662551440329217,
+            "expectancyPct": -0.9063016460905353,
+            "avgWinPct": 2.7553443478260866,
+            "avgLossPct": -2.04131320754717,
+            "profitFactor": 0.4183985468896402,
+            "meanReturnPct": -8.807308333333333,
+            "worstAssetReturnPct": -13.5306,
+            "meanMaxDdPct": 11.114033333333333,
+            "worstMaxDdPct": 18.0842,
+            "feesPaid": 0.5820919999999999,
+            "slippagePaid": 0.23295200000000002,
+            "exits": {
+              "trend": 482,
+              "giveback": 4
+            },
+            "rejected": 5070
+          },
+          "val": {
+            "trades": 245,
+            "wins": 84,
+            "winRate": 34.285714285714285,
+            "expectancyPct": 0.762507346938776,
+            "avgWinPct": 6.693786904761906,
+            "avgLossPct": -2.3320732919254663,
+            "profitFactor": 1.4975560892954263,
+            "meanReturnPct": 3.75825,
+            "worstAssetReturnPct": -2.3781,
+            "meanMaxDdPct": 5.456724999999999,
+            "worstMaxDdPct": 7.4533,
+            "feesPaid": 0.30931299999999995,
+            "slippagePaid": 0.12378799999999998,
+            "exits": {
+              "trend": 232,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3274
+          }
+        },
+        {
+          "label": "cooldown 12 bars (+0 after stop)",
+          "dev": {
+            "trades": 452,
+            "wins": 110,
+            "winRate": 24.336283185840706,
+            "expectancyPct": -0.8470871681415929,
+            "avgWinPct": 2.8070699999999995,
+            "avgLossPct": -2.022400877192983,
+            "profitFactor": 0.4464291833095715,
+            "meanReturnPct": -7.697266666666668,
+            "worstAssetReturnPct": -12.712,
+            "meanMaxDdPct": 10.3615,
+            "worstMaxDdPct": 17.3935,
+            "feesPaid": 0.5450360000000001,
+            "slippagePaid": 0.218122,
+            "exits": {
+              "trend": 448,
+              "giveback": 4
+            },
+            "rejected": 5455
+          },
+          "val": {
+            "trades": 225,
+            "wins": 78,
+            "winRate": 34.66666666666667,
+            "expectancyPct": 0.940897777777778,
+            "avgWinPct": 7.0074012820512825,
+            "avgLossPct": -2.2780632653061224,
+            "profitFactor": 1.6321815911773727,
+            "meanReturnPct": 4.3092250000000005,
+            "worstAssetReturnPct": -1.0806,
+            "meanMaxDdPct": 5.208083333333334,
+            "worstMaxDdPct": 7.3659,
+            "feesPaid": 0.285808,
+            "slippagePaid": 0.114381,
+            "exits": {
+              "trend": 213,
+              "giveback": 12
+            },
+            "rejected": 3491
+          }
+        },
+        {
+          "label": "cooldown 12 bars (+12 after stop)",
+          "dev": {
+            "trades": 452,
+            "wins": 110,
+            "winRate": 24.336283185840706,
+            "expectancyPct": -0.8470871681415929,
+            "avgWinPct": 2.8070699999999995,
+            "avgLossPct": -2.022400877192983,
+            "profitFactor": 0.4464291833095715,
+            "meanReturnPct": -7.697266666666668,
+            "worstAssetReturnPct": -12.712,
+            "meanMaxDdPct": 10.3615,
+            "worstMaxDdPct": 17.3935,
+            "feesPaid": 0.5450360000000001,
+            "slippagePaid": 0.218122,
+            "exits": {
+              "trend": 448,
+              "giveback": 4
+            },
+            "rejected": 5455
+          },
+          "val": {
+            "trades": 225,
+            "wins": 78,
+            "winRate": 34.66666666666667,
+            "expectancyPct": 0.940897777777778,
+            "avgWinPct": 7.0074012820512825,
+            "avgLossPct": -2.2780632653061224,
+            "profitFactor": 1.6321815911773727,
+            "meanReturnPct": 4.3092250000000005,
+            "worstAssetReturnPct": -1.0806,
+            "meanMaxDdPct": 5.208083333333334,
+            "worstMaxDdPct": 7.3659,
+            "feesPaid": 0.285808,
+            "slippagePaid": 0.114381,
+            "exits": {
+              "trend": 213,
+              "giveback": 12
+            },
+            "rejected": 3491
+          }
+        },
+        {
+          "label": "cooldown 24 bars (+0 after stop)",
+          "dev": {
+            "trades": 396,
+            "wins": 98,
+            "winRate": 24.747474747474747,
+            "expectancyPct": -0.7966227272727275,
+            "avgWinPct": 2.756773469387755,
+            "avgLossPct": -1.965189261744967,
+            "profitFactor": 0.4613244894697368,
+            "meanReturnPct": -6.394400000000001,
+            "worstAssetReturnPct": -12.1445,
+            "meanMaxDdPct": 8.992325,
+            "worstMaxDdPct": 14.039,
+            "feesPaid": 0.48014199999999996,
+            "slippagePaid": 0.192152,
+            "exits": {
+              "trend": 393,
+              "giveback": 3
+            },
+            "rejected": 6065
+          },
+          "val": {
+            "trades": 201,
+            "wins": 75,
+            "winRate": 37.3134328358209,
+            "expectancyPct": 1.1647243781094527,
+            "avgWinPct": 7.102346666666666,
+            "avgLossPct": -2.369574603174603,
+            "profitFactor": 1.7841123448586313,
+            "meanReturnPct": 4.802991666666666,
+            "worstAssetReturnPct": 0.3505,
+            "meanMaxDdPct": 4.846258333333332,
+            "worstMaxDdPct": 7.7014,
+            "feesPaid": 0.256151,
+            "slippagePaid": 0.102511,
+            "exits": {
+              "trend": 189,
+              "giveback": 12
+            },
+            "rejected": 3807
+          }
+        },
+        {
+          "label": "cooldown 24 bars (+12 after stop)",
+          "dev": {
+            "trades": 396,
+            "wins": 98,
+            "winRate": 24.747474747474747,
+            "expectancyPct": -0.7966227272727275,
+            "avgWinPct": 2.756773469387755,
+            "avgLossPct": -1.965189261744967,
+            "profitFactor": 0.4613244894697368,
+            "meanReturnPct": -6.394400000000001,
+            "worstAssetReturnPct": -12.1445,
+            "meanMaxDdPct": 8.992325,
+            "worstMaxDdPct": 14.039,
+            "feesPaid": 0.48014199999999996,
+            "slippagePaid": 0.192152,
+            "exits": {
+              "trend": 393,
+              "giveback": 3
+            },
+            "rejected": 6065
+          },
+          "val": {
+            "trades": 201,
+            "wins": 75,
+            "winRate": 37.3134328358209,
+            "expectancyPct": 1.1647243781094527,
+            "avgWinPct": 7.102346666666666,
+            "avgLossPct": -2.369574603174603,
+            "profitFactor": 1.7841123448586313,
+            "meanReturnPct": 4.802991666666666,
+            "worstAssetReturnPct": 0.3505,
+            "meanMaxDdPct": 4.846258333333332,
+            "worstMaxDdPct": 7.7014,
+            "feesPaid": 0.256151,
+            "slippagePaid": 0.102511,
+            "exits": {
+              "trend": 189,
+              "giveback": 12
+            },
+            "rejected": 3807
+          }
+        },
+        {
+          "label": "min hold 3 bars before soft exits",
+          "dev": {
+            "trades": 494,
+            "wins": 117,
+            "winRate": 23.684210526315788,
+            "expectancyPct": -0.9149417004048589,
+            "avgWinPct": 2.7853358974358975,
+            "avgLossPct": -2.0633037135278522,
+            "profitFactor": 0.41894684878041244,
+            "meanReturnPct": -9.024425,
+            "worstAssetReturnPct": -14.3421,
+            "meanMaxDdPct": 11.230808333333334,
+            "worstMaxDdPct": 17.9384,
+            "feesPaid": 0.590606,
+            "slippagePaid": 0.23635999999999996,
+            "exits": {
+              "trend": 490,
+              "giveback": 4
+            },
+            "rejected": 4869
+          },
+          "val": {
+            "trades": 245,
+            "wins": 84,
+            "winRate": 34.285714285714285,
+            "expectancyPct": 0.7396175510204082,
+            "avgWinPct": 6.7984500000000025,
+            "avgLossPct": -2.4215124223602484,
+            "profitFactor": 1.464794216437292,
+            "meanReturnPct": 3.630416666666667,
+            "worstAssetReturnPct": -2.2776,
+            "meanMaxDdPct": 5.780491666666667,
+            "worstMaxDdPct": 8.7528,
+            "feesPaid": 0.30953800000000004,
+            "slippagePaid": 0.123877,
+            "exits": {
+              "trend": 232,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3212
+          }
+        },
+        {
+          "label": "min hold 6 bars before soft exits",
+          "dev": {
+            "trades": 489,
+            "wins": 118,
+            "winRate": 24.130879345603272,
+            "expectancyPct": -0.9064744376278123,
+            "avgWinPct": 2.7727,
+            "avgLossPct": -2.0766700808625322,
+            "profitFactor": 0.42466207174402965,
+            "meanReturnPct": -8.866091666666666,
+            "worstAssetReturnPct": -13.2469,
+            "meanMaxDdPct": 11.153191666666666,
+            "worstMaxDdPct": 17.7003,
+            "feesPaid": 0.5855009999999999,
+            "slippagePaid": 0.234317,
+            "exits": {
+              "trend": 485,
+              "giveback": 4
+            },
+            "rejected": 4823
+          },
+          "val": {
+            "trades": 243,
+            "wins": 85,
+            "winRate": 34.97942386831276,
+            "expectancyPct": 0.7191691358024688,
+            "avgWinPct": 6.737360000000003,
+            "avgLossPct": -2.5184651898734183,
+            "profitFactor": 1.4391817399335294,
+            "meanReturnPct": 3.4945500000000003,
+            "worstAssetReturnPct": -2.3244,
+            "meanMaxDdPct": 5.925991666666666,
+            "worstMaxDdPct": 9.9687,
+            "feesPaid": 0.307041,
+            "slippagePaid": 0.122878,
+            "exits": {
+              "trend": 230,
+              "giveback": 12,
+              "end": 1
+            },
+            "rejected": 3195
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S7 specialist consensus (assumed vs verified weighting)",
+      "adopted": "cooldown 24 bars (+0 after stop)",
+      "rows": [
+        {
+          "label": "(current) cooldown 24 bars (+0 after stop)",
+          "dev": {
+            "trades": 396,
+            "wins": 98,
+            "winRate": 24.747474747474747,
+            "expectancyPct": -0.7966227272727275,
+            "avgWinPct": 2.756773469387755,
+            "avgLossPct": -1.965189261744967,
+            "profitFactor": 0.4613244894697368,
+            "meanReturnPct": -6.394400000000001,
+            "worstAssetReturnPct": -12.1445,
+            "meanMaxDdPct": 8.992325,
+            "worstMaxDdPct": 14.039,
+            "feesPaid": 0.48014199999999996,
+            "slippagePaid": 0.192152,
+            "exits": {
+              "trend": 393,
+              "giveback": 3
+            },
+            "rejected": 6065
+          },
+          "val": {
+            "trades": 201,
+            "wins": 75,
+            "winRate": 37.3134328358209,
+            "expectancyPct": 1.1647243781094527,
+            "avgWinPct": 7.102346666666666,
+            "avgLossPct": -2.369574603174603,
+            "profitFactor": 1.7841123448586313,
+            "meanReturnPct": 4.802991666666666,
+            "worstAssetReturnPct": 0.3505,
+            "meanMaxDdPct": 4.846258333333332,
+            "worstMaxDdPct": 7.7014,
+            "feesPaid": 0.256151,
+            "slippagePaid": 0.102511,
+            "exits": {
+              "trend": 189,
+              "giveback": 12
+            },
+            "rejected": 3807
+          }
+        },
+        {
+          "label": "consensus ON, assumed accuracy priors",
+          "dev": {
+            "trades": 395,
+            "wins": 97,
+            "winRate": 24.556962025316455,
+            "expectancyPct": -0.7880460759493677,
+            "avgWinPct": 2.7719587628865985,
+            "avgLossPct": -1.9468395973154373,
+            "profitFactor": 0.4634597942423289,
+            "meanReturnPct": -6.317691666666666,
+            "worstAssetReturnPct": -11.8834,
+            "meanMaxDdPct": 8.941325,
+            "worstMaxDdPct": 13.7835,
+            "feesPaid": 0.479261,
+            "slippagePaid": 0.19179999999999997,
+            "exits": {
+              "trend": 392,
+              "giveback": 3
+            },
+            "rejected": 6098
+          },
+          "val": {
+            "trades": 201,
+            "wins": 74,
+            "winRate": 36.81592039800995,
+            "expectancyPct": 1.2044716417910446,
+            "avgWinPct": 7.229717567567569,
+            "avgLossPct": -2.30630157480315,
+            "profitFactor": 1.826557022987003,
+            "meanReturnPct": 4.9765749999999995,
+            "worstAssetReturnPct": 0.3505,
+            "meanMaxDdPct": 4.716341666666666,
+            "worstMaxDdPct": 7.7716,
+            "feesPaid": 0.25635199999999997,
+            "slippagePaid": 0.102594,
+            "exits": {
+              "trend": 189,
+              "giveback": 12
+            },
+            "rejected": 3841
+          }
+        },
+        {
+          "label": "consensus ON, verified weights",
+          "dev": {
+            "trades": 395,
+            "wins": 97,
+            "winRate": 24.556962025316455,
+            "expectancyPct": -0.7880460759493677,
+            "avgWinPct": 2.7719587628865985,
+            "avgLossPct": -1.9468395973154373,
+            "profitFactor": 0.4634597942423289,
+            "meanReturnPct": -6.317691666666666,
+            "worstAssetReturnPct": -11.8834,
+            "meanMaxDdPct": 8.941325,
+            "worstMaxDdPct": 13.7835,
+            "feesPaid": 0.479261,
+            "slippagePaid": 0.19179999999999997,
+            "exits": {
+              "trend": 392,
+              "giveback": 3
+            },
+            "rejected": 6098
+          },
+          "val": {
+            "trades": 201,
+            "wins": 74,
+            "winRate": 36.81592039800995,
+            "expectancyPct": 1.2044716417910446,
+            "avgWinPct": 7.229717567567569,
+            "avgLossPct": -2.30630157480315,
+            "profitFactor": 1.826557022987003,
+            "meanReturnPct": 4.9765749999999995,
+            "worstAssetReturnPct": 0.3505,
+            "meanMaxDdPct": 4.716341666666666,
+            "worstMaxDdPct": 7.7716,
+            "feesPaid": 0.25635199999999997,
+            "slippagePaid": 0.102594,
+            "exits": {
+              "trend": 189,
+              "giveback": 12
+            },
+            "rejected": 3841
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S8 combined: profit trail x cooldown (with gates)",
+      "adopted": "stack + cooldown 72, no profit trail",
+      "rows": [
+        {
+          "label": "(current) cooldown 24 bars (+0 after stop)",
+          "dev": {
+            "trades": 396,
+            "wins": 98,
+            "winRate": 24.747474747474747,
+            "expectancyPct": -0.7966227272727275,
+            "avgWinPct": 2.756773469387755,
+            "avgLossPct": -1.965189261744967,
+            "profitFactor": 0.4613244894697368,
+            "meanReturnPct": -6.394400000000001,
+            "worstAssetReturnPct": -12.1445,
+            "meanMaxDdPct": 8.992325,
+            "worstMaxDdPct": 14.039,
+            "feesPaid": 0.48014199999999996,
+            "slippagePaid": 0.192152,
+            "exits": {
+              "trend": 393,
+              "giveback": 3
+            },
+            "rejected": 6065
+          },
+          "val": {
+            "trades": 201,
+            "wins": 75,
+            "winRate": 37.3134328358209,
+            "expectancyPct": 1.1647243781094527,
+            "avgWinPct": 7.102346666666666,
+            "avgLossPct": -2.369574603174603,
+            "profitFactor": 1.7841123448586313,
+            "meanReturnPct": 4.802991666666666,
+            "worstAssetReturnPct": 0.3505,
+            "meanMaxDdPct": 4.846258333333332,
+            "worstMaxDdPct": 7.7014,
+            "feesPaid": 0.256151,
+            "slippagePaid": 0.102511,
+            "exits": {
+              "trend": 189,
+              "giveback": 12
+            },
+            "rejected": 3807
+          }
+        },
+        {
+          "label": "stack + cooldown 24, no profit trail",
+          "dev": {
+            "trades": 396,
+            "wins": 98,
+            "winRate": 24.747474747474747,
+            "expectancyPct": -0.7966227272727275,
+            "avgWinPct": 2.756773469387755,
+            "avgLossPct": -1.965189261744967,
+            "profitFactor": 0.4613244894697368,
+            "meanReturnPct": -6.394400000000001,
+            "worstAssetReturnPct": -12.1445,
+            "meanMaxDdPct": 8.992325,
+            "worstMaxDdPct": 14.039,
+            "feesPaid": 0.48014199999999996,
+            "slippagePaid": 0.192152,
+            "exits": {
+              "trend": 393,
+              "giveback": 3
+            },
+            "rejected": 6065
+          },
+          "val": {
+            "trades": 201,
+            "wins": 75,
+            "winRate": 37.3134328358209,
+            "expectancyPct": 1.1647243781094527,
+            "avgWinPct": 7.102346666666666,
+            "avgLossPct": -2.369574603174603,
+            "profitFactor": 1.7841123448586313,
+            "meanReturnPct": 4.802991666666666,
+            "worstAssetReturnPct": 0.3505,
+            "meanMaxDdPct": 4.846258333333332,
+            "worstMaxDdPct": 7.7014,
+            "feesPaid": 0.256151,
+            "slippagePaid": 0.102511,
+            "exits": {
+              "trend": 189,
+              "giveback": 12
+            },
+            "rejected": 3807
+          }
+        },
+        {
+          "label": "stack + cooldown 24, profit trail arm 2x give back 35%",
+          "dev": {
+            "trades": 440,
+            "wins": 219,
+            "winRate": 49.77272727272727,
+            "expectancyPct": -0.7550243181818178,
+            "avgWinPct": 0.9002812785388135,
+            "avgLossPct": -2.3953497737556564,
+            "profitFactor": 0.37244411919550774,
+            "meanReturnPct": -6.691,
+            "worstAssetReturnPct": -11.7928,
+            "meanMaxDdPct": 7.591466666666668,
+            "worstMaxDdPct": 12.518,
+            "feesPaid": 0.5316230000000001,
+            "slippagePaid": 0.21275500000000003,
+            "exits": {
+              "trend": 221,
+              "profit_trail": 219
+            },
+            "rejected": 8299
+          },
+          "val": {
+            "trades": 249,
+            "wins": 145,
+            "winRate": 58.23293172690763,
+            "expectancyPct": -0.44708353413654656,
+            "avgWinPct": 1.0026399999999995,
+            "avgLossPct": -2.4683326923076923,
+            "profitFactor": 0.5663383800806054,
+            "meanReturnPct": -2.313466666666667,
+            "worstAssetReturnPct": -4.3384,
+            "meanMaxDdPct": 3.341158333333333,
+            "worstMaxDdPct": 5.4453,
+            "feesPaid": 0.30566000000000004,
+            "slippagePaid": 0.122326,
+            "exits": {
+              "profit_trail": 145,
+              "trend": 103,
+              "end": 1
+            },
+            "rejected": 5876
+          }
+        },
+        {
+          "label": "stack + cooldown 24, profit trail arm 3x give back 35%",
+          "dev": {
+            "trades": 428,
+            "wins": 165,
+            "winRate": 38.55140186915888,
+            "expectancyPct": -0.8322640186915891,
+            "avgWinPct": 1.3977333333333342,
+            "avgLossPct": -2.2313117870722436,
+            "profitFactor": 0.39299973587124165,
+            "meanReturnPct": -7.143775000000001,
+            "worstAssetReturnPct": -13.5961,
+            "meanMaxDdPct": 8.057425,
+            "worstMaxDdPct": 14.39,
+            "feesPaid": 0.515593,
+            "slippagePaid": 0.20633900000000002,
+            "exits": {
+              "trend": 265,
+              "profit_trail": 163
+            },
+            "rejected": 7729
+          },
+          "val": {
+            "trades": 242,
+            "wins": 125,
+            "winRate": 51.652892561983464,
+            "expectancyPct": -0.44776900826446336,
+            "avgWinPct": 1.4998160000000003,
+            "avgLossPct": -2.5285222222222226,
+            "profitFactor": 0.6337170016877532,
+            "meanReturnPct": -2.2604,
+            "worstAssetReturnPct": -4.609,
+            "meanMaxDdPct": 3.6045583333333333,
+            "worstMaxDdPct": 7.7392,
+            "feesPaid": 0.297253,
+            "slippagePaid": 0.11896200000000003,
+            "exits": {
+              "profit_trail": 125,
+              "trend": 115,
+              "end": 1,
+              "stop": 1
+            },
+            "rejected": 5596
+          }
+        },
+        {
+          "label": "stack + cooldown 24, profit trail arm 4x give back 35%",
+          "dev": {
+            "trades": 420,
+            "wins": 140,
+            "winRate": 33.33333333333333,
+            "expectancyPct": -0.817991666666668,
+            "avgWinPct": 1.8094199999999998,
+            "avgLossPct": -2.1316975,
+            "profitFactor": 0.42440824741784416,
+            "meanReturnPct": -6.895783333333333,
+            "worstAssetReturnPct": -12.4845,
+            "meanMaxDdPct": 8.170383333333334,
+            "worstMaxDdPct": 13.8275,
+            "feesPaid": 0.506312,
+            "slippagePaid": 0.202625,
+            "exits": {
+              "trend": 285,
+              "profit_trail": 135
+            },
+            "rejected": 7370
+          },
+          "val": {
+            "trades": 235,
+            "wins": 109,
+            "winRate": 46.38297872340426,
+            "expectancyPct": -0.40017191489361736,
+            "avgWinPct": 1.9502889908256884,
+            "avgLossPct": -2.4335071428571435,
+            "profitFactor": 0.693301750462051,
+            "meanReturnPct": -1.9744749999999998,
+            "worstAssetReturnPct": -3.1613,
+            "meanMaxDdPct": 3.677991666666667,
+            "worstMaxDdPct": 6.971,
+            "feesPaid": 0.28951899999999997,
+            "slippagePaid": 0.115867,
+            "exits": {
+              "profit_trail": 103,
+              "trend": 130,
+              "end": 1,
+              "stop": 1
+            },
+            "rejected": 5341
+          }
+        },
+        {
+          "label": "stack + cooldown 24, profit trail arm 3x give back 50%",
+          "dev": {
+            "trades": 428,
+            "wins": 164,
+            "winRate": 38.31775700934579,
+            "expectancyPct": -0.9809455607476633,
+            "avgWinPct": 1.0224908536585369,
+            "avgLossPct": -2.2255045454545455,
+            "profitFactor": 0.28541110527881663,
+            "meanReturnPct": -8.3607,
+            "worstAssetReturnPct": -14.7155,
+            "meanMaxDdPct": 9.019658333333334,
+            "worstMaxDdPct": 15.3527,
+            "feesPaid": 0.511525,
+            "slippagePaid": 0.20471099999999998,
+            "exits": {
+              "trend": 266,
+              "profit_trail": 162
+            },
+            "rejected": 7627
+          },
+          "val": {
+            "trades": 241,
+            "wins": 124,
+            "winRate": 51.45228215767634,
+            "expectancyPct": -0.6653112033195018,
+            "avgWinPct": 1.0819516129032256,
+            "avgLossPct": -2.5171111111111113,
+            "profitFactor": 0.455555480098607,
+            "meanReturnPct": -3.3038166666666666,
+            "worstAssetReturnPct": -6.8105,
+            "meanMaxDdPct": 4.110216666666666,
+            "worstMaxDdPct": 8.7063,
+            "feesPaid": 0.294205,
+            "slippagePaid": 0.11773999999999998,
+            "exits": {
+              "profit_trail": 123,
+              "trend": 116,
+              "end": 1,
+              "stop": 1
+            },
+            "rejected": 5535
+          }
+        },
+        {
+          "label": "stack + cooldown 48, no profit trail",
+          "dev": {
+            "trades": 343,
+            "wins": 73,
+            "winRate": 21.282798833819243,
+            "expectancyPct": -0.9177291545189502,
+            "avgWinPct": 2.8564917808219175,
+            "avgLossPct": -1.9381666666666664,
+            "profitFactor": 0.3984748855829774,
+            "meanReturnPct": -6.336483333333334,
+            "worstAssetReturnPct": -16.0117,
+            "meanMaxDdPct": 8.622891666666666,
+            "worstMaxDdPct": 17.8228,
+            "feesPaid": 0.414622,
+            "slippagePaid": 0.165932,
+            "exits": {
+              "trend": 339,
+              "giveback": 4
+            },
+            "rejected": 6869
+          },
+          "val": {
+            "trades": 171,
+            "wins": 65,
+            "winRate": 38.01169590643275,
+            "expectancyPct": 1.3674233918128655,
+            "avgWinPct": 7.473889230769231,
+            "avgLossPct": -2.3771075471698118,
+            "profitFactor": 1.9279923991976928,
+            "meanReturnPct": 4.78785,
+            "worstAssetReturnPct": 0.3698,
+            "meanMaxDdPct": 4.597275,
+            "worstMaxDdPct": 6.8262,
+            "feesPaid": 0.218452,
+            "slippagePaid": 0.087424,
+            "exits": {
+              "trend": 160,
+              "giveback": 11
+            },
+            "rejected": 4227
+          }
+        },
+        {
+          "label": "stack + cooldown 48, profit trail arm 2x give back 35%",
+          "dev": {
+            "trades": 350,
+            "wins": 175,
+            "winRate": 50,
+            "expectancyPct": -0.7292282857142856,
+            "avgWinPct": 0.9312462857142854,
+            "avgLossPct": -2.389702857142857,
+            "profitFactor": 0.3896912467300177,
+            "meanReturnPct": -5.152316666666667,
+            "worstAssetReturnPct": -11.419,
+            "meanMaxDdPct": 6.146625,
+            "worstMaxDdPct": 12.2123,
+            "feesPaid": 0.42576499999999995,
+            "slippagePaid": 0.17039,
+            "exits": {
+              "trend": 175,
+              "profit_trail": 175
+            },
+            "rejected": 8906
+          },
+          "val": {
+            "trades": 196,
+            "wins": 106,
+            "winRate": 54.08163265306123,
+            "expectancyPct": -0.612105612244898,
+            "avgWinPct": 0.998455660377358,
+            "avgLossPct": -2.5089888888888896,
+            "profitFactor": 0.46869832469033523,
+            "meanReturnPct": -2.4860666666666664,
+            "worstAssetReturnPct": -3.8953,
+            "meanMaxDdPct": 3.2971333333333335,
+            "worstMaxDdPct": 4.4107,
+            "feesPaid": 0.24052700000000002,
+            "slippagePaid": 0.09625999999999998,
+            "exits": {
+              "profit_trail": 106,
+              "trend": 90
+            },
+            "rejected": 6205
+          }
+        },
+        {
+          "label": "stack + cooldown 48, profit trail arm 3x give back 35%",
+          "dev": {
+            "trades": 350,
+            "wins": 138,
+            "winRate": 39.42857142857143,
+            "expectancyPct": -0.749352285714286,
+            "avgWinPct": 1.4125565217391303,
+            "avgLossPct": -2.1566325471698113,
+            "profitFactor": 0.4263565162407063,
+            "meanReturnPct": -5.288091666666666,
+            "worstAssetReturnPct": -12.1161,
+            "meanMaxDdPct": 6.38305,
+            "worstMaxDdPct": 13.1665,
+            "feesPaid": 0.42562,
+            "slippagePaid": 0.17033299999999998,
+            "exits": {
+              "trend": 213,
+              "profit_trail": 137
+            },
+            "rejected": 8344
+          },
+          "val": {
+            "trades": 194,
+            "wins": 95,
+            "winRate": 48.96907216494845,
+            "expectancyPct": -0.5371195876288662,
+            "avgWinPct": 1.4980968421052632,
+            "avgLossPct": -2.4901050505050515,
+            "profitFactor": 0.5773120601783867,
+            "meanReturnPct": -2.168925,
+            "worstAssetReturnPct": -4.1087,
+            "meanMaxDdPct": 3.293416666666666,
+            "worstMaxDdPct": 4.4649,
+            "feesPaid": 0.23839899999999997,
+            "slippagePaid": 0.095408,
+            "exits": {
+              "profit_trail": 95,
+              "trend": 99
+            },
+            "rejected": 5955
+          }
+        },
+        {
+          "label": "stack + cooldown 48, profit trail arm 4x give back 35%",
+          "dev": {
+            "trades": 349,
+            "wins": 120,
+            "winRate": 34.38395415472779,
+            "expectancyPct": -0.7371289398280801,
+            "avgWinPct": 1.8290233333333332,
+            "avgLossPct": -2.0818375545851526,
+            "profitFactor": 0.4603818259314076,
+            "meanReturnPct": -5.191399999999999,
+            "worstAssetReturnPct": -11.5437,
+            "meanMaxDdPct": 6.653583333333334,
+            "worstMaxDdPct": 13.2102,
+            "feesPaid": 0.42434099999999997,
+            "slippagePaid": 0.16982,
+            "exits": {
+              "trend": 231,
+              "profit_trail": 118
+            },
+            "rejected": 8016
+          },
+          "val": {
+            "trades": 192,
+            "wins": 84,
+            "winRate": 43.75,
+            "expectancyPct": -0.45896093750000017,
+            "avgWinPct": 1.9955476190476187,
+            "avgLossPct": -2.368023148148149,
+            "profitFactor": 0.6554380998371432,
+            "meanReturnPct": -1.8393333333333333,
+            "worstAssetReturnPct": -4.0092,
+            "meanMaxDdPct": 3.3183000000000002,
+            "worstMaxDdPct": 4.5174,
+            "feesPaid": 0.236771,
+            "slippagePaid": 0.094756,
+            "exits": {
+              "profit_trail": 81,
+              "trend": 111
+            },
+            "rejected": 5733
+          }
+        },
+        {
+          "label": "stack + cooldown 48, profit trail arm 3x give back 50%",
+          "dev": {
+            "trades": 349,
+            "wins": 138,
+            "winRate": 39.541547277936964,
+            "expectancyPct": -0.9007558739255014,
+            "avgWinPct": 1.0290884057971015,
+            "avgLossPct": -2.162928909952606,
+            "profitFactor": 0.3111767000162147,
+            "meanReturnPct": -6.309808333333333,
+            "worstAssetReturnPct": -12.8566,
+            "meanMaxDdPct": 7.066491666666667,
+            "worstMaxDdPct": 13.666,
+            "feesPaid": 0.42162299999999997,
+            "slippagePaid": 0.168732,
+            "exits": {
+              "trend": 213,
+              "profit_trail": 136
+            },
+            "rejected": 8250
+          },
+          "val": {
+            "trades": 193,
+            "wins": 95,
+            "winRate": 49.22279792746114,
+            "expectancyPct": -0.7399290155440411,
+            "avgWinPct": 1.0736873684210526,
+            "avgLossPct": -2.498026530612246,
+            "profitFactor": 0.41665665876655267,
+            "meanReturnPct": -2.9487166666666664,
+            "worstAssetReturnPct": -4.9455,
+            "meanMaxDdPct": 3.7288833333333335,
+            "worstMaxDdPct": 5.1762,
+            "feesPaid": 0.23606999999999997,
+            "slippagePaid": 0.094474,
+            "exits": {
+              "profit_trail": 94,
+              "trend": 99
+            },
+            "rejected": 5901
+          }
+        },
+        {
+          "label": "stack + cooldown 72, no profit trail",
+          "dev": {
+            "trades": 283,
+            "wins": 66,
+            "winRate": 23.32155477031802,
+            "expectancyPct": -0.6405215547703181,
+            "avgWinPct": 3.077830303030303,
+            "avgLossPct": -1.7714488479262673,
+            "profitFactor": 0.528445564098642,
+            "meanReturnPct": -3.7300166666666663,
+            "worstAssetReturnPct": -7.7972,
+            "meanMaxDdPct": 6.4044083333333335,
+            "worstMaxDdPct": 9.7855,
+            "feesPaid": 0.34765899999999994,
+            "slippagePaid": 0.139134,
+            "exits": {
+              "trend": 279,
+              "giveback": 4
+            },
+            "rejected": 7555
+          },
+          "val": {
+            "trades": 144,
+            "wins": 57,
+            "winRate": 39.58333333333333,
+            "expectancyPct": 1.3321875000000003,
+            "avgWinPct": 6.718412280701754,
+            "avgLossPct": -2.1967183908045973,
+            "profitFactor": 2.0037699912879456,
+            "meanReturnPct": 3.937891666666667,
+            "worstAssetReturnPct": -2.3521,
+            "meanMaxDdPct": 3.7251166666666666,
+            "worstMaxDdPct": 5.2986,
+            "feesPaid": 0.18233099999999997,
+            "slippagePaid": 0.07297,
+            "exits": {
+              "trend": 134,
+              "giveback": 10
+            },
+            "rejected": 4737
+          }
+        },
+        {
+          "label": "stack + cooldown 72, profit trail arm 2x give back 35%",
+          "dev": {
+            "trades": 310,
+            "wins": 150,
+            "winRate": 48.38709677419355,
+            "expectancyPct": -0.7693712903225803,
+            "avgWinPct": 0.8800299999999996,
+            "avgLossPct": -2.315685,
+            "profitFactor": 0.3562782178923298,
+            "meanReturnPct": -4.845983333333334,
+            "worstAssetReturnPct": -9.9828,
+            "meanMaxDdPct": 5.569708333333334,
+            "worstMaxDdPct": 10.1931,
+            "feesPaid": 0.37865400000000005,
+            "slippagePaid": 0.15153600000000003,
+            "exits": {
+              "trend": 160,
+              "profit_trail": 150
+            },
+            "rejected": 9204
+          },
+          "val": {
+            "trades": 161,
+            "wins": 89,
+            "winRate": 55.27950310559007,
+            "expectancyPct": -0.49744658385093216,
+            "avgWinPct": 1.0971617977528085,
+            "avgLossPct": -2.468559722222222,
+            "profitFactor": 0.5493948056755991,
+            "meanReturnPct": -1.6666333333333334,
+            "worstAssetReturnPct": -3.8517,
+            "meanMaxDdPct": 2.845266666666667,
+            "worstMaxDdPct": 5.2428,
+            "feesPaid": 0.197959,
+            "slippagePaid": 0.07922299999999999,
+            "exits": {
+              "profit_trail": 89,
+              "trend": 72
+            },
+            "rejected": 6392
+          }
+        },
+        {
+          "label": "stack + cooldown 72, profit trail arm 3x give back 35%",
+          "dev": {
+            "trades": 308,
+            "wins": 112,
+            "winRate": 36.36363636363637,
+            "expectancyPct": -0.8312746753246749,
+            "avgWinPct": 1.4032616071428572,
+            "avgLossPct": -2.1081525510204076,
+            "profitFactor": 0.38036325934860765,
+            "meanReturnPct": -5.203383333333333,
+            "worstAssetReturnPct": -9.3477,
+            "meanMaxDdPct": 6.026466666666668,
+            "worstMaxDdPct": 9.7572,
+            "feesPaid": 0.375476,
+            "slippagePaid": 0.150264,
+            "exits": {
+              "trend": 196,
+              "profit_trail": 112
+            },
+            "rejected": 8798
+          },
+          "val": {
+            "trades": 158,
+            "wins": 78,
+            "winRate": 49.36708860759494,
+            "expectancyPct": -0.4985613924050635,
+            "avgWinPct": 1.514416666666666,
+            "avgLossPct": -2.461215,
+            "profitFactor": 0.5999298110892383,
+            "meanReturnPct": -1.6434,
+            "worstAssetReturnPct": -3.7097,
+            "meanMaxDdPct": 2.8081333333333336,
+            "worstMaxDdPct": 5.4063,
+            "feesPaid": 0.19454,
+            "slippagePaid": 0.077855,
+            "exits": {
+              "profit_trail": 78,
+              "trend": 80
+            },
+            "rejected": 6191
+          }
+        },
+        {
+          "label": "stack + cooldown 72, profit trail arm 4x give back 35%",
+          "dev": {
+            "trades": 304,
+            "wins": 95,
+            "winRate": 31.25,
+            "expectancyPct": -0.8329299342105262,
+            "avgWinPct": 1.7804473684210524,
+            "avgLossPct": -2.0208287081339713,
+            "profitFactor": 0.40047642589188387,
+            "meanReturnPct": -5.146825000000001,
+            "worstAssetReturnPct": -10.0794,
+            "meanMaxDdPct": 6.081066666666666,
+            "worstMaxDdPct": 10.6694,
+            "feesPaid": 0.370922,
+            "slippagePaid": 0.148443,
+            "exits": {
+              "trend": 211,
+              "profit_trail": 93
+            },
+            "rejected": 8487
+          },
+          "val": {
+            "trades": 155,
+            "wins": 69,
+            "winRate": 44.516129032258064,
+            "expectancyPct": -0.45141032258064523,
+            "avgWinPct": 1.834920289855072,
+            "avgLossPct": -2.285791860465116,
+            "profitFactor": 0.6440671671971597,
+            "meanReturnPct": -1.4618166666666665,
+            "worstAssetReturnPct": -3.831,
+            "meanMaxDdPct": 2.7732333333333337,
+            "worstMaxDdPct": 4.9423,
+            "feesPaid": 0.191135,
+            "slippagePaid": 0.076494,
+            "exits": {
+              "profit_trail": 64,
+              "trend": 91
+            },
+            "rejected": 6037
+          }
+        },
+        {
+          "label": "stack + cooldown 72, profit trail arm 3x give back 50%",
+          "dev": {
+            "trades": 308,
+            "wins": 108,
+            "winRate": 35.064935064935064,
+            "expectancyPct": -1.0248314935064933,
+            "avgWinPct": 1.0264462962962961,
+            "avgLossPct": -2.1325214999999997,
+            "profitFactor": 0.25991812978204437,
+            "meanReturnPct": -6.376333333333332,
+            "worstAssetReturnPct": -10.2718,
+            "meanMaxDdPct": 6.945225,
+            "worstMaxDdPct": 10.4074,
+            "feesPaid": 0.37247900000000006,
+            "slippagePaid": 0.149066,
+            "exits": {
+              "trend": 201,
+              "profit_trail": 107
+            },
+            "rejected": 8710
+          },
+          "val": {
+            "trades": 158,
+            "wins": 78,
+            "winRate": 49.36708860759494,
+            "expectancyPct": -0.7141373417721522,
+            "avgWinPct": 1.077737179487179,
+            "avgLossPct": -2.461215,
+            "profitFactor": 0.4269410636616466,
+            "meanReturnPct": -2.3343000000000003,
+            "worstAssetReturnPct": -5.0454,
+            "meanMaxDdPct": 3.210141666666667,
+            "worstMaxDdPct": 6.514,
+            "feesPaid": 0.193786,
+            "slippagePaid": 0.07755300000000001,
+            "exits": {
+              "profit_trail": 77,
+              "trend": 81
+            },
+            "rejected": 6133
+          }
+        }
+      ]
+    },
+    {
+      "stage": "S9 stop-loss retest inside the final stack",
+      "adopted": "stack + cooldown 72, no profit trail",
+      "rows": [
+        {
+          "label": "(current) stack + cooldown 72, no profit trail",
+          "dev": {
+            "trades": 283,
+            "wins": 66,
+            "winRate": 23.32155477031802,
+            "expectancyPct": -0.6405215547703181,
+            "avgWinPct": 3.077830303030303,
+            "avgLossPct": -1.7714488479262673,
+            "profitFactor": 0.528445564098642,
+            "meanReturnPct": -3.7300166666666663,
+            "worstAssetReturnPct": -7.7972,
+            "meanMaxDdPct": 6.4044083333333335,
+            "worstMaxDdPct": 9.7855,
+            "feesPaid": 0.34765899999999994,
+            "slippagePaid": 0.139134,
+            "exits": {
+              "trend": 279,
+              "giveback": 4
+            },
+            "rejected": 7555
+          },
+          "val": {
+            "trades": 144,
+            "wins": 57,
+            "winRate": 39.58333333333333,
+            "expectancyPct": 1.3321875000000003,
+            "avgWinPct": 6.718412280701754,
+            "avgLossPct": -2.1967183908045973,
+            "profitFactor": 2.0037699912879456,
+            "meanReturnPct": 3.937891666666667,
+            "worstAssetReturnPct": -2.3521,
+            "meanMaxDdPct": 3.7251166666666666,
+            "worstMaxDdPct": 5.2986,
+            "feesPaid": 0.18233099999999997,
+            "slippagePaid": 0.07297,
+            "exits": {
+              "trend": 134,
+              "giveback": 10
+            },
+            "rejected": 4737
+          }
+        },
+        {
+          "label": "final stack, fixed stop 1%",
+          "dev": {
+            "trades": 308,
+            "wins": 37,
+            "winRate": 12.012987012987013,
+            "expectancyPct": -0.8312707792207833,
+            "avgWinPct": 3.1382054054054054,
+            "avgLossPct": -1.3732287822878224,
+            "profitFactor": 0.3120117158634404,
+            "meanReturnPct": -5.1977416666666665,
+            "worstAssetReturnPct": -8.8553,
+            "meanMaxDdPct": 6.924783333333334,
+            "worstMaxDdPct": 9.5301,
+            "feesPaid": 0.374141,
+            "slippagePaid": 0.14973,
+            "exits": {
+              "stop": 235,
+              "trend": 71,
+              "giveback": 2
+            },
+            "rejected": 8957
+          },
+          "val": {
+            "trades": 158,
+            "wins": 38,
+            "winRate": 24.050632911392405,
+            "expectancyPct": -0.00286075949367081,
+            "avgWinPct": 4.547478947368422,
+            "avgLossPct": -1.443801666666669,
+            "profitFactor": 0.9973911467526111,
+            "meanReturnPct": -0.04364166666666669,
+            "worstAssetReturnPct": -3.0509,
+            "meanMaxDdPct": 3.418316666666666,
+            "worstMaxDdPct": 4.5254,
+            "feesPaid": 0.19626300000000002,
+            "slippagePaid": 0.078545,
+            "exits": {
+              "trend": 41,
+              "stop": 113,
+              "giveback": 4
+            },
+            "rejected": 5950
+          }
+        },
+        {
+          "label": "final stack, fixed stop 2%",
+          "dev": {
+            "trades": 288,
+            "wins": 63,
+            "winRate": 21.875,
+            "expectancyPct": -0.7498763888888873,
+            "avgWinPct": 2.9820825396825397,
+            "avgLossPct": -1.7948248888888854,
+            "profitFactor": 0.46521703386229535,
+            "meanReturnPct": -4.431533333333333,
+            "worstAssetReturnPct": -8.1304,
+            "meanMaxDdPct": 6.903283333333333,
+            "worstMaxDdPct": 10.1114,
+            "feesPaid": 0.352479,
+            "slippagePaid": 0.14106200000000002,
+            "exits": {
+              "trend": 172,
+              "stop": 112,
+              "giveback": 4
+            },
+            "rejected": 7933
+          },
+          "val": {
+            "trades": 148,
+            "wins": 59,
+            "winRate": 39.86486486486486,
+            "expectancyPct": 1.4190959459459476,
+            "avgWinPct": 6.620869491525422,
+            "avgLossPct": -2.0292707865168524,
+            "profitFactor": 2.162902930205184,
+            "meanReturnPct": 4.336791666666667,
+            "worstAssetReturnPct": -1.7047,
+            "meanMaxDdPct": 3.8012083333333337,
+            "worstMaxDdPct": 6.4056,
+            "feesPaid": 0.188415,
+            "slippagePaid": 0.075405,
+            "exits": {
+              "trend": 80,
+              "stop": 57,
+              "giveback": 11
+            },
+            "rejected": 4873
+          }
+        },
+        {
+          "label": "final stack, fixed stop 3%",
+          "dev": {
+            "trades": 285,
+            "wins": 66,
+            "winRate": 23.157894736842106,
+            "expectancyPct": -0.6828021052631573,
+            "avgWinPct": 3.046140909090909,
+            "avgLossPct": -1.8065931506849306,
+            "profitFactor": 0.5081470989442781,
+            "meanReturnPct": -4.004083333333334,
+            "worstAssetReturnPct": -7.8022,
+            "meanMaxDdPct": 6.5821,
+            "worstMaxDdPct": 9.7904,
+            "feesPaid": 0.349792,
+            "slippagePaid": 0.139988,
+            "exits": {
+              "trend": 241,
+              "stop": 40,
+              "giveback": 4
+            },
+            "rejected": 7652
+          },
+          "val": {
+            "trades": 146,
+            "wins": 59,
+            "winRate": 40.41095890410959,
+            "expectancyPct": 1.3787767123287675,
+            "avgWinPct": 6.569138983050847,
+            "avgLossPct": -2.1411241379310333,
+            "profitFactor": 2.0806515859646195,
+            "meanReturnPct": 4.143925,
+            "worstAssetReturnPct": -3.0894,
+            "meanMaxDdPct": 3.6668749999999997,
+            "worstMaxDdPct": 4.685,
+            "feesPaid": 0.18507099999999999,
+            "slippagePaid": 0.07406499999999999,
+            "exits": {
+              "trend": 115,
+              "giveback": 10,
+              "stop": 21
+            },
+            "rejected": 4752
+          }
+        },
+        {
+          "label": "final stack, fixed stop 5%",
+          "dev": {
+            "trades": 284,
+            "wins": 66,
+            "winRate": 23.239436619718308,
+            "expectancyPct": -0.6466940140845072,
+            "avgWinPct": 3.077830303030303,
+            "avgLossPct": -1.7743022935779817,
+            "profitFactor": 0.5251755503326155,
+            "meanReturnPct": -3.779916666666667,
+            "worstAssetReturnPct": -7.7972,
+            "meanMaxDdPct": 6.451433333333334,
+            "worstMaxDdPct": 9.7855,
+            "feesPaid": 0.348667,
+            "slippagePaid": 0.139538,
+            "exits": {
+              "trend": 276,
+              "giveback": 4,
+              "stop": 4
+            },
+            "rejected": 7551
+          },
+          "val": {
+            "trades": 144,
+            "wins": 57,
+            "winRate": 39.58333333333333,
+            "expectancyPct": 1.2720375000000004,
+            "avgWinPct": 6.718412280701754,
+            "avgLossPct": -2.2962770114942526,
+            "profitFactor": 1.916893462230968,
+            "meanReturnPct": 3.7525083333333344,
+            "worstAssetReturnPct": -3.2618,
+            "meanMaxDdPct": 3.8413166666666663,
+            "worstMaxDdPct": 5.3436,
+            "feesPaid": 0.182272,
+            "slippagePaid": 0.072947,
+            "exits": {
+              "trend": 128,
+              "giveback": 10,
+              "stop": 6
+            },
+            "rejected": 4751
+          }
+        },
+        {
+          "label": "final stack, vol stop 2xATR [1,8]%",
+          "dev": {
+            "trades": 290,
+            "wins": 60,
+            "winRate": 20.689655172413794,
+            "expectancyPct": -0.7307868965517245,
+            "avgWinPct": 3.1612683333333327,
+            "avgLossPct": -1.7461056521739122,
+            "profitFactor": 0.4722959888626692,
+            "meanReturnPct": -4.330766666666666,
+            "worstAssetReturnPct": -10.4531,
+            "meanMaxDdPct": 6.7364250000000006,
+            "worstMaxDdPct": 12.3841,
+            "feesPaid": 0.35532600000000003,
+            "slippagePaid": 0.14220000000000002,
+            "exits": {
+              "trend": 186,
+              "stop": 101,
+              "giveback": 3
+            },
+            "rejected": 7892
+          },
+          "val": {
+            "trades": 147,
+            "wins": 55,
+            "winRate": 37.41496598639456,
+            "expectancyPct": 0.9538367346938772,
+            "avgWinPct": 6.125741818181818,
+            "avgLossPct": -2.1380630434782613,
+            "profitFactor": 1.7128252003794575,
+            "meanReturnPct": 2.8806500000000006,
+            "worstAssetReturnPct": -4.3613,
+            "meanMaxDdPct": 3.7614666666666667,
+            "worstMaxDdPct": 6.1376,
+            "feesPaid": 0.184875,
+            "slippagePaid": 0.073988,
+            "exits": {
+              "trend": 79,
+              "stop": 58,
+              "giveback": 10
+            },
+            "rejected": 4961
+          }
+        },
+        {
+          "label": "final stack, vol stop 3xATR [1,8]%",
+          "dev": {
+            "trades": 284,
+            "wins": 66,
+            "winRate": 23.239436619718308,
+            "expectancyPct": -0.6684133802816903,
+            "avgWinPct": 3.046140909090909,
+            "avgLossPct": -1.7930032110091747,
+            "profitFactor": 0.5143471808229081,
+            "meanReturnPct": -3.9029000000000003,
+            "worstAssetReturnPct": -7.6173,
+            "meanMaxDdPct": 6.485433333333336,
+            "worstMaxDdPct": 9.6094,
+            "feesPaid": 0.348735,
+            "slippagePaid": 0.13956199999999996,
+            "exits": {
+              "trend": 238,
+              "stop": 42,
+              "giveback": 4
+            },
+            "rejected": 7672
+          },
+          "val": {
+            "trades": 145,
+            "wins": 59,
+            "winRate": 40.689655172413794,
+            "expectancyPct": 1.3805896551724137,
+            "avgWinPct": 6.572281355932202,
+            "avgLossPct": -2.1811523255813956,
+            "profitFactor": 2.06720578145433,
+            "meanReturnPct": 4.113216666666667,
+            "worstAssetReturnPct": -1.2532,
+            "meanMaxDdPct": 3.6956,
+            "worstMaxDdPct": 4.6864,
+            "feesPaid": 0.18385899999999997,
+            "slippagePaid": 0.073579,
+            "exits": {
+              "trend": 116,
+              "stop": 18,
+              "giveback": 11
+            },
+            "rejected": 4715
+          }
+        }
+      ]
+    }
+  ],
+  "holdout": {
+    "DESK-BUG replica (always-enter, forced 1-bar exit, 12% stop, 10% giveback)": {
+      "pooled": {
+        "trades": 8593,
+        "wins": 920,
+        "winRate": 10.706388921214941,
+        "expectancyPct": -0.734895601070634,
+        "avgWinPct": 0.6144729347826088,
+        "avgLossPct": -0.8966861722924496,
+        "profitFactor": 0.0821646321301499,
+        "meanReturnPct": -73.19824166666666,
+        "worstAssetReturnPct": -76.1122,
+        "meanMaxDdPct": 73.27535833333333,
+        "worstMaxDdPct": 76.1122,
+        "feesPaid": 5.981980999999999,
+        "slippagePaid": 2.3939869999999996,
+        "exits": {
+          "forced": 8590,
+          "end": 3
+        },
+        "rejected": 8017
+      },
+      "perAsset": [
+        {
+          "asset": "SOL",
+          "trades": 708,
+          "winRate": 7.34,
+          "returnPct": -72.8562,
+          "maxDrawdownPct": 72.8325,
+          "profitFactor": 0.0596,
+          "avgWinPct": 0.635,
+          "avgLossPct": 0.8441,
+          "fees": 0.498229,
+          "slippage": 0.199391
+        },
+        {
+          "asset": "BTC",
+          "trades": 791,
+          "winRate": 4.17,
+          "returnPct": -76.1122,
+          "maxDrawdownPct": 76.1122,
+          "profitFactor": 0.0323,
+          "avgWinPct": 0.578,
+          "avgLossPct": 0.7797,
+          "fees": 0.529182,
+          "slippage": 0.211779
+        },
+        {
+          "asset": "ETH",
+          "trades": 748,
+          "winRate": 5.08,
+          "returnPct": -75.6243,
+          "maxDrawdownPct": 75.603,
+          "profitFactor": 0.0292,
+          "avgWinPct": 0.4462,
+          "avgLossPct": 0.8179,
+          "fees": 0.510685,
+          "slippage": 0.204376
+        },
+        {
+          "asset": "LINK",
+          "trades": 703,
+          "winRate": 11.38,
+          "returnPct": -74.0654,
+          "maxDrawdownPct": 74.0654,
+          "profitFactor": 0.0702,
+          "avgWinPct": 0.5083,
+          "avgLossPct": 0.9301,
+          "fees": 0.481432,
+          "slippage": 0.192669
+        },
+        {
+          "asset": "AVAX",
+          "trades": 701,
+          "winRate": 14.27,
+          "returnPct": -71.8689,
+          "maxDrawdownPct": 72.5152,
+          "profitFactor": 0.1133,
+          "avgWinPct": 0.647,
+          "avgLossPct": 0.9498,
+          "fees": 0.495329,
+          "slippage": 0.198231
+        },
+        {
+          "asset": "DOGE",
+          "trades": 699,
+          "winRate": 9.16,
+          "returnPct": -72.2033,
+          "maxDrawdownPct": 72.2033,
+          "profitFactor": 0.0545,
+          "avgWinPct": 0.4601,
+          "avgLossPct": 0.8515,
+          "fees": 0.492292,
+          "slippage": 0.197015
+        },
+        {
+          "asset": "ADA",
+          "trades": 696,
+          "winRate": 9.91,
+          "returnPct": -73.8504,
+          "maxDrawdownPct": 73.8504,
+          "profitFactor": 0.0617,
+          "avgWinPct": 0.5101,
+          "avgLossPct": 0.9103,
+          "fees": 0.479182,
+          "slippage": 0.191768
+        },
+        {
+          "asset": "XRP",
+          "trades": 720,
+          "winRate": 8.47,
+          "returnPct": -71.9174,
+          "maxDrawdownPct": 71.9174,
+          "profitFactor": 0.0641,
+          "avgWinPct": 0.5695,
+          "avgLossPct": 0.8224,
+          "fees": 0.508662,
+          "slippage": 0.203566
+        },
+        {
+          "asset": "LTC",
+          "trades": 742,
+          "winRate": 11.86,
+          "returnPct": -73.6414,
+          "maxDrawdownPct": 73.6414,
+          "profitFactor": 0.0766,
+          "avgWinPct": 0.5022,
+          "avgLossPct": 0.8816,
+          "fees": 0.512041,
+          "slippage": 0.204919
+        },
+        {
+          "asset": "DOT",
+          "trades": 673,
+          "winRate": 14.86,
+          "returnPct": -71.0889,
+          "maxDrawdownPct": 71.0889,
+          "profitFactor": 0.1169,
+          "avgWinPct": 0.6552,
+          "avgLossPct": 0.9786,
+          "fees": 0.47624,
+          "slippage": 0.190591
+        },
+        {
+          "asset": "BONK",
+          "trades": 697,
+          "winRate": 16.5,
+          "returnPct": -72.1926,
+          "maxDrawdownPct": 72.1926,
+          "profitFactor": 0.1481,
+          "avgWinPct": 0.7719,
+          "avgLossPct": 1.0297,
+          "fees": 0.485765,
+          "slippage": 0.194403
+        },
+        {
+          "asset": "UNI",
+          "trades": 715,
+          "winRate": 16.78,
+          "returnPct": -72.9579,
+          "maxDrawdownPct": 73.282,
+          "profitFactor": 0.1514,
+          "avgWinPct": 0.7753,
+          "avgLossPct": 1.0329,
+          "fees": 0.512942,
+          "slippage": 0.205279
+        }
+      ]
+    },
+    "BASELINE 12% stop + 10% price giveback (intended desk design)": {
+      "pooled": {
+        "trades": 516,
+        "wins": 86,
+        "winRate": 16.666666666666664,
+        "expectancyPct": -1.3048242248062016,
+        "avgWinPct": 2.4905081395348847,
+        "avgLossPct": -2.0638906976744185,
+        "profitFactor": 0.24134108868664184,
+        "meanReturnPct": -13.107416666666666,
+        "worstAssetReturnPct": -21.4514,
+        "meanMaxDdPct": 15.914133333333334,
+        "worstMaxDdPct": 23.3025,
+        "feesPaid": 0.602952,
+        "slippagePaid": 0.24129899999999999,
+        "exits": {
+          "trend": 510,
+          "end": 1,
+          "giveback": 4,
+          "stop": 1
+        },
+        "rejected": 0
+      },
+      "perAsset": [
+        {
+          "asset": "SOL",
+          "trades": 37,
+          "winRate": 13.51,
+          "returnPct": -11.0112,
+          "maxDrawdownPct": 12.4994,
+          "profitFactor": 0.158,
+          "avgWinPct": 1.744,
+          "avgLossPct": 1.7242,
+          "fees": 0.043954,
+          "slippage": 0.01759
+        },
+        {
+          "asset": "BTC",
+          "trades": 36,
+          "winRate": 13.89,
+          "returnPct": -7.1261,
+          "maxDrawdownPct": 9.4428,
+          "profitFactor": 0.2275,
+          "avgWinPct": 1.7349,
+          "avgLossPct": 1.2302,
+          "fees": 0.043569,
+          "slippage": 0.017436
+        },
+        {
+          "asset": "ETH",
+          "trades": 41,
+          "winRate": 9.76,
+          "returnPct": -10.5006,
+          "maxDrawdownPct": 11.5594,
+          "profitFactor": 0.1927,
+          "avgWinPct": 2.6363,
+          "avgLossPct": 1.4794,
+          "fees": 0.048849,
+          "slippage": 0.019549
+        },
+        {
+          "asset": "LINK",
+          "trades": 40,
+          "winRate": 17.5,
+          "returnPct": -14.4901,
+          "maxDrawdownPct": 16.3385,
+          "profitFactor": 0.1742,
+          "avgWinPct": 1.8762,
+          "avgLossPct": 2.2844,
+          "fees": 0.04638,
+          "slippage": 0.018561
+        },
+        {
+          "asset": "AVAX",
+          "trades": 47,
+          "winRate": 14.89,
+          "returnPct": -17.0475,
+          "maxDrawdownPct": 20.5974,
+          "profitFactor": 0.2133,
+          "avgWinPct": 2.8727,
+          "avgLossPct": 2.3564,
+          "fees": 0.053362,
+          "slippage": 0.021355
+        },
+        {
+          "asset": "DOGE",
+          "trades": 46,
+          "winRate": 19.57,
+          "returnPct": -12.5906,
+          "maxDrawdownPct": 15.753,
+          "profitFactor": 0.2545,
+          "avgWinPct": 2.0289,
+          "avgLossPct": 1.9388,
+          "fees": 0.054287,
+          "slippage": 0.021726
+        },
+        {
+          "asset": "ADA",
+          "trades": 36,
+          "winRate": 16.67,
+          "returnPct": -11.0085,
+          "maxDrawdownPct": 14.0706,
+          "profitFactor": 0.3002,
+          "avgWinPct": 3.306,
+          "avgLossPct": 2.2025,
+          "fees": 0.043177,
+          "slippage": 0.017279
+        },
+        {
+          "asset": "XRP",
+          "trades": 43,
+          "winRate": 16.28,
+          "returnPct": -11.8039,
+          "maxDrawdownPct": 15.0973,
+          "profitFactor": 0.2654,
+          "avgWinPct": 2.5759,
+          "avgLossPct": 1.8872,
+          "fees": 0.050758,
+          "slippage": 0.020313
+        },
+        {
+          "asset": "LTC",
+          "trades": 49,
+          "winRate": 22.45,
+          "returnPct": -10.8647,
+          "maxDrawdownPct": 13.7995,
+          "profitFactor": 0.3626,
+          "avgWinPct": 2.3595,
+          "avgLossPct": 1.8838,
+          "fees": 0.058028,
+          "slippage": 0.023223
+        },
+        {
+          "asset": "DOT",
+          "trades": 43,
+          "winRate": 20.93,
+          "returnPct": -15.7166,
+          "maxDrawdownPct": 18.0601,
+          "profitFactor": 0.2114,
+          "avgWinPct": 2.0228,
+          "avgLossPct": 2.5333,
+          "fees": 0.049219,
+          "slippage": 0.019697
+        },
+        {
+          "asset": "BONK",
+          "trades": 46,
+          "winRate": 13.04,
+          "returnPct": -13.6778,
+          "maxDrawdownPct": 20.4491,
+          "profitFactor": 0.4181,
+          "avgWinPct": 6.8984,
+          "avgLossPct": 2.4747,
+          "fees": 0.054081,
+          "slippage": 0.021643
+        },
+        {
+          "asset": "UNI",
+          "trades": 52,
+          "winRate": 19.23,
+          "returnPct": -21.4514,
+          "maxDrawdownPct": 23.3025,
+          "profitFactor": 0.1055,
+          "avgWinPct": 1.1325,
+          "avgLossPct": 2.5556,
+          "fees": 0.057288,
+          "slippage": 0.022927
+        }
+      ]
+    },
+    "EXISTING promoted candidate (SOL v4 params, as shipped)": {
+      "pooled": {
+        "trades": 85,
+        "wins": 15,
+        "winRate": 17.647058823529413,
+        "expectancyPct": -1.550285882352941,
+        "avgWinPct": 4.187166666666667,
+        "avgLossPct": -2.7797400000000008,
+        "profitFactor": 0.32278198680452125,
+        "meanReturnPct": -2.6230083333333334,
+        "worstAssetReturnPct": -7.6997,
+        "meanMaxDdPct": 4.394241666666667,
+        "worstMaxDdPct": 7.8236,
+        "feesPaid": 0.104863,
+        "slippagePaid": 0.041967000000000004,
+        "exits": {
+          "trend": 61,
+          "stop": 7,
+          "trail": 16,
+          "target": 1
+        },
+        "rejected": 4289
+      },
+      "perAsset": [
+        {
+          "asset": "SOL",
+          "trades": 5,
+          "winRate": 0,
+          "returnPct": -3.6747,
+          "maxDrawdownPct": 4.3756,
+          "profitFactor": 0,
+          "avgWinPct": null,
+          "avgLossPct": 2.9772,
+          "fees": 0.006111,
+          "slippage": 0.002446
+        },
+        {
+          "asset": "BTC",
+          "trades": 2,
+          "winRate": 50,
+          "returnPct": -0.4768,
+          "maxDrawdownPct": 1.6194,
+          "profitFactor": 0.1099,
+          "avgWinPct": 0.2354,
+          "avgLossPct": 2.1415,
+          "fees": 0.002492,
+          "slippage": 0.000997
+        },
+        {
+          "asset": "ETH",
+          "trades": 5,
+          "winRate": 0,
+          "returnPct": -2.27,
+          "maxDrawdownPct": 2.8063,
+          "profitFactor": 0,
+          "avgWinPct": null,
+          "avgLossPct": 1.8309,
+          "fees": 0.00616,
+          "slippage": 0.002465
+        },
+        {
+          "asset": "LINK",
+          "trades": 5,
+          "winRate": 20,
+          "returnPct": -1.6057,
+          "maxDrawdownPct": 3.0524,
+          "profitFactor": 0.4211,
+          "avgWinPct": 5.4271,
+          "avgLossPct": 3.2219,
+          "fees": 0.006224,
+          "slippage": 0.002491
+        },
+        {
+          "asset": "AVAX",
+          "trades": 9,
+          "winRate": 11.11,
+          "returnPct": -4.693,
+          "maxDrawdownPct": 6.666,
+          "profitFactor": 0.1568,
+          "avgWinPct": 3.9384,
+          "avgLossPct": 3.14,
+          "fees": 0.011028,
+          "slippage": 0.004414
+        },
+        {
+          "asset": "DOGE",
+          "trades": 4,
+          "winRate": 25,
+          "returnPct": 0.1195,
+          "maxDrawdownPct": 1.974,
+          "profitFactor": 0.7082,
+          "avgWinPct": 3.9814,
+          "avgLossPct": 1.874,
+          "fees": 0.005048,
+          "slippage": 0.00202
+        },
+        {
+          "asset": "ADA",
+          "trades": 5,
+          "winRate": 20,
+          "returnPct": -0.1142,
+          "maxDrawdownPct": 2.7231,
+          "profitFactor": 0.6912,
+          "avgWinPct": 5.0347,
+          "avgLossPct": 1.8209,
+          "fees": 0.006323,
+          "slippage": 0.002531
+        },
+        {
+          "asset": "XRP",
+          "trades": 5,
+          "winRate": 20,
+          "returnPct": -1.0749,
+          "maxDrawdownPct": 3.4508,
+          "profitFactor": 0.5108,
+          "avgWinPct": 5.5398,
+          "avgLossPct": 2.7111,
+          "fees": 0.006254,
+          "slippage": 0.002503
+        },
+        {
+          "asset": "LTC",
+          "trades": 10,
+          "winRate": 30,
+          "returnPct": -3.101,
+          "maxDrawdownPct": 5.2083,
+          "profitFactor": 0.2413,
+          "avgWinPct": 1.5256,
+          "avgLossPct": 2.7095,
+          "fees": 0.012404,
+          "slippage": 0.004964
+        },
+        {
+          "asset": "DOT",
+          "trades": 11,
+          "winRate": 18.18,
+          "returnPct": -3.3502,
+          "maxDrawdownPct": 5.2604,
+          "profitFactor": 0.1988,
+          "avgWinPct": 2.0701,
+          "avgLossPct": 2.3134,
+          "fees": 0.013641,
+          "slippage": 0.005459
+        },
+        {
+          "asset": "BONK",
+          "trades": 12,
+          "winRate": 33.33,
+          "returnPct": -3.5354,
+          "maxDrawdownPct": 7.8236,
+          "profitFactor": 0.8563,
+          "avgWinPct": 7.4834,
+          "avgLossPct": 4.3695,
+          "fees": 0.014889,
+          "slippage": 0.005959
+        },
+        {
+          "asset": "UNI",
+          "trades": 12,
+          "winRate": 0,
+          "returnPct": -7.6997,
+          "maxDrawdownPct": 7.771,
+          "profitFactor": 0,
+          "avgWinPct": null,
+          "avgLossPct": 2.6582,
+          "fees": 0.014289,
+          "slippage": 0.005718
+        }
+      ]
+    },
+    "stack + cooldown 72, no profit trail": {
+      "pooled": {
+        "trades": 149,
+        "wins": 37,
+        "winRate": 24.832214765100673,
+        "expectancyPct": -0.7725966442953018,
+        "avgWinPct": 3.193756756756757,
+        "avgLossPct": -2.0829098214285713,
+        "profitFactor": 0.5065415440881769,
+        "meanReturnPct": -2.3744416666666672,
+        "worstAssetReturnPct": -6.0325,
+        "meanMaxDdPct": 5.274166666666666,
+        "worstMaxDdPct": 8.7459,
+        "feesPaid": 0.184568,
+        "slippagePaid": 0.07386400000000001,
+        "exits": {
+          "trend": 147,
+          "giveback": 2
+        },
+        "rejected": 3173
+      },
+      "perAsset": [
+        {
+          "asset": "SOL",
+          "trades": 12,
+          "winRate": 16.67,
+          "returnPct": -4.8494,
+          "maxDrawdownPct": 5.6897,
+          "profitFactor": 0.1317,
+          "avgWinPct": 1.4982,
+          "avgLossPct": 2.2756,
+          "fees": 0.014535,
+          "slippage": 0.005817
+        },
+        {
+          "asset": "BTC",
+          "trades": 5,
+          "winRate": 40,
+          "returnPct": -0.018,
+          "maxDrawdownPct": 1.7054,
+          "profitFactor": 0.9548,
+          "avgWinPct": 0.7277,
+          "avgLossPct": 0.5081,
+          "fees": 0.006259,
+          "slippage": 0.002505
+        },
+        {
+          "asset": "ETH",
+          "trades": 10,
+          "winRate": 30,
+          "returnPct": -1.3508,
+          "maxDrawdownPct": 2.7875,
+          "profitFactor": 0.5261,
+          "avgWinPct": 1.9927,
+          "avgLossPct": 1.6232,
+          "fees": 0.012463,
+          "slippage": 0.004988
+        },
+        {
+          "asset": "LINK",
+          "trades": 13,
+          "winRate": 15.38,
+          "returnPct": -5.5372,
+          "maxDrawdownPct": 6.8378,
+          "profitFactor": 0.1366,
+          "avgWinPct": 1.7895,
+          "avgLossPct": 2.3825,
+          "fees": 0.015795,
+          "slippage": 0.006321
+        },
+        {
+          "asset": "AVAX",
+          "trades": 15,
+          "winRate": 20,
+          "returnPct": -6.0325,
+          "maxDrawdownPct": 8.7459,
+          "profitFactor": 0.2777,
+          "avgWinPct": 3.164,
+          "avgLossPct": 2.8488,
+          "fees": 0.018277,
+          "slippage": 0.007314
+        },
+        {
+          "asset": "DOGE",
+          "trades": 14,
+          "winRate": 28.57,
+          "returnPct": -1.2815,
+          "maxDrawdownPct": 4.8203,
+          "profitFactor": 0.719,
+          "avgWinPct": 3.1864,
+          "avgLossPct": 1.7728,
+          "fees": 0.017523,
+          "slippage": 0.007013
+        },
+        {
+          "asset": "ADA",
+          "trades": 13,
+          "winRate": 23.08,
+          "returnPct": -1.8549,
+          "maxDrawdownPct": 4.8504,
+          "profitFactor": 0.6119,
+          "avgWinPct": 3.8548,
+          "avgLossPct": 1.8899,
+          "fees": 0.016246,
+          "slippage": 0.006502
+        },
+        {
+          "asset": "XRP",
+          "trades": 9,
+          "winRate": 33.33,
+          "returnPct": 0.145,
+          "maxDrawdownPct": 3.8512,
+          "profitFactor": 1.0659,
+          "avgWinPct": 3.8548,
+          "avgLossPct": 1.8083,
+          "fees": 0.011364,
+          "slippage": 0.004548
+        },
+        {
+          "asset": "LTC",
+          "trades": 14,
+          "winRate": 28.57,
+          "returnPct": -1.1746,
+          "maxDrawdownPct": 4.8312,
+          "profitFactor": 0.7413,
+          "avgWinPct": 3.2866,
+          "avgLossPct": 1.7734,
+          "fees": 0.017447,
+          "slippage": 0.006982
+        },
+        {
+          "asset": "DOT",
+          "trades": 17,
+          "winRate": 23.53,
+          "returnPct": -5.502,
+          "maxDrawdownPct": 8.0787,
+          "profitFactor": 0.3163,
+          "avgWinPct": 2.5954,
+          "avgLossPct": 2.5244,
+          "fees": 0.020871,
+          "slippage": 0.008353
+        },
+        {
+          "asset": "BONK",
+          "trades": 12,
+          "winRate": 33.33,
+          "returnPct": 3.4282,
+          "maxDrawdownPct": 6.3993,
+          "profitFactor": 1.7933,
+          "avgWinPct": 8.0559,
+          "avgLossPct": 2.2461,
+          "fees": 0.015546,
+          "slippage": 0.006221
+        },
+        {
+          "asset": "UNI",
+          "trades": 15,
+          "winRate": 20,
+          "returnPct": -4.4656,
+          "maxDrawdownPct": 4.6926,
+          "profitFactor": 0.1431,
+          "avgWinPct": 1.0141,
+          "avgLossPct": 1.7711,
+          "fees": 0.018242,
+          "slippage": 0.0073
+        }
+      ]
+    },
+    "ALT (win-rate priority): final stack + profit trail arm 4x cost, give back 35%": {
+      "pooled": {
+        "trades": 155,
+        "wins": 67,
+        "winRate": 43.225806451612904,
+        "expectancyPct": -0.5502290322580647,
+        "avgWinPct": 2.0061925373134337,
+        "avgLossPct": -2.4965954545454543,
+        "profitFactor": 0.6118099921529504,
+        "meanReturnPct": -1.7638916666666666,
+        "worstAssetReturnPct": -5.4939,
+        "meanMaxDdPct": 3.7047833333333333,
+        "worstMaxDdPct": 6.8635,
+        "feesPaid": 0.19161099999999998,
+        "slippagePaid": 0.076683,
+        "exits": {
+          "profit_trail": 65,
+          "trend": 89,
+          "stop": 1
+        },
+        "rejected": 3879
+      },
+      "perAsset": [
+        {
+          "asset": "SOL",
+          "trades": 13,
+          "winRate": 23.08,
+          "returnPct": -4.9963,
+          "maxDrawdownPct": 5.5805,
+          "profitFactor": 0.1827,
+          "avgWinPct": 1.518,
+          "avgLossPct": 2.4924,
+          "fees": 0.015772,
+          "slippage": 0.006312
+        },
+        {
+          "asset": "BTC",
+          "trades": 5,
+          "winRate": 80,
+          "returnPct": 1.6405,
+          "maxDrawdownPct": 0.6259,
+          "profitFactor": 6.8673,
+          "avgWinPct": 1.9105,
+          "avgLossPct": 1.1128,
+          "fees": 0.006326,
+          "slippage": 0.002532
+        },
+        {
+          "asset": "ETH",
+          "trades": 10,
+          "winRate": 40,
+          "returnPct": -0.3228,
+          "maxDrawdownPct": 1.3369,
+          "profitFactor": 0.8885,
+          "avgWinPct": 2.4439,
+          "avgLossPct": 1.8337,
+          "fees": 0.012489,
+          "slippage": 0.004998
+        },
+        {
+          "asset": "LINK",
+          "trades": 14,
+          "winRate": 50,
+          "returnPct": -2.074,
+          "maxDrawdownPct": 5.1234,
+          "profitFactor": 0.6337,
+          "avgWinPct": 2.028,
+          "avgLossPct": 3.2002,
+          "fees": 0.017367,
+          "slippage": 0.00695
+        },
+        {
+          "asset": "AVAX",
+          "trades": 16,
+          "winRate": 31.25,
+          "returnPct": -5.4939,
+          "maxDrawdownPct": 6.8635,
+          "profitFactor": 0.3114,
+          "avgWinPct": 2.0286,
+          "avgLossPct": 2.9609,
+          "fees": 0.019563,
+          "slippage": 0.007829
+        },
+        {
+          "asset": "DOGE",
+          "trades": 14,
+          "winRate": 35.71,
+          "returnPct": -2.2883,
+          "maxDrawdownPct": 3.5111,
+          "profitFactor": 0.4794,
+          "avgWinPct": 1.6909,
+          "avgLossPct": 1.9594,
+          "fees": 0.017229,
+          "slippage": 0.006895
+        },
+        {
+          "asset": "ADA",
+          "trades": 13,
+          "winRate": 61.54,
+          "returnPct": 1.5439,
+          "maxDrawdownPct": 1.3825,
+          "profitFactor": 1.6407,
+          "avgWinPct": 1.9843,
+          "avgLossPct": 1.9351,
+          "fees": 0.016488,
+          "slippage": 0.006599
+        },
+        {
+          "asset": "XRP",
+          "trades": 10,
+          "winRate": 40,
+          "returnPct": -1.3837,
+          "maxDrawdownPct": 2.4686,
+          "profitFactor": 0.5911,
+          "avgWinPct": 1.9873,
+          "avgLossPct": 2.2415,
+          "fees": 0.012371,
+          "slippage": 0.004951
+        },
+        {
+          "asset": "LTC",
+          "trades": 15,
+          "winRate": 46.67,
+          "returnPct": 0.2616,
+          "maxDrawdownPct": 3.3878,
+          "profitFactor": 1.0742,
+          "avgWinPct": 2.3886,
+          "avgLossPct": 1.9456,
+          "fees": 0.01878,
+          "slippage": 0.007516
+        },
+        {
+          "asset": "DOT",
+          "trades": 17,
+          "winRate": 47.06,
+          "returnPct": -3.4951,
+          "maxDrawdownPct": 5.0573,
+          "profitFactor": 0.5287,
+          "avgWinPct": 1.9667,
+          "avgLossPct": 3.3067,
+          "fees": 0.02107,
+          "slippage": 0.008432
+        },
+        {
+          "asset": "BONK",
+          "trades": 13,
+          "winRate": 46.15,
+          "returnPct": -0.5168,
+          "maxDrawdownPct": 3.237,
+          "profitFactor": 0.8671,
+          "avgWinPct": 2.1588,
+          "avgLossPct": 2.1339,
+          "fees": 0.016059,
+          "slippage": 0.006427
+        },
+        {
+          "asset": "UNI",
+          "trades": 15,
+          "winRate": 40,
+          "returnPct": -4.0418,
+          "maxDrawdownPct": 5.8829,
+          "profitFactor": 0.3907,
+          "avgWinPct": 1.7366,
+          "avgLossPct": 2.9631,
+          "fees": 0.018097,
+          "slippage": 0.007242
+        }
+      ]
+    }
+  }
+}

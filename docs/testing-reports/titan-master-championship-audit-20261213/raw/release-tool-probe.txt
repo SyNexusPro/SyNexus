@@ -1,0 +1,64 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+{
+  "generatedAt": "2026-12-13T12:29:36.265Z",
+  "liveTradingExecuted": false,
+  "liveExecutionPermitted": false,
+  "research": {
+    "usedMarketData": true,
+    "mentionsUnavailable": true,
+    "mentionsNansen": true,
+    "mentionsRugcheck": true,
+    "excerpt": "Hera research finished in 28621ms. LIVE readings are measurements. Anything else is context, not a prediction presented as fact. Resolved BONK DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263. Resolved from the known SyNexus symbol map. Cross-verify DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 on solana via route primary=helius market=birdeye cross=dexscreener. "
+  },
+  "crossVerify": {
+    "ok": true,
+    "providers": {
+      "dexscreener": "LIVE",
+      "helius": "LIVE",
+      "birdeye": "LIVE",
+      "rugcheck": "UNAVAILABLE",
+      "raydium": "LIVE",
+      "nansen": "CACHED",
+      "flux": "LIVE"
+    },
+    "agreement": "aligned",
+    "dexFreshness": "LIVE",
+    "nansenFreshness": "CACHED",
+    "nansenOk": true,
+    "rugcheckOk": false,
+    "heliusNote": "Solana fallback: account present on Solana.",
+    "liveTrading": false
+  },
+  "nansen": {
+    "screenerOk": true,
+    "screenerFreshness": "LIVE",
+    "tokenOk": true,
+    "tokenFreshness": "LIVE",
+    "liveTrading": false
+  },
+  "coinGecko": {
+    "status": 200,
+    "usdPresent": true
+  },
+  "dexscreener": {
+    "pairs": 30,
+    "symbol": "Bonk",
+    "pricePresent": true
+  },
+  "rugcheck": {
+    "ok": false
+  },
+  "solana": {
+    "probeOk": true,
+    "slotPresent": true,
+    "source": "fallback"
+  },
+  "alchemy": {
+    "ethConfigured": true,
+    "ethOk": true,
+    "ethBlockPresent": true,
+    "solConfigured": true,
+    "solOk": true,
+    "solSlotPresent": true
+  }
+}

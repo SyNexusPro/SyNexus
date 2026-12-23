@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-18T03:29:44.384Z",
+  "status": "PASS",
+  "passed": true,
+  "checks": {
+    "ephemeralAccountsCreated": true,
+    "signInBoth": true,
+    "aal1WatchlistWriteBlockedByMfaRls": true,
+    "adminSeededAccountAWatchlist": true,
+    "accountACanReadOwnWatchlist": true,
+    "accountBSeesZeroAccountAWatchlists": true,
+    "accountBCannotDeleteAccountAWatchlist": true,
+    "accountBSeesZeroAccountAProfiles": true,
+    "accountBSeesZeroAccountASecurityEvents": true,
+    "accountBCannotInsertAsAccountA": true,
+    "accountARowIntact": true,
+    "logoutClearsSession": true
+  },
+  "note": "Executed against live Supabase Auth + Postgres RLS using two isolated ephemeral accounts that were deleted immediately upon completion."
+}

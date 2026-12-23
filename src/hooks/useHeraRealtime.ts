@@ -57,6 +57,16 @@ export function useHeraRealtime(options: Options) {
   }, []);
 
   useEffect(() => {
+    const onPageHide = () => heraLiveVoice.disconnect();
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      // Disconnect on real unmount (e.g. route exit) while letting StrictMode immediate remounts re-connect cleanly.
+      heraLiveVoice.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
     if (!live || unavailable) {
       heraLiveVoice.disconnect();
       if (!unavailable) {
@@ -72,9 +82,9 @@ export function useHeraRealtime(options: Options) {
       seedText: seed.length >= 6 ? seed : "",
       contextNote: contextRef.current,
     });
-    return () => {
-      heraLiveVoice.disconnect();
-    };
+    // Keep the WebRTC session warm across StrictMode remounts / brief effect churn.
+    // Hard disconnect only when this effect re-enters with live=false (app hidden / screen closed).
+    return undefined;
   }, [live, unavailable]);
 
   const sendText = useCallback((text: string) => {
@@ -99,10 +109,10 @@ export function useHeraRealtime(options: Options) {
     setMutedState(true);
   }, []);
 
-  const retry = useCallback(() => {
+  const retry = useCallback((): Promise<boolean> => {
     setUnavailable(false);
     setError(null);
-    void heraLiveVoice.connect({
+    return heraLiveVoice.connect({
       history: historyRef.current,
       seedText: seedRef.current?.trim() ?? "",
       contextNote: contextRef.current,

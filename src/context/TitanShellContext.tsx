@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useLocation } from "react-router-dom";
 import {
+  consumePostRedirectLogin,
   ORACLE_CLOSE_CHAT_EVENT,
   ORACLE_OPEN_CHAT_EVENT,
   ORACLE_OPEN_LOGIN_EVENT,
@@ -81,6 +82,14 @@ export function TitanShellProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (consumePostRedirectLogin()) {
+      if (sheetOpenRef.current && sheetModeRef.current === "chat") {
+        endActiveChatSession();
+      }
+      setSheetMode("login");
+      setSheetOpen(true);
+      return;
+    }
     if (sheetOpenRef.current && sheetModeRef.current === "chat") {
       endActiveChatSession();
     }

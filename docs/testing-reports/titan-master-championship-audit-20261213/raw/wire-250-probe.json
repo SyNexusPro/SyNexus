@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-13T12:28:37Z",
+  "requestedTests": 250,
+  "articlesAvailable": 0,
+  "articlesValidated": 0,
+  "untestedShortfall": 250,
+  "timestampPresent": 0,
+  "timestampMissing": 0,
+  "categoryPresent": 0,
+  "linksCheckedOk": 0,
+  "linksFailedOrMissing": 0,
+  "duplicateTitles": 0,
+  "endpointProbes": [
+    {
+      "id": "endpoint:https://www.synexus.pro/api/wire",
+      "pass": true,
+      "status": 404,
+      "ms": 579,
+      "len": 21
+    },
+    {
+      "id": "endpoint:https://www.synexus.pro/api/wire/feed",
+      "pass": true,
+      "status": 404,
+      "ms": 287,
+      "len": 21
+    },
+    {
+      "id": "endpoint:https://www.synexus.pro/api/wire/news",
+      "pass": true,
+      "status": 404,
+      "ms": 278,
+      "len": 21
+    },
+    {
+      "id": "endpoint:https://www.synexus.pro/api/community/wire",
+      "pass": true,
+      "status": 404,
+      "ms": 330,
+      "len": 21
+    },
+    {
+      "id": "endpoint:https://www.synexus.pro/api/community/wire-desk",
+      "pass": true,
+      "status": 404,
+      "ms": 224,
+      "len": 21
+    },
+    {
+      "id": "endpoint:https://www.synexus.pro/api/olympus/wire",
+      "pass": true,
+      "status": 404,
+      "ms": 228,
+      "len": 21
+    },
+    {
+      "id": "endpoint:https://www.synexus.pro/api/news",
+      "pass": true,
+      "status": 404,
+      "ms": 257,
+      "len": 21
+    },
+    {
+      "id": "endpoint:https://www.synexus.pro/api/news/feed",
+      "pass": true,
+      "status": 404,
+      "ms": 207,
+      "len": 21
+    },
+    {
+      "id": "endpoint:https://www.synexus.pro/community",
+      "pass": true,
+      "status": 200,
+      "ms": 214,
+      "len": 7808
+    },
+    {
+      "id": "endpoint:https://www.synexus.pro/wire",
+      "pass": true,
+      "status": 200,
+      "ms": 206,
+      "len": 7808
+    },
+    {
+      "id": "html_links:https://www.synexus.pro/community",
+      "pass": true,
+      "linkCount": 9
+    },
+    {
+      "id": "html_links:https://www.synexus.pro/wire",
+      "pass": true,
+      "linkCount": 9
+    }
+  ],
+  "sample": [],
+  "note": "Only live-fetched articles counted. Shortfall recorded as UNTESTED, not pass."
+}

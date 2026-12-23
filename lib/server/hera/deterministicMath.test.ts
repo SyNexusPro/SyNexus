@@ -21,4 +21,31 @@ describe("deterministic Hera calculation", () => {
     assert.equal(deterministicCalculation("How was your morning?"), null);
     assert.equal(deterministicCalculation("What is the price of SOL?"), null);
   });
+
+  it("computes exposure headroom, trailing profit floor, stop trigger, and price-first market cap", () => {
+    assert.equal(
+      deterministicCalculation(
+        "Under 50% hard max exposure, if a paper wallet holds $4800 and already has $960 in open paper positions, what is the maximum additional USD size Alexis may open?",
+      )?.value,
+      "1440",
+    );
+    assert.equal(
+      deterministicCalculation(
+        "A paper trailing rule retains 60% of peak net profit. If peak net profit reaches +40%, what net profit percentage floor is protected?",
+      )?.value,
+      "24",
+    );
+    assert.equal(
+      deterministicCalculation(
+        "A paper position opens at $200. With an 8% stop-loss trigger, at what exact USD price does the stop trigger?",
+      )?.value,
+      "184",
+    );
+    assert.equal(
+      deterministicCalculation(
+        "A token trades at $0.50 with a circulating supply of 40,000,000. What is its exact circulating market cap in USD?",
+      )?.value,
+      "20000000",
+    );
+  });
 });

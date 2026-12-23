@@ -1,0 +1,11 @@
+{
+  "createdAt": "2026-12-13T12:44:15Z",
+  "productionSha": "2183d8fe9b55799b80fef37a354a922497525126",
+  "productionDeploymentId": "dpl_D7QbvAp9oSqbMujPNNqnKjtTpZ8Z",
+  "checkpointBranch": "checkpoint/pre-reconcile-prod-20261213-124414",
+  "checkpointTag": "checkpoint/pre-reconcile-prod-20261213-124414",
+  "releaseCandidateLocal": "6e6d9b1033277651c2608249a292e349dfb40c91",
+  "note": "Secure recovery of working production before reconcile. No force-push/delete.",
+  "liveTrading": false,
+  "productionModifyPendingOwnerFlow": true
+}

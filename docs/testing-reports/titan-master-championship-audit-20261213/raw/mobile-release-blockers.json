@@ -1,0 +1,60 @@
+{
+  "apple": {
+    "iosDir": true,
+    "xcodeproj": [
+      "ios/SyNexusllc.xcodeproj",
+      "ios/App/App.xcodeproj"
+    ],
+    "infoPlists": [
+      "ios/App/App/Info.plist",
+      "ios/SyNexusllc/Info.plist"
+    ],
+    "bundleIds": [
+      "com.synexus.app"
+    ],
+    "developmentTeams": [
+      "EMPTY"
+    ],
+    "codeSignStyle": [
+      "Automatic"
+    ],
+    "entitlements": [
+      "ios/App/App/App.entitlements"
+    ],
+    "capacitorConfig": "capacitor.config.ts",
+    "capacitorAppId": "com.synexus.app",
+    "xcodebuildListOk": true,
+    "xcodebuildListTail": "Command line invocation:\n    /Users/chrisdebates/Downloads/Xcode.app/Contents/Developer/usr/bin/xcodebuild -list -project ios/SyNexusllc.xcodeproj\n\nInformation about project \"SyNexusllc\":\n    Targets:\n        SyNexusllc\n\n    Build Configurations:\n        Debug\n        Release\n\n    If no build configuration is specified and -scheme is not passed then \"Release\" is used.\n\n    Schemes:\n        SyNexusllc\n\n"
+  },
+  "google": {
+    "versionCode": 17,
+    "versionName": "1.15-hera",
+    "applicationId": "com.titanai.hera",
+    "manifestExists": true,
+    "signingConfigsInGradle": true,
+    "releaseSigningConfigured": false,
+    "releaseApks": [
+      "releases/hera-companion-1.11-debug.apk",
+      "releases/hera-companion-1.9-debug.apk",
+      "releases/Hera-companion-debug.apk",
+      "releases/hera-companion-1.8-debug-pre-micstop.apk",
+      "releases/hera-companion-1.8-debug.apk",
+      "releases/hera-companion-1.10-debug.apk",
+      "releases/hera-companion-1.15-debug.apk",
+      "releases/hera-companion-1.13-debug.apk",
+      "releases/hera-companion-1.14-debug.apk",
+      "releases/Hera-owner-debug.apk"
+    ],
+    "aabCount": 0,
+    "playUploadNote": "Play Console requires signed AAB; APK OTA is companion path only"
+  },
+  "blockers": [
+    "Apple: DEVELOPMENT_TEAM empty/unset in pbxproj \u2014 signing/TestFlight blocked until team configured",
+    "Google: release signingConfig/storeFile not present in hera-android gradle \u2014 Play upload signing not configured in-repo",
+    "Google: no .aab artifact in workspace \u2014 Play Console upload package missing",
+    "CRITICAL security: alexis_job_queue RLS disabled (championship FAIL) \u2014 release blocker independent of stores",
+    "Store portals (App Store Connect / Play Console) not accessed \u2014 eligibility, privacy nutrition, content rating UNTESTED",
+    "IAP: RevenueCat/Stripe/Paddle absent by policy \u2014 membership store compliance path UNTESTED",
+    "Physical device E2E: wake word, barge-in, companion install smoke UNTESTED"
+  ]
+}

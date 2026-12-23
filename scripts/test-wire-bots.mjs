@@ -31,7 +31,7 @@ loadEnvFile(resolve(process.cwd(), ".env"));
 
 const dbUrl = process.env.SUPABASE_DB_URL?.trim();
 const supabaseUrl = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").trim();
-const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || "").trim();
+const serviceKey = (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
 if (!dbUrl) {
   console.error("SUPABASE_DB_URL is missing.");

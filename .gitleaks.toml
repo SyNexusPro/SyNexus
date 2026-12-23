@@ -1,0 +1,19 @@
+# SyNexus Gitleaks config — reduce false positives from storage keys / fixtures.
+title = "SyNexus"
+
+[allowlist]
+description = "Local storage keys, test fixtures, public publishable keys, Solana mints"
+paths = [
+  '''docs/testing-reports/''',
+  '''.*\.test\.ts$''',
+  '''.*\.test\.tsx$''',
+  '''ios/App/App/public/assets/''',
+  '''hera-android/.*/assets/www/assets/''',
+]
+regexes = [
+  '''synexus_[a-z0-9_]+''',
+  '''sb_publishable_''',
+  '''phase1-isolation-signing-key''',
+  '''hera-intel-test-key''',
+  '''test-signing-key''',
+]

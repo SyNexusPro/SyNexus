@@ -1,0 +1,31 @@
+{
+  "apple": {
+    "capacitorConfig": true,
+    "iosDir": true,
+    "xcodeProj": true,
+    "infoPlist": true
+  },
+  "android": {
+    "versionCode": 17,
+    "versionName": "1.15-hera",
+    "applicationId": "com.titanai.hera",
+    "manifest": true
+  },
+  "payments": {
+    "revenueCatInPackage": false,
+    "stripeInPackage": false,
+    "paddleInPackage": false,
+    "note": "SyNexus permanent rules forbid restoring abandoned payment SDKs; store IAP compliance must be verified by owner in App Store Connect / Play Console \u2014 credentials not accessed in this audit."
+  },
+  "tooling": {
+    "xcodebuild": "/usr/bin/xcodebuild",
+    "fastlane": null,
+    "adb": null
+  },
+  "evidence": {
+    "testflightEligibility": "UNTESTED \u2014 requires Apple Developer portal access",
+    "playConsole": "UNTESTED \u2014 requires Google Play Console access",
+    "signingCerts": "UNTESTED \u2014 secrets not inspected",
+    "provisioning": "UNTESTED"
+  }
+}

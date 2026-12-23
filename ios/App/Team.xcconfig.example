@@ -1,2 +1,3 @@
 // Copy to Team.xcconfig (gitignored) and set your Apple Developer Team ID.
+// SYNEXUS LLC (Organization) Team ID example: TYTQVK9B48
 APPLE_DEVELOPMENT_TEAM = YOURTEAMID

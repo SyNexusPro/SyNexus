@@ -4,7 +4,7 @@
  * Uses lowercase `apikey` header (Bearer is rejected). Never call /api/v1/trade/* from SyNexus.
  * Solana-primary when chain filters apply.
  */
-import { cacheGetJson, cacheSetJson, fetchWithRetry } from "./httpUtil.js";
+import { cacheGetJson, cacheSetJson, dedupeInFlight, fetchWithRetry, getProviderBreaker } from "./httpUtil.js";
 
 export const DEFAULT_NANSEN_API_URL = "https://api.nansen.ai";
 const CACHE_TTL_MS = 45_000;
@@ -20,9 +20,16 @@ export type NansenBrief = {
   liveTrading: false;
 };
 
+/**
+ * Nansen is DISABLED for now (owner decision, 2026-12-18). While true: no Nansen key is read,
+ * no request is sent, and every brief reports NOT_CONFIGURED. Re-enable only with owner approval.
+ */
+export const NANSEN_DISABLED = true;
+
 let nansenCreditsCoolUntil = 0;
 
 function apiKey(env: Record<string, string | undefined>): string | null {
+  if (NANSEN_DISABLED) return null;
   const key = (env.NANSEN_API_KEY || "").trim();
   return key.length > 8 && key !== "[SENSITIVE]" ? key : null;
 }
@@ -56,6 +63,10 @@ function creditsRestrictedBrief(extra?: string): NansenBrief {
   };
 }
 
+export function nansenQuotaSnapshot() {
+  return getProviderBreaker("nansen").snapshot();
+}
+
 async function nansenPost(
   path: string,
   body: Record<string, unknown>,
@@ -71,37 +82,55 @@ async function nansenPost(
 }> {
   const key = apiKey(env);
   if (!key) return { ok: false, status: 0, json: null, credits: null, error: "not_configured" };
-  if (fetchImpl === fetch && Date.now() < nansenCreditsCoolUntil) {
-    return { ok: false, status: 403, json: { code: "insufficient_credits" }, credits: "0", error: "credits_cooldown", insufficientCredits: true };
+  const breaker = getProviderBreaker("nansen");
+  if (fetchImpl === fetch && (breaker.isOpen() || Date.now() < nansenCreditsCoolUntil)) {
+    return {
+      ok: false,
+      status: 403,
+      json: { code: "insufficient_credits" },
+      credits: "0",
+      error: `credits_cooldown (${breaker.remainingCooldownSec()}s)`,
+      insufficientCredits: true,
+    };
   }
   const url = `${nansenApiBase(env)}${path.startsWith("/") ? path : `/${path}`}`;
-  try {
-    const res = await fetchWithRetry(
-      url,
-      {
-        method: "POST",
-        headers: {
-          accept: "application/json",
-          "content-type": "application/json",
-          apikey: key,
+  const dedupeKey = `nansen:${path}:${JSON.stringify(body)}`;
+  const run = async () => {
+    try {
+      const res = await fetchWithRetry(
+        url,
+        {
+          method: "POST",
+          headers: {
+            accept: "application/json",
+            "content-type": "application/json",
+            apikey: key,
+          },
+          body: JSON.stringify(body),
+          timeoutMs: 20_000,
+          retries: 0,
+          retryOn: [408, 425, 500, 502, 503, 504],
         },
-        body: JSON.stringify(body),
-        timeoutMs: 20_000,
-        retries: 0,
-        retryOn: [408, 425, 500, 502, 503, 504],
-      },
-      fetchImpl,
-    );
-    const credits = res.headers.get("x-nansen-credits-used");
-    const json = await res.json().catch(() => null);
-    const insufficientCredits = isInsufficientCredits(res.status, json);
-    if (insufficientCredits && fetchImpl === fetch) {
-      nansenCreditsCoolUntil = Date.now() + CREDITS_COOLDOWN_MS;
+        fetchImpl,
+      );
+      const credits = res.headers.get("x-nansen-credits-used");
+      const json = await res.json().catch(() => null);
+      const insufficientCredits = isInsufficientCredits(res.status, json);
+      if (insufficientCredits && fetchImpl === fetch) {
+        nansenCreditsCoolUntil = Date.now() + CREDITS_COOLDOWN_MS;
+        breaker.recordQuotaOrRestricted(res.status, "insufficient_credits", CREDITS_COOLDOWN_MS);
+      } else if (res.ok && fetchImpl === fetch) {
+        breaker.recordSuccess(res.status);
+      } else if (fetchImpl === fetch) {
+        breaker.recordFailure(res.status, `HTTP ${res.status}`, 3, 60_000);
+      }
+      return { ok: res.ok, status: res.status, json, credits, insufficientCredits };
+    } catch (err) {
+      if (fetchImpl === fetch) breaker.recordFailure(0, err instanceof Error ? err.message : "error", 3, 60_000);
+      return { ok: false, status: 0, json: null, credits: null, error: err instanceof Error ? err.message : "error" };
     }
-    return { ok: res.ok, status: res.status, json, credits, insufficientCredits };
-  } catch (err) {
-    return { ok: false, status: 0, json: null, credits: null, error: err instanceof Error ? err.message : "error" };
-  }
+  };
+  return fetchImpl === fetch ? dedupeInFlight(dedupeKey, run) : run();
 }
 
 /** Low-cost Solana token screener sample for connectivity + smart-money context. */

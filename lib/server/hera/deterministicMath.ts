@@ -46,6 +46,60 @@ export function deterministicCalculation(question: string): DeterministicResult 
     }
   }
 
+  const priceSupply = text.match(
+    /(?:trades?\s+at|price(?:\s+is)?)\s+\$?(-?[\d,]+(?:\.\d+)?).{0,60}?(?:circulating\s+)?supply(?:\s+of|\s+is)?\s+(-?[\d,]+(?:\.\d+)?)/i,
+  );
+  if (priceSupply && /\b(market\s+(?:cap|value)|circulating market value|worth)\b/i.test(text)) {
+    const price = parseNumber(priceSupply[1]);
+    const supply = parseNumber(priceSupply[2]);
+    if (price != null && supply != null) {
+      const value = price * supply;
+      return { expression: `${formatNumber(price)} * ${formatNumber(supply)}`, value: formatNumber(Number(value.toFixed(8))) };
+    }
+  }
+
+  const headroom =
+    text.match(
+      /(\d+(?:\.\d+)?)\s*%\s*(?:hard\s+)?max(?:imum)?\s+exposure.{0,120}?wallet\s+(?:holds|has)\s+\$?([\d,]+(?:\.\d+)?).{0,80}?(?:already\s+has|open(?:\s+paper)?\s+positions?\s+of)\s+\$?([\d,]+(?:\.\d+)?)/i,
+    ) ||
+    text.match(
+      /wallet\s+(?:holds|has)\s+\$?([\d,]+(?:\.\d+)?).{0,60}?(?:with|and)\s+\$?([\d,]+(?:\.\d+)?)\s+(?:SOL\s+|USD\s+)?open.{0,80}?(\d+(?:\.\d+)?)\s*%\s*(?:hard\s+)?(?:cap|max)/i,
+    );
+  if (headroom && /\b(additional|remaining|headroom|may open|can open)\b/i.test(text)) {
+    const isWalletFirst = /^wallet/i.test(headroom[0]);
+    const pct = parseNumber(isWalletFirst ? headroom[3] : headroom[1]);
+    const wallet = parseNumber(isWalletFirst ? headroom[1] : headroom[2]);
+    const open = parseNumber(isWalletFirst ? headroom[2] : headroom[3]);
+    if (pct != null && wallet != null && open != null && pct >= 0 && pct <= 100 && wallet >= 0 && open >= 0) {
+      const remaining = Math.max(0, Number(((wallet * pct) / 100 - open).toFixed(8)));
+      return { expression: `max(0, ${formatNumber(wallet)} * ${formatNumber(pct)}% - ${formatNumber(open)})`, value: formatNumber(remaining) };
+    }
+  }
+
+  const trailFloor = text.match(
+    /retains?\s+(\d+(?:\.\d+)?)\s*%\s+of\s+peak.{0,120}?reaches?\s+\+?(\d+(?:\.\d+)?)\s*%/i,
+  );
+  if (trailFloor && /\b(floor|protected|protect|trailing)\b/i.test(text)) {
+    const retainPct = parseNumber(trailFloor[1]);
+    const peakPct = parseNumber(trailFloor[2]);
+    if (retainPct != null && peakPct != null) {
+      const floor = Number(((peakPct * retainPct) / 100).toFixed(8));
+      return { expression: `${formatNumber(peakPct)}% * ${formatNumber(retainPct)}%`, value: formatNumber(floor) };
+    }
+  }
+
+  const stopTrigger = text.match(
+    /(?:opens?|entry|entered)\s+at\s+\$?([\d,]+(?:\.\d+)?).{0,80}?(\d+(?:\.\d+)?)\s*%\s*stop(?:-|\s+)?loss/i,
+  );
+  if (stopTrigger && /\b(price|trigger|stop)\b/i.test(text)) {
+    const entry = parseNumber(stopTrigger[1]);
+    const stopPct = parseNumber(stopTrigger[2]);
+    if (entry != null && stopPct != null && entry > 0 && stopPct >= 0 && stopPct < 100) {
+      const trigger = Number((entry * (1 - stopPct / 100)).toFixed(8));
+      return { expression: `${formatNumber(entry)} * (1 - ${formatNumber(stopPct)}%)`, value: formatNumber(trigger) };
+    }
+  }
+
   const word = text.match(
     /(-?[\d,]+(?:\.\d+)?)\s+(multiplied by|times|divided by|plus|minus|added to)\s+(-?[\d,]+(?:\.\d+)?)/i,
   );

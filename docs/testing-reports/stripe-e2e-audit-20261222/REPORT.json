@@ -1,0 +1,121 @@
+{
+  "generatedAt": "2026-12-22T16:33:33.160Z",
+  "environment": "isolated_stripe_claimable_sandbox",
+  "stripeAccount": "acct_1UpUMAA9fm4a2Tqb",
+  "productionStatus": {
+    "mode": "live",
+    "configured": true,
+    "publishableKeyMode": "live"
+  },
+  "alexisLiveHardOff": true,
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "overall": "PASS"
+  },
+  "checks": [
+    {
+      "id": "env_isolation_test_mode",
+      "title": "Isolated Stripe test environment active (test keys + prices + webhook)",
+      "pass": true,
+      "evidence": "mode=test configured=true pub=test wh=true nl=price_1UpVxQA9… pan=price_1UpVxRA9…"
+    },
+    {
+      "id": "prod_live_untouched",
+      "title": "Production Stripe remains live/configured (not overwritten by test)",
+      "pass": true,
+      "evidence": "prod mode=live configured=true pub=live"
+    },
+    {
+      "id": "alexis_live_hard_off",
+      "title": "Alexis live trading remains hard-off",
+      "pass": true,
+      "evidence": "ALEXIS_LIVE_EXECUTION_HARD_OFF=true mayExecuteRealFills=false"
+    },
+    {
+      "id": "checkout_next_level",
+      "title": "Next Level $10 checkout + 30-day trial",
+      "pass": true,
+      "evidence": "session=cs_test_a0HojZu0BvIRjJBQ7YOM60MRDFPO68HNYj7MoSpA8Nl8HaGiKzN5DuYWBi livemode=false amount_total=0 unit=1000 interval=month trialApplied=true priceMatch=true"
+    },
+    {
+      "id": "checkout_pantheon",
+      "title": "Pantheon $20 checkout + 30-day trial",
+      "pass": true,
+      "evidence": "session=cs_test_a0VT1hZe1yh0ZRj3lxytxAoOZdQRBVqXcbNDKi4O6enKrgvD1uF47UorPU livemode=false amount_total=0 unit=2000 interval=month trialApplied=true priceMatch=true"
+    },
+    {
+      "id": "payment_success_tok_visa",
+      "title": "Successful payment method (tok_visa / 4242) starts subscription",
+      "pass": true,
+      "evidence": "pm=pm_1UpW07A9fm4a2TqbFs7fQy9r last4=4242 sub=sub_1UpW08A9fm4a2TqbwR0Lj6s3 status=trialing trialDays≈30 livemode=false"
+    },
+    {
+      "id": "payment_declined_tok_chargeDeclined",
+      "title": "Declined payment (tok_chargeDeclined) rejected by Stripe",
+      "pass": true,
+      "evidence": "status=402 message=Your card was declined. (This is an unclaimed Stripe sandbox. Dashboard links in this error message will not work until the sandbox is claimed.)"
+    },
+    {
+      "id": "webhook_signature",
+      "title": "Webhook delivery signature validation (HMAC + fail-closed)",
+      "pass": true,
+      "evidence": "validSig=true badSig=false tampered=false secretKind=whsec_"
+    },
+    {
+      "id": "membership_next_level_trial",
+      "title": "Next Level membership activates on trial webhook (permissions)",
+      "pass": true,
+      "evidence": "action=applied status=trialing product=next_level_monthly social=false plan=BASIC"
+    },
+    {
+      "id": "membership_pantheon_trial",
+      "title": "Pantheon membership activates on trial webhook (Alexis + social)",
+      "pass": true,
+      "evidence": "action=applied status=trialing product=the_pantheon_monthly social=true plan=PRO alexisGate=pantheon developer=false"
+    },
+    {
+      "id": "duplicate_webhook_idempotent",
+      "title": "Duplicate webhooks cannot create duplicate memberships",
+      "pass": true,
+      "evidence": "first=applied second=duplicate eventId=evt_audit_nl_dup_1797957206827"
+    },
+    {
+      "id": "renewal_invoice_paid",
+      "title": "Renewal (invoice.paid) keeps membership active",
+      "pass": true,
+      "evidence": "action=applied status=active grants=true"
+    },
+    {
+      "id": "cancel_and_expire",
+      "title": "Cancellation and membership expiration revoke access",
+      "pass": true,
+      "evidence": "cancel_action=applied status=canceled grants_after_cancel=false expired_timestamp_grants=false"
+    },
+    {
+      "id": "no_unauthorized_upgrade",
+      "title": "No unauthorized membership upgrades via duplicate checkout",
+      "pass": true,
+      "evidence": "ok=false code=subscription_already_active status=409 usePortal=true"
+    },
+    {
+      "id": "supabase_membership_activation",
+      "title": "Supabase membership activation + duplicate event idempotency",
+      "pass": true,
+      "evidence": "apply=applied status=trialing product=the_pantheon_monthly dup=duplicate cleanup_status=canceled user=1a70a497-fac5-4af9-9c7e-ce6d6adc9f7e"
+    },
+    {
+      "id": "pantheon_alexis_social_permissions",
+      "title": "Pantheon grants social network; Next Level does not; owner-only developer",
+      "pass": true,
+      "evidence": "pantheon_social=true next_level_social=false developer_non_owner=false pantheon_plan=PRO (api/_routes/alexis gates pantheon||owner)"
+    },
+    {
+      "id": "webhook_delivery_simulation",
+      "title": "Webhook delivery + signature validation (sandbox whsec)",
+      "pass": true,
+      "evidence": "header=t=1797957213,v1=b7a26c65… valid=true"
+    }
+  ]
+}

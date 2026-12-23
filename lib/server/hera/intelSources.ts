@@ -1,4 +1,4 @@
-import { heliusHttpEndpoint, solanaJsonRpc } from "../helius/client.js";
+import { heliusHttpEndpoint, shyftRpcEndpoint, solanaJsonRpc } from "../helius/client.js";
 import {
   fetchPairsForToken,
   pairsFromDexPayload,
@@ -298,13 +298,22 @@ function httpRpc(raw: string): string | null {
   }
 }
 
-/** Server mint reads. An explicit SOLANA_RPC_URL wins. Otherwise Helius is used when its key is set. Never return this URL to a browser. */
+/** Server mint reads. An explicit SOLANA_RPC_URL wins. Helius is disabled for now, so keyed Alchemy Solana is next. Never return this URL to a browser. */
 export function solanaRpcEndpoint(env: HeraIntelEnv): string | null {
   const preferred = typeof env.SOLANA_RPC_URL === "string" ? env.SOLANA_RPC_URL.trim() : "";
   const explicit = preferred ? httpRpc(preferred) : null;
   if (explicit) return explicit;
   const helius = heliusHttpEndpoint(env);
   if (helius) return helius;
+  const shyft = shyftRpcEndpoint(env);
+  if (shyft) return shyft;
+  const alchemyExplicit = typeof env.ALCHEMY_SOLANA_RPC_URL === "string" ? env.ALCHEMY_SOLANA_RPC_URL.trim() : "";
+  const alchemySol = alchemyExplicit ? httpRpc(alchemyExplicit) : null;
+  if (alchemySol) return alchemySol;
+  const alchemyKey = typeof env.ALCHEMY_API_KEY === "string" ? env.ALCHEMY_API_KEY.trim() : "";
+  if (alchemyKey.length > 8 && alchemyKey !== "[SENSITIVE]") {
+    return `https://solana-mainnet.g.alchemy.com/v2/${encodeURIComponent(alchemyKey)}`;
+  }
   const fallback = typeof env.VITE_SOLANA_RPC_URL === "string" ? env.VITE_SOLANA_RPC_URL.trim() : "";
   return fallback ? httpRpc(fallback) : null;
 }

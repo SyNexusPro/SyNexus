@@ -6,16 +6,16 @@
     "titan"
   ],
   "files": {
-    "hera-android/app/src/main/java/com/titanai/hera/MainActivity.java": "36451e0677525fb367832ac3c8ab05fe6919bd7ab63ab87a8e7cff761deb8c6a",
-    "hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java": "ee9709e5de6e51421781afc4b539a2141a513002456743b479d9a06b340bb5bc",
+    "hera-android/app/src/main/java/com/titanai/hera/MainActivity.java": "489e70cfd939d90e5a14f1786593cb919d8fba9d14382635f793d9bcb95de2c4",
+    "hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java": "cd91a469db6a96f8ee7ead7a378b5e4585ad992a74ff2dc62181515c96ebfe26",
     "hera-android/app/src/main/java/com/titanai/hera/HeraWakeService.java": "2d62e799a0aaa52e054cda5b19ede7e05953013ae8b8b4b98c2f5947e0c7d03b",
     "hera-android/app/src/main/java/com/titanai/hera/CloudHttp.java": "3ef93649bed42cd4ec15fcdea0dbe0b04807cf8ec32d64661a404bdf21081b03",
     "hera-android/app/src/main/AndroidManifest.xml": "ffabeaa4386649de73ced6c410f3ca286ae0b35ff88dd2b92462a7fb02508d04",
-    "hera-android/app/build.gradle": "9ba602c5ef087703636f428faec051bf56415459004881535ca0aab6e45cf227",
-    "src/pages/OwnerHera.tsx": "95c19267593e44ccccac31a3c16c9c82f117832f21d07cc339a8070a85bb6ba1",
+    "hera-android/app/build.gradle": "38a2817c8bf5b3ec19f0074bfaa557b27c52f6d7753f060410fe53d67405a80f",
+    "src/pages/OwnerHera.tsx": "2a59fe96873697b587bda035ca6e7b8ddc024c2ad4bb6822bfa90478468ba266",
     "src/lib/hera/heraVoicePreference.ts": "270a5d374ee637fff0573ac1b701de46f49f4c41f19a0e2bfde586c41d2b74e0",
-    "src/hera-companion/main.tsx": "42f4bc95f58b10c2ce58f4b375db71f3ac0318aba5b9a4068bc2f8b4042ede51",
-    "src/lib/hera/HeraRealtimeController.ts": "2e746a1e94846c37538be1ce620746daab64375d3c5d4b61810f4aae3040a103",
+    "src/hera-companion/main.tsx": "791f0b4d9ef13f56825b658aa816a37054302d448291798077f33b14c5080864",
+    "src/lib/hera/HeraRealtimeController.ts": "2a27c68a06274c1f8ed25fc39b9421410d6d458fddcb9d1b9ed6dc204d7515db",
     "src/config/heraVoices.ts": "0edf053ed7959d960952ba62d74264f28ec9c7cb8940ef40c223ddb9b157d7c3",
     "src/lib/hera/hologramPerf.ts": "aeecc87d3f6c274164b011e3aba244425d7822c4b2e28d1c67dd6327050853b6",
     "public/hera/backup/hera-face.jpg": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",
@@ -26,8 +26,8 @@
     "public/hera/hera-lids.png": "418af39be6e42394c92e5d7c7ba185df7b5ba1e4bc579680e8df4a8162a33818"
   },
   "companionVersion": {
-    "versionCode": 17,
-    "versionName": "1.15-hera"
+    "versionCode": 22,
+    "versionName": "1.20-hera"
   },
   "history": [
     {
@@ -43,6 +43,35 @@
       "from": "bfda64d27f480ae4fdf53b080a1ff0e51c9b47d92cadd12d594d1a824d8da7d2",
       "to": "42214c0e2cded814308e6753ee1d719568cbea9692a7ed9a31ea73882fd4e16a",
       "reason": "Owner: answer-first prompt \u2014 cut hesitation/random preamble before the asked question; Marin voice and face unchanged"
+    },
+    {
+      "at": "2026-12-16T04:45:00.000000+00:00",
+      "files": [
+        "src/lib/hera/HeraRealtimeController.ts",
+        "src/hera-companion/main.tsx",
+        "src/pages/OwnerHera.tsx",
+        "hera-android/app/src/main/java/com/titanai/hera/MainActivity.java",
+        "hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java"
+      ],
+      "reason": "Owner: mobile realtime voice latency repair \u2014 warm WebRTC reuse, wake beep mute, wake/live handoff; Marin voice and face artwork unchanged"
+    },
+    {
+      "at": "2026-12-19T17:55:00.855Z",
+      "files": [
+        "hera-android/app/src/main/java/com/titanai/hera/MainActivity.java",
+        "hera-android/app/src/main/java/com/titanai/hera/HeraWakeEngine.java",
+        "hera-android/app/build.gradle",
+        "src/pages/OwnerHera.tsx",
+        "src/lib/hera/HeraRealtimeController.ts"
+      ],
+      "reason": "Owner: unified Hera intelligence upgrade \u2014 hardware Keystore vault, device-bound auth refresh, Realtime context preservation + network recovery, foreground thread sync, wake beep pulse suppression; Marin voice, purple X icon, and face artwork unchanged"
+    },
+    {
+      "at": "2026-12-22T18:21:19.160019Z",
+      "file": "src/lib/hera/HeraRealtimeController.ts",
+      "from": "8114004c6219c9c7ff6db46bbbc94581984fc97b8aeb481e2729e64afa3c033a",
+      "to": "2a27c68a06274c1f8ed25fc39b9421410d6d458fddcb9d1b9ed6dc204d7515db",
+      "reason": "Owner approved 2026-12-22: refresh HeraRealtimeController lock after intentional realtime voice changes; Marin voice and face artwork unchanged"
     }
   ]
 }

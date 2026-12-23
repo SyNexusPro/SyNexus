@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-13T13:04:16.179574+00:00",
+  "target": "https://synexus-o4jkkbqm3-synexuspro-projects.vercel.app",
+  "note": "Preview deployment only; production custom domain not burst-tested",
+  "levels": [
+    {
+      "concurrency": 10,
+      "ok": 10,
+      "fail": 0,
+      "passRate": 100.0,
+      "p50ms": 1120,
+      "p95ms": 1273,
+      "wallSec": 1.28
+    },
+    {
+      "concurrency": 50,
+      "ok": 50,
+      "fail": 0,
+      "passRate": 100.0,
+      "p50ms": 1435,
+      "p95ms": 1818,
+      "wallSec": 2.39
+    },
+    {
+      "concurrency": 100,
+      "ok": 100,
+      "fail": 0,
+      "passRate": 100.0,
+      "p50ms": 1458,
+      "p95ms": 1736,
+      "wallSec": 3.67
+    },
+    {
+      "concurrency": 250,
+      "ok": 250,
+      "fail": 0,
+      "passRate": 100.0,
+      "p50ms": 1512,
+      "p95ms": 2255,
+      "wallSec": 8.73
+    },
+    {
+      "concurrency": 500,
+      "ok": 337,
+      "fail": 163,
+      "passRate": 67.4,
+      "p50ms": 2306,
+      "p95ms": 2967,
+      "wallSec": 14.88
+    }
+  ],
+  "levelsUntested": [
+    1000
+  ]
+}

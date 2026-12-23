@@ -1,0 +1,1074 @@
+{
+  "generatedAt": "2026-12-13T12:31:43.466Z",
+  "tableCount": 58,
+  "caseCount": 174,
+  "passed": 171,
+  "failed": 3,
+  "criticalFails": 3,
+  "criticalFindings": [
+    {
+      "id": "rls_enabled_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "rls=false"
+    },
+    {
+      "id": "rls_policy_count_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "policies=0"
+    },
+    {
+      "id": "anon_head_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "count=3 err=null sensitive=true"
+    }
+  ],
+  "cases": [
+    {
+      "id": "rls_enabled_alchemy_watchlist_addresses",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alchemy_watchlist_addresses",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alchemy_watchlist_addresses",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alchemy_webhook_events",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alchemy_webhook_events",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alchemy_webhook_events",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alexis_customer_settings",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alexis_customer_settings",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alexis_customer_settings",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "rls=false"
+    },
+    {
+      "id": "rls_policy_count_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "policies=0"
+    },
+    {
+      "id": "anon_head_alexis_job_queue",
+      "pass": false,
+      "critical": true,
+      "detail": "count=3 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alexis_trade_audit",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alexis_trade_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alexis_trade_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_alexus_reports",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_alexus_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_alexus_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_communities",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_communities",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_communities",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_appeals",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_appeals",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_appeals",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_blocks",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_blocks",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_blocks",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_bookmarks",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_bookmarks",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_bookmarks",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_comments",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_comments",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_comments",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_follows",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_follows",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_follows",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_hera_replies",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_hera_replies",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_hera_replies",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_members",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_members",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_community_members",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_notifications",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_notifications",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_notifications",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_poll_options",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_poll_options",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_poll_options",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_poll_votes",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_poll_votes",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_community_poll_votes",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_polls",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_polls",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_polls",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_post_likes",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_post_likes",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_post_likes",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_posts",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_posts",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_community_posts",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_profiles",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_profiles",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_profiles",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_community_reports",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_reposts",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_reposts",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_reposts",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_security_events",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_security_events",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_community_security_events",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_settings",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_settings",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_settings",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_staff",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_staff",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=5"
+    },
+    {
+      "id": "anon_head_community_staff",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_stories",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_stories",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_community_stories",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_story_views",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_story_views",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_community_story_views",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_wire_bots",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_wire_bots",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_community_wire_bots",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_community_wire_items",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_community_wire_items",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_community_wire_items",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_guardian_alerts",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_guardian_alerts",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_guardian_alerts",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_developer_audit",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_developer_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_developer_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_developer_proposals",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_developer_proposals",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_developer_proposals",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_developer_runs",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_developer_runs",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_developer_runs",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_memory",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_memory",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_memory",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_mind_audit",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_mind_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_mind_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_mind_consent",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_mind_consent",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_mind_consent",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_personal_memory",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_personal_memory",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_personal_memory",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_hera_shared_lessons",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_hera_shared_lessons",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_hera_shared_lessons",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_membership_accounts",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_membership_accounts",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_membership_accounts",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_membership_webhook_events",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_membership_webhook_events",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_membership_webhook_events",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_moderation_rules",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_moderation_rules",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=4"
+    },
+    {
+      "id": "anon_head_moderation_rules",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_olympus_control",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_olympus_control",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_olympus_control",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_olympus_tasks",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_olympus_tasks",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_olympus_tasks",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_owner_hera_audit",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_owner_hera_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_owner_hera_audit",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_owner_hera_direct",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_owner_hera_direct",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_owner_hera_direct",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_profiles",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_profiles",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_profiles",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_push_subscriptions",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_push_subscriptions",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_push_subscriptions",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_referrals",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_referrals",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_referrals",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=true"
+    },
+    {
+      "id": "rls_enabled_reports",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_scans",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_scans",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_scans",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_titan_events",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_titan_events",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_titan_events",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_titan_notifications",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_titan_notifications",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_titan_notifications",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_token_reports",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_token_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=2"
+    },
+    {
+      "id": "anon_head_token_reports",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_tracked_tokens",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_tracked_tokens",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_tracked_tokens",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_user_trust_scores",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_user_trust_scores",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_user_trust_scores",
+      "pass": true,
+      "critical": false,
+      "detail": "count=0 err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_watchlist_tokens",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_watchlist_tokens",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=3"
+    },
+    {
+      "id": "anon_head_watchlist_tokens",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    },
+    {
+      "id": "rls_enabled_watchlists",
+      "pass": true,
+      "critical": true,
+      "detail": "rls=true"
+    },
+    {
+      "id": "rls_policy_count_watchlists",
+      "pass": true,
+      "critical": false,
+      "detail": "policies=1"
+    },
+    {
+      "id": "anon_head_watchlists",
+      "pass": true,
+      "critical": false,
+      "detail": "count=null err=null sensitive=false"
+    }
+  ]
+}

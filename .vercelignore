@@ -10,3 +10,7 @@ New folder
 android/keystore.properties
 .env*
 .git
+.alexis-intelligence
+.hera-owner-jobs
+tsconfig.tsbuildinfo
+hera-android/sdk.env

@@ -6,6 +6,7 @@ import { resetTeamLearningForTests, teamLearningSnapshot } from "./teamLearningS
 import { resetPaperPositionsForTests } from "./division/paperPositions.js";
 import { resetSpotterForTests } from "./division/spotterMonitor.js";
 import {
+  isSuspiciousWhaleSignal,
   paperDeskLoopStatus,
   runAlexisPaperDeskCycle,
   startAlexisPaperDeskInterval,
@@ -88,4 +89,14 @@ test("drainAlexisJobs processes queued heartbeats", async () => {
   await enqueueAlexisJob({}, { kind: "risk_recompute", payload: {} });
   const drained = await drainAlexisJobs({}, 5);
   assert.ok(drained.processed >= 1);
+});
+
+test("neutral mint-activity disclaimer is not a whale exit signal", () => {
+  assert.equal(
+    isSuspiciousWhaleSignal("Recent mint activity signatures=8. This is activity, not a named whale identity."),
+    false,
+  );
+  assert.equal(isSuspiciousWhaleSignal("Whale wallet moved 20% of supply."), true);
+  assert.equal(isSuspiciousWhaleSignal("Top-10 holder concentration is 82%."), true);
+  assert.equal(isSuspiciousWhaleSignal("Unusual volume relative to measured liquidity."), false);
 });

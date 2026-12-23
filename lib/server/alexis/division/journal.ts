@@ -32,6 +32,9 @@ export type JournalEntry = {
   hash: string;
 };
 
+/** D09-W08 — keep at most this many trade_outcome rows in memory (oldest outcomes drop first). */
+export const JOURNAL_TRADE_OUTCOME_CAP = 200;
+
 const entries: JournalEntry[] = [];
 let writeFailure = false;
 let persistEnabled = false;
@@ -97,6 +100,21 @@ export function appendJournal(input: {
     }
   }
   entries.push(entry);
+  if (entry.kind === "trade_outcome") {
+    const outcomes = entries.filter((e) => e.kind === "trade_outcome");
+    if (outcomes.length > JOURNAL_TRADE_OUTCOME_CAP) {
+      const drop = outcomes.length - JOURNAL_TRADE_OUTCOME_CAP;
+      let removed = 0;
+      for (let i = 0; i < entries.length && removed < drop; ) {
+        if (entries[i]!.kind === "trade_outcome") {
+          entries.splice(i, 1);
+          removed += 1;
+        } else {
+          i += 1;
+        }
+      }
+    }
+  }
   return { ok: true, entry };
 }
 
@@ -104,6 +122,9 @@ export function journalIntegrityOk(): boolean {
   let previous = "genesis";
   for (const entry of entries) {
     if (entry.previousHash !== previous) return false;
+    const { hash, ...body } = entry;
+    // Same field order as appendJournal, so an edited entry no longer matches its own hash.
+    if (hashEntry(previous, JSON.stringify(body)) !== hash) return false;
     previous = entry.hash;
   }
   return true;

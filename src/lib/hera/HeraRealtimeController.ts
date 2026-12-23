@@ -6,12 +6,11 @@ import { fetchHeraLaunchWatch, fetchHeraLiveToken } from "./liveIntel";
 import { hostTimeZone } from "./formatLiveStamp";
 import { SYN_MINT, SYN_SYMBOL } from "../../config/synToken";
 import { authHeaders } from "../authSession";
-import { HERA_CONVERSATION_INSTRUCTIONS, HERA_VOICE_INSTRUCTIONS } from "./heraPrompt";
+import { HERA_VOICE_INSTRUCTIONS } from "./heraPrompt";
 import { getHeraVoicePreference } from "./heraVoicePreference";
 import { liveQuietForTranscript, vadEagernessForPatience } from "./endpointing";
 import { getHeraPatience } from "./heraPatiencePreference";
 import { ICE_CAP_MS, ICE_EARLY_MS, MOUTH_FOLLOW, turnLatencyMs } from "./turnTiming";
-import { HERA_TOOL_LINE, HERA_VOICE_TOOLS } from "./voiceToolSpec";
 import { voiceLookupForTranscript } from "./voiceLookup";
 
 function heraLog(message: string, extra?: unknown): void {
@@ -75,7 +74,9 @@ type StartOpts = {
 
 function isFatalSessionError(err: unknown): boolean {
   const message = err instanceof Error ? err.message : String(err);
-  return /not configured|501|401|incorrect api key|invalid_api_key/i.test(message);
+  return /not configured|501|401|sign in|sign_in_required|unauthorized|incorrect api key|invalid_api_key/i.test(
+    message,
+  );
 }
 
 function isMicPermissionError(err: unknown): boolean {
@@ -108,8 +109,13 @@ export class HeraRealtimeController {
   private generation = 0;
   private enabled = false;
   private connecting = false;
+  /** Coalesce concurrent start()/armListening() into one openCall while connecting. */
+  private openCallPromise: Promise<boolean> | null = null;
   private reconnectTimer = 0;
   private reconnectAttempts = 0;
+  private sessionMarkAt = 0;
+  private micActiveAt = 0;
+  private transportReadyAt = 0;
   private state: HeraConversationState = "idle";
   private mouthOpen = 0;
   private lastUiLevelAt = 0;
@@ -140,6 +146,7 @@ export class HeraRealtimeController {
   private handledCalls = new Set<string>();
   /** Ignore barge-in briefly after she starts/stops so mic echo of her own voice cannot mute her again. */
   private ignoreBargeUntil = 0;
+  private onlineHandler: (() => void) | null = null;
 
   get conversationState(): HeraConversationState {
     return this.state;
@@ -187,16 +194,23 @@ export class HeraRealtimeController {
     this.pendingSeed = opts?.seedText?.trim() || this.pendingSeed;
     this.pendingContext = opts?.contextNote?.trim() || this.pendingContext;
     if (this.dc?.readyState === "open" && this.pc) {
-      heraLog("realtime connected");
+      heraLog("realtime connected (warm reuse)");
       this.applyMute();
+      this.notifyLiveVoiceActive(true);
       if (this.state === "idle" || this.state === "connecting" || this.state === "error") {
         this.setState("listening");
       }
       return true;
     }
-    if (this.connecting) return false;
+    if (this.connecting && this.openCallPromise) {
+      heraLog("realtime connect coalesced");
+      return this.openCallPromise;
+    }
     if (this.pc) this.teardownPeer();
-    return this.openCall();
+    this.openCallPromise = this.openCall().finally(() => {
+      this.openCallPromise = null;
+    });
+    return this.openCallPromise;
   }
 
   connect(opts?: StartOpts): Promise<boolean> {
@@ -327,8 +341,13 @@ export class HeraRealtimeController {
   private async openCall(): Promise<boolean> {
     const gen = ++this.generation;
     this.connecting = true;
+    this.sessionMarkAt = performance.now();
+    this.micActiveAt = 0;
+    this.transportReadyAt = 0;
     this.setState("connecting");
     heraLog("realtime connecting");
+    // Wake recognizer fights the WebRTC mic and chirps on every restart — park it first.
+    this.notifyLiveVoiceActive(true);
     // Warm auth + unlock speaker while the mic prompt runs — cuts serial wait on cold open.
     const headersWarm = authHeaders({ "Content-Type": "application/json" })
       .then((headers) => {
@@ -339,27 +358,35 @@ export class HeraRealtimeController {
     const unlockWarm = this.unlockAudio();
     try {
       heraLog("microphone requested");
-      const [mic] = await Promise.all([
-        navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true,
-            channelCount: 1,
-          },
-          video: false,
-        }),
-        unlockWarm,
-        headersWarm,
-      ]);
+      const micStarted = performance.now();
+      // Do NOT gate the mic on speaker unlock / auth warm-up: on Android
+      // WebView an AudioContext resume can take >1s, and Promise.all made
+      // every connect pay it before capture started (measured 1.8s warm /
+      // 3.5s cold vs ~270ms for a raw getUserMedia). Both warm-ups keep
+      // running in the background; warmedHeaders is read later if ready.
+      void unlockWarm;
+      void headersWarm;
+      const mic = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
+        },
+        video: false,
+      });
       if (this.generation !== gen) {
         for (const track of mic.getTracks()) track.stop();
         return false;
       }
       this.mic = mic;
+      this.micActiveAt = performance.now();
       this.applyMute();
       const micTrack = mic.getAudioTracks()[0];
-      heraLog("microphone active", micTrack?.label || micTrack?.id);
+      heraLog(
+        "microphone active",
+        `${micTrack?.label || micTrack?.id || "mic"} · ${Math.round(this.micActiveAt - micStarted)}ms`,
+      );
       micTrack?.addEventListener("ended", () => heraError("microphone track ended"));
       micTrack?.addEventListener("mute", () => heraError("microphone track muted"));
 
@@ -538,10 +565,24 @@ export class HeraRealtimeController {
   private onTransportReady(): void {
     this.connecting = false;
     this.reconnectAttempts = 0;
+    this.transportReadyAt = performance.now();
     this.emit("onError", "");
     this.setState("listening");
-    heraLog("realtime connected");
+    this.notifyLiveVoiceActive(true);
+    const micMs = this.micActiveAt ? Math.round(this.micActiveAt - this.sessionMarkAt) : null;
+    const readyMs = Math.round(this.transportReadyAt - this.sessionMarkAt);
+    heraLog("realtime connected", `mic=${micMs ?? "n/a"}ms · transport=${readyMs}ms`);
     void this.primeConversation();
+  }
+
+  /** Companion bridge: stop Android wake SpeechRecognizer while live WebRTC owns the mic. */
+  private notifyLiveVoiceActive(active: boolean): void {
+    if (typeof window === "undefined") return;
+    window.dispatchEvent(
+      new CustomEvent(active ? "titan-hera-live-connecting" : "titan-hera-live-idle", {
+        detail: { active },
+      }),
+    );
   }
 
   /** GPT-Live context injection. `delegation_id: null` is session-wide. */
@@ -567,16 +608,15 @@ export class HeraRealtimeController {
         "Answer-first: first spoken sentence answers their exact ask. No warm-up, filler, context recap, or tool narration. Stay silent while a tool runs, then answer.",
       );
     } else {
+      // Do NOT send `instructions` or `tools` here — the server already injected the
+      // authoritative persona, owner charter/tools, and synchronized memory when minting
+      // the session. Only sync local VAD patience preference.
       this.send({
         type: "session.update",
         session: {
           type: "realtime",
-          instructions: `${HERA_CONVERSATION_INSTRUCTIONS}\n\n${HERA_TOOL_LINE}`,
-          tools: HERA_VOICE_TOOLS,
-          tool_choice: "auto",
           audio: {
             input: {
-              transcription: { model: "gpt-4o-transcribe" },
               noise_reduction: { type: "near_field" },
               turn_detection: {
                 type: "semantic_vad",
@@ -585,52 +625,18 @@ export class HeraRealtimeController {
                 interrupt_response: true,
               },
             },
-            output: { instructions: HERA_VOICE_INSTRUCTIONS },
           },
         },
       });
     }
-    let context = this.pendingContext;
-    const [live, launches, ownerBrief] = await Promise.all([
-      fetchHeraLiveToken({ mint: SYN_MINT, symbol: SYN_SYMBOL, tz: hostTimeZone() }).catch((err) => {
-        heraError("live context skipped", err);
-        return null;
-      }),
-      fetchHeraLaunchWatch({ tz: hostTimeZone() }).catch((err) => {
-        heraError("launch watch skipped", err);
-        return null;
-      }),
-      authHeaders()
-        .then((headers) => fetch("/api/owner/brief", { headers }))
-        .then(async (response) => {
-          if (!response.ok) return "";
-          const body = (await response.json()) as { spoken?: unknown };
-          return typeof body.spoken === "string" ? body.spoken.trim().slice(0, 900) : "";
-        })
-        .catch(() => ""),
-    ]);
-    if (live?.ok) {
-      const bits = [live.symbol || SYN_SYMBOL, live.source, ...(live.live ?? []).slice(0, 6)].filter(Boolean);
-      context = `${context ? `${context} ` : ""}Live ${SYN_SYMBOL} snapshot: ${bits.join(" · ")}.`;
-    }
-    if (launches?.ok && launches.brief) {
-      context = `${context ? `${context} ` : ""}LIVE LAUNCH WATCH: ${launches.brief.slice(0, 1800)}`;
-    } else if (launches?.leads?.length) {
-      const bits = launches.leads
-        .slice(0, 6)
-        .map((lead) => `${lead.symbol || lead.title} (${lead.source}, ${lead.ageMin}m)`)
-        .join("; ");
-      context = `${context ? `${context} ` : ""}LIVE LAUNCH WATCH: ${bits}.`;
-    }
-    if (ownerBrief) {
-      context = `${context ? `${context} ` : ""}OWNER BRIEFING (do not read aloud unless asked; if a figure is unavailable, do not invent it): ${ownerBrief}`;
-    }
+    // Speak / listen first — do not block the first turn on market/brief network fetches.
     const history = this.pendingHistory.filter((item) => item.text.trim()).slice(-16);
+    const pendingContext = this.pendingContext.trim();
     if (this.protocol === "live") {
-      if (context) {
+      if (pendingContext) {
         this.liveAppend(
           "session.thinking.append",
-          `Silent reference only — never read, summarize, or warm up from this before answering: ${context}`,
+          `Silent reference only — never read, summarize, or warm up from this before answering: ${pendingContext}`,
         );
       }
       if (history.length) {
@@ -643,13 +649,13 @@ export class HeraRealtimeController {
         );
       }
     } else {
-      if (context) {
+      if (pendingContext) {
         this.send({
           type: "conversation.item.create",
           item: {
             type: "message",
             role: "user",
-            content: [{ type: "input_text", text: `Session context (do not read aloud unless asked): ${context}` }],
+            content: [{ type: "input_text", text: `Session context (do not read aloud unless asked): ${pendingContext}` }],
           },
         });
       }
@@ -672,6 +678,63 @@ export class HeraRealtimeController {
       this.sendText(seed);
     }
     this.flushPendingTyped();
+    void this.enrichSessionContext();
+  }
+
+  /** Background SynScan / launch / owner brief — after first listen/seed so turns stay snappy. */
+  private async enrichSessionContext(): Promise<void> {
+    const [live, launches, ownerBrief] = await Promise.all([
+      fetchHeraLiveToken({ mint: SYN_MINT, symbol: SYN_SYMBOL, tz: hostTimeZone() }).catch((err) => {
+        heraError("live context skipped", err);
+        return null;
+      }),
+      fetchHeraLaunchWatch({ tz: hostTimeZone() }).catch((err) => {
+        heraError("launch watch skipped", err);
+        return null;
+      }),
+      authHeaders()
+        .then((headers) => fetch("/api/owner/brief", { headers }))
+        .then(async (response) => {
+          if (!response.ok) return "";
+          const body = (await response.json()) as { spoken?: unknown };
+          return typeof body.spoken === "string" ? body.spoken.trim().slice(0, 900) : "";
+        })
+        .catch(() => ""),
+    ]);
+    if (!this.enabled || !this.canSend()) return;
+    let extra = "";
+    if (live?.ok) {
+      const bits = [live.symbol || SYN_SYMBOL, live.source, ...(live.live ?? []).slice(0, 6)].filter(Boolean);
+      extra = `${extra ? `${extra} ` : ""}Live ${SYN_SYMBOL} snapshot: ${bits.join(" · ")}.`;
+    }
+    if (launches?.ok && launches.brief) {
+      extra = `${extra ? `${extra} ` : ""}LIVE LAUNCH WATCH: ${launches.brief.slice(0, 1800)}`;
+    } else if (launches?.leads?.length) {
+      const bits = launches.leads
+        .slice(0, 6)
+        .map((lead) => `${lead.symbol || lead.title} (${lead.source}, ${lead.ageMin}m)`)
+        .join("; ");
+      extra = `${extra ? `${extra} ` : ""}LIVE LAUNCH WATCH: ${bits}.`;
+    }
+    if (ownerBrief) {
+      extra = `${extra ? `${extra} ` : ""}OWNER BRIEFING (do not read aloud unless asked; if a figure is unavailable, do not invent it): ${ownerBrief}`;
+    }
+    if (!extra.trim()) return;
+    if (this.protocol === "live") {
+      this.liveAppend(
+        "session.thinking.append",
+        `Silent reference only — never read, summarize, or warm up from this before answering: ${extra}`,
+      );
+    } else {
+      this.send({
+        type: "conversation.item.create",
+        item: {
+          type: "message",
+          role: "user",
+          content: [{ type: "input_text", text: `Session context (do not read aloud unless asked): ${extra}` }],
+        },
+      });
+    }
   }
 
   private onServerEvent(raw: unknown): void {
@@ -911,8 +974,13 @@ export class HeraRealtimeController {
     }
     this.outputLive = true;
     this.muteRemote(false);
+    if (!this.loggedThisTurn && this.speechStoppedAt) {
+      const gap = turnLatencyMs(this.speechStoppedAt, performance.now());
+      if (gap != null) heraLog("first audio after speech", `${gap}ms`);
+      this.loggedThisTurn = true;
+    }
     // First words often leak into the mic; hold barge-in so she does not mute herself.
-    this.ignoreBargeUntil = Math.max(this.ignoreBargeUntil, performance.now() + 500);
+    this.ignoreBargeUntil = Math.max(this.ignoreBargeUntil, performance.now() + 420);
     this.setState("speaking");
     window.clearTimeout(this.liveOutputTimer);
     this.liveOutputTimer = window.setTimeout(() => {
@@ -1073,23 +1141,55 @@ export class HeraRealtimeController {
   private scheduleReconnect(): void {
     if (!this.enabled) return;
     if (this.reconnectTimer) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      this.setState("connecting");
+      this.ensureOnlineRecovery();
+      heraLog("offline — waiting for network to reconnect");
+      return;
+    }
     this.reconnectAttempts += 1;
-    if (this.reconnectAttempts > 4) {
+    if (this.reconnectAttempts > 8) {
       this.failPermanent();
       return;
     }
     this.setState("connecting");
-    heraLog("reconnecting", this.reconnectAttempts);
+    this.ensureOnlineRecovery();
+    const delayMs = Math.min(8000, 350 * Math.pow(1.6, this.reconnectAttempts - 1));
+    heraLog("reconnecting", `${this.reconnectAttempts} in ${Math.round(delayMs)}ms`);
     this.reconnectTimer = window.setTimeout(() => {
       this.reconnectTimer = 0;
       if (!this.enabled) return;
       this.cleanup("connecting");
       void this.openCall();
-    }, 300 + this.reconnectAttempts * 200);
+    }, delayMs);
+  }
+
+  private ensureOnlineRecovery(): void {
+    if (typeof window === "undefined" || this.onlineHandler) return;
+    this.onlineHandler = () => {
+      if (!this.enabled || this.connected || this.connecting) return;
+      this.reconnectAttempts = 0;
+      if (this.reconnectTimer) {
+        window.clearTimeout(this.reconnectTimer);
+        this.reconnectTimer = 0;
+      }
+      heraLog("network online — reconnecting immediately");
+      this.cleanup("connecting");
+      void this.openCall();
+    };
+    window.addEventListener("online", this.onlineHandler);
+  }
+
+  private clearOnlineRecovery(): void {
+    if (typeof window !== "undefined" && this.onlineHandler) {
+      window.removeEventListener("online", this.onlineHandler);
+    }
+    this.onlineHandler = null;
   }
 
   private failPermanent(): void {
     this.enabled = false;
+    this.clearOnlineRecovery();
     this.cleanup("idle");
     this.emit("onUnavailable");
   }
@@ -1100,11 +1200,16 @@ export class HeraRealtimeController {
       window.clearTimeout(this.reconnectTimer);
       this.reconnectTimer = 0;
     }
+    if (next === "idle") this.clearOnlineRecovery();
+    this.openCallPromise = null;
     this.activeResponse = null;
     this.toolRunning = false;
     this.handledCalls.clear();
     this.teardownPeer();
-    if (next === "idle") this.committedResponseIds.clear();
+    if (next === "idle") {
+      this.committedResponseIds.clear();
+      this.notifyLiveVoiceActive(false);
+    }
     this.setState(next);
     void gen;
   }

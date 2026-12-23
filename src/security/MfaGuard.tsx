@@ -9,9 +9,9 @@ import {
   isMfaPolicyExemptEmail,
   MFA_SETUP_PATH,
   MFA_VERIFY_PATH,
+  ownerGrantBypassesInteractiveMfa,
   resolveMfaContinue,
 } from "./mfa";
-import { hasStoredOwnerGrant } from "../lib/ownerAccess";
 import { withTimeout } from "../lib/withTimeout";
 
 const GUARD_TIMEOUT_MS = 8_000;
@@ -34,7 +34,7 @@ export function MfaGuard({ children }: { children: ReactNode }) {
         setState("ok");
         return;
       }
-      if (!user || hasStoredOwnerGrant() || !isEmailVerified(user) || isMfaPolicyExemptEmail(user.email)) {
+      if (!user || ownerGrantBypassesInteractiveMfa() || !isEmailVerified(user) || isMfaPolicyExemptEmail(user.email)) {
         setState("ok");
         return;
       }
