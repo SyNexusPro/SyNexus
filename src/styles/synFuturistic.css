@@ -1,0 +1,246 @@
+/* Shared futuristic shell — same approved palette as /pricing.
+   Black field, ultraviolet frames, white/silver type. */
+
+.app-shell.syn-command-shell {
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 65% 32% at 50% 6%, rgba(139, 0, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 24% at 92% 4%, rgba(139, 0, 255, 0.18), transparent 65%),
+    radial-gradient(ellipse 45% 28% at 10% 8%, rgba(139, 0, 255, 0.12), transparent 68%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23C0C0C0' stroke-opacity='0.06' stroke-width='1'%3E%3Cpolygon points='0,0 140,35 90,150 0,115' fill='%23ffffff' fill-opacity='0.015'/%3E%3Cpolygon points='140,35 290,0 260,125 90,150' fill='%23000000' fill-opacity='0.25'/%3E%3Cpolygon points='290,0 420,45 420,175 260,125' fill='%23ffffff' fill-opacity='0.02'/%3E%3Cpolygon points='0,115 90,150 135,285 0,255' fill='%23ffffff' fill-opacity='0.012'/%3E%3Cpolygon points='90,150 260,125 300,260 135,285' fill='%23000000' fill-opacity='0.3'/%3E%3Cpolygon points='260,125 420,175 420,315 300,260' fill='%23ffffff' fill-opacity='0.018'/%3E%3C/g%3E%3Cg stroke='%238B00FF' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M0 115 L90 150 L260 125 L420 175'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 420px 420px;
+}
+
+.syn-future-chrome {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 4px 0 2px;
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.syn-future-chrome .syn-pricing__hero {
+  padding-bottom: 8px;
+}
+
+.syn-future-chrome .syn-pricing__brand {
+  mix-blend-mode: screen;
+}
+
+.syn-future-chrome .syn-pricing__wordmark-img {
+  mix-blend-mode: normal;
+  filter: none;
+  background: transparent;
+}
+
+.app-shell--future .app-mode-bar {
+  display: none;
+}
+
+.app-shell--future .app-main,
+.app-shell--future .page {
+  color: #FFFFFF;
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.app-shell--future .beginner-coach,
+.app-shell--future .ui-mode-hint,
+.app-shell--future .pro-demo-banner,
+.app-shell--future .pro-trial-banner,
+.app-shell--future .synexus-sec__card,
+.app-shell--future .should-i-buy,
+.app-shell--future .hera-listen-settings,
+.app-shell--future .marketing-panel,
+.app-shell--future .pulse-card,
+.app-shell--future .home-pulse,
+.app-shell--future .sentinel-grid-panel,
+.app-shell--future .guardian-banner,
+.app-shell--future .detail-report,
+.app-shell--future .detail-header,
+.app-shell--future .detail-chart,
+.app-shell--future .markets-quote,
+.app-shell--future .legal-page,
+.app-shell--future .syn-wallet__stack,
+.app-shell--future .syn-wallet__receive-box,
+.app-shell--future :is([class*="panel"], [class*="card"], [class*="box"]):not(.synexus-symbol-box):not(.syn-pricing-nav__shell):not(.synexus-sec__otp-box):not(.bottom-nav) {
+  position: relative;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  border-radius: 0;
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 90% 34% at 50% 0%, rgba(139, 0, 255, 0.18), transparent 72%),
+    linear-gradient(180deg, rgba(192, 192, 192, 0.04) 0%, #000000 48%, rgba(192, 192, 192, 0.03) 100%);
+  box-shadow:
+    0 0 18px rgba(139, 0, 255, 0.22),
+    inset 0 0 0 1px rgba(192, 192, 192, 0.12);
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 calc(100% - 16px),
+    0 16px
+  );
+}
+
+.app-shell--future .page__headline,
+.app-shell--future .page h1,
+.app-shell--future .synexus-sec h1,
+.app-shell--future .should-i-buy__title,
+.app-shell--future .markets-page__title,
+.app-shell--future .syn-wallet__title,
+.app-shell--future .token-section__title,
+.app-shell--future .hera-listen-settings__title {
+  font-family: "Oxanium", "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 0 0 12px rgba(139, 0, 255, 0.45);
+}
+
+.app-shell--future .page__lede,
+.app-shell--future .token-section__lede,
+.app-shell--future .hera-listen-settings__lede,
+.app-shell--future .synexus-sec__lede {
+  color: #C0C0C0;
+}
+
+.app-shell--future .synexus-sec__card {
+  max-width: 520px;
+  padding: 22px 20px 20px;
+}
+
+.app-shell--future .synexus-sec__phone-card {
+  display: grid;
+  gap: 4px;
+}
+
+.app-shell--future .synexus-sec__shield {
+  width: 72px;
+  height: 84px;
+  margin: 0 0 8px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, rgba(139, 0, 255, 0.28), rgba(0, 0, 0, 0.2));
+  clip-path: polygon(50% 0, 100% 18%, 100% 62%, 50% 100%, 0 62%, 0 18%);
+  box-shadow: 0 0 18px rgba(139, 0, 255, 0.45);
+}
+
+.app-shell--future .synexus-sec__shield img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.app-shell--future .syn-button,
+.app-shell--future .syn-button.syn-button--ghost,
+.app-shell--future .home-rail .syn-button,
+.app-shell--future .should-i-buy__button,
+.app-shell--future .beginner-coach__close,
+.app-shell--future .synexus-sec__btn,
+.app-shell--future .pulse-button,
+.app-shell--future .pulse-button--pro,
+.app-shell--future .pro-trial-banner__cta,
+.app-shell--future .enter-synexus--home {
+  border: 0;
+  border-radius: 0;
+  background: #000000;
+  color: #FFFFFF;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  box-shadow:
+    inset 0 0 0 1px #8B00FF,
+    0 0 16px rgba(139, 0, 255, 0.45);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.app-shell--future .pro-trial-banner {
+  flex-wrap: wrap;
+}
+
+.app-shell--future .pro-trial-banner__text {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.app-shell--future .pro-trial-banner__demo {
+  flex: 1 1 180px;
+  max-width: 100%;
+  border-radius: 0;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  background: #000000;
+  color: #FFFFFF;
+  white-space: normal;
+  text-align: center;
+}
+
+.app-shell--future .syn-button:hover,
+.app-shell--future .syn-button:focus-visible,
+.app-shell--future .should-i-buy__button:hover,
+.app-shell--future .should-i-buy__button:focus-visible,
+.app-shell--future .beginner-coach__close:hover,
+.app-shell--future .beginner-coach__close:focus-visible,
+.app-shell--future .synexus-sec__btn:hover,
+.app-shell--future .synexus-sec__btn:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px #FFFFFF,
+    0 0 18px rgba(139, 0, 255, 0.7);
+}
+
+.app-shell--future .synexus-sec__input,
+.app-shell--future .synexus-sec__phone-field,
+.app-shell--future .should-i-buy__input,
+.app-shell--future .hera-listen-settings__field select,
+.app-shell--future input[type="text"],
+.app-shell--future input[type="email"],
+.app-shell--future input[type="password"],
+.app-shell--future input[type="tel"],
+.app-shell--future input[type="search"],
+.app-shell--future select,
+.app-shell--future textarea {
+  background: #000000;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  border-radius: 0;
+  color: #FFFFFF;
+}
+
+.app-shell--future .beginner-coach,
+.app-shell--future .home-pulse {
+  padding: 16px 16px 14px;
+}
+
+.app-shell--future .home-stage {
+  background: transparent;
+}
+
+.app-shell--future .app-footer {
+  border-top: 1px solid rgba(139, 0, 255, 0.35);
+  margin-top: 18px;
+  padding-top: 12px;
+}
+
+.app-shell--future .app-footer__link {
+  color: #C0C0C0;
+  text-decoration: none;
+}
+
+.app-shell--future .app-footer__link:hover {
+  color: #FFFFFF;
+}
+
+@media (max-width: 720px) {
+  .syn-future-chrome .syn-pricing__hera-wrap {
+    width: 108px;
+    height: 128px;
+  }
+
+  .syn-future-chrome .syn-pricing__corner-x {
+    width: 72px;
+    height: 72px;
+  }
+}

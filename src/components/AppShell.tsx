@@ -22,6 +22,7 @@ import { SecondFactorRedirect } from "../security/SecondFactorRedirect";
 import { OwnerConversationSync } from "./OwnerConversationSync";
 import { isOwnerScreen } from "../lib/ownerScreen";
 import { TitanAiBrandSignature } from "./TitanAiBrandSignature";
+import { SynFuturisticChrome } from "./SynFuturisticChrome";
 
 export function AppShell() {
   return (
@@ -45,7 +46,7 @@ function AppShellFrame() {
 
   return (
     <div
-      className={`app-shell syn-command-shell${isSimple ? " app-shell--easy" : " app-shell--advanced"}${isHome ? " app-shell--home" : ""}${isPricing ? " app-shell--pricing" : ""}${heraOpen ? " app-shell--hera" : ""}`}
+      className={`app-shell syn-command-shell${isSimple ? " app-shell--easy" : " app-shell--advanced"}${isHome ? " app-shell--home" : ""}${isPricing ? " app-shell--pricing" : ""}${heraOpen ? " app-shell--hera" : ""}${ownerScreen || isPricing ? "" : " app-shell--future"}`}
     >
       <SecondFactorRedirect />
       <OwnerConversationSync />
@@ -57,6 +58,7 @@ function AppShellFrame() {
         <main className="app-main">
           {!isHome && !isPricing && !ownerScreen ? (
             <>
+              <SynFuturisticChrome />
               <div className="app-mode-bar">
                 <UIModeToggle />
               </div>
