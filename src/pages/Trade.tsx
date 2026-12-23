@@ -241,7 +241,7 @@ function TradeScreen() {
   const swapDisabledReason = useMemo(() => {
     if (!wallet.address) return "Connect a wallet first.";
     if (analyzing) return "Titan is still analyzing this token.";
-    if (!safety) return "Titan needs a token analysis before Swap unlocks.";
+    if (!safety) return "Titan needs a SynScan before Swap unlocks.";
     if (!safety.swapAllowed) return safety.blockReason ?? "Swap locked by Titan safety.";
     if (quoting) return "Refreshing Jupiter quote…";
     if (!quote) return quoteError ?? "Waiting for a Jupiter route.";

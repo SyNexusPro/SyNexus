@@ -13,6 +13,7 @@ import {
   isPhoneVerified,
   maskPhoneNumber,
   PHONE_RESEND_SECONDS,
+  phonesMatch,
   sendPhoneVerificationSms,
   verifyPhoneSmsCode,
 } from "../../security/phoneVerification";
@@ -97,6 +98,14 @@ export function MfaSetup() {
     setStatus("Sending a 6-digit code by SMS…");
     try {
       const confirmed = await sendPhoneVerificationSms(composedPhone());
+      const user = await getFreshAuthUser();
+      if (isPhoneVerified(user) && phonesMatch(user?.phone, confirmed)) {
+        markRecentStepUp();
+        setStatus(null);
+        setStep("success");
+        window.setTimeout(() => navigate(returnPath, { replace: true }), 650);
+        return;
+      }
       setPhone(confirmed);
       setDigits(["", "", "", "", "", ""]);
       setCooldown(PHONE_RESEND_SECONDS);
