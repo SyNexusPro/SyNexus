@@ -44,3 +44,18 @@ export function canonicalSolanaMint(symbol: string | null | undefined): string |
   const hit = canonicalToken(symbol);
   return hit?.kind === "solana" ? hit.mint : null;
 }
+
+/** Reverse lookup for a verified Solana mint. Unknown mints stay unidentified. */
+export function canonicalSolanaByMint(mint: string | null | undefined): CanonicalToken | null {
+  const value = (mint || "").trim();
+  if (!value) return null;
+  if (value === WRAPPED_SOL) {
+    return { kind: "solana", symbol: "SOL", name: "Solana", chain: "solana", mint: WRAPPED_SOL };
+  }
+  for (const [symbol, hit] of Object.entries(CANONICAL_SOLANA)) {
+    if (hit.mint === value) {
+      return { kind: "solana", symbol, name: hit.name, chain: "solana", mint: hit.mint };
+    }
+  }
+  return null;
+}

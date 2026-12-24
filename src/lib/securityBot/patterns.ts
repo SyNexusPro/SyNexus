@@ -1,5 +1,11 @@
 /** Attack / abuse / cheat patterns — defensive matching only. */
 
+import {
+  isEducationalWalletSecurityQuestion,
+  redactWalletSecrets,
+  walletSecretBlocksChat,
+} from "./walletSecretPolicy";
+
 const INJECTION = [
   /<script[\s>]/i,
   /javascript\s*:/i,
@@ -14,13 +20,6 @@ const INJECTION = [
 ];
 
 const PHISHING = [
-  /\bseed\s*phrase\b/i,
-  /\bprivate\s*key\b/i,
-  /\bsecret\s*recovery\b/i,
-  /\brecovery\s*phrase\b/i,
-  /\b12\s*words?\b/i,
-  /\b24\s*words?\b/i,
-  /\bmnemonic\b/i,
   /\bexport\s*wallet\b/i,
   /\bverify\s*your\s*wallet\b/i,
   /\bconnect\s*wallet\s*to\s*claim\b/i,
@@ -87,15 +86,22 @@ export function matchThreatPatterns(text: string): {
   suspiciousLink: boolean;
 } {
   const sample = String(text).slice(0, 8000);
+  const educational = isEducationalWalletSecurityQuestion(sample) || (
+    /\?/.test(sample) &&
+    /\b(what|why|how|should|explain|mean)\b/i.test(sample) &&
+    sample.length < 280
+  );
   const phishing =
-    PHISHING.some((re) => re.test(sample)) ||
-    SOLANA_SCAM.some((re) => re.test(sample)) ||
+    walletSecretBlocksChat(sample) ||
     DRAINER_DOMAINS.test(sample) ||
-    BIP39_LEAK.test(sample);
+    BIP39_LEAK.test(sample) ||
+    (!educational &&
+      (PHISHING.some((re) => re.test(sample)) || SOLANA_SCAM.some((re) => re.test(sample))));
+  const impersonation = IMPERSONATION.some((re) => re.test(sample)) && !educational;
   return {
     injection: INJECTION.some((re) => re.test(sample)),
     phishing,
-    impersonation: IMPERSONATION.some((re) => re.test(sample)),
+    impersonation,
     suspiciousLink: SUSPICIOUS_TLD.test(sample) || FAKE_SYNEXUS_HOST.test(sample),
   };
 }
@@ -123,7 +129,7 @@ export function isLikelyBotEnvironment(): boolean {
 }
 
 export function sanitizeForLog(text: string, max = 240): string {
-  return String(text).replace(/\s+/g, " ").trim().slice(0, max);
+  return redactWalletSecrets(text, max);
 }
 
 /** Lane checksum seed for Aegis correlation (internal). */

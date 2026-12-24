@@ -1,7 +1,7 @@
 import { buildTokenFromPartial, type Token } from "../../data/tokens";
 
 /** Mint (plus chain) is the identity. Missing numbers stay null. */
-export type TokenSource = "synexus" | "dexscreener" | "geckoterminal" | "pumpfun" | "rpc";
+export type TokenSource = "synexus" | "dexscreener" | "geckoterminal" | "pumpfun" | "rpc" | "coingecko";
 
 export type UniversalToken = {
   chain: string;
@@ -36,5 +36,7 @@ export function universalToToken(token: UniversalToken): Token {
     liquidityUsd: token.liquidityUsd ?? undefined,
     marketCapUsd: token.marketCapUsd ?? undefined,
     mintAddress: token.mint,
+    assetKind: token.chain === "solana" ? "solana" : "market",
+    confidence: Math.round(token.confidence * 100),
   });
 }

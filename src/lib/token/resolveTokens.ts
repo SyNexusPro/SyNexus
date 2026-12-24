@@ -1,8 +1,11 @@
 import type { Token } from "../../data/tokens";
 import { noteProviderHealth } from "../synexus/eventBus";
-import { canonicalSolanaMint } from "./canonicalTokens";
+import { canonicalSolanaByMint, canonicalSolanaMint } from "./canonicalTokens";
 import { matchPumpFun, type FormingCoin } from "./formingCoins";
-import { tokenKey, type TokenSource, type UniversalToken } from "./universalToken";
+import { mergeResolvedTokens } from "./mergeResolvedTokens";
+import { type TokenSource, type UniversalToken } from "./universalToken";
+
+export { mergeResolvedTokens };
 
 const TIMEOUT_MS = 8_000;
 const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -36,18 +39,32 @@ function num(value: number | string | null | undefined): number | null {
 }
 
 async function fetchJson(provider: string, url: string, init?: RequestInit): Promise<unknown> {
-  try {
-    const response = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
-    if (!response.ok) {
-      noteProviderHealth(provider, false, `HTTP ${response.status}`);
-      throw new Error(`${provider} HTTP ${response.status}`);
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (response.status === 429 && attempt < 2) {
+        noteProviderHealth(provider, false, "HTTP 429");
+        await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+        continue;
+      }
+      if (!response.ok) {
+        noteProviderHealth(provider, false, `HTTP ${response.status}`);
+        throw new Error(`${provider} HTTP ${response.status}`);
+      }
+      noteProviderHealth(provider, true);
+      return await response.json();
+    } catch (error) {
+      lastError = error;
+      noteProviderHealth(provider, false, error instanceof Error ? error.message : "request failed");
+      if (attempt < 2 && /429|timeout|network|fetch/i.test(error instanceof Error ? error.message : "")) {
+        await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+        continue;
+      }
+      throw error;
     }
-    noteProviderHealth(provider, true);
-    return await response.json();
-  } catch (error) {
-    noteProviderHealth(provider, false, error instanceof Error ? error.message : "request failed");
-    throw error;
   }
+  throw lastError instanceof Error ? lastError : new Error(`${provider} request failed`);
 }
 
 function fromPool(query: string, pool: Token[]): UniversalToken[] {
@@ -164,6 +181,53 @@ async function fromGecko(query: string): Promise<UniversalToken[]> {
   return hits;
 }
 
+async function fromGeckoMint(mint: string): Promise<UniversalToken[]> {
+  const data = (await fetchJson(
+    "geckoterminal",
+    `https://api.geckoterminal.com/api/v2/networks/solana/tokens/${encodeURIComponent(mint)}/pools?page=1`,
+  )) as {
+    data?: Array<{
+      attributes?: {
+        address?: string;
+        name?: string;
+        base_token_price_usd?: string;
+        reserve_in_usd?: string;
+      };
+      relationships?: {
+        base_token?: { data?: { id?: string } };
+        dex?: { data?: { id?: string } };
+      };
+    }>;
+  };
+  const now = Date.now();
+  const hits: UniversalToken[] = [];
+  for (const row of data.data ?? []) {
+    const rawId = row.relationships?.base_token?.data?.id ?? "";
+    const poolMint = rawId.includes("_") ? rawId.slice(rawId.indexOf("_") + 1) : mint;
+    if (poolMint !== mint) continue;
+    const name = row.attributes?.name?.trim() || "Unknown";
+    const symbol = name.split("/")[0]?.trim() || "???";
+    hits.push({
+      chain: "solana",
+      mint,
+      pool: row.attributes?.address ?? null,
+      exchange: row.relationships?.dex?.data?.id ?? null,
+      symbol,
+      name,
+      priceUsd: num(row.attributes?.base_token_price_usd),
+      change24hPct: null,
+      liquidityUsd: num(row.attributes?.reserve_in_usd),
+      volume24hUsd: null,
+      marketCapUsd: null,
+      source: "geckoterminal",
+      sources: ["geckoterminal"],
+      fetchedAt: now,
+      confidence: 0.7,
+    });
+  }
+  return hits;
+}
+
 function fromForming(coins: FormingCoin[], source: TokenSource): UniversalToken[] {
   const now = Date.now();
   return coins.map((coin) => ({
@@ -218,6 +282,68 @@ async function fromDexAddress(address: string): Promise<UniversalToken[]> {
   return hits;
 }
 
+function fromCanonicalMint(mint: string): UniversalToken[] {
+  const hit = canonicalSolanaByMint(mint);
+  if (!hit || hit.kind !== "solana") return [];
+  return [
+    {
+      chain: "solana",
+      mint: hit.mint,
+      pool: null,
+      exchange: null,
+      symbol: hit.symbol,
+      name: hit.name,
+      priceUsd: null,
+      change24hPct: null,
+      liquidityUsd: null,
+      volume24hUsd: null,
+      marketCapUsd: null,
+      source: "synexus",
+      sources: ["synexus"],
+      fetchedAt: Date.now(),
+      confidence: 0.5,
+    },
+  ];
+}
+
+async function fromCoinGeckoMint(mint: string): Promise<UniversalToken[]> {
+  const data = (await fetchJson(
+    "coingecko",
+    `https://api.coingecko.com/api/v3/coins/solana/contract/${encodeURIComponent(mint)}`,
+  )) as {
+    symbol?: string;
+    name?: string;
+    market_data?: {
+      current_price?: { usd?: number };
+      price_change_percentage_24h?: number;
+      market_cap?: { usd?: number };
+    };
+  };
+  const symbol = data.symbol?.trim();
+  const name = data.name?.trim();
+  if (!symbol && !name) return [];
+  return [
+    {
+      chain: "solana",
+      mint,
+      pool: null,
+      exchange: null,
+      symbol: (symbol || "???").toUpperCase(),
+      name: name || symbol || "Unknown",
+      priceUsd: num(data.market_data?.current_price?.usd),
+      change24hPct: num(data.market_data?.price_change_percentage_24h),
+      // CoinGecko TVL is not DEX pool liquidity, so liquidity stays unavailable here.
+      liquidityUsd: null,
+      volume24hUsd: null,
+      marketCapUsd: num(data.market_data?.market_cap?.usd),
+      source: "coingecko",
+      sources: ["coingecko"],
+      fetchedAt: Date.now(),
+      confidence: 0.65,
+    },
+  ];
+}
+
 async function fromRpc(mint: string): Promise<UniversalToken | null> {
   const endpoint = import.meta.env.VITE_SOLANA_RPC_URL as string | undefined;
   if (!endpoint?.trim() || !isSolanaMint(mint)) return null;
@@ -249,50 +375,6 @@ async function fromRpc(mint: string): Promise<UniversalToken | null> {
     fetchedAt: Date.now(),
     confidence: 0.3,
   };
-}
-
-function prefer(
-  current: number | null,
-  next: number | null,
-  nextSource: TokenSource,
-  currentSources: TokenSource[],
-): number | null {
-  if (next == null) return current;
-  if (current == null) return next;
-  if (nextSource !== "synexus") return next;
-  if (currentSources.every((source) => source === "synexus")) return next;
-  return current;
-}
-
-function merge(rows: UniversalToken[]): UniversalToken[] {
-  const byKey = new Map<string, UniversalToken>();
-  for (const row of rows) {
-    const key = tokenKey(row);
-    const prev = byKey.get(key);
-    if (!prev) {
-      byKey.set(key, { ...row, sources: [...row.sources] });
-      continue;
-    }
-    const sources = [...new Set([...prev.sources, ...row.sources])];
-    const richerLiq = (row.liquidityUsd ?? -1) > (prev.liquidityUsd ?? -1);
-    byKey.set(key, {
-      ...prev,
-      pool: richerLiq && row.pool ? row.pool : prev.pool ?? row.pool,
-      exchange: richerLiq && row.exchange ? row.exchange : prev.exchange ?? row.exchange,
-      symbol: prev.symbol === "UNKNOWN" ? row.symbol : prev.symbol,
-      name: prev.name === "Unindexed mint" ? row.name : prev.name,
-      priceUsd: prefer(prev.priceUsd, row.priceUsd, row.source, prev.sources),
-      change24hPct: prefer(prev.change24hPct, row.change24hPct, row.source, prev.sources),
-      liquidityUsd: prefer(prev.liquidityUsd, row.liquidityUsd, row.source, prev.sources),
-      volume24hUsd: prefer(prev.volume24hUsd, row.volume24hUsd, row.source, prev.sources),
-      marketCapUsd: prefer(prev.marketCapUsd, row.marketCapUsd, row.source, prev.sources),
-      source: sources[0] ?? prev.source,
-      sources,
-      fetchedAt: Math.max(prev.fetchedAt, row.fetchedAt),
-      confidence: Math.min(0.95, 0.35 + sources.length * 0.25),
-    });
-  }
-  return [...byKey.values()];
 }
 
 function rank(rows: UniversalToken[], query: string): UniversalToken[] {
@@ -346,14 +428,26 @@ export async function resolveTokens(query: string, pool: Token[] = []): Promise<
   } else {
     // Search can omit the real token when copies crowd the ticker, so read the verified mint directly.
     const verifiedMint = canonicalSolanaMint(q);
-    if (verifiedMint) tasks.push(settle(fromDexAddress(verifiedMint), []));
+    if (verifiedMint) {
+      tasks.push(Promise.resolve(fromCanonicalMint(verifiedMint)));
+      tasks.push(settle(fromDexAddress(verifiedMint), []));
+    }
   }
   if (isSolanaMint(q)) {
+    tasks.push(Promise.resolve(fromCanonicalMint(q)));
+    tasks.push(settle(fromGeckoMint(q), []));
+    tasks.push(settle(fromCoinGeckoMint(q), []));
     tasks.push(settle(fromRpc(q).then((row) => (row ? [row] : [])), []));
+  } else {
+    const verifiedMint = canonicalSolanaMint(q);
+    if (verifiedMint) {
+      tasks.push(settle(fromGeckoMint(verifiedMint), []));
+      tasks.push(settle(fromCoinGeckoMint(verifiedMint), []));
+    }
   }
 
   const groups = await Promise.all(tasks);
-  return rank(merge(groups.flat()), q);
+  return rank(mergeResolvedTokens(groups.flat()), q);
 }
 
 export function formatResolvedTokens(tokens: UniversalToken[], limit = 6): string {

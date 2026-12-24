@@ -24,10 +24,14 @@ export function useHeraVoiceOutput(options: UseHeraVoiceOutputOptions = {}) {
   }, [ensureEnabled]);
 
   useEffect(() => {
-    return heraVoice.subscribe({
+    const unsubscribe = heraVoice.subscribe({
       onSpeaking: setSpeaking,
       onError: setError,
     });
+    return () => {
+      unsubscribe();
+      heraVoice.stop();
+    };
   }, []);
 
   const stop = useCallback(() => {

@@ -4,6 +4,7 @@ import { buildTitanSystemPrompt, resolveDefaultCommanderPersona, type TitanPromp
 import { collectOwnerBrief } from "../../../lib/server/owner/briefCollect.js";
 import { resolveTitanAuthPlan } from "../../../lib/server/titan/authPlan.js";
 import { guardTitanServerMessage } from "../../../lib/server/titan/sanitize.js";
+import { redactWalletSecrets } from "../../../src/lib/securityBot/walletSecretPolicy.js";
 import { titanCacheGet, titanCacheSet } from "../../../lib/server/titan/responseCache.js";
 import { fetchLiveSolanaWatchlist, needsLiveMarketFetch } from "../../../lib/server/titan/liveMarketBrief.js";
 import { needsDeeperReasoning } from "../../../src/lib/hera/questionDepth.js";
@@ -596,6 +597,13 @@ export async function handleTitanChatStream(
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify({ error: "blocked_content", reason: inputGuard.reason }));
     return;
+  }
+  parsed.message = redactWalletSecrets(parsed.message, 4000);
+  if (parsed.history?.length) {
+    parsed.history = parsed.history.map((turn) => ({
+      ...turn,
+      content: redactWalletSecrets(turn.content, 4000),
+    }));
   }
 
   const auth = await resolveTitanAuthPlan(req, env);

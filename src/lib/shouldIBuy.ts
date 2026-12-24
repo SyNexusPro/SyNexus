@@ -31,7 +31,13 @@ export function analyzeShouldIBuy(token: Token): ShouldIBuyResult {
     verdict = "AVOID";
   } else if (token.guardianRisk === "WARNING" || card.riskScore >= 45 || (card.whaleActivity ?? 0) >= 55) {
     verdict = "HIGH_RISK";
-  } else if (card.riskScore >= 28 || card.rugPullWarning === "watch" || card.liquidityHealth < 50) {
+  } else if (
+    card.riskScore >= 28 ||
+    card.rugPullWarning === "watch" ||
+    card.liquidityHealth < 50 ||
+    token.liquidityUsd == null ||
+    (token.topWalletPct == null && token.top10WalletsPct == null)
+  ) {
     verdict = "WATCH";
   } else {
     verdict = "OK";
@@ -69,12 +75,18 @@ function buildPlainEnglish(
       `${token.symbol} is tradable only with extreme caution. Sentinels see ${token.guardianRisk.toLowerCase()} conditions and whale concentration is elevated.`,
     );
   } else if (verdict === "WATCH") {
-    parts.push(
-      `${token.symbol} is not clean enough to buy yet. Momentum and liquidity look mixed — wait for a clearer read.`,
-    );
+    if (token.liquidityUsd == null || (token.topWalletPct == null && token.top10WalletsPct == null)) {
+      parts.push(
+        `${token.symbol} cannot be treated as clear. Required scan fields are unavailable, so this is not a clearance.`,
+      );
+    } else {
+      parts.push(
+        `${token.symbol} is not clean enough to buy yet. Momentum and liquidity look mixed — wait for a clearer read.`,
+      );
+    }
   } else {
     parts.push(
-      `${token.symbol} passes a basic screen, but no memecoin is safe. Liquidity health is ${card.liquidityHealth}/100 — still verify the coin ID and size small.`,
+      `${token.symbol} passes a basic screen, but no memecoin is safe. Liquidity health is ${card.liquidityHealth}/100 — still verify the coin ID and size small. A SynScan result is not a safety guarantee.`,
     );
   }
 
@@ -84,8 +96,14 @@ function buildPlainEnglish(
     parts.push(`Momentum is running hot (${token.change24hPct >= 0 ? "+" : ""}${token.change24hPct.toFixed(1)}% 24h).`);
   }
 
-  if (card.liquidityHealth < 45) {
+  if (token.liquidityUsd == null) {
+    parts.push(`Liquidity is unavailable, so this scan cannot treat the pool as safe.`);
+  } else if (card.liquidityHealth < 45) {
     parts.push(`Liquidity is thin for this volume — exits may slip.`);
+  }
+
+  if (token.topWalletPct == null && token.top10WalletsPct == null) {
+    parts.push(`Holder concentration is unavailable. Missing holder data is not a clearance.`);
   }
 
   return parts.join(" ");
