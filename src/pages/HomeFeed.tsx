@@ -16,15 +16,11 @@ import { SYNEXUS_PRICING_PATH } from "../config/proPricing";
 import { SYN_IS_LIVE, SYN_TOKEN_ID } from "../config/synToken";
 import { formatPrice } from "../community/utils/format";
 import { TitanAiBrandSignature } from "../components/TitanAiBrandSignature";
+import { formatPulseClock } from "../lib/pulseClock";
 
 function formatPct(value: number): string {
   const sign = value > 0 ? "+" : "";
   return `${sign}${value.toFixed(2)}%`;
-}
-
-function formatPulseClock(updatedAt: number | null): string {
-  if (!updatedAt) return "Waiting for feed…";
-  return `Updated ${new Date(updatedAt).toLocaleTimeString()}`;
 }
 
 export function HomeFeed() {
@@ -185,7 +181,7 @@ export function HomeFeed() {
           </div>
           <div className="home-pulse__head-actions">
             <span className="home-pulse__clock" role="status">
-              {formatPulseClock(pulseUpdatedAt)}
+              {formatPulseClock(pulseUpdatedAt, pulseLoading)}
             </span>
             <Link to="/markets">Full charts</Link>
           </div>

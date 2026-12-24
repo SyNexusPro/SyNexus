@@ -1,0 +1,27 @@
+---
+description: Canonical SyNexus workspace, Git fetch, and no competing clones
+alwaysApply: true
+---
+
+# Canonical workspace
+
+- Develop only in `/Users/chrisdebates/SyNexus`.
+- Production reference is GitHub `origin/main` (`SyNexusPro/SyNexus`).
+- Do not create another live clone or treat backup folders as the app.
+- Backup folders, checkpoint branches/tags, and encrypted Hera archives stay preserved. Do not delete them. Do not restore them over newer production unless the owner explicitly authorizes a selective recovery.
+
+# Git fetch
+
+`remote.origin.fetch` must be `+refs/heads/*:refs/remotes/origin/*` so every remote branch updates. Do not narrow fetch to `main` only.
+
+# Safety
+
+No force-push to `main`, `baseline/SYNEXUS-LOCKED-V1`, or `backup/SYNEXUS-LOCKED-BASELINE-V1`. No `reset --hard` of shared branches. No silent restore of outdated files.
+
+```text
+# ❌ BAD — work in a recovery folder
+cd ~/SyNexus-Recovery-20261219-222003
+
+# ✅ GOOD
+cd /Users/chrisdebates/SyNexus
+```
