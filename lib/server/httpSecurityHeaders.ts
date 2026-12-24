@@ -26,9 +26,9 @@ export const SECURITY_HEADERS: HeaderMap = {
     "media-src 'self' blob: https:",
     "font-src 'self' data: https://fonts.gstatic.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://challenges.cloudflare.com https://cdn.jsdelivr.net https://*.walletconnect.com https://*.walletconnect.org",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://challenges.cloudflare.com https://cdn.jsdelivr.net https://*.walletconnect.com https://*.walletconnect.org https://*.reown.com",
     "connect-src 'self' https: wss: blob:",
-    "frame-src 'self' https://challenges.cloudflare.com https://*.walletconnect.com https://*.walletconnect.org https://verify.walletconnect.com https://verify.walletconnect.org https://js.stripe.com",
+    "frame-src 'self' https://challenges.cloudflare.com https://*.walletconnect.com https://*.walletconnect.org https://verify.walletconnect.com https://verify.walletconnect.org https://*.reown.com https://js.stripe.com",
     "worker-src 'self' blob:",
   ].join("; "),
 };

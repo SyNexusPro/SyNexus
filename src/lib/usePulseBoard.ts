@@ -58,7 +58,7 @@ export function usePulseBoard(enabled: boolean): {
           rows?: ApiPulseRow[];
         };
         const rows = Array.isArray(json.rows) ? json.rows : [];
-        if (cancelled || !rows.length) return;
+        if (cancelled) return;
         setBoardRows(
           rows.slice(0, PULSE_SIZE).map((row, index) => ({
             id: row.id,
@@ -71,9 +71,11 @@ export function usePulseBoard(enabled: boolean): {
             rank: row.rank || index + 1,
           })),
         );
-        setUpdatedAt(typeof json.updatedAt === "number" ? json.updatedAt : Date.now());
+        if (rows.length) {
+          setUpdatedAt(typeof json.updatedAt === "number" ? json.updatedAt : Date.now());
+        }
       } catch {
-        /* keep last good board */
+        /* keep last good board; first-load failure drops to Pulse unavailable */
       } finally {
         if (!cancelled) setLoading(false);
       }
