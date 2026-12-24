@@ -3,12 +3,8 @@
 
 .app-shell.syn-command-shell {
   background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 65% 32% at 50% 6%, rgba(139, 0, 255, 0.22), transparent 70%),
-    radial-gradient(ellipse 40% 24% at 92% 4%, rgba(139, 0, 255, 0.18), transparent 65%),
-    radial-gradient(ellipse 45% 28% at 10% 8%, rgba(139, 0, 255, 0.12), transparent 68%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23C0C0C0' stroke-opacity='0.06' stroke-width='1'%3E%3Cpolygon points='0,0 140,35 90,150 0,115' fill='%23ffffff' fill-opacity='0.015'/%3E%3Cpolygon points='140,35 290,0 260,125 90,150' fill='%23000000' fill-opacity='0.25'/%3E%3Cpolygon points='290,0 420,45 420,175 260,125' fill='%23ffffff' fill-opacity='0.02'/%3E%3Cpolygon points='0,115 90,150 135,285 0,255' fill='%23ffffff' fill-opacity='0.012'/%3E%3Cpolygon points='90,150 260,125 300,260 135,285' fill='%23000000' fill-opacity='0.3'/%3E%3Cpolygon points='260,125 420,175 420,315 300,260' fill='%23ffffff' fill-opacity='0.018'/%3E%3C/g%3E%3Cg stroke='%238B00FF' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M0 115 L90 150 L260 125 L420 175'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 100% 100%, 100% 100%, 100% 100%, 420px 420px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23C0C0C0' stroke-opacity='0.06' stroke-width='1'%3E%3Cpolygon points='0,0 140,35 90,150 0,115' fill='%23ffffff' fill-opacity='0.015'/%3E%3Cpolygon points='140,35 290,0 260,125 90,150' fill='%23000000' fill-opacity='0.25'/%3E%3Cpolygon points='290,0 420,45 420,175 260,125' fill='%23ffffff' fill-opacity='0.02'/%3E%3Cpolygon points='0,115 90,150 135,285 0,255' fill='%23ffffff' fill-opacity='0.012'/%3E%3Cpolygon points='90,150 260,125 300,260 135,285' fill='%23000000' fill-opacity='0.3'/%3E%3Cpolygon points='260,125 420,175 420,315 300,260' fill='%23ffffff' fill-opacity='0.018'/%3E%3C/g%3E%3Cg stroke='%238B00FF' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M0 115 L90 150 L260 125 L420 175'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 420px 420px;
 }
 
 .syn-future-chrome {
@@ -66,12 +62,8 @@
   border: 1px solid rgba(139, 0, 255, 0.72);
   border-radius: 0;
   background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 90% 34% at 50% 0%, rgba(139, 0, 255, 0.18), transparent 72%),
-    linear-gradient(180deg, rgba(192, 192, 192, 0.04) 0%, #000000 48%, rgba(192, 192, 192, 0.03) 100%);
-  box-shadow:
-    0 0 18px rgba(139, 0, 255, 0.22),
-    inset 0 0 0 1px rgba(192, 192, 192, 0.12);
+  background-image: linear-gradient(180deg, rgba(192, 192, 192, 0.04) 0%, #000000 48%, rgba(192, 192, 192, 0.03) 100%);
+  box-shadow: inset 0 0 0 1px rgba(192, 192, 192, 0.12);
   clip-path: polygon(
     16px 0,
     calc(100% - 16px) 0,
@@ -97,7 +89,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #FFFFFF;
-  text-shadow: 0 0 12px rgba(139, 0, 255, 0.45);
+  text-shadow: none;
 }
 
 .app-shell--future .page__lede,
@@ -126,7 +118,7 @@
   background:
     linear-gradient(180deg, rgba(139, 0, 255, 0.28), rgba(0, 0, 0, 0.2));
   clip-path: polygon(50% 0, 100% 18%, 100% 62%, 50% 100%, 0 62%, 0 18%);
-  box-shadow: 0 0 18px rgba(139, 0, 255, 0.45);
+  box-shadow: none;
 }
 
 .app-shell--future .synexus-sec__shield img {
@@ -150,9 +142,7 @@
   background: #000000;
   color: #FFFFFF;
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
-  box-shadow:
-    inset 0 0 0 1px #8B00FF,
-    0 0 16px rgba(139, 0, 255, 0.45);
+  box-shadow: inset 0 0 0 1px #8B00FF;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding-left: 18px;
@@ -187,9 +177,7 @@
 .app-shell--future .beginner-coach__close:focus-visible,
 .app-shell--future .synexus-sec__btn:hover,
 .app-shell--future .synexus-sec__btn:focus-visible {
-  box-shadow:
-    inset 0 0 0 1px #FFFFFF,
-    0 0 18px rgba(139, 0, 255, 0.7);
+  box-shadow: inset 0 0 0 1px #FFFFFF;
 }
 
 .app-shell--future .synexus-sec__input,
