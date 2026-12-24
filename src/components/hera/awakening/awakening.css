@@ -41,9 +41,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 20% 30%, rgba(139, 0, 255, 0.22), transparent 28%),
-    radial-gradient(circle at 80% 70%, rgba(139, 0, 255, 0.14), transparent 24%);
+  background: #000000;
 }
 
 .hera-awakening__panel {
@@ -55,7 +53,7 @@
   padding: 16px;
   border: 1px solid rgba(139, 0, 255, 0.72);
   background: #000000;
-  box-shadow: 0 0 24px rgba(139, 0, 255, 0.2);
+  box-shadow: none;
 }
 
 .hera-awakening__stage {
@@ -154,7 +152,7 @@
   position: fixed;
   z-index: 1;
   border: 2px solid #8b00ff;
-  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.62), 0 0 22px rgba(139, 0, 255, 0.85);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.62);
   pointer-events: none;
 }
 

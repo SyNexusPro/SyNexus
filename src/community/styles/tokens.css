@@ -13,7 +13,7 @@
   --wire-danger: var(--syn-danger, #ff405c);
   --wire-warning: var(--syn-warning, #ffb020);
   --wire-ink: #000000;
-  --wire-glow: var(--syn-blue-glow, 0 0 28px rgba(139, 0, 255, 0.28));
+  --wire-glow: none;
   --wire-holo: var(
     --syn-energy-gradient,
     linear-gradient(125deg, rgba(139, 0, 255, 0.55), rgba(139, 0, 255, 0.45) 42%, rgba(139, 0, 255, 0.5) 78%)

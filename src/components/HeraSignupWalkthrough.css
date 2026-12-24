@@ -31,16 +31,9 @@
   flex-direction: column;
   border-radius: 20px;
   background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 68% 36% at 15% 0%, rgba(139, 0, 255, 0.28), transparent 68%),
-    radial-gradient(ellipse 52% 30% at 92% 4%, rgba(139, 0, 255, 0.22), transparent 65%),
-    radial-gradient(ellipse 70% 26% at 50% 100%, rgba(139, 0, 255, 0.18), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23C0C0C0' stroke-opacity='0.05' stroke-width='1'%3E%3Cpolygon points='0,0 120,30 80,130 0,95'/%3E%3Cpolygon points='120,30 250,0 220,110 80,130'/%3E%3Cpolygon points='250,0 360,40 360,150 220,110'/%3E%3Cpolygon points='0,95 80,130 115,245 0,215'/%3E%3Cpolygon points='80,130 220,110 260,220 115,245'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23C0C0C0' stroke-opacity='0.05' stroke-width='1'%3E%3Cpolygon points='0,0 120,30 80,130 0,95'/%3E%3Cpolygon points='120,30 250,0 220,110 80,130'/%3E%3Cpolygon points='250,0 360,40 360,150 220,110'/%3E%3Cpolygon points='0,95 80,130 115,245 0,215'/%3E%3Cpolygon points='80,130 220,110 260,220 115,245'/%3E%3C/g%3E%3C/svg%3E");
   border: 1px solid rgba(139, 0, 255, 0.78);
-  box-shadow:
-    0 24px 72px rgba(0, 0, 0, 0.92),
-    0 0 36px rgba(139, 0, 255, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
   pointer-events: auto;
 }
@@ -70,7 +63,7 @@
   width: 28px;
   height: 28px;
   object-fit: contain;
-  filter: drop-shadow(0 0 8px rgba(139, 0, 255, 0.85));
+  filter: none;
   flex-shrink: 0;
 }
 
@@ -123,7 +116,7 @@
 .hera-sw__voice-btn.is-active {
   background: #8B00FF;
   border-color: #8B00FF;
-  box-shadow: 0 0 18px rgba(139, 0, 255, 0.55);
+  box-shadow: none;
 }
 
 .hera-sw__close {
@@ -153,7 +146,7 @@
   border-radius: 16px;
   border: 1px solid rgba(139, 0, 255, 0.52);
   background: #000000;
-  box-shadow: inset 0 0 28px rgba(139, 0, 255, 0.16), 0 0 20px rgba(139, 0, 255, 0.14);
+  box-shadow: none;
   overflow: hidden;
   min-height: 250px;
   display: flex;
@@ -323,7 +316,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #FFFFFF;
-  text-shadow: 0 0 18px rgba(139, 0, 255, 0.45);
+  text-shadow: none;
 }
 
 .hera-sw__lead {
@@ -363,7 +356,7 @@
   height: 7px;
   border-radius: 50%;
   background: #8B00FF;
-  box-shadow: 0 0 8px #8B00FF;
+  box-shadow: none;
 }
 
 /* ── Sticky Bottom Footer ─────────────────────────────────────────────────── */
@@ -402,7 +395,7 @@
 .hera-sw__dot.is-active {
   width: 36px;
   background: #8B00FF;
-  box-shadow: 0 0 12px rgba(139, 0, 255, 0.8);
+  box-shadow: none;
 }
 
 .hera-sw__nav {
@@ -447,7 +440,7 @@
   border-color: #8B00FF;
   background: #8B00FF;
   color: #FFFFFF;
-  box-shadow: 0 0 20px rgba(139, 0, 255, 0.45);
+  box-shadow: none;
 }
 
 /* ── Mobile Responsive (390x844 iPhone Safari) ────────────────────────────── */
