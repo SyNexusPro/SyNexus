@@ -43,6 +43,9 @@ export type AlchemyPortfolioResponse = {
 export type AlchemySynScanResponse = {
   ok: boolean;
   note?: string;
+  facts?: import("./synscanGoPlusFacts").SynScanProviderFacts;
+  rugcheckFacts?: import("./synscanGoPlusFacts").SynScanProviderFacts;
+  holdersDisagree?: boolean;
   security?: {
     provider: string;
     allowed: boolean;

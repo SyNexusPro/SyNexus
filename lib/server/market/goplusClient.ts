@@ -103,17 +103,43 @@ function goPlusCodeOk(body: unknown): boolean {
   return code === 1 || code === "1";
 }
 
+function goPlusRateLimited(status: number, body: unknown): boolean {
+  if (status === 429) return true;
+  if (!body || typeof body !== "object") return false;
+  const code = (body as { code?: unknown }).code;
+  const message = String((body as { message?: unknown }).message || "");
+  return code === 4029 || code === "4029" || /too many requests/i.test(message);
+}
+
 async function readGoPlus(
   url: string,
   headers: Record<string, string>,
   fetchImpl: FetchLike,
-): Promise<{ status: number; body: unknown; ok: boolean }> {
+): Promise<{ status: number; body: unknown; ok: boolean; rateLimited: boolean }> {
   const response = await fetchImpl(url, {
     headers,
     signal: AbortSignal.timeout(8_000),
   });
-  const body = response.ok ? await response.json().catch(() => null) : null;
-  return { status: response.status, body, ok: response.ok && goPlusCodeOk(body) };
+  const body = response.ok || response.status === 429 ? await response.json().catch(() => null) : null;
+  return {
+    status: response.status,
+    body,
+    ok: response.ok && goPlusCodeOk(body),
+    rateLimited: goPlusRateLimited(response.status, body),
+  };
+}
+
+async function readGoPlusWithRetry(
+  url: string,
+  headers: Record<string, string>,
+  fetchImpl: FetchLike,
+): Promise<{ status: number; body: unknown; ok: boolean; rateLimited: boolean }> {
+  let last = await readGoPlus(url, headers, fetchImpl);
+  for (let attempt = 0; attempt < 2 && last.rateLimited; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
+    last = await readGoPlus(url, headers, fetchImpl);
+  }
+  return last;
 }
 
 export async function fetchGoPlusJson(
@@ -123,11 +149,11 @@ export async function fetchGoPlusJson(
 ): Promise<{ ok: boolean; authenticated: boolean; status: number; body: unknown }> {
   const auth = await goPlusRequestHeaders(env, fetchImpl);
   const url = pathAndQuery.startsWith("http") ? pathAndQuery : `${goPlusApiBase(env)}${pathAndQuery}`;
-  const first = await readGoPlus(url, auth.headers, fetchImpl);
+  const first = await readGoPlusWithRetry(url, auth.headers, fetchImpl);
   if (first.ok || !auth.authenticated) {
     return { ok: first.ok, authenticated: auth.authenticated && first.ok, status: first.status, body: first.body };
   }
-  const fallback = await readGoPlus(url, { accept: "application/json" }, fetchImpl);
+  const fallback = await readGoPlusWithRetry(url, { accept: "application/json" }, fetchImpl);
   return {
     ok: fallback.ok,
     authenticated: false,

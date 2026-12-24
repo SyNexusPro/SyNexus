@@ -4,6 +4,7 @@ import { charToViseme } from "./blendshapes";
 import { setTitanVoiceEnabled, speakTitan, stopTitanSpeech, textForTitanSpeech } from "../titanVoice";
 import { authHeaders } from "../authSession";
 import type { HeraViseme } from "./types";
+import { speechPlaybackIdle, speechPlaybackTimedOut } from "./speechPlayback";
 
 export type HeraVoiceEvents = {
   onSpeaking?: (speaking: boolean) => void;
@@ -214,6 +215,19 @@ export class HeraVoice {
     this.sources.push(src);
     src.onended = () => {
       this.sources = this.sources.filter((s) => s !== src);
+      if (
+        gen === this.generation &&
+        !this.busy &&
+        speechPlaybackIdle({
+          sourceCount: this.sources.length,
+          nextTime: this.nextTime,
+          currentTime: this.ctx?.currentTime ?? 0,
+        })
+      ) {
+        this.lipSync.clear();
+        this.setSpeaking(false);
+        this.emitViseme("sil");
+      }
     };
     this.nextTime = start + buf.duration;
     if (gen === this.generation) this.setSpeaking(true);
@@ -373,13 +387,35 @@ export class HeraVoice {
   }
 
   private waitUntilQuiet(gen: number): void {
+    const startedAtMs = Date.now();
     const tick = () => {
       if (gen !== this.generation) return;
       const ctx = this.ctx;
-      const audioBusy = Boolean(ctx && this.nextTime > ctx.currentTime + 0.05);
-      if (this.speaking || this.sources.length || audioBusy) {
-        window.setTimeout(tick, 40);
-        return;
+      if (ctx?.state === "suspended") {
+        void ctx.resume().catch(() => undefined);
+      }
+      const currentTime = ctx?.currentTime ?? 0;
+      const remainingMs = Math.max(0, (this.nextTime - currentTime) * 1000);
+      const idle = speechPlaybackIdle({
+        sourceCount: this.sources.length,
+        nextTime: this.nextTime,
+        currentTime,
+      });
+      if (!idle) {
+        if (
+          speechPlaybackTimedOut({
+            startedAtMs,
+            nowMs: Date.now(),
+            remainingMs,
+          }) &&
+          ctx?.state !== "running"
+        ) {
+          this.sources = [];
+          this.nextTime = currentTime;
+        } else {
+          window.setTimeout(tick, 40);
+          return;
+        }
       }
       this.lipSync.clear();
       this.setSpeaking(false);

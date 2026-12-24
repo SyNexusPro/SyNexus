@@ -81,32 +81,35 @@ export async function assessSwap(
   fetchImpl: FetchLike = fetch,
   now = new Date(),
   env: Record<string, string | undefined> = process.env,
+  preloadedGoPlus?: { ok: boolean; authenticated?: boolean; body: unknown } | null,
 ): Promise<BuyScreen> {
   const checkedAt = now.toISOString();
   if (isExitMint(outputMint)) {
     return { kind: "exit", allowed: true, guarantee: false, checkedAt, listed: null, priceUsd: null, reasons: [], note: EXIT_NOTE };
   }
-  let goplus: unknown = null;
-  let authNote = "";
-  try {
-    const reading = await fetchGoPlusJson(
-      `/solana/token_security?contract_addresses=${encodeURIComponent(outputMint)}`,
-      env,
-      fetchImpl,
-    );
-    goplus = reading.ok ? reading.body : null;
-    authNote = reading.authenticated ? " GoPlus authenticated security reading." : " GoPlus public security reading.";
-  } catch {
-    goplus = null;
-  }
+  const [goplusReading, rug] = await Promise.all([
+    preloadedGoPlus
+      ? Promise.resolve({
+          ok: preloadedGoPlus.ok,
+          authenticated: preloadedGoPlus.authenticated === true,
+          status: preloadedGoPlus.ok ? 200 : 0,
+          body: preloadedGoPlus.body,
+        })
+      : fetchGoPlusJson(
+          `/solana/token_security?contract_addresses=${encodeURIComponent(outputMint)}`,
+          env,
+          fetchImpl,
+        ).catch(() => ({ ok: false, authenticated: false, status: 0, body: null })),
+    fetchRugcheckSummary(outputMint, env, fetchImpl).catch(() => null),
+  ]);
+  const goplus = goplusReading.ok ? goplusReading.body : null;
+  const authNote = goplusReading.authenticated
+    ? " GoPlus authenticated security reading."
+    : " GoPlus public security reading.";
   const screen = screenFromGoPlus(outputMint, goplus, checkedAt);
-  let rugNote = "";
-  try {
-    const rug = await fetchRugcheckSummary(outputMint, env, fetchImpl);
-    rugNote = ` RugCheck assist (never a clearance): ${rug.summary}`;
-  } catch {
-    rugNote = " RugCheck assist (never a clearance): UNAVAILABLE. Do not invent risk scores.";
-  }
+  const rugNote = rug
+    ? ` RugCheck assist (never a clearance): ${rug.summary}`
+    : " RugCheck assist (never a clearance): UNAVAILABLE. Do not invent risk scores.";
   const screened = { ...screen, note: `${screen.note}${authNote}${rugNote}` };
   if (!screened.allowed) return screened;
   try {

@@ -27,7 +27,7 @@ describe("LOCKED box titles and SynScan search bar", () => {
     const block = css.match(/\.alexis-hero h1 \{[\s\S]*?\}/)?.[0] ?? "";
     assert.match(block, /font-family:\s*"Oxanium"/);
     assert.match(block, /text-transform:\s*uppercase/);
-    assert.match(block, /rgba\(139,\s*0,\s*255/);
+    assert.match(block, /text-shadow:\s*none/);
   });
 
   it("keeps SynScan scan wiring intact (handleAnalyze and deep link)", () => {

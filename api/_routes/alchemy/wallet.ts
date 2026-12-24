@@ -18,6 +18,9 @@ import { isAlchemyNetworkId, type AlchemyNetworkId } from "../../../lib/server/a
 import { alchemyEvmTokenAssist } from "../../../lib/server/alchemy/intelligence.js";
 import { assessEvmToken } from "../../../lib/server/market/evmBuyGate.js";
 import { assessSwap } from "../../../lib/server/market/buyGate.js";
+import { fetchGoPlusJson } from "../../../lib/server/market/goplusClient.js";
+import { fetchRugcheckReport } from "../../../lib/server/market/rugcheck.js";
+import { factsFromGoPlus, factsFromRugcheck, holderReadingsDisagree } from "../../../src/lib/synscanGoPlusFacts.js";
 import { noteAlchemyWebhookRequest } from "../../../lib/server/alchemy/webhooks/rateLimit.js";
 
 type Env = Record<string, string | undefined>;
@@ -94,7 +97,20 @@ export async function handleAlchemyWallet(
       const target = contract || address;
       if (!isEvmAddress(target)) {
         if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(target)) {
-          const security = await assessSwap(target, fetch, new Date(), env);
+          const goplusWait = fetchGoPlusJson(
+            `/solana/token_security?contract_addresses=${encodeURIComponent(target)}`,
+            env,
+            fetch,
+          ).catch(() => ({ ok: false, authenticated: false, body: null }));
+          const rugcheckWait = fetchRugcheckReport(target, env, fetch);
+          const goplus = await goplusWait;
+          const [security, rugcheck] = await Promise.all([
+            assessSwap(target, fetch, new Date(), env, goplus),
+            rugcheckWait,
+          ]);
+          const facts = factsFromGoPlus(target, goplus.body);
+          const rugFacts = factsFromRugcheck(rugcheck.body);
+          const holdersDisagree = holderReadingsDisagree(facts.topWalletPct, rugFacts.topWalletPct);
           send(res, 200, {
             ok: true,
             view: "synscan",
@@ -108,6 +124,9 @@ export async function handleAlchemyWallet(
               reasons: security.reasons,
               note: security.note,
             },
+            facts,
+            rugcheckFacts: rugFacts,
+            holdersDisagree,
             metadataAssist: null,
             note: `SynScan Solana GoPlus screen: ${security.note} classifiedSafe=false. No live trading.`,
             token: null,

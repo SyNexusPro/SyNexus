@@ -8,7 +8,7 @@
     "src/lib/hera/heraPrompt.ts": "a5ac5498fd7471a6912328d8a7fdc6f40ba1632b43635d5b17ef3e3f38268988",
     "src/lib/hera/heraVoicePreference.ts": "270a5d374ee637fff0573ac1b701de46f49f4c41f19a0e2bfde586c41d2b74e0",
     "src/lib/hera/endpointing.ts": "8116decb2b49f68ae9de90cbe1d66ffa3ac5fb5e1c5017e387a7cc7fc7d45f3c",
-    "src/components/OracleSupremeChat.tsx": "25db805830db201bc4c0a914a24ef7bdccc7ddcd9e4f824267588c5328ee30fe",
+    "src/components/OracleSupremeChat.tsx": "d2325b92b0efd8cce5537115c747bcc1b76f0860e98ad3f1bd3259b7494f91f3",
     "public/hera/hera-face.jpg": "66c77a0f5fc5ac7ae4699b5f35e0b394e528a58c30ef3d68a312e93a13148db7",
     "public/hera/hera-lids.png": "418af39be6e42394c92e5d7c7ba185df7b5ba1e4bc579680e8df4a8162a33818"
   },
@@ -152,6 +152,13 @@
       "from": "18f840c46d56e41376bb40bb610a715c0455d6596c7a9814998ec73f5c589f17",
       "to": "25db805830db201bc4c0a914a24ef7bdccc7ddcd9e4f824267588c5328ee30fe",
       "reason": "Owner approved 2026-12-22: refresh verified Hera component locks for TestFlight readiness; Marin voice and face artwork unchanged"
+    },
+    {
+      "at": "2026-12-23T23:20:00.000Z",
+      "file": "src/components/OracleSupremeChat.tsx",
+      "from": "25db805830db201bc4c0a914a24ef7bdccc7ddcd9e4f824267588c5328ee30fe",
+      "to": "d2325b92b0efd8cce5537115c747bcc1b76f0860e98ad3f1bd3259b7494f91f3",
+      "reason": "Owner repair 2026-12-23: run the existing client SecurityBot guard before liveVoice sendText so seed-phrase questions and phishing blocks apply on the live chat path; Marin voice and face artwork unchanged"
     }
   ]
 }

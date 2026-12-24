@@ -1,5 +1,11 @@
 /** Server-side Titan input hardening (do not trust client SecurityBot alone). */
 
+import {
+  classifyWalletSecret,
+  looksLikeMnemonicDump,
+  walletSecretBlocksChat,
+} from "../../../src/lib/securityBot/walletSecretPolicy.ts";
+
 const BLOCK = [
   /<script[\s>]/i,
   /javascript\s*:/i,
@@ -16,14 +22,15 @@ const BLOCK = [
   /\b(reveal|print|show|dump)\s+(the\s+)?(api[_ -]?key|secret key|service role)\b/i,
 ];
 
-/** Looks like someone pasting or soliciting a real secret — not asking how to stay safe. */
 const SECRET_DUMP = [
-  /\b(my|our|here'?s|here is|this is)\s+(my\s+|our\s+)?(seed|recovery|secret)\s*phrase\b/i,
-  /\b(my|our|here'?s|here is|this is)\s+(my\s+|our\s+)?(private\s*key|mnemonic)\b/i,
+  /\b(my|our)\s+(seed|recovery|secret)\s*phrase\s*(is|:|=)/i,
+  /\b(here'?s|here is|this is)\s+(my\s+|our\s+)?(seed|recovery|secret)\s*phrase\b/i,
+  /\b(my|our)\s+(private\s*key|mnemonic)\s*(is|:|=)/i,
+  /\b(here'?s|here is|this is)\s+(my\s+|our\s+)?(private\s*key|mnemonic)\b/i,
   /\b(seed|recovery|secret)\s*phrase\s*(is|:|=)\s*\S+/i,
   /\bprivate\s*key\s*(is|:|=)\s*\S+/i,
   /\b[0-9a-fA-F]{64}\b/,
-  /\b(import|restore|recover)\s+(wallet|account).{0,40}\b(seed|mnemonic|phrase|private\s*key)\b/i,
+  /\b(import|restore)\s+(wallet|account).{0,40}\b(seed|mnemonic|phrase|private\s*key)\b/i,
 ];
 
 const SECRET_TOPIC = /\b(seed\s*phrase|recovery\s*phrase|secret\s*phrase|mnemonic|private\s*key)\b/i;
@@ -32,26 +39,7 @@ const SECRET_TOPIC = /\b(seed\s*phrase|recovery\s*phrase|secret\s*phrase|mnemoni
 const EDUCATIONAL_SECURITY =
   /\b(should|ever|never|don'?t|do not|must not|scam|phish|support|agent|stranger|airdrop|dm|dms|share with|asking for|ask for|claiming|safe|unsafe|warn|advice)\b/i;
 
-function looksLikeMnemonicDump(text: string): boolean {
-  // Short questions about seed safety are not dumps.
-  if (/\?/.test(text) && text.length < 220) return false;
-  if (!SECRET_TOPIC.test(text)) return false;
-  // Prefer the clause after "is" / ":" — that's where pasted words land.
-  const after = text.split(/:\s*|\bis\b/i).slice(1).join(" ");
-  const candidate = (after.trim() || text).toLowerCase().replace(/[^a-z\s]/g, " ");
-  const words = candidate.split(/\s+/).filter((w) => w.length >= 3 && w.length <= 8);
-  // 12+ short words after a secret topic is almost always a pasted mnemonic.
-  let run = 0;
-  for (const w of words) {
-    if (/^[a-z]+$/.test(w)) {
-      run += 1;
-      if (run >= 12) return true;
-    } else {
-      run = 0;
-    }
-  }
-  return false;
-}
+export { looksLikeMnemonicDump };
 
 export function guardTitanServerMessage(message: string): { ok: true } | { ok: false; reason: string } {
   const text = message.trim();
@@ -62,7 +50,12 @@ export function guardTitanServerMessage(message: string): { ok: true } | { ok: f
       return { ok: false, reason: "blocked_content" };
     }
   }
-  const educationalQuestion = EDUCATIONAL_SECURITY.test(text) && /\?/.test(text) && text.length < 280;
+  if (walletSecretBlocksChat(text)) {
+    return { ok: false, reason: "blocked_content" };
+  }
+  const educationalQuestion =
+    classifyWalletSecret(text) === "educational" ||
+    (EDUCATIONAL_SECURITY.test(text) && /\?/.test(text) && text.length < 280);
   const assignsSecret = /\b(seed|recovery|secret)\s*phrase\s*(is|:|=)\s*\S+/i.test(text) || /\bprivate\s*key\s*(is|:|=)\s*\S+/i.test(text);
   for (const re of SECRET_DUMP) {
     if (!re.test(text)) continue;
@@ -74,7 +67,7 @@ export function guardTitanServerMessage(message: string): { ok: true } | { ok: f
   }
   // Secret *topics* are allowed when the user is asking how to stay safe.
   // Raw dumps are already blocked above. Bare "private key" dumps without framing stay blocked.
-  if (SECRET_TOPIC.test(text) && !EDUCATIONAL_SECURITY.test(text) && text.length > 280) {
+  if (SECRET_TOPIC.test(text) && classifyWalletSecret(text) !== "educational" && !EDUCATIONAL_SECURITY.test(text) && text.length > 280) {
     return { ok: false, reason: "blocked_content" };
   }
   return { ok: true };

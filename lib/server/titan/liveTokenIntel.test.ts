@@ -112,6 +112,17 @@ describe("ticker named without a dollar sign", () => {
     assert.equal(namedCanonicalTicker("SHOULD I OPEN A TRADE SOON"), null);
     assert.equal(namedCanonicalTicker("what about the liquidity"), null);
   });
+  it("does not treat SyNexus product or support questions as a SYN token lookup", async () => {
+    const { mentionsSyn, needsLiveTokenFetch, resolveLiveTokenQuery } = await import("./liveTokenIntel");
+    assert.equal(mentionsSyn("What if they say they are from SyNexus support?"), false);
+    assert.equal(needsLiveTokenFetch("What if they say they are from SyNexus support?"), false);
+    assert.equal(mentionsSyn("What is the price of SYN?"), true);
+    assert.equal(mentionsSyn("price of the SYN token"), true);
+    assert.deepEqual(await resolveLiveTokenQuery("What is the price of SYN?"), {
+      mint: "9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump",
+      symbol: "SYN",
+    });
+  });
 });
 
 describe("ticker impostors", () => {

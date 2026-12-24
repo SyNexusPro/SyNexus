@@ -146,6 +146,12 @@ export function evaluateGuardianRisk(
     reasons.push(reason);
   };
 
+  // Missing liquidity is not a clearance.
+  add(
+    input.liquidityUsd == null,
+    config.liquidity.lowScore,
+    "Liquidity is unavailable, so this scan cannot treat the pool as safe.",
+  );
   // Liquidity
   add(
     input.liquidityUsd != null && input.liquidityUsd < config.liquidity.criticalUsd,
@@ -160,6 +166,12 @@ export function evaluateGuardianRisk(
     `Liquidity is between $${config.liquidity.criticalUsd.toLocaleString()} and $${config.liquidity.lowUsd.toLocaleString()}, which is still fragile.`,
   );
 
+  // Missing holder concentration is not a clearance.
+  add(
+    input.topWalletPct == null && input.top10WalletsPct == null,
+    config.concentration.topWalletScore,
+    "Holder concentration is unavailable. Missing holder data is not a clearance.",
+  );
   // Holder concentration — skipped when the chain did not report it
   add(
     input.topWalletPct != null && input.topWalletPct > config.concentration.topWalletPct,

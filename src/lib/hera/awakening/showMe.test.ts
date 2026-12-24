@@ -16,6 +16,9 @@ test("show me routes scan, wallet, fees, defi, scam, practice, and copy trading"
   assert.equal(matchShowMe("Hera, show me the practice desk."), "practice-desk");
   assert.equal(matchShowMe("Hera, show me how copy trading works."), "copy-trading");
   assert.equal(matchShowMe("what is the weather"), null);
+  assert.equal(matchShowMe("How do I store a seed phrase safely?"), null);
+  assert.equal(matchShowMe("Should I ever share my seed phrase with support?"), null);
+  assert.equal(matchShowMe("explain why seed phrases must stay offline"), null);
 });
 
 test("opening uses the learner name and plain breakdown language", () => {

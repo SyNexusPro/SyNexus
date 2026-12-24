@@ -21,6 +21,7 @@ import { ResearchTokenTutorialButton } from "./ResearchTokenTutorial";
 import { ScanHealthPanel } from "./ScanHealthPanel";
 import { TokenLogo } from "./TokenLogo";
 import { fetchAlchemySynScanAssist, looksLikeEvmAddress } from "../lib/alchemyWalletClient";
+import { applySynScanFacts } from "../lib/applySynScanFacts";
 
 /** Token examples shown inside the SynScan search bar placeholder (display only, never auto-scanned). */
 const SEARCH_PLACEHOLDER_TOKENS = ["BONK", "WIF", "JUP"] as const;
@@ -47,6 +48,16 @@ function moneyOrUnavailable(value: number | undefined): string {
   return value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: value >= 1 ? 2 : 6 });
 }
 
+function missingScanFields(token: Token): string {
+  const missing: string[] = [];
+  if (!token.mintAddress?.trim()) missing.push("contract");
+  if (token.liquidityUsd == null) missing.push("liquidity");
+  if (token.topWalletPct == null && token.top10WalletsPct == null) missing.push("holders");
+  if (token.riskyMintOrFreezeAuthorityActive == null) missing.push("mint/freeze");
+  if (token.highVolumeLowLiquidity == null) missing.push("honeypot flags");
+  return missing.length ? `${missing.join(", ")} unavailable — not a clearance` : "None reported missing";
+}
+
 function SynScanFacts({ token }: { token: Token }) {
   const card = buildTradeScorecard(token);
   const contract =
@@ -64,6 +75,8 @@ function SynScanFacts({ token }: { token: Token }) {
 
   return (
     <ul className="synscan-facts">
+      {scanFact("Chain", token.assetKind === "solana" ? "Solana" : token.assetKind === "market" ? "Market feed" : "Unavailable")}
+      {scanFact("Contract", token.mintAddress?.trim() || "Unavailable")}
       {scanFact("Rug-pull", card.rugPullLabel)}
       {scanFact("Honeypot", honeypot)}
       {scanFact("Liquidity", moneyOrUnavailable(token.liquidityUsd))}
@@ -72,6 +85,8 @@ function SynScanFacts({ token }: { token: Token }) {
       {scanFact("Developer wallet", "Unavailable")}
       {scanFact("Contract security", contract)}
       {scanFact("Risk band", token.riskBand ?? token.guardianRisk)}
+      {scanFact("Confidence", token.confidence == null ? "Unavailable" : `${Math.round(token.confidence)}`)}
+      {scanFact("Missing fields", missingScanFields(token))}
     </ul>
   );
 }
@@ -165,6 +180,10 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
         );
         return;
       }
+      const mintQuery = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q) ? q : "";
+      const securityPrefetch = mintQuery
+        ? fetchAlchemySynScanAssist({ contract: mintQuery }).catch(() => null)
+        : null;
       const hits = await searchTradeTokens(q, poolTokens);
       if (hits.length > 1 && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q)) {
         const choices = hits
@@ -178,7 +197,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
         );
         return;
       }
-      const token = hits[0];
+      let token = hits[0];
       if (!token) {
         setError(
           isSimple
@@ -191,19 +210,26 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
         setScanGate(true);
         return;
       }
-      setResult(analyzeShouldIBuy(token));
       const mint = token.mintAddress?.trim() || "";
       if (mint) {
-        const security = await fetchAlchemySynScanAssist({ contract: mint });
-        const flags = security.security?.reasons?.length ? ` Flags: ${security.security.reasons.join(", ")}.` : "";
+        setResult(analyzeShouldIBuy(token));
+        const security =
+          (mintQuery && mint === mintQuery ? await securityPrefetch : null) ??
+          (await fetchAlchemySynScanAssist({ contract: mint }));
+        token = applySynScanFacts(token, security?.facts ?? null, security?.rugcheckFacts ?? null);
+        const flags = security?.security?.reasons?.length ? ` Flags: ${security.security.reasons.join(", ")}.` : "";
+        const disagree = security?.holdersDisagree
+          ? " GoPlus and RugCheck holder readings disagree, so concentration stays unverified as a clearance."
+          : "";
         setGoPlusNote(
-          security.security
+          security?.security
             ? security.security.allowed
-              ? `GoPlus found no listed block flags.${flags} ${security.security.note}`
-              : `GoPlus did not clear this token.${flags} ${security.security.note}`
-            : "GoPlus screen unavailable. That absence is not a safety clearance.",
+              ? `GoPlus found no listed block flags.${flags} ${security.security.note}${disagree}`
+              : `GoPlus did not clear this token.${flags} ${security.security.note}${disagree}`
+            : `GoPlus screen unavailable. That absence is not a safety clearance.${disagree}`,
         );
       }
+      setResult(analyzeShouldIBuy(token));
       recordDeepScan(token, linked);
       if (clearScanFromUrl.current && typeof window !== "undefined") {
         clearScanFromUrl.current = false;
@@ -321,6 +347,7 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
           <ScanHealthPanel token={result.token} />
 
           <p className="should-i-buy__explanation">{result.explanation}</p>
+          <p className="should-i-buy__lede">A SynScan result is not a safety guarantee.</p>
           {synscan ? <SynScanFacts token={result.token} /> : null}
           {synscan && goPlusNote ? <p className="should-i-buy__explanation">{goPlusNote}</p> : null}
           {synscan ? (

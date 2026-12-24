@@ -113,12 +113,16 @@ export function ScanHealthPanel({ token, compact = false }: Props) {
     return (
       <div className="scan-health scan-health--compact" aria-label="Token health snapshot">
         <PerformanceScale change24hPct={token.change24hPct} />
-        <HealthBar
-          label="Liquidity health"
-          value={card.liquidityHealth}
-          tone={scorecardTone(card.liquidityHealth)}
-          hint={liquidityLabel(card.liquidityHealth)}
-        />
+        {token.liquidityUsd == null ? (
+          <p className="scan-health__bar-hint">Liquidity health: Unavailable — missing liquidity is not a clearance</p>
+        ) : (
+          <HealthBar
+            label="Liquidity health"
+            value={card.liquidityHealth}
+            tone={scorecardTone(card.liquidityHealth)}
+            hint={liquidityLabel(card.liquidityHealth)}
+          />
+        )}
         <div className="scan-health__compact-meta">
           <span>Liq {formatUsd(token.liquidityUsd)}</span>
           <span>Vol {formatUsd(token.volume24hUsd)}</span>
@@ -133,11 +137,13 @@ export function ScanHealthPanel({ token, compact = false }: Props) {
       <div className="scan-health__stats">
         <div className="scan-health__stat">
           <span className="scan-health__stat-label">Price</span>
-          <strong>{formatUsd(token.priceUsd)}</strong>
+          <strong>{token.priceUsd > 0 ? formatUsd(token.priceUsd) : "Unavailable"}</strong>
         </div>
         <div className="scan-health__stat">
           <span className="scan-health__stat-label">24h</span>
-          <strong className={up ? "is-up" : "is-down"}>{formatPct(token.change24hPct)}</strong>
+          <strong className={token.priceUsd > 0 ? (up ? "is-up" : "is-down") : undefined}>
+            {token.priceUsd > 0 ? formatPct(token.change24hPct) : "Unavailable"}
+          </strong>
         </div>
         <div className="scan-health__stat">
           <span className="scan-health__stat-label">Liquidity</span>
@@ -154,12 +160,16 @@ export function ScanHealthPanel({ token, compact = false }: Props) {
       <PerformanceScale change24hPct={token.change24hPct} />
 
       <div className="scan-health__bars">
-        <HealthBar
-          label="Liquidity health"
-          value={card.liquidityHealth}
-          tone={scorecardTone(card.liquidityHealth)}
-          hint={liquidityLabel(card.liquidityHealth)}
-        />
+        {token.liquidityUsd == null ? (
+          <p className="scan-health__bar-hint">Liquidity health: Unavailable — missing liquidity is not a clearance</p>
+        ) : (
+          <HealthBar
+            label="Liquidity health"
+            value={card.liquidityHealth}
+            tone={scorecardTone(card.liquidityHealth)}
+            hint={liquidityLabel(card.liquidityHealth)}
+          />
+        )}
         <HealthBar
           label="Momentum"
           value={card.momentumScore}
