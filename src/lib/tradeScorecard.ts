@@ -26,14 +26,16 @@ function gradeFromScores(risk: number, liquidity: number, rug: RugPullLevel): Tr
 
 function rugPullAssessment(token: Token): { level: RugPullLevel; label: string } {
   const reasons = token.riskReasons ?? [];
+  const missingLiquidity = token.liquidityUsd == null || !Number.isFinite(token.liquidityUsd);
+  const missingHolders = token.topWalletPct == null && token.top10WalletsPct == null;
   const flags = [
     token.guardianRisk === "DANGER",
     token.sharpPumpThenDump,
     token.highVolumeLowLiquidity,
     token.riskyMintOrFreezeAuthorityActive,
     token.repeatedScamCategoryReports,
-    (token.liquidityUsd ?? 0) < 25_000,
-    (token.topWalletPct ?? 0) > 35,
+    missingLiquidity || (token.liquidityUsd ?? 0) < 25_000,
+    missingHolders || (token.topWalletPct ?? 0) > 35,
   ].filter(Boolean).length;
 
   if (flags >= 3 || token.guardianRisk === "DANGER") {
@@ -41,6 +43,9 @@ function rugPullAssessment(token: Token): { level: RugPullLevel; label: string }
   }
   if (flags >= 1 || token.guardianRisk === "WARNING") {
     const top = reasons[0];
+    if (missingLiquidity || missingHolders) {
+      return { level: "watch", label: "Missing liquidity or holder data — not a clearance" };
+    }
     return { level: "watch", label: top ? top.slice(0, 48) : "Some rug-risk flags" };
   }
   return { level: "clear", label: "No major rug flags" };
@@ -62,7 +67,8 @@ function momentumScore(token: Token): number {
 }
 
 function liquidityHealthScore(token: Token): number {
-  const liq = token.liquidityUsd ?? 0;
+  if (token.liquidityUsd == null || !Number.isFinite(token.liquidityUsd)) return 0;
+  const liq = token.liquidityUsd;
   const vol = token.volume24hUsd ?? 1;
   const ratio = liq / Math.max(vol, 1);
   let score = 35;

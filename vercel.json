@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/gateway.ts": {
-      "includeFiles": "{lib/server/**,src/lib/hera/**,src/lib/titan/**,api/_routes/**}"
+      "includeFiles": "{lib/server/**,src/lib/hera/**,src/lib/titan/**,src/lib/securityBot/**,src/lib/synscanGoPlusFacts.ts,api/_routes/**}"
     }
   },
   "headers": [

@@ -173,6 +173,32 @@ async function readSummary(
   return { status: res.status, body: (await res.json()) as Parameters<typeof parseSummary>[1] };
 }
 
+export async function fetchRugcheckReport(
+  mint: string,
+  env: Record<string, string | undefined> = process.env,
+  fetchImpl: typeof fetch = fetch,
+): Promise<{ ok: boolean; freshness: "LIVE" | "CACHED" | "UNAVAILABLE"; body: unknown }> {
+  const token = mint.trim();
+  if (!token) return { ok: false, freshness: "UNAVAILABLE", body: null };
+  const cacheKey = `rugcheck:report:${token}`;
+  const liveFetch = fetchImpl === fetch;
+  const cached = liveFetch ? cacheGetJson<unknown>(cacheKey, CACHE_TTL_MS) : null;
+  if (cached) return { ok: true, freshness: "CACHED", body: cached };
+  try {
+    const res = await fetchWithRetry(
+      `${rugcheckApiBase(env)}/v1/tokens/${encodeURIComponent(token)}/report`,
+      { headers: headersFor(keyOf(env)), timeoutMs: 12_000, retries: 2 },
+      fetchImpl,
+    );
+    if (!res.ok) return { ok: false, freshness: "UNAVAILABLE", body: null };
+    const body = await res.json();
+    if (liveFetch) cacheSetJson(cacheKey, body);
+    return { ok: true, freshness: "LIVE", body };
+  } catch {
+    return { ok: false, freshness: "UNAVAILABLE", body: null };
+  }
+}
+
 export async function fetchRugcheckSummary(
   mint: string,
   env: Record<string, string | undefined> = process.env,

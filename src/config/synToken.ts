@@ -1,8 +1,10 @@
 /** SyN / SYN community token — Solana mint + trade links. */
 
+const viteEnv = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env;
+
 /** Live SyNexus SyN mint (pump.fun bonding curve). The 8A85… address is not on mainnet. */
 export const SYN_MINT =
-  (import.meta.env.VITE_SYN_MINT as string | undefined)?.trim() ||
+  viteEnv?.VITE_SYN_MINT?.trim() ||
   "9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump";
 
 export const SYN_SYMBOL = "SYN";
@@ -15,7 +17,7 @@ export const SYN_PUMPFUN_URL = `https://pump.fun/coin/${SYN_MINT}`;
 /** Jupiter swap URL (buy SYN with SOL). */
 export const SYN_JUPITER_URL = `https://jup.ag/swap/SOL-${SYN_MINT}`;
 
-export const SYN_IS_LIVE = (import.meta.env.VITE_SYN_LIVE as string | undefined)?.trim() !== "0";
+export const SYN_IS_LIVE = viteEnv?.VITE_SYN_LIVE?.trim() !== "0";
 
 const BANNER_DISMISS_KEY = "synexus_syn_launch_banner_dismissed";
 

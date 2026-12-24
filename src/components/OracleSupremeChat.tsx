@@ -431,6 +431,12 @@ export function OracleSupremeChat({
       }
       return;
     }
+    const security = guardOracleChat(trimmed);
+    if (!security.allowed) {
+      appendOracle(security.message ?? "Message blocked by SyNexus security.");
+      return;
+    }
+
     if (liveVoice) {
       const sent = realtime.sendText(trimmed);
       setDraft("");
@@ -439,12 +445,6 @@ export function OracleSupremeChat({
       if (sent) return;
     }
     setSpeaking(false);
-
-    const security = guardOracleChat(trimmed);
-    if (!security.allowed) {
-      appendOracle(security.message ?? "Message blocked by SyNexus security.");
-      return;
-    }
 
     setDraft("");
     setAwaitingDayReply(false);
