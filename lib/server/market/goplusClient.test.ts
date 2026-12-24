@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { goPlusConfigured, goPlusSign, resetGoPlusTokenCache, getGoPlusAccessToken, goPlusRequestHeaders } from "./goplusClient.js";
+import { fetchGoPlusJson, goPlusConfigured, goPlusSign, resetGoPlusTokenCache, getGoPlusAccessToken, goPlusRequestHeaders } from "./goplusClient.js";
 
 describe("GoPlus authenticated client", () => {
   it("signs app key, time, and secret with SHA-1", () => {
@@ -46,6 +46,31 @@ describe("GoPlus authenticated client", () => {
     );
     assert.equal(auth.authenticated, true);
     assert.equal(auth.headers.Authorization, "Bearer issued-token-value");
+    resetGoPlusTokenCache();
+  });
+
+  it("retries a public GoPlus 4029 rate-limit body instead of treating it as a listing", async () => {
+    resetGoPlusTokenCache();
+    let calls = 0;
+    const reading = await fetchGoPlusJson(
+      "/solana/token_security?contract_addresses=mint",
+      {},
+      async () => {
+        calls += 1;
+        if (calls === 1) {
+          return new Response(JSON.stringify({ code: 4029, message: "too many requests" }), {
+            status: 200,
+            headers: { "content-type": "application/json" },
+          });
+        }
+        return new Response(JSON.stringify({ code: 1, result: { mint: { holders: [] } } }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      },
+    );
+    assert.equal(calls, 2);
+    assert.equal(reading.ok, true);
     resetGoPlusTokenCache();
   });
 });

@@ -60,7 +60,9 @@ export function extractSolanaMint(text: string): string | null {
 }
 
 export function mentionsSyn(text: string): boolean {
-  return /\b(synexus|syn[- ]coin|syn[- ]token|syn)\b/i.test(text);
+  // Product name "SyNexus" is not a token lookup. Only the SYN asset itself is.
+  const withoutProduct = text.replace(/\bsynexus\b/gi, " ");
+  return /\b(syn[- ]coin|syn[- ]token|syn)\b/i.test(withoutProduct);
 }
 
 export function isTokenMetricFollowUp(text: string): boolean {

@@ -20,10 +20,13 @@ const ROUTES: { id: string; test: RegExp }[] = [
 export function matchShowMe(text: string): string | null {
   const trimmed = text.trim();
   if (!trimmed) return null;
-  const asks =
-    /\b(show me|teach me|how do i|how to|take me|explain|walk me|break( it)? down)\b/i.test(trimmed) ||
-    /\bhera\b/i.test(trimmed);
-  if (!asks) return null;
+  // Ordinary questions stay on the conversation. Lessons open only for an explicit show/teach ask,
+  // or when the user addresses Hera and asks how to do a product task.
+  const asksShow = /\b(show me|teach me|take me|walk me|break( it)? down)\b/i.test(trimmed);
+  const heraHow =
+    /\bhera\b/i.test(trimmed) &&
+    /\b(show me|teach me|how do i|how to|take me|explain|walk me|break( it)? down)\b/i.test(trimmed);
+  if (!asksShow && !heraHow) return null;
   for (const route of ROUTES) {
     if (route.test.test(trimmed)) return route.id;
   }
