@@ -77,7 +77,7 @@ export function rugcheckApiBase(env: Record<string, string | undefined> = proces
   return RUGCHECK_API_BASE;
 }
 
-export function rugcheckConfigured(env: Record<string, string | undefined> = process.env): boolean {
+export function rugcheckConfigured(_env: Record<string, string | undefined> = process.env): boolean {
   return true;
 }
 
