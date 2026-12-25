@@ -10,13 +10,23 @@ alwaysApply: true
 - Do not create another live clone or treat backup folders as the app.
 - Backup folders, checkpoint branches/tags, and encrypted Hera archives stay preserved. Do not delete them. Do not restore them over newer production unless the owner explicitly authorizes a selective recovery.
 
+# Mandatory identity check
+
+Before coding, committing, building, or deploying in this repo, run `npm run verify:workspace` (`scripts/verify-workspace-identity.mjs`). Stop if it fails. Project hooks under `.cursor/hooks` also gate session start, risky shells, and isolated subagents.
+
+# No duplicate workspaces
+
+- Do not create extra `git worktree`s, Cursor `.cursor/worktrees`, Best-of-N runners, or parallel clones for routine SyNexus work.
+- Do not launch `best-of-n-runner` or other isolated worktree agents unless the owner explicitly orders that pattern in the current turn.
+- One live worktree only: `/Users/chrisdebates/SyNexus`.
+
 # Git fetch
 
 `remote.origin.fetch` must be `+refs/heads/*:refs/remotes/origin/*` so every remote branch updates. Do not narrow fetch to `main` only.
 
 # Safety
 
-No force-push to `main`, `baseline/SYNEXUS-LOCKED-V1`, or `backup/SYNEXUS-LOCKED-BASELINE-V1`. No `reset --hard` of shared branches. No silent restore of outdated files.
+No force-push to `main`, `baseline/SYNEXUS-LOCKED-V1`, or `backup/SYNEXUS-LOCKED-BASELINE-V1`. No `reset --hard` of shared branches. No silent restore of outdated files. `ALEXIS_LIVE_EXECUTION_HARD_OFF` stays true.
 
 ```text
 # ❌ BAD — work in a recovery folder
@@ -24,4 +34,5 @@ cd ~/SyNexus-Recovery-20261219-222003
 
 # ✅ GOOD
 cd /Users/chrisdebates/SyNexus
+npm run verify:workspace
 ```

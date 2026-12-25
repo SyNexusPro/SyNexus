@@ -5,6 +5,12 @@ import { describe, it } from "node:test";
 const read = (rel: string) => readFileSync(new URL(`../../${rel}`, import.meta.url), "utf8");
 
 describe("required product surfaces must not disappear", () => {
+  it("keeps iOS on the full HomeFeed, not the Android static stub", () => {
+    const app = read("src/App.tsx");
+    assert.match(app, /\? import\("\.\/pages\/AndroidHomeStatic"\)/);
+    assert.match(app, /: import\("\.\/pages\/HomeFeed"\)/);
+  });
+
   it("keeps canonical routes for WalletConnect, Alexis, SynScan, news, auth, and owner desks", () => {
     const app = read("src/App.tsx");
     for (const route of [
@@ -36,6 +42,30 @@ describe("required product surfaces must not disappear", () => {
     assert.match(nav, /hash: "synscan"/);
     assert.match(nav, />\s*SynScan\s*</);
     assert.match(nav, />\s*Wallet\s*</);
+  });
+
+  it("keeps the home command desk wired to existing Hera, SynScan, Academy, Wire, Alexis, and Wallet surfaces", () => {
+    const home = read("src/pages/HomeFeed.tsx");
+    assert.match(home, /home-feature-grid/);
+    assert.match(home, /openTitanChat/);
+    assert.match(home, /to="\/academy"/);
+    assert.match(home, /to="\/news"/);
+    assert.match(home, /to="\/alexis"/);
+    assert.match(home, /to="\/wallet"/);
+    assert.match(home, /to="\/markets"/);
+    assert.match(home, /CRYPT_ACADEMY_NAME/);
+    assert.match(home, /hera\/hera-face\.jpg/);
+    assert.match(home, /home-membership/);
+    assert.match(home, /Next Level|readPricingTiers/);
+    assert.doesNotMatch(home, /AndroidHomeStatic/);
+  });
+
+  it("does not stamp a decorative purple X on every interior page chrome", () => {
+    const chrome = read("src/components/SynFuturisticChrome.tsx");
+    const pricing = read("src/pages/Pricing.tsx");
+    assert.doesNotMatch(chrome, /SYNEXUS_PURPLE_X_SRC/);
+    assert.doesNotMatch(chrome, /syn-pricing__corner-x/);
+    assert.doesNotMatch(pricing, /syn-pricing__corner-x/);
   });
 
   it("pins WalletConnect to Reown AppKit and fail-closes without the public project ID", () => {

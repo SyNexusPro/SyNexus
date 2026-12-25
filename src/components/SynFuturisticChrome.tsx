@@ -1,6 +1,5 @@
 import {
   SYNEXUS_BRAND_NAME,
-  SYNEXUS_PURPLE_X_SRC,
   SYNEXUS_WORDMARK_SRC,
   TITAN_AI_BRAND_NAME,
   TITAN_AI_BRAND_SLOGAN,
@@ -22,15 +21,6 @@ export function SynFuturisticChrome() {
             draggable={false}
           />
           <div className="syn-pricing__hera-aura" />
-        </div>
-
-        <div className="syn-pricing__corner-x" aria-hidden="true">
-          <img
-            className="syn-pricing__corner-x-img"
-            src={SYNEXUS_PURPLE_X_SRC}
-            alt=""
-            draggable={false}
-          />
         </div>
 
         <div className="syn-pricing__brand">

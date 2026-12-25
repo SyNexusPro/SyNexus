@@ -12,6 +12,7 @@ describe("WalletConnect surfaces must not be clipped by futuristic chrome", () =
     assert.match(css, /\[class\*="wallet"\]/);
     assert.match(css, /\[class\*="w3m"\]/);
     assert.match(css, /\[class\*="appkit"\]/);
+    assert.match(css, /:not\(\.home-feature-card\)/);
   });
 
   it("keeps the official home logo lock untouched", () => {

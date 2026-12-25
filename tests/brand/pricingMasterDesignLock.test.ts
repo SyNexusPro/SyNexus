@@ -9,11 +9,12 @@ import { describe, it } from "node:test";
 const readText = (rel: string) => readFileSync(new URL(`../../${rel}`, import.meta.url), "utf8");
 
 describe("LOCKED master design: /pricing", () => {
-  it("keeps the master wordmark, sharp purple X and sidebar-derived assets on the page", () => {
+  it("keeps the master wordmark on Pricing without decorative purple-X chrome", () => {
     const pricing = readText("src/pages/Pricing.tsx");
     assert.match(pricing, /SYNEXUS_WORDMARK_SRC/);
-    assert.match(pricing, /SYNEXUS_PURPLE_X_SRC/);
-    assert.match(pricing, /SYNEXUS_SYMBOL_SRC|SYNEXUS_PURPLE_X_SRC/);
+    // Approved home/desk cleanup removed decorative purple-X stamps from Pricing chrome.
+    assert.doesNotMatch(pricing, /SYNEXUS_PURPLE_X_SRC/);
+    assert.doesNotMatch(pricing, /syn-pricing__corner-x/);
   });
 
   it("keeps the Oxanium display face and ultraviolet chamfered frames in pricing.css", () => {

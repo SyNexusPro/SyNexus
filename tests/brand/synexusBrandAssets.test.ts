@@ -38,15 +38,17 @@ describe("SyNexus master branding assets & pricing regression guards", () => {
     assert.match(nav, /src="\/synexus-brand-mark\.png"/);
   });
 
-  it("uses original master wordmark and sharp purple X on Pricing with no SVG/CSS logo substitution", () => {
+  it("uses original master wordmark on Pricing with no SVG/CSS logo substitution or decorative purple-X chrome", () => {
     const pricing = readText("src/pages/Pricing.tsx");
     assert.match(pricing, /SYNEXUS_WORDMARK_SRC/);
-    assert.match(pricing, /SYNEXUS_PURPLE_X_SRC/);
     assert.match(pricing, /CHOOSE YOUR ACCESS/);
     assert.match(pricing, /TITAN_AI_BRAND_NAME/);
     assert.match(pricing, /TITAN_AI_BRAND_SLOGAN/);
     assert.doesNotMatch(pricing, /GlowingXSvg/);
     assert.doesNotMatch(pricing, /syn-pricing__wordmark-metal/);
+    // Purple X PNG remains a shipped brand asset; Pricing no longer stamps it as chrome.
+    assert.doesNotMatch(pricing, /SYNEXUS_PURPLE_X_SRC/);
+    assert.doesNotMatch(pricing, /syn-pricing__corner-x/);
   });
 
   it("maintains only two published subscriptions (Next Level $10 with Priority benefits, Pantheon $20) with no Contact Support offer", () => {

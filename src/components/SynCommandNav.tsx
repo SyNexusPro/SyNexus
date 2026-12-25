@@ -44,6 +44,16 @@ export function SynCommandNav() {
             Hera
           </button>
         </li>
+        <li>
+          <NavLink to="/academy" className={itemClass} onClick={closeSheet}>
+            CrYpt Academy
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/news" className={itemClass} onClick={closeSheet}>
+            The Wire
+          </NavLink>
+        </li>
         {community ? (
           <li>
             <NavLink to={COMMUNITY_PATH} className={itemClass} onClick={closeSheet}>
