@@ -31,5 +31,6 @@ describe("SYNEXUS-LOCKED-BASELINE-V1 permanent protections", () => {
     assert.match(rule, /\/Users\/chrisdebates\/SyNexus/);
     assert.match(rule, /origin\/main/);
     assert.match(rule, /\+refs\/heads\/\*:refs\/remotes\/origin\/\*/);
+    assert.match(rule, /verify-workspace-identity/);
   });
 });
