@@ -47,7 +47,7 @@ public class HeraWakeWordPlugin extends Plugin {
   private static final String TAG = "HeraWakeWord";
   private static final Pattern WAKE =
       Pattern.compile(
-          "(?:(?:hey|hi|ok|okay|yo)\\s+)?(?:hera|hara|heera|titan|tighten|tyton)\\b[,.!?]?",
+          "(?:(?:hey|hi|ok|okay|yo)\\s+)?(?:hera|hara|heera|herah|nera|titan|tighten|tyton)\\b[,.!?]?",
           Pattern.CASE_INSENSITIVE);
 
   private final Handler main = new Handler(Looper.getMainLooper());

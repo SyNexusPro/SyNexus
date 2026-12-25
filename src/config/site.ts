@@ -108,7 +108,7 @@ export const SECURITY_POINTS = [
 
 export const PRIVACY_HIGHLIGHTS = [
   "We collect account email and usage logs to operate Pulse, Pro, and Operator Link.",
-  "If you enable Listen, the microphone is used on-device to hear the wake word “Hera” (or “Titan”) while SyNexus is open. Wake-word audio is not uploaded to SyNexus. Background listening is off.",
+  "If you enable Listen, the microphone is used to hear the wake word “Hera” (or “Titan”) while SyNexus is open. When the browser speech engine can hear, wake-word audio stays on the device. If that engine cannot run, SyNexus may transcribe short clips only to detect the wake word. Background listening is off.",
   "Payment metadata comes from our subscription platform; we do not store full card numbers.",
   "Some preferences and chat history may stay on your device via local storage.",
   "We do not sell personal information. See the full Privacy Policy for retention and your rights.",
@@ -117,7 +117,7 @@ export const PRIVACY_HIGHLIGHTS = [
 export const FAQ_ITEMS = [
   {
     q: "How do I talk to Hera / Titan?",
-    a: "Turn on Listen in the bottom bar once. After that, Listen leaves the nav and lives under Hera Listen on Pulse (Account). While SyNexus is open, say “Hera.” She comes on screen and answers out loud. “Titan” still works. The wake word stays on this device. Background listening is off.",
+    a: "Turn on Listen in the bottom bar once. After that, Listen leaves the nav and lives under Hera Listen on Pulse (Account). While SyNexus is open, say “Hera.” She comes on screen and answers out loud. “Titan” still works. Background listening is off.",
   },
   {
     q: "What is the token scan?",
