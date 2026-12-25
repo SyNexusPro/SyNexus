@@ -48,7 +48,11 @@ export function HeraWakeWordControl() {
       title={hint}
     >
       <span className="bottom-nav__icon bottom-nav__icon--listen" aria-hidden>
-        {listening ? "◉" : "◎"}
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <rect x="9" y="4" width="6" height="10" rx="3" />
+          <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0" />
+          <path d="M12 17v3" />
+        </svg>
       </span>
       {label}
     </button>

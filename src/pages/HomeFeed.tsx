@@ -16,15 +16,14 @@ import { SYNEXUS_PRICING_PATH } from "../config/proPricing";
 import { SYN_IS_LIVE, SYN_TOKEN_ID } from "../config/synToken";
 import { formatPrice } from "../community/utils/format";
 import { TitanAiBrandSignature } from "../components/TitanAiBrandSignature";
+import { formatPulseClock } from "../lib/pulseClock";
+import { CRYPT_ACADEMY_NAME } from "../lib/hera/awakening/types";
+import { formatTierPrice, readPricingTiers } from "../config/pricingTiers";
+import "../pages/pricing.css";
 
 function formatPct(value: number): string {
   const sign = value > 0 ? "+" : "";
   return `${sign}${value.toFixed(2)}%`;
-}
-
-function formatPulseClock(updatedAt: number | null): string {
-  if (!updatedAt) return "Waiting for feed…";
-  return `Updated ${new Date(updatedAt).toLocaleTimeString()}`;
 }
 
 export function HomeFeed() {
@@ -89,6 +88,7 @@ export function HomeFeed() {
   const communityOn = isCommunityEnabled();
   const wirePath = COMMUNITY_PATH;
   const forgePath = `${COMMUNITY_PATH}?section=forge`;
+  const membershipTiers = readPricingTiers();
 
   function openScan() {
     const node = document.getElementById("synscan");
@@ -102,7 +102,16 @@ export function HomeFeed() {
 
   return (
     <div className={`page page--command syn-command-center home-desk${isSimple ? " page--easy" : ""}`}>
-      <section className="home-stage" aria-label="SyNexus">
+      <section className="home-stage home-stage--hera" aria-label="SyNexus">
+        <div className="syn-pricing__hera-wrap" aria-hidden="true">
+          <img
+            className="syn-pricing__hera-img"
+            src="/hera/hera-face.jpg?v=holo-v2"
+            alt=""
+            draggable={false}
+          />
+          <div className="syn-pricing__hera-aura" />
+        </div>
         <header className="syn-hero" data-tour="welcome-brand">
           <TitanAiBrandSignature size="hero" className="syn-hero__titan-brand" />
           <img className="syn-hero__logo" src="/synexus-brand-mark.png" alt="SyNexus" draggable={false} />
@@ -123,46 +132,109 @@ export function HomeFeed() {
           </div>
           {communityOn && listenEnabled && !nativeAndroid ? <EnterSynexusButton /> : null}
         </header>
+        <section className="home-membership" aria-label="Membership tiers">
+          {membershipTiers.map((tier) => {
+            const monthly = formatTierPrice(tier.priceUsd.month);
+            return (
+              <Link
+                key={tier.id}
+                className={`home-membership__card${tier.membership === "pantheon" ? " home-membership__card--pantheon" : " home-membership__card--next"}`}
+                to={SYNEXUS_PRICING_PATH}
+              >
+                <span className="home-membership__name">{tier.name}</span>
+                <span className="home-membership__price">
+                  {monthly}
+                  <small>/month</small>
+                </span>
+                <span className="home-membership__desc">{tier.description}</span>
+                <span className="home-membership__cta">Choose {tier.name}</span>
+              </Link>
+            );
+          })}
+        </section>
       </section>
 
-      <nav className="home-rail" aria-label="SyNexus destinations">
-        {communityOn ? (
-          <>
-            <Link className="syn-button" to={wirePath}>
-              The Wire
-            </Link>
-            <Link className="syn-button" to={forgePath}>
-              The Forge
-            </Link>
-          </>
-        ) : null}
-        <Link className="syn-button" to="/academy">
-          CrYpt Academy
-        </Link>
-        <Link className="syn-button" to="/markets">
-          Markets
-        </Link>
-        <Link className="syn-button" to="/wallet">
-          SyN Wallet
-        </Link>
-        <Link className="syn-button" to="/get-burnt">
-          Get Burnt
-        </Link>
-        <Link className="syn-button" to="/alexis">
-          Alexis
-        </Link>
-        <Link className="syn-button" to="/trading-gateway">
-          Trading Gateway
-        </Link>
-        <Link className="syn-button" to={SYNEXUS_PRICING_PATH}>
-          Pantheon
-        </Link>
-        {SYN_IS_LIVE ? (
-          <Link className="syn-button" to={`/token/${SYN_TOKEN_ID}`}>
-            SYN
+      <section className="home-command-desk" aria-labelledby="home-command-heading">
+        <p className="syn-brand-subtitle" id="home-command-heading">
+          Command desk
+        </p>
+        <p className="home-command-desk__lede">
+          Titan AI — Intelligence Beyond Limits. Every core desk is one tap away.
+        </p>
+        <nav className="home-feature-grid" aria-label="SyNexus destinations">
+          <button type="button" className="home-feature-card" onClick={() => openTitanChat()}>
+            <span className="home-feature-card__kicker">Hera</span>
+            <span className="home-feature-card__title">Talk to Hera</span>
+            <span className="home-feature-card__body">Live conversational intelligence. Marin voice on device.</span>
+          </button>
+          <button type="button" className="home-feature-card" onClick={openScan}>
+            <span className="home-feature-card__kicker">SynScan</span>
+            <span className="home-feature-card__title">Scan a token</span>
+            <span className="home-feature-card__body">Liquidity, contract risk, and scam flags — never a safety guarantee.</span>
+          </button>
+          <Link className="home-feature-card" to="/academy">
+            <span className="home-feature-card__kicker">Education</span>
+            <span className="home-feature-card__title">{CRYPT_ACADEMY_NAME}</span>
+            <span className="home-feature-card__body">Cryptocurrency school with Hera as lead instructor.</span>
           </Link>
-        ) : null}
-      </nav>
+          <Link className="home-feature-card" to="/news">
+            <span className="home-feature-card__kicker">Intelligence</span>
+            <span className="home-feature-card__title">The Wire</span>
+            <span className="home-feature-card__body">Crypto, security, and world news — live headlines, not filler.</span>
+          </Link>
+          <Link className="home-feature-card" to="/markets">
+            <span className="home-feature-card__kicker">Markets</span>
+            <span className="home-feature-card__title">Charts and tokens</span>
+            <span className="home-feature-card__body">Live prices, charts, and token intelligence.</span>
+          </Link>
+          <Link className="home-feature-card" to="/wallet">
+            <span className="home-feature-card__kicker">Wallet</span>
+            <span className="home-feature-card__title">Connect wallet</span>
+            <span className="home-feature-card__body">Phantom, Solflare, Backpack, Jupiter — your keys stay yours.</span>
+          </Link>
+          <Link className="home-feature-card" to="/alexis">
+            <span className="home-feature-card__kicker">Alexis</span>
+            <span className="home-feature-card__title">Myrmidon command</span>
+            <span className="home-feature-card__body">Paper trading intelligence. Live trading stays hard-off.</span>
+          </Link>
+          <Link className="home-feature-card" to={SYNEXUS_PRICING_PATH}>
+            <span className="home-feature-card__kicker">Membership</span>
+            <span className="home-feature-card__title">Pantheon</span>
+            <span className="home-feature-card__body">Tier access, Next Level, and Pantheon member features.</span>
+          </Link>
+          {communityOn ? (
+            <Link className="home-feature-card" to={wirePath}>
+              <span className="home-feature-card__kicker">Members</span>
+              <span className="home-feature-card__title">Pantheon social</span>
+              <span className="home-feature-card__body">Members-only network. Sign in with Pantheon to enter.</span>
+            </Link>
+          ) : null}
+          {communityOn ? (
+            <Link className="home-feature-card" to={forgePath}>
+              <span className="home-feature-card__kicker">Members</span>
+              <span className="home-feature-card__title">The Forge</span>
+              <span className="home-feature-card__body">Member rooms inside the Pantheon network.</span>
+            </Link>
+          ) : null}
+          <Link className="home-feature-card" to="/trading-gateway">
+            <span className="home-feature-card__kicker">Gateway</span>
+            <span className="home-feature-card__title">Trading Gateway</span>
+            <span className="home-feature-card__body">Venue intel and simulated routes. No live submit.</span>
+          </Link>
+          <Link className="home-feature-card" to="/get-burnt">
+            <span className="home-feature-card__kicker">Wallet tools</span>
+            <span className="home-feature-card__title">Get Burnt</span>
+            <span className="home-feature-card__body">Burn dust and reclaim rent. You sign every transaction.</span>
+          </Link>
+          {SYN_IS_LIVE ? (
+            <Link className="home-feature-card" to={`/token/${SYN_TOKEN_ID}`}>
+              <span className="home-feature-card__kicker">SYN</span>
+              <span className="home-feature-card__title">SYN token</span>
+              <span className="home-feature-card__body">Official SYN market page.</span>
+            </Link>
+          ) : null}
+        </nav>
+      </section>
 
       {/* LOCKED: SynScan — do not edit this section. */}
       <section id="synscan" className="home-synscan" aria-label="SynScan">
@@ -185,7 +257,7 @@ export function HomeFeed() {
           </div>
           <div className="home-pulse__head-actions">
             <span className="home-pulse__clock" role="status">
-              {formatPulseClock(pulseUpdatedAt)}
+              {formatPulseClock(pulseUpdatedAt, pulseLoading)}
             </span>
             <Link to="/markets">Full charts</Link>
           </div>

@@ -24,4 +24,13 @@ describe("SYNEXUS-LOCKED-BASELINE-V1 permanent protections", () => {
     assert.equal(existsSync(new URL("../../tests/hera-voice/companionRestoreGuards.test.ts", import.meta.url)), true);
     assert.equal(existsSync(new URL("../../scripts/verify-hera-companion-protected.mjs", import.meta.url)), true);
   });
+
+  it("pins the canonical local workspace and full-branch git fetch", () => {
+    const rule = read(".cursor/rules/canonical-workspace.mdc");
+    assert.match(rule, /alwaysApply:\s*true/);
+    assert.match(rule, /\/Users\/chrisdebates\/SyNexus/);
+    assert.match(rule, /origin\/main/);
+    assert.match(rule, /\+refs\/heads\/\*:refs\/remotes\/origin\/\*/);
+    assert.match(rule, /verify-workspace-identity/);
+  });
 });

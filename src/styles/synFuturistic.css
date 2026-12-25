@@ -55,9 +55,7 @@
 .app-shell--future .detail-chart,
 .app-shell--future .markets-quote,
 .app-shell--future .legal-page,
-.app-shell--future .syn-wallet__stack,
-.app-shell--future .syn-wallet__receive-box,
-.app-shell--future :is([class*="panel"], [class*="card"], [class*="box"]):not(.synexus-symbol-box):not(.syn-pricing-nav__shell):not(.synexus-sec__otp-box):not(.bottom-nav) {
+.app-shell--future :is([class*="panel"], [class*="card"], [class*="box"]):not(.synexus-symbol-box):not(.syn-pricing-nav__shell):not(.synexus-sec__otp-box):not(.bottom-nav):not(.home-feature-card):not([class*="home-feature-card"]):not([class*="home-membership"]):not([class*="wallet"]):not([class*="w3m"]):not([class*="wcm"]):not([class*="appkit"]) {
   position: relative;
   border: 1px solid rgba(139, 0, 255, 0.72);
   border-radius: 0;
@@ -74,6 +72,28 @@
     0 calc(100% - 16px),
     0 16px
   );
+}
+
+/* Wallet / AppKit keep the UV frame but must stay fully clickable. */
+.app-shell--future .syn-wallet__stack,
+.app-shell--future .syn-wallet__receive-box {
+  position: relative;
+  border: 1px solid rgba(139, 0, 255, 0.72);
+  border-radius: 0;
+  background-color: #000000;
+  background-image: linear-gradient(180deg, rgba(192, 192, 192, 0.04) 0%, #000000 48%, rgba(192, 192, 192, 0.03) 100%);
+  box-shadow: inset 0 0 0 1px rgba(192, 192, 192, 0.12);
+  clip-path: none;
+  overflow: visible;
+}
+
+.app-shell--future .syn-wallet__connect,
+.app-shell--future .syn-wallet__cta,
+.app-shell--future .syn-wallet__icon-btn,
+.app-shell--future .syn-wallet__action,
+.app-shell--future .syn-wallet__back {
+  clip-path: none;
+  overflow: visible;
 }
 
 .app-shell--future .page__headline,
@@ -223,8 +243,8 @@
 
 @media (max-width: 720px) {
   .syn-future-chrome .syn-pricing__hera-wrap {
-    width: 108px;
-    height: 128px;
+    width: 136px;
+    height: 184px;
   }
 
   .syn-future-chrome .syn-pricing__corner-x {

@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "test:forward-only": "node scripts/certification/forward-only-gate.mjs",
-    "build": "tsc -b && vite build",
+    "verify:workspace": "node scripts/verify-workspace-identity.mjs",
+    "preflight:workspace": "npm run verify:workspace",
+    "test:workspace": "tsx --test --test-concurrency=1 tests/workspace/requiredSurfacesLock.test.ts tests/workspace/workspaceIdentity.test.ts tests/baseline/lockedBaselineV1.test.ts",
+    "build": "npm run verify:workspace && tsc -b && vite build",
+
     "build:testing": "VITE_SOLANA_CLUSTER=devnet tsc -b && VITE_SOLANA_CLUSTER=devnet vite build",
     "preview": "vite preview",
     "cap:sync": "npm run build && npx cap sync android",

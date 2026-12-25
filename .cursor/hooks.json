@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/workspace-identity.sh",
+        "failClosed": true
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/deny-isolated-runners.sh",
+        "matcher": "worktree|best-of-n|best_of_n|Best-of-N",
+        "failClosed": true
+      },
+      {
+        "command": ".cursor/hooks/workspace-identity.sh",
+        "matcher": "npm (run )?(build|deploy)|vercel |git (commit|push|merge)|cap sync|xcodebuild|gradlew",
+        "failClosed": true
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": ".cursor/hooks/deny-isolated-runners.sh",
+        "failClosed": true
+      }
+    ]
+  }
+}
