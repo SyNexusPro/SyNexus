@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   SYNEXUS_BRAND_NAME,
-  SYNEXUS_PURPLE_X_SRC,
   SYNEXUS_WORDMARK_SRC,
   TITAN_AI_BRAND_NAME,
   TITAN_AI_BRAND_SLOGAN,
@@ -464,15 +463,6 @@ export function Pricing() {
             <div className="syn-pricing__hera-aura" />
           </div>
 
-          <div className="syn-pricing__corner-x" aria-hidden="true">
-            <img
-              className="syn-pricing__corner-x-img"
-              src={SYNEXUS_PURPLE_X_SRC}
-              alt=""
-              draggable={false}
-            />
-          </div>
-
           <div className="syn-pricing__brand">
             <p className="syn-pricing__titan-eyebrow">{TITAN_AI_BRAND_NAME.toUpperCase()}</p>
             <div className="syn-pricing__wordmark">
@@ -732,7 +722,7 @@ export function Pricing() {
           <Link to="/" className="syn-pricing-nav__center" aria-label="SyNexus Home">
             <img
               className="syn-pricing-nav__center-img"
-              src={SYNEXUS_PURPLE_X_SRC}
+              src="/synexus-brand-mark.png"
               alt=""
               draggable={false}
             />
