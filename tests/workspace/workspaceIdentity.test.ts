@@ -34,9 +34,30 @@ describe("sole authorized SyNexus workspace identity", () => {
     const out = execFileSync("node", ["scripts/verify-workspace-identity.mjs"], {
       cwd: new URL("../..", import.meta.url).pathname,
       encoding: "utf8",
+      env: { ...process.env, SYNEXUS_WORKSPACE_IDENTITY: "strict", CI: "", GITHUB_ACTIONS: "", VERCEL: "" },
     });
     assert.match(out, /OK: canonical workspace/);
     assert.match(out, /ALEXIS_LIVE_EXECUTION_HARD_OFF=true/);
+  });
+
+  it("stays portable on CI/Vercel without requiring the local absolute path", () => {
+    const script = read("scripts/verify-workspace-identity.mjs");
+    assert.match(script, /portable mode|detectPortableMode|GITHUB_ACTIONS|VERCEL/);
+    const out = execFileSync("node", ["scripts/verify-workspace-identity.mjs"], {
+      cwd: new URL("../..", import.meta.url).pathname,
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        SYNEXUS_WORKSPACE_IDENTITY: "portable",
+        CI: "true",
+        GITHUB_ACTIONS: "true",
+        GITHUB_REPOSITORY: "SyNexusPro/SyNexus",
+        VERCEL: "",
+      },
+    });
+    assert.match(out, /OK: portable mode/);
+    assert.match(out, /ALEXIS_LIVE_EXECUTION_HARD_OFF=true/);
+    assert.doesNotMatch(out, /FAIL: cwd must be/);
   });
 
   it("keeps project hooks that block extra worktrees and Best-of-N runners", () => {

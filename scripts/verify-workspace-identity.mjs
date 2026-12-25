@@ -1,12 +1,24 @@
 #!/usr/bin/env node
 /**
- * Fail closed unless this process is running inside the sole authorized
- * SyNexus development workspace. Used before coding, commit, build, and deploy.
+ * Workspace identity gate.
  *
- * Does not print or require secrets. Does not mutate git state.
+ * Local Cursor / owner machine (strict):
+ *   - cwd and git toplevel must be /Users/chrisdebates/SyNexus
+ *   - origin must be SyNexusPro/SyNexus
+ *   - exactly one worktree
+ *   - ALEXIS_LIVE_EXECUTION_HARD_OFF = true
+ *
+ * CI / Vercel / remote builders (portable):
+ *   - skip absolute local path + worktree uniqueness
+ *   - still require live hard-off
+ *   - when git is available, require SyNexusPro/SyNexus origin (or GitHub repo env)
+ *   - refuse known recovery/checkpoint path fragments
+ *
+ * Set SYNEXUS_WORKSPACE_IDENTITY=strict|portable to force a mode.
+ * Does not print secrets. Does not mutate git.
  */
 import { execSync } from "node:child_process";
-import { existsSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
 
 const CANONICAL_ROOT = "/Users/chrisdebates/SyNexus";
@@ -50,7 +62,52 @@ function git(cmd) {
   }
 }
 
+function detectPortableMode() {
+  const forced = String(process.env.SYNEXUS_WORKSPACE_IDENTITY || "").trim().toLowerCase();
+  if (forced === "strict") return false;
+  if (forced === "portable") return true;
+  if (process.env.CI === "true" || process.env.GITHUB_ACTIONS === "true") return true;
+  if (process.env.VERCEL === "1" || process.env.VERCEL === "true") return true;
+  if (process.env.VERCEL_ENV) return true;
+  return false;
+}
+
+const portable = detectPortableMode();
 const root = resolveRoot();
+
+for (const fragment of FORBIDDEN_PATH_FRAGMENTS) {
+  if (root.includes(fragment)) {
+    fail(`path looks like a recovery/checkpoint/worktree clone (${fragment})`);
+  }
+}
+
+const hardOffPath = resolve(root, "lib/server/alexis/liveLockdown.ts");
+if (!existsSync(hardOffPath)) fail("liveLockdown.ts missing");
+const lockdown = readFileSync(hardOffPath, "utf8");
+if (!/ALEXIS_LIVE_EXECUTION_HARD_OFF\s*=\s*true\s+as\s+const/.test(lockdown)) {
+  fail("ALEXIS_LIVE_EXECUTION_HARD_OFF must remain true as const");
+}
+ok("ALEXIS_LIVE_EXECUTION_HARD_OFF=true");
+
+if (portable) {
+  ok(`portable mode (CI/Vercel) cwd=${root}`);
+  const ghRepo = String(process.env.GITHUB_REPOSITORY || "").trim();
+  if (ghRepo && ghRepo !== "SyNexusPro/SyNexus") {
+    fail(`GITHUB_REPOSITORY must be SyNexusPro/SyNexus (got ${ghRepo})`);
+  }
+  const remote = git("git remote get-url origin");
+  if (remote) {
+    const remoteOk = CANONICAL_REMOTE_NEEDLES.some((needle) => remote.includes(needle));
+    if (!remoteOk) fail(`origin must be SyNexusPro/SyNexus (got ${remote})`);
+    ok(`origin ${remote}`);
+  } else if (ghRepo === "SyNexusPro/SyNexus") {
+    ok(`GitHub Actions repo ${ghRepo}`);
+  } else {
+    ok("git origin unavailable in builder — hard-off + forbidden-path checks only");
+  }
+  process.exit(0);
+}
+
 const canonical = (() => {
   try {
     return realpathSync(CANONICAL_ROOT);
@@ -61,12 +118,6 @@ const canonical = (() => {
 
 if (root !== canonical) {
   fail(`cwd must be ${CANONICAL_ROOT} (got ${root})`);
-}
-
-for (const fragment of FORBIDDEN_PATH_FRAGMENTS) {
-  if (root.includes(fragment)) {
-    fail(`path looks like a recovery/checkpoint/worktree clone (${fragment})`);
-  }
 }
 
 const toplevel = git("git rev-parse --show-toplevel");
@@ -115,14 +166,6 @@ if (worktreePaths.length === 1) {
   }
 }
 
-const hardOffPath = resolve(root, "lib/server/alexis/liveLockdown.ts");
-if (!existsSync(hardOffPath)) fail("liveLockdown.ts missing");
-const lockdown = (await import("node:fs")).readFileSync(hardOffPath, "utf8");
-if (!/ALEXIS_LIVE_EXECUTION_HARD_OFF\s*=\s*true\s+as\s+const/.test(lockdown)) {
-  fail("ALEXIS_LIVE_EXECUTION_HARD_OFF must remain true as const");
-}
-
 ok(`canonical workspace ${root}`);
 ok(`origin ${remote}`);
-ok("ALEXIS_LIVE_EXECUTION_HARD_OFF=true");
 process.exit(0);

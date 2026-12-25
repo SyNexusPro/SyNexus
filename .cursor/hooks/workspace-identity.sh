@@ -11,6 +11,9 @@ except Exception:
 print((d.get("hook_event_name") or d.get("event") or "").strip())' 2>/dev/null || true)
 
 cd "$ROOT"
+# Cursor local tasks always use strict identity (never portable CI mode).
+export SYNEXUS_WORKSPACE_IDENTITY=strict
+unset CI GITHUB_ACTIONS VERCEL VERCEL_ENV || true
 if ! node scripts/verify-workspace-identity.mjs >/tmp/synexus-workspace-identity.out 2>/tmp/synexus-workspace-identity.err; then
   msg=$(tr '\n' ' ' </tmp/synexus-workspace-identity.err | head -c 500)
   if [ "$event" = "sessionStart" ]; then
