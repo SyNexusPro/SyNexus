@@ -38,4 +38,4 @@ Those trees are **archives**. Preserve them. Never restore them over tip without
 
 `scripts/verify-workspace-identity.mjs` and `.cursor/hooks` enforce local Cursor identity (cwd, origin, single worktree, live hard-off). Failures are blockers — stop and fix workspace identity first.
 
-On GitHub Actions / Vercel the same script runs in **portable** mode: it still requires live hard-off and refuses recovery/worktree path fragments, but it does **not** require the owner Mac absolute path so CI and production builds keep working.
+On GitHub Actions / Vercel the same script runs in **portable** mode: it still requires live hard-off and refuses recovery/worktree path fragments, but it does **not** require the owner Mac absolute path so CI and production builds keep working. Portable mode also activates for `/home/runner/work/` and `/vercel/` checkouts even if CI env vars are cleared. Cursor hooks force **strict** mode only on the owner Mac.

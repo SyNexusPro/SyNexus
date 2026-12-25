@@ -62,18 +62,31 @@ function git(cmd) {
   }
 }
 
-function detectPortableMode() {
+function looksLikeRemoteBuilderPath(rootPath) {
+  // Defense in depth: even if a caller clears CI env vars, never require the
+  // owner Mac absolute path on GitHub Actions / Vercel checkout roots.
+  return (
+    rootPath.includes("/home/runner/work/") ||
+    rootPath.includes("/home/runner/_work/") ||
+    rootPath.startsWith("/vercel/") ||
+    /\/actions-runner\//.test(rootPath)
+  );
+}
+
+function detectPortableMode(rootPath) {
   const forced = String(process.env.SYNEXUS_WORKSPACE_IDENTITY || "").trim().toLowerCase();
-  if (forced === "strict") return false;
+  // Strict is honored only on the owner Mac canonical tree — never on remote builders.
+  if (forced === "strict" && !looksLikeRemoteBuilderPath(rootPath)) return false;
   if (forced === "portable") return true;
   if (process.env.CI === "true" || process.env.GITHUB_ACTIONS === "true") return true;
   if (process.env.VERCEL === "1" || process.env.VERCEL === "true") return true;
   if (process.env.VERCEL_ENV) return true;
+  if (looksLikeRemoteBuilderPath(rootPath)) return true;
   return false;
 }
 
-const portable = detectPortableMode();
 const root = resolveRoot();
+const portable = detectPortableMode(root);
 
 for (const fragment of FORBIDDEN_PATH_FRAGMENTS) {
   if (root.includes(fragment)) {
