@@ -13,10 +13,12 @@ import { markNativePerformanceMode } from "./lib/nativePerformance";
 import { realtime } from "./lib/realtime/RealtimeManager";
 import { migrateLegacyStorageKeys } from "./lib/legacyStorageMigrate";
 import { installReownDeepLinks } from "./lib/reown/capacitorDeepLinks";
+import { pinHeraApprovedVoiceOnWindow } from "./config/heraApprovedVoice";
 import "./i18n";
 import "./index.css";
 import "./styles/synFuturistic.css";
 
+pinHeraApprovedVoiceOnWindow();
 migrateLegacyStorageKeys();
 initSecurityBot();
 clearExpiredProDemo();

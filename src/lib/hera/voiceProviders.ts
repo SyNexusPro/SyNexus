@@ -205,8 +205,8 @@ export class HybridTextToSpeechProvider implements TextToSpeechProvider {
         this.remoteUnavailable = true;
       }
     }
-    this.active = this.browser;
-    return this.browser.speak(text, options);
+    this.remoteUnavailable = true;
+    throw new Error("Approved Marin voice unavailable — refusing browser TTS fallback");
   }
 
   stop(): void {

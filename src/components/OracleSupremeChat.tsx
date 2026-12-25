@@ -17,7 +17,6 @@ import {
   hasTitanVoiceEnabled,
   isTitanSpeaking,
   isTitanVoiceSupported,
-  speakTitan,
   stopTitanSpeech,
   unlockTitanSpeech,
 } from "../lib/titanVoice";
@@ -157,7 +156,7 @@ export function OracleSupremeChat({
   // made Hera appear unable to talk. One mic owner at a time.
   const textTalk = screenMode && !liveVoice && realtime.unavailable;
 
-  const voiceOut = useHeraVoiceOutput({ ensureEnabled: voiceMode && !liveVoice });
+  const voiceOut = useHeraVoiceOutput({ ensureEnabled: !liveVoice });
   const voiceIn = useHeraVoiceInput({
     enabled: voiceMode && (!screenMode || textTalk),
     autoRestart: textTalk,
@@ -272,11 +271,8 @@ export function OracleSupremeChat({
       return;
     }
     if (hasTitanVoiceEnabled()) {
-      speakTitan(line, {
-        onStart: () => setSpeaking(true),
-        onEnd: () => setSpeaking(false),
-        onError: () => setSpeaking(false),
-      });
+      unlockTitanSpeech();
+      void voiceOut.speak(line);
     }
   }, [appendOracle, context.operatorName, guidedDemo, voiceMode, voiceOut]);
 
@@ -326,11 +322,6 @@ export function OracleSupremeChat({
       }
       appendOracle(brief.detail);
       if (liveVoiceRef.current) {
-        speakTitan(brief.spoken, {
-          onStart: () => setSpeaking(true),
-          onEnd: () => setSpeaking(false),
-          onError: () => setSpeaking(false),
-        });
         return;
       }
       unlockTitanSpeech();
@@ -352,11 +343,8 @@ export function OracleSupremeChat({
       return;
     }
     if (!hasTitanVoiceEnabled()) return;
-    speakTitan(text, {
-      onStart: () => setSpeaking(true),
-      onEnd: () => setSpeaking(false),
-      onError: () => setSpeaking(false),
-    });
+    unlockTitanSpeech();
+    void voiceOut.speak(text);
   }
 
   async function submitQuery(text: string) {
@@ -390,16 +378,9 @@ export function OracleSupremeChat({
         return;
       }
       appendOracle(brief.detail);
-      if (liveVoice || !voiceMode) {
-        speakTitan(brief.spoken, {
-          onStart: () => setSpeaking(true),
-          onEnd: () => setSpeaking(false),
-          onError: () => setSpeaking(false),
-        });
-      } else {
-        unlockTitanSpeech();
-        void voiceOut.speak(brief.spoken);
-      }
+      if (liveVoice) return;
+      unlockTitanSpeech();
+      void voiceOut.speak(brief.spoken);
       return;
     }
     if (isDeveloperReportRequest(trimmed)) {
@@ -419,16 +400,9 @@ export function OracleSupremeChat({
         return;
       }
       appendOracle(report.detail);
-      if (liveVoice || !voiceMode) {
-        speakTitan(report.spoken, {
-          onStart: () => setSpeaking(true),
-          onEnd: () => setSpeaking(false),
-          onError: () => setSpeaking(false),
-        });
-      } else {
-        unlockTitanSpeech();
-        void voiceOut.speak(report.spoken);
-      }
+      if (liveVoice) return;
+      unlockTitanSpeech();
+      void voiceOut.speak(report.spoken);
       return;
     }
     const security = guardOracleChat(trimmed);
