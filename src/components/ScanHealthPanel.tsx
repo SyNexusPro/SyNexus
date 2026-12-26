@@ -30,6 +30,7 @@ function formatUsd(n: number | undefined): string {
 }
 
 function formatPct(n: number): string {
+  if (!Number.isFinite(n)) return "Unavailable";
   const sign = n >= 0 ? "+" : "";
   return `${sign}${n.toFixed(2)}%`;
 }
@@ -69,8 +70,9 @@ function HealthBar({
 }
 
 function PerformanceScale({ change24hPct }: { change24hPct: number }) {
-  const width = Math.min(48, Math.abs(change24hPct) * 2.8);
-  const up = change24hPct >= 0;
+  const measured = Number.isFinite(change24hPct);
+  const width = measured ? Math.min(48, Math.abs(change24hPct) * 2.8) : 0;
+  const up = measured && change24hPct >= 0;
 
   return (
     <div className="scan-health__perf">
@@ -107,7 +109,7 @@ function RugBadge({ level, label }: { level: RugPullLevel; label: string }) {
 
 export function ScanHealthPanel({ token, compact = false }: Props) {
   const card = useMemo(() => buildTradeScorecard(token), [token]);
-  const up = token.change24hPct >= 0;
+  const up = Number.isFinite(token.change24hPct) && token.change24hPct >= 0;
 
   if (compact) {
     return (

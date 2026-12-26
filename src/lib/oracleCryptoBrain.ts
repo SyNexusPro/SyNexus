@@ -8,6 +8,7 @@ import { isInstantTitanPath } from "./titanRouting";
 import { rememberFavoriteSymbol } from "./titanMemory";
 import { evaluateTokenDiscovery, formatDiscoveryBrief } from "./titanDiscovery";
 import { collectHelixHits } from "./helixWatch";
+import { canonicalSolanaMint } from "./token/canonicalTokens";
 
 export type OracleSentinelDirective = {
   lane: SentinelLaneId;
@@ -48,9 +49,6 @@ export function searchOracleTokens(query: string, pool: Token[]): Token[] {
   });
 }
 
-const COMMON_WORD =
-  /^(what|whats|going|with|about|the|and|for|how|much|tell|me|price|of|on|is|are|was|this|that|your|our|best|today|right|now)$/i;
-
 export function resolveOracleTokenQuery(text: string, pool: Token[]): Token | null {
   const cleaned = text
     .replace(/^(search|find|scan|check|look up|lookup|what about|tell me about|analyze|analyse)\s+/i, "")
@@ -67,32 +65,23 @@ export function resolveOracleTokenQuery(text: string, pool: Token[]): Token | nu
 
   const dollar = cleaned.match(/\$([A-Za-z]{2,12})\b/);
   if (dollar?.[1]) {
-    const sym = dollar[1].toUpperCase();
-    const symbolHits = pool.filter((t) => t.symbol.toUpperCase() === sym);
-    if (symbolHits.length === 1) return symbolHits[0] ?? null;
-  }
-
-  if (/\b(synexus|syn[- ]coin|syn[- ]token|syn)\b/i.test(cleaned)) {
-    const syn = pool.find((t) => t.symbol.toUpperCase() === "SYN" || t.id === "syn-sol");
-    if (syn) return syn;
-  }
-
-  const byLen = [...pool].sort((a, b) => b.symbol.length - a.symbol.length);
-  for (const token of byLen) {
-    const sym = token.symbol.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const sameSymbol = pool.filter((item) => item.symbol.toUpperCase() === token.symbol.toUpperCase());
-    if (sameSymbol.length > 1) continue;
-    if (token.symbol.length <= 2) {
-      if (new RegExp(`\\$${sym}\\b|^${sym}$`, "i").test(cleaned)) return token;
-      continue;
+    const verifiedMint = canonicalSolanaMint(dollar[1]);
+    if (verifiedMint) {
+      const byMint = pool.find((t) => t.mintAddress === verifiedMint);
+      if (byMint) return byMint;
     }
-    if (new RegExp(`(?:\\$${sym}\\b|\\b${sym}\\b)`, "i").test(cleaned)) return token;
+    return null;
   }
 
-  const hits = searchOracleTokens(cleaned, pool);
-  if (hits.length !== 1) return null;
-  const first = cleaned.split(/\s+/)[0] ?? "";
-  if (hits[0] && !COMMON_WORD.test(first) && !COMMON_WORD.test(hits[0].symbol)) return hits[0];
+  const verifiedFromText = cleaned
+    .split(/\s+/)
+    .map((word) => canonicalSolanaMint(word.replace(/^\$/, "")))
+    .find((mint) => Boolean(mint));
+  if (verifiedFromText) {
+    const byMint = pool.find((t) => t.mintAddress === verifiedFromText);
+    if (byMint) return byMint;
+  }
+
   return null;
 }
 

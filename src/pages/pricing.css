@@ -78,6 +78,13 @@
   filter: contrast(1.08) brightness(1);
 }
 
+/* iOS WKWebView drops the filtered JPEG even after the file loads. */
+@supports (-webkit-touch-callout: none) {
+  .syn-pricing__hera-img {
+    filter: none;
+  }
+}
+
 .syn-pricing__hera-aura {
   position: absolute;
   inset: 0;

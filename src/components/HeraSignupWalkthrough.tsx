@@ -7,7 +7,8 @@ import {
   markHeraSignupDemoComplete,
 } from "../lib/heraSignupDemo";
 import { openTitanChat } from "../lib/openOracleLogin";
-import { speakTitan, stopTitanSpeech, unlockTitanSpeech } from "../lib/titanVoice";
+import { heraVoice } from "../lib/hera/HeraVoice";
+import { unlockTitanSpeech } from "../lib/titanVoice";
 import "./HeraSignupWalkthrough.css";
 
 type SlideId = "hera" | "synscan" | "alexis" | "wallet" | "launch";
@@ -220,7 +221,7 @@ export function HeraSignupWalkthrough() {
 
   const stopVoiceSafe = useCallback(() => {
     try {
-      stopTitanSpeech();
+      heraVoice.stop();
     } catch {
       /* voice must never block UI */
     }
@@ -241,10 +242,21 @@ export function HeraSignupWalkthrough() {
       stopVoiceSafe();
       try {
         unlockTitanSpeech();
-        speakTitan(target.spoken, {
-          onEnd: () => setVoiceOn(false),
-          onError: () => setVoiceOn(false),
+        const unsub = heraVoice.subscribe({
+          onSpeaking: (on) => {
+            if (!on) {
+              unsub();
+              setVoiceOn(false);
+            }
+          },
         });
+        void heraVoice
+          .unlock()
+          .then(() => heraVoice.speak(target.spoken))
+          .catch(() => {
+            unsub();
+            setVoiceOn(false);
+          });
       } catch {
         setVoiceOn(false);
       }

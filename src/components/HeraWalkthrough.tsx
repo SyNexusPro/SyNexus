@@ -18,7 +18,8 @@ import {
   startQueuedHeraAwakeningIfIdle,
 } from "../lib/heraOnboardingSequence";
 import { openTitanChat } from "../lib/openOracleLogin";
-import { isTitanSpeaking, speakTitan, stopTitanSpeech, unlockTitanSpeech } from "../lib/titanVoice";
+import { heraVoice } from "../lib/hera/HeraVoice";
+import { unlockTitanSpeech } from "../lib/titanVoice";
 import { markOnboardingTourComplete, startInteractiveOnboardingTour } from "../lib/onboardingTour";
 
 type Mode = "hidden" | "invite" | "playing";
@@ -53,7 +54,7 @@ export function HeraWalkthrough() {
     speakingRef.current = false;
     setSpeaking(false);
     try {
-      stopTitanSpeech();
+      heraVoice.stop();
     } catch {
       /* voice must never trap the overlay */
     }
@@ -134,44 +135,49 @@ export function HeraWalkthrough() {
       }
       speakingRef.current = true;
       setSpeaking(true);
+      const advance = () => {
+        speakingRef.current = false;
+        setSpeaking(false);
+        if (cancelledRef.current) return;
+        window.setTimeout(() => {
+          if (cancelledRef.current || speakingRef.current) return;
+          if (indexRef.current !== at) return;
+          if (at >= HERA_WALKTHROUGH_SCENES.length - 1) {
+            finish();
+            return;
+          }
+          const n = at + 1;
+          indexRef.current = n;
+          setIndex(n);
+        }, 700);
+      };
       const speak = () => {
-        try {
-          speakTitan(next.speak, {
-            onStart: () => {
+        const unsub = heraVoice.subscribe({
+          onSpeaking: (on) => {
+            if (on) {
               speakingRef.current = true;
               setSpeaking(true);
-            },
-            onEnd: () => {
-              speakingRef.current = false;
-              setSpeaking(false);
-              if (cancelledRef.current) return;
-              window.setTimeout(() => {
-                if (cancelledRef.current || speakingRef.current) return;
-                if (indexRef.current !== at) return;
-                if (at >= HERA_WALKTHROUGH_SCENES.length - 1) {
-                  finish();
-                  return;
-                }
-                const n = at + 1;
-                indexRef.current = n;
-                setIndex(n);
-              }, 700);
-            },
-            onError: () => {
-              speakingRef.current = false;
-              setSpeaking(false);
-            },
+              return;
+            }
+            if (!speakingRef.current) return;
+            unsub();
+            advance();
+          },
+        });
+        void heraVoice
+          .unlock()
+          .then(() => heraVoice.speak(next.speak))
+          .catch(() => {
+            unsub();
+            speakingRef.current = false;
+            setSpeaking(false);
           });
-        } catch {
-          speakingRef.current = false;
-          setSpeaking(false);
-        }
         speechWatchRef.current = window.setTimeout(() => {
           if (cancelledRef.current) return;
-          if (isTitanSpeaking()) return;
-          speakingRef.current = false;
-          setSpeaking(false);
-        }, 1600);
+          if (heraVoice.isSpeaking() || speakingRef.current) return;
+          unsub();
+          advance();
+        }, 8000);
       };
       speak();
     },

@@ -2,12 +2,14 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabaseClient";
 import { recordSecurityEvent } from "./securityEvents";
 import {
+  friendlyPhoneAuthError,
   isDuplicatePhoneRegistration,
   normalizePhoneNumber,
   phonesMatch,
 } from "./phoneVerificationHelpers";
 
 export {
+  friendlyPhoneAuthError,
   isDuplicatePhoneRegistration,
   maskPhoneNumber,
   normalizePhoneNumber,
@@ -72,22 +74,7 @@ export async function getFreshAuthUser(): Promise<User | null> {
 }
 
 function phoneError(message: string, fallback: string, kind: "send" | "verify"): Error {
-  const text = message.trim();
-  if (/rate|limit|too many/i.test(text)) {
-    return new Error("Too many SMS requests. Please wait before trying again.");
-  }
-  if (kind === "verify") {
-    if (/expired/i.test(text)) return new Error("That code expired. Send a new code and try again.");
-    if (/invalid|incorrect|mismatch|token/i.test(text)) {
-      return new Error("That verification code is invalid.");
-    }
-  }
-  if (kind === "send" && isDuplicatePhoneRegistration(text)) {
-    return new Error(
-      "This mobile number is already verified on another SyNexus account. Sign in with that account, or use a different number.",
-    );
-  }
-  return new Error(text || fallback);
+  return new Error(friendlyPhoneAuthError(message, fallback, kind));
 }
 
 async function resendPhoneChangeSms(phone: string): Promise<void> {

@@ -125,6 +125,7 @@ async function resolveMfaForUser(sessionUser: User): Promise<MfaContinue> {
   if (requiresPrivilegedTotp(sessionUser)) {
     const totpFactors = await listVerifiedTotpFactors();
     const { currentLevel } = await getAssurance();
+    // Privileged desks enroll TOTP on /security/setup. Phone-only setup is not enough.
     if (!totpFactors.length) return { action: "setup", path: MFA_SETUP_PATH };
     if (currentLevel !== "aal2") return { action: "verify", path: MFA_VERIFY_PATH };
     return { action: "ok" };

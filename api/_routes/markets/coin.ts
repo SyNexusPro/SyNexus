@@ -1,5 +1,6 @@
 /**
- * GET /api/markets/coin?id=bitcoin | ?q=BTC — description + market profile for Pulse detail.
+ * GET /api/markets/coin?id=bitcoin | ?chain=solana&contract=<mint>
+ * Description + market profile. Ticker-only queries are refused.
  */
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { useApiRoute, type ViteDevServer } from "../viteDevServer.js";
@@ -26,10 +27,11 @@ export async function handleMarketsCoin(req: IncomingMessage, res: ServerRespons
   try {
     const url = new URL(req.url ?? "/", "http://localhost");
     const id = url.searchParams.get("id")?.trim() || undefined;
-    const q = url.searchParams.get("q")?.trim() || undefined;
+    const chain = url.searchParams.get("chain")?.trim() || undefined;
+    const contract = url.searchParams.get("contract")?.trim() || undefined;
     const chart = url.searchParams.get("chart")?.trim() || undefined;
-    if (!id && !q) {
-      sendJson(res, 400, { error: "Provide id or q" });
+    if (!id && !(chain && contract)) {
+      sendJson(res, 400, { error: "Provide id or chain+contract" });
       return;
     }
     if (chart) {
@@ -41,7 +43,7 @@ export async function handleMarketsCoin(req: IncomingMessage, res: ServerRespons
       sendJson(res, 200, { chart: { id, range: chart, days, points } });
       return;
     }
-    const profile = await loadCoinProfile({ id, q }, process.env);
+    const profile = await loadCoinProfile({ id, chain, contract }, process.env);
     sendJson(res, 200, { profile });
   } catch (err) {
     sendJson(res, 404, { error: err instanceof Error ? err.message : "coin unavailable" });

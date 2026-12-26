@@ -227,7 +227,7 @@ export async function fetchNansenTokenBrief(
       liveTrading: false,
     };
   }
-  const cacheKey = `nansen:tgm:${address}`;
+  const cacheKey = `nansen:tgm:solana:${address}`;
   const cached = cacheGetJson<NansenBrief>(cacheKey, CACHE_TTL_MS);
   if (cached) return { ...cached, freshness: "CACHED" };
 
@@ -301,7 +301,7 @@ export async function fetchNansenWhoBoughtSoldBrief(
       liveTrading: false,
     };
   }
-  const cacheKey = `nansen:wbs:${address}`;
+  const cacheKey = `nansen:wbs:solana:${address}`;
   const cached = cacheGetJson<NansenBrief>(cacheKey, CACHE_TTL_MS);
   if (cached) return { ...cached, freshness: "CACHED" };
 

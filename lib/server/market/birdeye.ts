@@ -62,11 +62,11 @@ export async function fetchBirdeyePriceUsd(
     };
   }
 
-  const cacheKey = `birdeye:price:${address}`;
+  const cacheKey = `birdeye:price:solana:${address}`;
   const liveFetch = fetchImpl === fetch;
   const cached = liveFetch ? cacheGetJson<BirdeyePrice>(cacheKey, PRICE_TTL_MS) : null;
   if (cached) return { ...cached, freshness: "CACHED" };
-  const failCached = liveFetch ? cacheGetJson<BirdeyePrice>(`birdeye:fail:${address}`, FAIL_TTL_MS) : null;
+  const failCached = liveFetch ? cacheGetJson<BirdeyePrice>(`birdeye:fail:solana:${address}`, FAIL_TTL_MS) : null;
   if (failCached) return failCached;
 
   try {
@@ -95,7 +95,7 @@ export async function fetchBirdeyePriceUsd(
           priceUsd: null,
           summary: "Birdeye: QUOTA — compute units / rate limited. Using other providers.",
         };
-        if (liveFetch) cacheSetJson(`birdeye:fail:${address}`, quota);
+        if (liveFetch) cacheSetJson(`birdeye:fail:solana:${address}`, quota);
         return quota;
       }
       const fail: BirdeyePrice = {
@@ -104,7 +104,7 @@ export async function fetchBirdeyePriceUsd(
         priceUsd: null,
         summary: `Birdeye: UNAVAILABLE — HTTP ${res.status}.`,
       };
-      if (liveFetch) cacheSetJson(`birdeye:fail:${address}`, fail);
+      if (liveFetch) cacheSetJson(`birdeye:fail:solana:${address}`, fail);
       return fail;
     }
     const body = JSON.parse(text) as { data?: { value?: number; price?: number }; success?: boolean };
@@ -121,7 +121,7 @@ export async function fetchBirdeyePriceUsd(
         priceUsd: null,
         summary: "Birdeye: UNAVAILABLE — no price field.",
       };
-      if (liveFetch) cacheSetJson(`birdeye:fail:${address}`, fail);
+      if (liveFetch) cacheSetJson(`birdeye:fail:solana:${address}`, fail);
       return fail;
     }
     const out: BirdeyePrice = {
@@ -139,7 +139,7 @@ export async function fetchBirdeyePriceUsd(
       priceUsd: null,
       summary: `Birdeye: UNAVAILABLE — ${err instanceof Error ? err.message : "error"}.`,
     };
-    if (liveFetch) cacheSetJson(`birdeye:fail:${address}`, fail);
+    if (liveFetch) cacheSetJson(`birdeye:fail:solana:${address}`, fail);
     return fail;
   }
 }

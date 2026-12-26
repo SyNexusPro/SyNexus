@@ -12,7 +12,14 @@
     "**/*.mp4": true,
     "android/app/build/**": true,
     "android/build/**": true,
-    "ios/**/build/**": true
+    "android/app/src/main/assets/public/**": true,
+    "ios/**/build/**": true,
+    "ios/App/App/public/**": true,
+    "hera-android/app/build/**": true,
+    "hera-android/build/**": true,
+    "**/.vercel/**": true,
+    "**/coverage/**": true,
+    "**/.pr8-validate/**": true
   },
   "search.exclude": {
     "**/node_modules": true,
@@ -20,7 +27,13 @@
     "**/build": true,
     "**/.gradle": true,
     "android/app/build": true,
-    "android/build": true
+    "android/build": true,
+    "android/app/src/main/assets/public": true,
+    "ios/App/App/public": true,
+    "hera-android/app/build": true,
+    "hera-android/build": true,
+    "**/.vercel": true,
+    "**/coverage": true
   },
   "typescript.tsserver.maxTsServerMemory": 1024,
   "search.followSymlinks": false

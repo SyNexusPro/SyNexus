@@ -20,6 +20,7 @@ import { collectOwnerBrief } from "../../../lib/server/owner/briefCollect.js";
 import { readOwnerInstructions } from "../../../lib/server/owner/heraDirect.js";
 import { listDeveloperProposals, spokenDeveloperReport } from "../../../lib/server/heraDeveloper/store.js";
 import { requireHeraUser } from "../../../lib/server/heraGuard.js";
+import { HERA_APPROVED_VOICE_ID } from "../../../src/config/heraApprovedVoice.js";
 import type { TitanAuthPlan } from "../../../lib/server/titan/authPlan.js";
 import {
   HERA_REALTIME_MODEL,
@@ -81,10 +82,13 @@ const ALLOWED_VOICES = new Set([
 
 function voiceName(requested?: string): string {
   const asked = requested?.trim().toLowerCase();
-  if (asked && ALLOWED_VOICES.has(asked)) return asked;
-  const raw = (process.env.OPENAI_REALTIME_VOICE?.trim() || "marin").toLowerCase();
-  if (raw === "cedar") return "marin";
-  return ALLOWED_VOICES.has(raw) ? raw : "marin";
+  const envVoice = process.env.OPENAI_REALTIME_VOICE?.trim().toLowerCase();
+  const unauthorizedAsk = Boolean(asked && asked !== HERA_APPROVED_VOICE_ID && asked !== "cedar");
+  const unauthorizedEnv = Boolean(envVoice && envVoice !== HERA_APPROVED_VOICE_ID && envVoice !== "cedar");
+  if (unauthorizedAsk || unauthorizedEnv || (asked && !ALLOWED_VOICES.has(asked) && asked !== "cedar")) {
+    console.warn("[hera/session] refusing unauthorized voice substitution; using Marin");
+  }
+  return HERA_APPROVED_VOICE_ID;
 }
 
 const HERA_ANTI_REPEAT_LIVE =

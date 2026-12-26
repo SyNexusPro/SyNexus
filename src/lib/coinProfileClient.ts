@@ -23,6 +23,8 @@ export type CoinProfilePayload = {
   circulatingSupply: number | null;
   totalSupply: number | null;
   solanaMint: string | null;
+  chain?: string | null;
+  contractAddress?: string | null;
   updatedAt: number;
 };
 
@@ -46,11 +48,13 @@ export type EnrichedToken = Token & {
 
 export async function fetchCoinProfile(query: {
   id?: string;
-  q?: string;
+  chain?: string;
+  contract?: string;
 }): Promise<CoinProfilePayload | null> {
   const params = new URLSearchParams();
   if (query.id) params.set("id", query.id);
-  if (query.q) params.set("q", query.q);
+  if (query.chain) params.set("chain", query.chain);
+  if (query.contract) params.set("contract", query.contract);
   if (![...params.keys()].length) return null;
   try {
     const response = await fetch(`/api/markets/coin?${params.toString()}`, {

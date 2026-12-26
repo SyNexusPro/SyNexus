@@ -15,7 +15,8 @@ import { unlockTitanSpeech } from "../lib/titanVoice";
 
 /**
  * Foreground wake-word host. Inactive until Listen is on and Hera is closed.
- * Does not stream microphone audio to SyNexus servers.
+ * Prefers on-device / browser speech. Clip transcription is only a fallback
+ * when that engine cannot hear the wake word.
  */
 export function useHeraWakeWord() {
   const { enabled, setPermission } = useHeraWakeWordSetting();
@@ -83,6 +84,7 @@ export function useHeraWakeWord() {
         onWake: (remainder) => launchHeraFromWake(remainder),
         onError: (message) => {
           if (/permission/i.test(message)) setPermission("denied");
+          else if (/not available/i.test(message)) setPermission("unsupported");
         },
       });
       stopRef.current = handle.stop;

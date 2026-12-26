@@ -1,7 +1,6 @@
 import { heraFaceController } from "./HeraFaceController";
 import { HeraLipSync } from "./HeraLipSync";
-import { charToViseme } from "./blendshapes";
-import { setTitanVoiceEnabled, speakTitan, stopTitanSpeech, textForTitanSpeech } from "../titanVoice";
+import { stopTitanSpeech, textForTitanSpeech } from "../titanVoice";
 import { authHeaders } from "../authSession";
 import type { HeraViseme } from "./types";
 import { speechPlaybackIdle, speechPlaybackTimedOut } from "./speechPlayback";
@@ -155,11 +154,8 @@ export class HeraVoice {
         try {
           await this.playFallbackMp3(spoken, gen);
         } catch {
-          try {
-            await this.playBrowserSpeech(spoken, gen);
-          } catch {
-            // Browser speech synthesis is best-effort; never leak an unhandled rejection.
-          }
+          // Approved Marin unavailable — refuse browser/system TTS substitution.
+          console.error("[HERA] Approved Marin voice unavailable — refusing browser TTS fallback");
         }
       }
     } finally {
@@ -303,6 +299,10 @@ export class HeraVoice {
     if (gen !== this.generation) return;
     if (mp3Chunks.length) {
       await this.playMp3Buffers(mp3Chunks, text, gen, clipStart);
+      return;
+    }
+    if (clipStart == null) {
+      throw new Error("Streaming voice unavailable");
     }
   }
 
@@ -340,50 +340,6 @@ export class HeraVoice {
     if (gen !== this.generation) return;
     const start = this.scheduleBuffer(audio, gen);
     this.lipSync.addTextOnClock({ clockStart: start, duration: audio.duration, text });
-  }
-
-  /** Last resort: device speech, still locked to the shared viseme clock. */
-  private playBrowserSpeech(text: string, gen: number): Promise<void> {
-    return new Promise((resolve, reject) => {
-      if (gen !== this.generation) {
-        resolve();
-        return;
-      }
-      setTitanVoiceEnabled(true);
-      const ctx = this.ensureContext();
-      const start = ctx.currentTime;
-      const duration = Math.min(14, Math.max(0.85, text.length * 0.055));
-      this.lipSync.addTextOnClock({ clockStart: start, duration, text });
-      this.setSpeaking(true);
-      this.startFacePump();
-      speakTitan(text, {
-        onStart: () => {
-          if (gen === this.generation) this.setSpeaking(true);
-        },
-        onBoundary: (word) => {
-          if (gen !== this.generation) return;
-          const viseme = charToViseme(word[0] ?? "");
-          heraFaceController.setViseme(viseme);
-          this.emitViseme(viseme);
-        },
-        onEnd: () => {
-          if (gen !== this.generation) {
-            resolve();
-            return;
-          }
-          this.lipSync.clear();
-          this.setSpeaking(false);
-          this.emitViseme("sil");
-          resolve();
-        },
-        onError: () => {
-          this.lipSync.clear();
-          this.setSpeaking(false);
-          this.emitViseme("sil");
-          reject(new Error("Browser speech failed"));
-        },
-      });
-    });
   }
 
   private waitUntilQuiet(gen: number): void {

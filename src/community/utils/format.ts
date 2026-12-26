@@ -1,4 +1,5 @@
 export function formatPrice(value: number): string {
+  if (!Number.isFinite(value) || value <= 0) return "Unavailable";
   if (value >= 1000) return `$${value.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
   if (value >= 1) return `$${value.toFixed(2)}`;
   return `$${value.toPrecision(3)}`;

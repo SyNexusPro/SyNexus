@@ -308,7 +308,7 @@ export function Pulse() {
       {
         id: `${token.id}-entry-${idx}`,
         title: `Entry timing signal: ${token.symbol}`,
-        detail: `Momentum ${token.change24hPct.toFixed(2)}% with volume confirmation from DexScreener.`,
+        detail: `Momentum ${Number.isFinite(token.change24hPct) ? `${token.change24hPct.toFixed(2)}%` : "unavailable"} with volume confirmation from DexScreener.`,
       },
       {
         id: `${token.id}-risk-${idx}`,

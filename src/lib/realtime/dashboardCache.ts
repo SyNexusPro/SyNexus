@@ -1,6 +1,6 @@
 import type { DashboardSnapshot } from "./types";
 
-const KEY = "synexus.realtime.dashboard.v1";
+const KEY = "synexus.realtime.dashboard.v2";
 
 export function readDashboardCache(): DashboardSnapshot | null {
   if (typeof window === "undefined") return null;

@@ -1,7 +1,16 @@
 /**
  * Coin profile for Pulse detail pages — CoinGecko description + market context.
  * Key stays on the server when COINGECKO_API_KEY is set.
+ * Identity is CoinGecko id or chain+contract. Ticker search is not used.
  */
+import {
+  coinGeckoContractMatches,
+  coinProfileMatchesRequest,
+  coingeckoPlatformId,
+  normalizeAddress,
+  normalizeChain,
+  tokenIdentityKey,
+} from "../../../src/lib/token/tokenIdentity.js";
 
 export type CoinProfile = {
   id: string;
@@ -26,6 +35,8 @@ export type CoinProfile = {
   circulatingSupply: number | null;
   totalSupply: number | null;
   solanaMint: string | null;
+  chain: string | null;
+  contractAddress: string | null;
   updatedAt: number;
 };
 
@@ -99,12 +110,17 @@ function stripHtml(html: string): string {
     .trim();
 }
 
-function toProfile(coin: GeckoCoin): CoinProfile {
+function toProfile(coin: GeckoCoin, identity?: { chain?: string | null; contract?: string | null }): CoinProfile {
   const md = coin.market_data;
   const homepage = coin.links?.homepage?.find((url) => typeof url === "string" && url.startsWith("http")) ?? null;
   const twitterHandle = coin.links?.twitter_screen_name?.trim();
   const telegramId = coin.links?.telegram_channel_identifier?.trim();
   const solanaMint = coin.platforms?.solana?.trim() || null;
+  const chain = identity?.chain ? normalizeChain(identity.chain) : solanaMint ? "solana" : null;
+  const contractAddress =
+    (identity?.contract && identity.contract.trim()) ||
+    (chain ? coin.platforms?.[coingeckoPlatformId(chain) || chain]?.trim() : null) ||
+    solanaMint;
   const rawDescription = coin.description?.en?.trim() || "";
   const description = rawDescription
     ? stripHtml(rawDescription).slice(0, 2400)
@@ -133,12 +149,20 @@ function toProfile(coin: GeckoCoin): CoinProfile {
     circulatingSupply: num(md?.circulating_supply),
     totalSupply: num(md?.total_supply),
     solanaMint,
+    chain,
+    contractAddress: contractAddress || null,
     updatedAt: Date.now(),
   };
 }
 
+export function clearCoinProfileCache(): void {
+  cache.clear();
+  chartCache.clear();
+}
+
 async function fetchCoinById(id: string, apiKey: string | undefined): Promise<CoinProfile> {
-  const cached = cache.get(id);
+  const cacheKey = `id:${id}`;
+  const cached = cache.get(cacheKey);
   if (cached && Date.now() - cached.at < TTL_MS) return cached.profile;
 
   const { base, headers } = geckoBaseAndHeaders(apiKey);
@@ -149,25 +173,43 @@ async function fetchCoinById(id: string, apiKey: string | undefined): Promise<Co
   if (!response.ok) throw new Error(`Coin profile ${response.status}`);
   const coin = (await response.json()) as GeckoCoin;
   if (!coin?.id) throw new Error("Coin profile missing id");
+  if (coin.id !== id) throw new Error("Coin profile identity mismatch");
   const profile = toProfile(coin);
-  cache.set(id, { at: Date.now(), profile });
+  cache.set(cacheKey, { at: Date.now(), profile });
   return profile;
 }
 
-async function resolveIdBySymbol(symbol: string, apiKey: string | undefined): Promise<string | null> {
+async function fetchCoinByContract(
+  chain: string,
+  contract: string,
+  apiKey: string | undefined,
+): Promise<CoinProfile> {
+  const normalizedChain = normalizeChain(chain);
+  const normalizedContract = normalizeAddress(normalizedChain, contract);
+  const platform = coingeckoPlatformId(normalizedChain);
+  if (!platform || !normalizedContract) throw new Error("Missing coin contract identity");
+  const cacheKey = `contract:${tokenIdentityKey(normalizedChain, normalizedContract)}`;
+  const cached = cache.get(cacheKey);
+  if (cached && Date.now() - cached.at < TTL_MS) return cached.profile;
+
   const { base, headers } = geckoBaseAndHeaders(apiKey);
-  const response = await fetch(
-    `${base}/search?query=${encodeURIComponent(symbol)}`,
-    { headers, signal: AbortSignal.timeout(10_000) },
-  );
-  if (!response.ok) return null;
-  const json = (await response.json()) as { coins?: Array<{ id?: string; symbol?: string; market_cap_rank?: number | null }> };
-  const coins = Array.isArray(json.coins) ? json.coins : [];
-  const upper = symbol.toUpperCase();
-  const exact = coins
-    .filter((coin) => (coin.symbol || "").toUpperCase() === upper && coin.id)
-    .sort((a, b) => (a.market_cap_rank ?? 9999) - (b.market_cap_rank ?? 9999));
-  return exact[0]?.id ?? coins[0]?.id ?? null;
+  const url =
+    `${base}/coins/${encodeURIComponent(platform)}/contract/${encodeURIComponent(contract.trim())}` +
+    "?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false";
+  const response = await fetch(url, { headers, signal: AbortSignal.timeout(12_000) });
+  if (!response.ok) throw new Error(`Coin contract ${response.status}`);
+  const coin = (await response.json()) as GeckoCoin;
+  if (!coin?.id) throw new Error("Coin contract missing id");
+  if (!coinGeckoContractMatches(normalizedChain, contract, coin.platforms)) {
+    throw new Error("Coin contract identity mismatch");
+  }
+  const profile = toProfile(coin, { chain: normalizedChain, contract: contract.trim() });
+  if (!coinProfileMatchesRequest(profile, { chain: normalizedChain, contract })) {
+    throw new Error("Coin contract identity mismatch");
+  }
+  cache.set(cacheKey, { at: Date.now(), profile });
+  cache.set(`id:${profile.id}`, { at: Date.now(), profile });
+  return profile;
 }
 
 const CHART_DAYS: Record<string, number> = {
@@ -186,7 +228,7 @@ export async function loadCoinChart(
   env: NodeJS.ProcessEnv = process.env,
 ): Promise<{ points: CoinChartPoint[]; days: number }> {
   const days = CHART_DAYS[range] ?? 1;
-  const cacheKey = `${id}:${days}`;
+  const cacheKey = `chart:id:${id}:${days}`;
   const cached = chartCache.get(cacheKey);
   if (cached && Date.now() - cached.at < TTL_MS) {
     return { points: cached.points, days: cached.days };
@@ -206,21 +248,20 @@ export async function loadCoinChart(
 }
 
 export async function loadCoinProfile(
-  query: { id?: string; q?: string },
+  query: { id?: string; q?: string; chain?: string; contract?: string },
   env: NodeJS.ProcessEnv = process.env,
 ): Promise<CoinProfile> {
   const apiKey = env.COINGECKO_API_KEY;
+  const contract = query.contract?.trim();
+  const chain = query.chain?.trim();
+  if (contract) {
+    if (!chain) throw new Error("Contract lookup requires chain");
+    return fetchCoinByContract(chain, contract, apiKey);
+  }
   const directId = query.id?.trim();
   if (directId) {
-    try {
-      return await fetchCoinById(directId, apiKey);
-    } catch {
-      /* fall through to symbol search when id looks like a ticker */
-    }
+    return fetchCoinById(directId, apiKey);
   }
-  const symbol = (query.q || query.id || "").trim();
-  if (!symbol) throw new Error("Missing coin id");
-  const resolved = await resolveIdBySymbol(symbol, apiKey);
-  if (!resolved) throw new Error("Coin not found");
-  return fetchCoinById(resolved, apiKey);
+  // Ticker-only queries are refused. Duplicate symbols such as SYN are different assets.
+  throw new Error("Verified data unavailable");
 }

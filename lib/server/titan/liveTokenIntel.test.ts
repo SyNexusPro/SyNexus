@@ -83,13 +83,22 @@ describe("live token snapshot identity", () => {
     assert.equal(urls.some((url) => url.includes("dexscreener")), false);
   });
 
-  it("flags an unlisted ticker as unverified and lists its duplicates", async () => {
-    stub([pair("A".repeat(40), "ZZTEST", 10), pair("B".repeat(40), "ZZTEST", 20)]);
+  it("refuses an unlisted ticker instead of picking a mint by liquidity", async () => {
+    const urls = stub([pair("A".repeat(40), "ZZTEST", 10), pair("B".repeat(40), "ZZTEST", 20)]);
     const { meta, brief } = await fetchVerifiedTokenSnapshot({ symbol: "ZZTEST" });
-    assert.equal(meta.identityVerified, false);
-    assert.equal(meta.mint, "B".repeat(40));
-    assert.deepEqual(meta.otherMints, ["A".repeat(40)]);
-    assert.match(brief, /IDENTITY NOT VERIFIED/);
+    assert.equal(meta.ok, false);
+    assert.equal(meta.mint, undefined);
+    assert.match(brief, /not a verified identity/);
+    assert.equal(urls.some((url) => url.includes("dexscreener")), false);
+  });
+
+  it("does not treat ticker SYN as the SyNexus mint", async () => {
+    const urls = stub([pair("9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump", "SYN", 10)]);
+    const { meta, brief } = await fetchVerifiedTokenSnapshot({ symbol: "SYN" });
+    assert.equal(meta.ok, false);
+    assert.notEqual(meta.mint, "9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump");
+    assert.match(brief, /not a verified identity/);
+    assert.equal(urls.some((url) => url.includes("dexscreener")), false);
   });
 
   it("returns nothing rather than an unrelated token", async () => {
@@ -119,9 +128,12 @@ describe("ticker named without a dollar sign", () => {
     assert.equal(mentionsSyn("What is the price of SYN?"), true);
     assert.equal(mentionsSyn("price of the SYN token"), true);
     assert.deepEqual(await resolveLiveTokenQuery("What is the price of SYN?"), {
-      mint: "9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump",
       symbol: "SYN",
     });
+    assert.equal(
+      (await resolveLiveTokenQuery("Scan 9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump")).mint,
+      "9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump",
+    );
   });
 });
 

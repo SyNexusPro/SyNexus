@@ -3,6 +3,7 @@ import { noteProviderHealth } from "../synexus/eventBus";
 import { canonicalSolanaByMint, canonicalSolanaMint } from "./canonicalTokens";
 import { matchPumpFun, type FormingCoin } from "./formingCoins";
 import { mergeResolvedTokens } from "./mergeResolvedTokens";
+import { addressesMatch, coinGeckoContractMatches } from "./tokenIdentity";
 import { type TokenSource, type UniversalToken } from "./universalToken";
 
 export { mergeResolvedTokens };
@@ -107,10 +108,12 @@ async function fromDex(query: string): Promise<UniversalToken[]> {
   )) as { pairs?: DexPair[] };
   const now = Date.now();
   const hits: UniversalToken[] = [];
+  const addressQuery = isAssetAddress(query) ? query.trim() : "";
   for (const pair of data.pairs ?? []) {
     const mint = pair.baseToken?.address?.trim();
     const chain = (pair.chainId || "").toLowerCase();
     if (!mint || !chain) continue;
+    if (addressQuery && !addressesMatch(chain, mint, addressQuery)) continue;
     hits.push({
       chain,
       mint,
@@ -153,11 +156,13 @@ async function fromGecko(query: string): Promise<UniversalToken[]> {
   };
   const now = Date.now();
   const hits: UniversalToken[] = [];
+  const addressQuery = isAssetAddress(query) ? query.trim() : "";
   for (const row of data.data ?? []) {
     const rawId = row.relationships?.base_token?.data?.id ?? "";
     const network = (row.relationships?.network?.data?.id || rawId.split("_")[0] || "").toLowerCase();
     const mint = rawId.includes("_") ? rawId.slice(rawId.indexOf("_") + 1) : "";
     if (!mint || !network) continue;
+    if (addressQuery && !addressesMatch(network, mint, addressQuery)) continue;
     const name = row.attributes?.name?.trim() || "Unknown";
     const symbol = name.split("/")[0]?.trim() || "???";
     hits.push({
@@ -313,12 +318,14 @@ async function fromCoinGeckoMint(mint: string): Promise<UniversalToken[]> {
   )) as {
     symbol?: string;
     name?: string;
+    platforms?: Record<string, string | null | undefined>;
     market_data?: {
       current_price?: { usd?: number };
       price_change_percentage_24h?: number;
       market_cap?: { usd?: number };
     };
   };
+  if (!coinGeckoContractMatches("solana", mint, data.platforms)) return [];
   const symbol = data.symbol?.trim();
   const name = data.name?.trim();
   if (!symbol && !name) return [];

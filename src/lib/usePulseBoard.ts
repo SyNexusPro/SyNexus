@@ -66,7 +66,7 @@ export function usePulseBoard(enabled: boolean): {
             name: row.name,
             priceUsd: row.priceUsd,
             change24hPct: row.change24hPct,
-            href: row.href || `/token/${encodeURIComponent(row.symbol)}`,
+            href: row.href || `/token/${encodeURIComponent(row.id)}`,
             source: "market" as const,
             rank: row.rank || index + 1,
           })),
@@ -98,7 +98,11 @@ export function usePulseBoard(enabled: boolean): {
     return boardRows.map((row, index) => {
       const mint = canonicalSolanaMint(row.symbol);
       const live = mint ? liveByMint.get(mint) : undefined;
-      if (!live || !(live.priceUsd > 0)) {
+      const sameAsset =
+        Boolean(live) &&
+        live!.symbol.trim().toUpperCase() === row.symbol.trim().toUpperCase() &&
+        live!.name.trim().toLowerCase() === row.name.trim().toLowerCase();
+      if (!live || !sameAsset || !(live.priceUsd > 0)) {
         return { ...row, rank: index + 1 };
       }
       return {

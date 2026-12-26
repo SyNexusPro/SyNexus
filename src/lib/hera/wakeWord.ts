@@ -38,7 +38,7 @@ export type WakeMatch = {
 
 /** Spoken names plus common speech-to-text mishearings. */
 const WAKE_NAME_RE =
-  "hera|hara|harah|heera|heira|hira|haira|titan|tighten|tyton|titen|tytan|titan";
+  "hera|hara|harah|heera|heira|hira|haira|herah|nera|nearah|titan|tighten|tyton|titen|tytan";
 
 const WAKE_TOKEN = new RegExp(
   `(?:(?:hey|hi|ok|okay|yo)\\s+)?(?:${WAKE_NAME_RE})\\b[,.!?]?`,
@@ -58,6 +58,9 @@ function normalizeWakeTranscript(transcript: string): string {
     .replace(/\bher\s*a\b/g, "hera")
     .replace(/\bhair\s*a\b/g, "hera")
     .replace(/\bha\s*ra\b/g, "hera")
+    .replace(/\bhere\s*a\b/g, "hera")
+    .replace(/\bnear\s*a\b/g, "hera")
+    .replace(/\bnera\b/g, "hera")
     .replace(/[^a-z0-9\s]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -103,7 +106,7 @@ export function stripWakePrefix(transcript: string): string {
   const original = transcript.replace(/\s+/g, " ").trim();
   if (!original) return "";
   const stripped = original.replace(
-    /^(?:(?:hey|hi|ok|okay|yo)\s+)?(?:hera|hara|harah|heera|heira|hira|haira|titan|tighten|tyton|titen|tytan)\b[,.!? ]*/i,
+    /^(?:(?:hey|hi|ok|okay|yo)\s+)?(?:hera|hara|harah|heera|heira|hira|haira|herah|nera|nearah|here\s*a|near\s*a|titan|tighten|tyton|titen|tytan)\b[,.!? ]*/i,
     "",
   ).trim();
   return stripped;

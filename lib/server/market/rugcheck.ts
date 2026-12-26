@@ -180,7 +180,7 @@ export async function fetchRugcheckReport(
 ): Promise<{ ok: boolean; freshness: "LIVE" | "CACHED" | "UNAVAILABLE"; body: unknown }> {
   const token = mint.trim();
   if (!token) return { ok: false, freshness: "UNAVAILABLE", body: null };
-  const cacheKey = `rugcheck:report:${token}`;
+  const cacheKey = `rugcheck:report:solana:${token}`;
   const liveFetch = fetchImpl === fetch;
   const cached = liveFetch ? cacheGetJson<unknown>(cacheKey, CACHE_TTL_MS) : null;
   if (cached) return { ok: true, freshness: "CACHED", body: cached };
@@ -206,7 +206,7 @@ export async function fetchRugcheckSummary(
 ): Promise<RugCheckSummary> {
   const token = mint.trim();
   if (!token) return unavailable(token, "empty mint");
-  const cacheKey = `rugcheck:summary:${token}`;
+  const cacheKey = `rugcheck:summary:solana:${token}`;
   const liveFetch = fetchImpl === fetch;
   const cached = liveFetch ? cacheGetJson<RugCheckSummary>(cacheKey, CACHE_TTL_MS) : null;
   if (cached) return { ...cached, freshness: "CACHED" };

@@ -6,7 +6,6 @@ import { useAppIsActive } from "../hooks/useAppIsActive";
 import { useOracleMarketFeed } from "../lib/useOracleMarketFeed";
 import { usePulseBoard } from "../lib/usePulseBoard";
 import { isNativeAndroid } from "../lib/bootExperience";
-import { sampleTokens } from "../data/tokens";
 import { EnterSynexusButton } from "../community/EnterSynexusButton";
 import { useHeraWakeWordSetting } from "../hooks/useHeraWakeWordSetting";
 import { openOracleLogin, openTitanChat } from "../lib/openOracleLogin";
@@ -22,6 +21,7 @@ import { formatTierPrice, readPricingTiers } from "../config/pricingTiers";
 import "../pages/pricing.css";
 
 function formatPct(value: number): string {
+  if (!Number.isFinite(value)) return "Unavailable";
   const sign = value > 0 ? "+" : "";
   return `${sign}${value.toFixed(2)}%`;
 }
@@ -81,7 +81,7 @@ export function HomeFeed() {
     intervalMs: nativeAndroid ? 120_000 : 90_000,
   });
   // SynScan pool — do not expand or reshape this for Pulse.
-  const allTokens = feedTokens.length ? feedTokens : sampleTokens;
+  const allTokens = feedTokens;
   const { rows: pulseRows, loading: pulseLoading, updatedAt: pulseUpdatedAt } = usePulseBoard(
     appActive && toolsReady,
   );

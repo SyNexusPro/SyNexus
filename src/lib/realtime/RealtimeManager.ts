@@ -1,4 +1,5 @@
 import { sampleTokens } from "../../data/tokens";
+import { resolveNativeRealtimeWsUrl } from "../nativeApiOrigin";
 import { supabase } from "../supabaseClient";
 import { readDashboardCache, writeDashboardCache } from "./dashboardCache";
 import type { DashboardSnapshot, LiveEventName, RealtimeMessage, TapeToken } from "./types";
@@ -11,12 +12,12 @@ function sampleTape(): TapeToken[] {
     symbol: token.symbol,
     name: token.name,
     mint: token.mintAddress ?? token.id,
-    priceUsd: token.priceUsd,
-    change24hPct: token.change24hPct,
-    marketCapUsd: token.marketCapUsd ?? 0,
-    liquidityUsd: token.liquidityUsd ?? 0,
-    volume24hUsd: token.volume24hUsd ?? 0,
-    safetyScore: token.guardianRisk === "SAFE" ? 78 : token.guardianRisk === "WARNING" ? 52 : 24,
+    priceUsd: 0,
+    change24hPct: Number.NaN,
+    marketCapUsd: 0,
+    liquidityUsd: 0,
+    volume24hUsd: 0,
+    safetyScore: 0,
     risk: token.guardianRisk,
     createdAt: 0,
   }));
@@ -178,7 +179,8 @@ class RealtimeManager {
     const proto = window.location.protocol === "https:" ? "wss" : "ws";
     let socket: WebSocket;
     try {
-      socket = new WebSocket(`${proto}://${window.location.host}/api/realtime/ws`);
+      const nativeWs = resolveNativeRealtimeWsUrl();
+      socket = new WebSocket(nativeWs ?? `${proto}://${window.location.host}/api/realtime/ws`);
     } catch {
       this.schedulePoll();
       return;
