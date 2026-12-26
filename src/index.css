@@ -13841,7 +13841,7 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
   position: absolute;
   top: calc(10px + env(safe-area-inset-top, 0px));
   right: 14px;
-  z-index: 5;
+  z-index: 30;
   width: 44px;
   height: 44px;
   border: 0;
