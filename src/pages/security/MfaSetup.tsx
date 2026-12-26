@@ -7,7 +7,16 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { markRecentStepUp } from "../../security/mfa";
+import {
+  getAssurance,
+  getVerifiedSessionUser,
+  listVerifiedTotpFactors,
+  markRecentStepUp,
+  requiresPrivilegedTotp,
+  startTotpSetup,
+  verifyTotpCode,
+  type TotpEnrollment,
+} from "../../security/mfa";
 import {
   getFreshAuthUser,
   isPhoneVerified,
@@ -17,6 +26,7 @@ import {
   sendPhoneVerificationSms,
   verifyPhoneSmsCode,
 } from "../../security/phoneVerification";
+import { recordSecurityEvent } from "../../security/securityEvents";
 
 const COUNTRIES = [
   { code: "+1", label: "US/Canada (+1)" },
@@ -37,6 +47,7 @@ const COUNTRIES = [
 ] as const;
 
 type Step = "phone" | "code" | "success";
+type SetupMode = "loading" | "phone" | "totp";
 
 export function MfaSetup() {
   const navigate = useNavigate();
@@ -60,12 +71,53 @@ export function MfaSetup() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [mode, setMode] = useState<SetupMode>("loading");
+  const [totp, setTotp] = useState<TotpEnrollment | null>(null);
+  const [totpCode, setTotpCode] = useState("");
 
   useEffect(() => {
     let alive = true;
-    void getFreshAuthUser().then((user) => {
-      if (alive && isPhoneVerified(user)) navigate(returnPath, { replace: true });
-    });
+    void (async () => {
+      const user = (await getFreshAuthUser()) ?? (await getVerifiedSessionUser());
+      if (!alive) return;
+      if (!user) {
+        setError("Sign in again to continue security setup.");
+        setMode("phone");
+        return;
+      }
+      if (requiresPrivilegedTotp(user)) {
+        const factors = await listVerifiedTotpFactors();
+        const { currentLevel } = await getAssurance();
+        if (!alive) return;
+        if (factors.length && currentLevel === "aal2") {
+          navigate(returnPath, { replace: true });
+          return;
+        }
+        if (factors.length) {
+          navigate("/security/verify", { replace: true });
+          return;
+        }
+        setMode("totp");
+        try {
+          const enrolled = await startTotpSetup("SyNexus Authenticator");
+          if (!alive) return;
+          if (enrolled === "verified") {
+            navigate("/security/verify", { replace: true });
+            return;
+          }
+          setTotp(enrolled);
+        } catch (err) {
+          if (!alive) return;
+          setError(err instanceof Error ? err.message : "Could not start authenticator setup. Try again.");
+        }
+        return;
+      }
+      if (isPhoneVerified(user)) {
+        navigate(returnPath, { replace: true });
+        return;
+      }
+      setMode("phone");
+    })();
     return () => {
       alive = false;
     };
@@ -182,6 +234,26 @@ export function MfaSetup() {
     await sendCode();
   }
 
+  async function confirmTotp() {
+    if (busy || !totp) return;
+    setBusy(true);
+    setError(null);
+    setStatus("Verifying authenticator…");
+    try {
+      await verifyTotpCode(totp.factorId, totpCode);
+      void recordSecurityEvent({ eventType: "mfa_enrolled", success: true });
+      setStatus(null);
+      setStep("success");
+      window.setTimeout(() => navigate(returnPath, { replace: true }), 650);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "That code didn't work. Try again.");
+      setStatus(null);
+      setTotpCode("");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const canSend = nationalNumber.replace(/\D/g, "").length >= 7;
 
   return (
@@ -192,7 +264,53 @@ export function MfaSetup() {
         </div>
         <p className="synexus-sec__eyebrow">SyNexus Security</p>
 
-        {step === "phone" ? (
+        {mode === "loading" ? (
+          <>
+            <h1 id="mfa-setup-title">Checking security</h1>
+            <p className="synexus-sec__lede">Confirming the required sign-in check for this account.</p>
+          </>
+        ) : null}
+
+        {mode === "totp" && step !== "success" ? (
+          <>
+            <h1 id="mfa-setup-title">Set Up Authenticator</h1>
+            <p className="synexus-sec__lede">
+              Owner and administrator accounts need an authenticator app. Scan the QR code, then enter the 6-digit code.
+            </p>
+            {error ? <p className="synexus-sec__error" role="alert">{error}</p> : null}
+            {status ? <p className="synexus-sec__note" role="status">{status}</p> : null}
+            {totp ? (
+              <>
+                <img className="synexus-sec__qr" src={totp.qrCode} alt="Authenticator QR code" />
+                <p className="synexus-sec__secret">
+                  Manual secret: <code>{totp.secret}</code>
+                </p>
+                <label className="synexus-sec__label" htmlFor="mfa-totp-code">Authenticator code</label>
+                <input
+                  id="mfa-totp-code"
+                  className="synexus-sec__code"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  value={totpCode}
+                  onChange={(event) => setTotpCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                />
+                <button
+                  type="button"
+                  className="synexus-sec__btn"
+                  disabled={busy || totpCode.length !== 6}
+                  onClick={() => void confirmTotp()}
+                >
+                  {busy ? "Verifying…" : "Verify & Continue"}
+                </button>
+              </>
+            ) : (
+              <p className="synexus-sec__note" role="status">Preparing authenticator setup…</p>
+            )}
+          </>
+        ) : null}
+
+        {mode === "phone" && step === "phone" ? (
           <>
             <h1 id="mfa-setup-title">Verify Your Phone</h1>
             <p className="synexus-sec__lede">
@@ -238,7 +356,7 @@ export function MfaSetup() {
           </>
         ) : null}
 
-        {step === "code" ? (
+        {mode === "phone" && step === "code" ? (
           <>
             <h1 id="mfa-setup-title">Enter Verification Code</h1>
             <p className="synexus-sec__lede">We sent a 6-digit code to {maskPhoneNumber(phone)}.</p>
@@ -295,7 +413,7 @@ export function MfaSetup() {
         {step === "success" ? (
           <div className="synexus-sec__verified" role="status">
             <span aria-hidden>✓</span>
-            <strong>Phone verified ✓</strong>
+            <strong>{mode === "totp" ? "Authenticator verified ✓" : "Phone verified ✓"}</strong>
             <p>Opening SyNexus…</p>
           </div>
         ) : null}

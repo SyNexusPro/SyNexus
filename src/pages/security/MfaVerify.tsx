@@ -18,7 +18,7 @@ export function MfaVerify() {
     void listVerifiedTotpFactors().then((factors) => {
       if (!alive) return;
       if (!factors[0]) {
-        navigate("/security", { replace: true });
+        navigate("/security/setup", { replace: true });
         return;
       }
       setFactorId(factors[0].id);

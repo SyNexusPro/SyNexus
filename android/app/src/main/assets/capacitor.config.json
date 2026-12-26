@@ -3,7 +3,7 @@
 	"appName": "SyNexus",
 	"webDir": "dist",
 	"android": {
-		"backgroundColor": "#071007",
+		"backgroundColor": "#000000",
 		"allowMixedContent": false
 	},
 	"ios": {
@@ -21,5 +21,10 @@
 		"androidScheme": "https",
 		"url": "https://www.synexus.pro",
 		"cleartext": false
+	},
+	"plugins": {
+		"CapacitorHttp": {
+			"enabled": true
+		}
 	}
 }

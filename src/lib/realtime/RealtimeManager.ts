@@ -1,4 +1,5 @@
 import { sampleTokens } from "../../data/tokens";
+import { resolveNativeRealtimeWsUrl } from "../nativeApiOrigin";
 import { supabase } from "../supabaseClient";
 import { readDashboardCache, writeDashboardCache } from "./dashboardCache";
 import type { DashboardSnapshot, LiveEventName, RealtimeMessage, TapeToken } from "./types";
@@ -178,7 +179,8 @@ class RealtimeManager {
     const proto = window.location.protocol === "https:" ? "wss" : "ws";
     let socket: WebSocket;
     try {
-      socket = new WebSocket(`${proto}://${window.location.host}/api/realtime/ws`);
+      const nativeWs = resolveNativeRealtimeWsUrl();
+      socket = new WebSocket(nativeWs ?? `${proto}://${window.location.host}/api/realtime/ws`);
     } catch {
       this.schedulePoll();
       return;

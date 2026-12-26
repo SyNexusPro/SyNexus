@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
+  friendlyPhoneAuthError,
   isDuplicatePhoneRegistration,
   normalizePhoneNumber,
   phonesMatch,
@@ -24,5 +25,16 @@ describe("phone verification helpers", () => {
       true,
     );
     assert.equal(isDuplicatePhoneRegistration("Could not send the verification code."), false);
+  });
+
+  test("maps Twilio invalid-destination SMS errors without leaking provider text", () => {
+    assert.equal(
+      friendlyPhoneAuthError(
+        "Error sending phone_change OTP to provider: Invalid parameter `To`: +15551234567 More information: https://www.twilio.com/docs/errors/60200",
+        "Could not send the verification code.",
+        "send",
+      ),
+      "Enter a valid mobile number, then tap Send Verification Code.",
+    );
   });
 });

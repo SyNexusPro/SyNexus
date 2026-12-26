@@ -14,10 +14,12 @@ import { realtime } from "./lib/realtime/RealtimeManager";
 import { migrateLegacyStorageKeys } from "./lib/legacyStorageMigrate";
 import { installReownDeepLinks } from "./lib/reown/capacitorDeepLinks";
 import { pinHeraApprovedVoiceOnWindow } from "./config/heraApprovedVoice";
+import { installNativeApiOrigin } from "./lib/nativeApiOrigin";
 import "./i18n";
 import "./index.css";
 import "./styles/synFuturistic.css";
 
+installNativeApiOrigin();
 pinHeraApprovedVoiceOnWindow();
 migrateLegacyStorageKeys();
 initSecurityBot();
