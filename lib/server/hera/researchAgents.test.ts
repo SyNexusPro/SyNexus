@@ -33,7 +33,7 @@ describe("researchAgents", () => {
                 liquidity: { usd: 1_000_000 },
                 volume: { h24: 50_000 },
                 priceChange: { h24: 1.2 },
-                baseToken: { symbol: "SOL", name: "Wrapped SOL" },
+                baseToken: { address: mint, symbol: "SOL", name: "Wrapped SOL" },
               },
             ],
           }),
