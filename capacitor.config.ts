@@ -37,6 +37,13 @@ const config: CapacitorConfig = {
         }
       : {}),
   },
+  plugins: {
+    // Bundled native origins call production /api/* across origins.
+    // Native HTTP bypasses missing Access-Control-Allow-Origin on those routes.
+    CapacitorHttp: {
+      enabled: true,
+    },
+  },
 };
 
 export default config;

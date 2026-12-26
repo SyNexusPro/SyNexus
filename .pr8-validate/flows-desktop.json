@@ -1,0 +1,88 @@
+[
+ {
+  "name": "walkthrough every control",
+  "status": "PASS",
+  "detail": "next, back, 5 dots, voice, enter, stays closed after reload",
+  "errors": []
+ },
+ {
+  "name": "walkthrough Skip",
+  "status": "PASS",
+  "detail": "closed, page underneath is clickable",
+  "errors": []
+ },
+ {
+  "name": "walkthrough Close X",
+  "status": "PASS",
+  "detail": "closed, page underneath is clickable",
+  "errors": []
+ },
+ {
+  "name": "walkthrough Escape",
+  "status": "PASS",
+  "detail": "closed, page underneath is clickable",
+  "errors": []
+ },
+ {
+  "name": "walkthrough Talk to Hera",
+  "status": "PASS",
+  "detail": "opens Hera",
+  "errors": []
+ },
+ {
+  "name": "sign-in sheet and Turnstile",
+  "status": "PASS",
+  "detail": {
+   "turnstile": "retry",
+   "logs": [
+    "[Cloudflare Turnstile] Error: 110200."
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "signed-out /security asks for login",
+  "status": "PASS",
+  "detail": "/",
+  "errors": []
+ },
+ {
+  "name": "signed-out /watchlist asks for login",
+  "status": "PASS",
+  "detail": "/",
+  "errors": []
+ },
+ {
+  "name": "pulse page loads",
+  "status": "PASS",
+  "detail": "1025 ms, Ask Hera",
+  "errors": []
+ },
+ {
+  "name": "Hera sheet mic released on close and on page exit",
+  "status": "PASS",
+  "detail": {
+   "micTracksOpened": 5,
+   "liveAfterClose": 0,
+   "buttons": [
+    "×",
+    "SPEAK",
+    "Send"
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "wallet connect modal opens and closes",
+  "status": "PASS",
+  "detail": {
+   "names": [
+    "Easy",
+    "Advanced",
+    "Got it",
+    "Connect Wallet"
+   ]
+  },
+  "errors": []
+ }
+]

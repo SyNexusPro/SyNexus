@@ -1,0 +1,191 @@
+{
+  "cycles": 64,
+  "paperFills": 0,
+  "skipped": 128,
+  "lessons": 0,
+  "protectedExits": 0,
+  "spotterScans": 128,
+  "errors": 0,
+  "startedAt": "2026-12-24T14:05:59.906Z",
+  "endsAt": "2026-12-24T15:05:59.906Z",
+  "updatedAt": "2026-12-24T15:06:12.472Z",
+  "remainingMs": 0,
+  "targetCycles": 100,
+  "budgetUsd": 1000,
+  "budgetSol": 16.548,
+  "solUsd": 60.43,
+  "closedBook": {
+    "scored": 0,
+    "wins": 0,
+    "losses": 0,
+    "flat": 0,
+    "unpriced": 0,
+    "winRatePct": null,
+    "netSol": null,
+    "realizedMaxDrawdownPct": null,
+    "profitFactor": null,
+    "avgWinSol": null,
+    "avgLossSol": null,
+    "feesSol": null,
+    "slippageSol": null
+  },
+  "winRate": null,
+  "dailyBookPnlPct": null,
+  "liveHardOff": true,
+  "liveTrading": false,
+  "openPositions": 0,
+  "simulatedExits": 0,
+  "runningSessions": 1,
+  "team": {
+    "samples": 0,
+    "closedWins": 0,
+    "closedTotal": 0,
+    "winRate": null,
+    "targetWinRate": 0.72,
+    "dailyProfitTarget": 0.25,
+    "dailyBookPnlPct": null,
+    "dailyClosedCount": 0,
+    "dailyPnlSol": 0,
+    "dailyNotionalSol": 0,
+    "dayKey": "2026-12-24",
+    "behindDailyProfitTarget": true,
+    "blockedRegimes": [],
+    "preferredRegimes": [],
+    "specialistAccuracy": {
+      "technical": 0.55,
+      "sentiment": 0.5,
+      "whale": 0.5,
+      "security": 0.9,
+      "liquidity": 0.7,
+      "risk": 0.75,
+      "validation": 0.6
+    },
+    "cycles": 64,
+    "lastCycleAt": "2026-12-24T15:06:12.449Z",
+    "recent": [
+      {
+        "at": "2026-12-24T15:06:12.470Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:05:28.775Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:05:07.807Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:04:22.995Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:03:20.393Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:03:05.157Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:02:18.792Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:02:03.937Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:01:15.727Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:01:08.283Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:01:01.053Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      },
+      {
+        "at": "2026-12-24T15:00:24.181Z",
+        "userId": "owner-paper-1h",
+        "mint": "So11111111111111111111111111111111111111112",
+        "win": null,
+        "source": "skip",
+        "note": "Risk guard blocked entry: blocked:fee_edge_filter; regime=bullish atr=0.68% rangeProxy=2.05% vs roundTripCost=0.70%",
+        "pnlPct": null
+      }
+    ],
+    "liveTrading": false,
+    "simulationOnly": true,
+    "note": "Team learning is paper-only and cannot raise customer risk limits. Win rate and daily PnL are measured from closed outcomes only — never invented."
+  },
+  "lockdown": {
+    "hardOff": true,
+    "envAlexisLive": false,
+    "envGatewayLive": false,
+    "liveWorkersArmed": false,
+    "maySignOrBroadcast": false,
+    "mayExecuteRealFills": false,
+    "modeAllowed": "paper",
+    "automatedModeForcedToPaper": true,
+    "note": "Olympus hard lockdown: live trading is forbidden even if ALEXIS_LIVE_TRADING_ENABLED or TITAN_GATEWAY_LIVE_ENABLED is true. Paper/simulation only."
+  },
+  "note": "1-hour window complete. Live trading remained off. Closed outcomes only."
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T16:33:33.160Z",
+  "generatedAt": "2026-12-23T00:11:27.643Z",
   "environment": "isolated_stripe_claimable_sandbox",
   "stripeAccount": "acct_1UpUMAA9fm4a2Tqb",
   "productionStatus": {
@@ -37,19 +37,19 @@
       "id": "checkout_next_level",
       "title": "Next Level $10 checkout + 30-day trial",
       "pass": true,
-      "evidence": "session=cs_test_a0HojZu0BvIRjJBQ7YOM60MRDFPO68HNYj7MoSpA8Nl8HaGiKzN5DuYWBi livemode=false amount_total=0 unit=1000 interval=month trialApplied=true priceMatch=true"
+      "evidence": "session=cs_test_a0lunLCrp6tqVTmNrf9sMM3amC75d2S8OyU7MrnMKFdIWI8nTbar007n9k livemode=false amount_total=0 unit=1000 interval=month trialApplied=true priceMatch=true"
     },
     {
       "id": "checkout_pantheon",
       "title": "Pantheon $20 checkout + 30-day trial",
       "pass": true,
-      "evidence": "session=cs_test_a0VT1hZe1yh0ZRj3lxytxAoOZdQRBVqXcbNDKi4O6enKrgvD1uF47UorPU livemode=false amount_total=0 unit=2000 interval=month trialApplied=true priceMatch=true"
+      "evidence": "session=cs_test_a0VSy1gcwQZkY615d5T7MU5D8kRX5h0zZIBkg1KkAINna0PqwrH6cHb8pg livemode=false amount_total=0 unit=2000 interval=month trialApplied=true priceMatch=true"
     },
     {
       "id": "payment_success_tok_visa",
       "title": "Successful payment method (tok_visa / 4242) starts subscription",
       "pass": true,
-      "evidence": "pm=pm_1UpW07A9fm4a2TqbFs7fQy9r last4=4242 sub=sub_1UpW08A9fm4a2TqbwR0Lj6s3 status=trialing trialDays≈30 livemode=false"
+      "evidence": "pm=pm_1Upd9BA9fm4a2TqbEMBVOyq8 last4=4242 sub=sub_1Upd9DA9fm4a2TqbVNT11kF4 status=trialing trialDays≈30 livemode=false"
     },
     {
       "id": "payment_declined_tok_chargeDeclined",
@@ -79,7 +79,7 @@
       "id": "duplicate_webhook_idempotent",
       "title": "Duplicate webhooks cannot create duplicate memberships",
       "pass": true,
-      "evidence": "first=applied second=duplicate eventId=evt_audit_nl_dup_1797957206827"
+      "evidence": "first=applied second=duplicate eventId=evt_audit_nl_dup_1797984677622"
     },
     {
       "id": "renewal_invoice_paid",
@@ -103,7 +103,7 @@
       "id": "supabase_membership_activation",
       "title": "Supabase membership activation + duplicate event idempotency",
       "pass": true,
-      "evidence": "apply=applied status=trialing product=the_pantheon_monthly dup=duplicate cleanup_status=canceled user=1a70a497-fac5-4af9-9c7e-ce6d6adc9f7e"
+      "evidence": "apply=applied status=trialing product=the_pantheon_monthly dup=duplicate cleanup_status=canceled user=a860d9ac-b56b-4b05-9e71-5250ada39551"
     },
     {
       "id": "pantheon_alexis_social_permissions",
@@ -115,7 +115,7 @@
       "id": "webhook_delivery_simulation",
       "title": "Webhook delivery + signature validation (sandbox whsec)",
       "pass": true,
-      "evidence": "header=t=1797957213,v1=b7a26c65… valid=true"
+      "evidence": "header=t=1797984687,v1=0b49c299… valid=true"
     }
   ]
 }

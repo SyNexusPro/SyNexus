@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-24T14:05:59.906Z",
+  "endsAt": "2026-12-24T15:05:59.906Z",
+  "targetCycles": 100,
+  "durationMs": 3600000,
+  "budgetUsd": 1000,
+  "solUsd": 60.43,
+  "budgetSol": 16.548,
+  "targetWinRate": 0.72,
+  "dailyProfitTarget": 0.25,
+  "liveTrading": false,
+  "copyTrading": false,
+  "futuresExecution": false,
+  "riskGuard": "1",
+  "isolatedBook": true,
+  "note": "100 pipeline cycles in 1 hour. Fills only when Spotter+Researcher+Challenger+Risk+Operator evidence passes. Closed outcomes only. Live hard-off."
+}
