@@ -2435,7 +2435,10 @@ html:has(.app-shell--home) #root {
   color: var(--accent);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .token-card__risk {
@@ -3308,6 +3311,10 @@ html:has(.app-shell--home) #root {
   font-size: 0.82rem;
   font-weight: 700;
   color: #FFFFFF;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .top-movers__name {
@@ -10055,6 +10062,9 @@ html:has(.app-shell--home) #root {
   margin: 0 0 4px;
   font-weight: 800;
   font-size: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .sentinel-alerts__symbol span {
@@ -10063,6 +10073,8 @@ html:has(.app-shell--home) #root {
   font-size: 0.82rem;
   opacity: 0.85;
   margin-top: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .sentinel-alerts__message {
@@ -10206,6 +10218,9 @@ html:has(.app-shell--home) #root {
   margin: 0;
   font-weight: 800;
   font-size: 1.05rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .trade-journal__symbol span {
@@ -10214,6 +10229,8 @@ html:has(.app-shell--home) #root {
   font-size: 0.82rem;
   opacity: 0.8;
   margin-top: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .trade-journal__status {
@@ -12236,26 +12253,47 @@ html.native-android .titan-sheet-backdrop {
 
 .markets-quote {
   display: grid;
-  grid-template-columns: 72px 1fr auto auto;
-  gap: 8px;
+  grid-template-columns: minmax(4.5rem, max-content) minmax(0, 1fr) auto auto;
+  gap: 10px 12px;
   align-items: center;
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid rgba(139, 0, 255, 0.18);
   background: rgba(0, 0, 0, 0.35);
+  min-width: 0;
 }
 
 .markets-quote__symbol {
   font-weight: 800;
   color: #C0C0C0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .markets-quote__name {
   font-size: 0.78rem;
   color: var(--text-muted);
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .markets-quote {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "symbol price"
+      "name chg";
+  }
+
+  .markets-quote__symbol { grid-area: symbol; }
+  .markets-quote__name { grid-area: name; }
+  .markets-quote__price { grid-area: price; justify-self: end; }
+  .markets-quote__chg { grid-area: chg; }
 }
 
 .markets-quote__price {
@@ -15708,6 +15746,15 @@ body:has(.oracle-chat--presence) .titan-sheet-backdrop {
 .home-tape__symbol {
   display: grid;
   font-weight: 750;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.home-tape__symbol,
+.home-tape__symbol small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .home-tape__symbol small {
@@ -16385,6 +16432,10 @@ body {
 .home-pulse__name strong {
   font-size: 0.95rem;
   letter-spacing: 0.04em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .home-pulse__name small {
@@ -16816,6 +16867,22 @@ html.native-android .home-feature-card {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.home-tape__symbol,
+.home-tape__symbol small,
+.synexus-scanner__symbol,
+.synexus-scanner__name,
+.should-i-buy__token,
+.alexis-page {
+  min-width: 0;
+}
+
+.synexus-scanner__symbol,
+.synexus-scanner__name,
+.should-i-buy__token {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 img,

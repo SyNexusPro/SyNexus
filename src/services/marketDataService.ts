@@ -1,5 +1,5 @@
 import type { DeepPartial, GuardianEngineConfig } from "../data/guardianEngine";
-import { buildSampleTokens, type Token } from "../data/tokens";
+import { buildSampleTokens, buildTokenFromPartial, type Token } from "../data/tokens";
 import { SYN_MINT } from "../config/synToken";
 import { guardApiFetch, guardTokenScan } from "../lib/securityBot";
 import { isNativeAndroid } from "../lib/bootExperience";
@@ -10,6 +10,14 @@ import { loadGuardianConfigOverride } from "./guardianConfigService";
 import { noteProviderHealth } from "../lib/synexus/eventBus";
 import { canonicalSolanaMint, canonicalToken } from "../lib/token/canonicalTokens";
 import { isSolanaMint, resolveTokens } from "../lib/token/resolveTokens";
+import {
+  addressesMatch,
+  coinProfileMatchesRequest,
+  geckoPoolMatchesMint,
+  tokenIdentityKey,
+  unverifiedTokenMetadata,
+  VERIFIED_DATA_UNAVAILABLE,
+} from "../lib/token/tokenIdentity";
 import { universalToToken } from "../lib/token/universalToken";
 
 /** Client dashboard uses the public Dex Screener base (same default as server DEXSCREENER_API_URL). */
@@ -214,8 +222,8 @@ const HISTORY_CONFIG: Record<
     intervalLabel: "1-week",
     windowLabel: "last year",
     geckoTimeframe: "day",
-    geckoAggregate: 7,
-    geckoLimit: 52,
+    geckoAggregate: 1,
+    geckoLimit: 365,
   },
 };
 
@@ -260,28 +268,8 @@ async function fetchDexPairByAddress(address: string): Promise<DexPair | null> {
   if (!response.ok) return null;
   const data = (await response.json()) as DexPair[] | { pairs?: DexPair[] };
   const pairs = Array.isArray(data) ? data : (data.pairs ?? []);
-  return [...pairs].sort((a, b) => (b.liquidity?.usd ?? 0) - (a.liquidity?.usd ?? 0))[0] ?? null;
-}
-
-async function fetchDexPairBySearch(symbol: string, name: string): Promise<DexPair | null> {
-  const sameQuery = symbol.trim().toUpperCase() === name.trim().toUpperCase();
-  const query = sameQuery ? symbol.trim() : `${symbol} ${name}`;
-  let response: Response;
-  try {
-    response = await fetchProvider(
-      "dexscreener",
-      `${DEXSCREENER_API_URL}/latest/dex/search/?q=${encodeURIComponent(query)}`,
-    );
-  } catch {
-    return null;
-  }
-  if (!response.ok) return null;
-  const data = (await response.json()) as { pairs?: DexPair[] };
-  const best = (data.pairs ?? [])
-    .filter((pair) => (pair.chainId ?? "").toLowerCase() === "solana")
-    .filter((pair) => pair.baseToken?.symbol?.toUpperCase() === symbol.toUpperCase())
-    .sort((a, b) => (b.liquidity?.usd ?? 0) - (a.liquidity?.usd ?? 0))[0];
-  return best ?? null;
+  const matched = pairs.filter((pair) => addressesMatch("solana", pair.baseToken?.address, address));
+  return [...matched].sort((a, b) => (b.liquidity?.usd ?? 0) - (a.liquidity?.usd ?? 0))[0] ?? null;
 }
 
 type PulseRow = { id?: string; priceUsd?: number; change24hPct?: number; marketCapUsd?: number };
@@ -314,7 +302,7 @@ async function fetchDexScreenerPatches(baseTokens: Token[]): Promise<{
         pulse ??= fetchPulseRows();
         const row = (await pulse).find((entry) => entry.id === canonical.coingeckoId);
         if (!row) return;
-        patches[token.symbol.toUpperCase()] = compactPatch({
+        patches[tokenIdentityKey(canonical.chain, canonical.address || canonical.coingeckoId)] = compactPatch({
           priceUsd: toFiniteNumber(row.priceUsd),
           change24hPct: toFiniteNumber(row.change24hPct),
           marketCapUsd: toFiniteNumber(row.marketCapUsd),
@@ -323,11 +311,10 @@ async function fetchDexScreenerPatches(baseTokens: Token[]): Promise<{
         return;
       }
       const mint = token.mintAddress ?? canonicalSolanaMint(token.symbol);
-      const pair = mint
-        ? await fetchDexPairByAddress(mint)
-        : await fetchDexPairBySearch(token.symbol, token.name);
-      if (!pair) return;
-      patches[token.symbol.toUpperCase()] = patchFromDexPair(pair);
+      if (!mint) return;
+      const pair = await fetchDexPairByAddress(mint);
+      if (!pair || !addressesMatch("solana", pair.baseToken?.address, mint)) return;
+      patches[tokenIdentityKey("solana", mint)] = patchFromDexPair(pair);
       liveCount += 1;
     });
     if (!liveCount) {
@@ -378,15 +365,79 @@ async function fetchSolanaRpcPatch(): Promise<TokenPatch> {
   }
 }
 
+function patchKeyForToken(token: Token): string | null {
+  if (token.mintAddress) return tokenIdentityKey("solana", token.mintAddress);
+  const canonical = canonicalToken(token.symbol);
+  if (canonical?.kind === "solana") return tokenIdentityKey("solana", canonical.mint);
+  if (canonical?.kind === "other") return tokenIdentityKey(canonical.chain, canonical.address || canonical.coingeckoId);
+  return null;
+}
+
+function withoutUnverifiedSeedMarket(token: Token): Token {
+  return {
+    ...token,
+    priceUsd: Number.NaN,
+    change24hPct: Number.NaN,
+    volume24hUsd: undefined,
+    liquidityUsd: undefined,
+    marketCapUsd: undefined,
+    fdvUsd: undefined,
+    buys24h: undefined,
+    sells24h: undefined,
+    topWalletPct: undefined,
+    top5WalletsPct: undefined,
+    top10WalletsPct: undefined,
+    tokenAgeHours: undefined,
+    priceMove1hPct: undefined,
+    reports24h: undefined,
+    sharpPumpThenDump: undefined,
+    highVolumeLowLiquidity: undefined,
+    suspiciousVolumeWithFewHolders: undefined,
+    similarToMajorTokenName: undefined,
+    similarTickerToKnownToken: undefined,
+    fakeBrandingImpersonation: undefined,
+    repeatedScamCategoryReports: undefined,
+    missingSocialsOrWebsite: undefined,
+    brokenWebsiteOrDeadSocials: undefined,
+    riskyMintOrFreezeAuthorityActive: undefined,
+    description: undefined,
+    homepageUrl: undefined,
+    twitterUrl: undefined,
+    telegramUrl: undefined,
+    categories: undefined,
+    genesisDate: undefined,
+    marketCapRank: undefined,
+    coingeckoId: undefined,
+  };
+}
+
 function applyPatches(tokens: Token[], patches: Record<string, TokenPatch>): Token[] {
   return tokens.map((token) => {
-    const patch = compactPatch(patches[token.symbol.toUpperCase()] ?? {});
-    return patch ? { ...token, ...patch } : token;
+    const key = patchKeyForToken(token);
+    const patch = compactPatch((key && patches[key]) || {});
+    const merged = { ...withoutUnverifiedSeedMarket(token), ...patch };
+    return buildTokenFromPartial({
+      ...merged,
+      id: token.id,
+      symbol: token.symbol,
+      name: token.name,
+      priceUsd: merged.priceUsd,
+      change24hPct: merged.change24hPct,
+      mintAddress: patch.mintAddress || token.mintAddress,
+    });
   });
 }
 
 type GeckoPoolRow = {
-  attributes?: { address?: string; reserve_in_usd?: string };
+  attributes?: {
+    address?: string;
+    reserve_in_usd?: string;
+    base_token_price_usd?: string;
+    volume_usd?: { h24?: string };
+    price_change_percentage?: { h24?: string };
+    fdv_usd?: string;
+    market_cap_usd?: string;
+  };
   relationships?: { base_token?: { data?: { id?: string } } };
 };
 
@@ -404,9 +455,95 @@ function uniqueAscending(points: PriceHistoryPoint[]): PriceHistoryPoint[] {
   return unique;
 }
 
+async function fetchGecko(url: string): Promise<Response> {
+  let last: Response | null = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const response = await fetchProvider("geckoterminal", url);
+    last = response;
+    if (response.status !== 429) return response;
+    await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+  }
+  return last!;
+}
+
+async function fetchGeckoMintMarket(mint: string): Promise<TokenPatch | null> {
+  const response = await fetchGecko(
+    `https://api.geckoterminal.com/api/v2/networks/solana/tokens/${encodeURIComponent(mint)}/pools?page=1`,
+  );
+  if (!response.ok) return null;
+  const data = (await response.json()) as { data?: GeckoPoolRow[] };
+  let best: { patch: TokenPatch; reserve: number } | null = null;
+  for (const row of data.data ?? []) {
+    if (!geckoPoolMatchesMint(mint, row)) continue;
+    const reserve = Number(row.attributes?.reserve_in_usd) || 0;
+    const patch = compactPatch({
+      priceUsd: toFiniteNumber(row.attributes?.base_token_price_usd),
+      change24hPct: toFiniteNumber(row.attributes?.price_change_percentage?.h24),
+      volume24hUsd: toFiniteNumber(row.attributes?.volume_usd?.h24),
+      liquidityUsd: toFiniteNumber(row.attributes?.reserve_in_usd),
+      marketCapUsd: toFiniteNumber(row.attributes?.market_cap_usd),
+      fdvUsd: toFiniteNumber(row.attributes?.fdv_usd),
+      mintAddress: mint,
+    });
+    if (!best || reserve > best.reserve) best = { patch, reserve };
+  }
+  return best?.patch ?? null;
+}
+
+async function overlayVerifiedMintDetail(token: Token): Promise<Token> {
+  const mint = token.mintAddress?.trim();
+  if (!mint) return token;
+
+  let next: Token = {
+    ...token,
+    mintAddress: mint,
+    priceUsd: 0,
+    change24hPct: Number.NaN,
+    volume24hUsd: undefined,
+    liquidityUsd: undefined,
+    marketCapUsd: undefined,
+    fdvUsd: undefined,
+    buys24h: undefined,
+    sells24h: undefined,
+    topWalletPct: undefined,
+    top5WalletsPct: undefined,
+    top10WalletsPct: undefined,
+    tokenAgeHours: undefined,
+    priceMove1hPct: undefined,
+    reports24h: undefined,
+    sharpPumpThenDump: undefined,
+    highVolumeLowLiquidity: undefined,
+    suspiciousVolumeWithFewHolders: undefined,
+    similarToMajorTokenName: undefined,
+    similarTickerToKnownToken: undefined,
+    fakeBrandingImpersonation: undefined,
+    repeatedScamCategoryReports: undefined,
+    missingSocialsOrWebsite: undefined,
+    brokenWebsiteOrDeadSocials: undefined,
+    riskyMintOrFreezeAuthorityActive: undefined,
+  };
+
+  const pair = await fetchDexPairByAddress(mint);
+  if (pair && addressesMatch("solana", pair.baseToken?.address, mint)) {
+    next = { ...next, ...patchFromDexPair(pair), mintAddress: mint };
+  } else {
+    const gecko = await fetchGeckoMintMarket(mint);
+    if (gecko) next = { ...next, ...gecko, mintAddress: mint };
+  }
+
+  try {
+    const { fetchAlchemySynScanAssist } = await import("../lib/alchemyWalletClient");
+    const { applySynScanFacts } = await import("../lib/applySynScanFacts");
+    const security = await fetchAlchemySynScanAssist({ contract: mint });
+    next = applySynScanFacts(next, security.facts ?? null, security.rugcheckFacts ?? null);
+  } catch {
+    /* Holder and authority fields stay unavailable when the mint screen cannot be verified. */
+  }
+  return next;
+}
+
 async function fetchGeckoPoolAddress(mint: string): Promise<string | null> {
-  const response = await fetchProvider(
-    "geckoterminal",
+  const response = await fetchGecko(
     `https://api.geckoterminal.com/api/v2/networks/solana/tokens/${encodeURIComponent(mint)}/pools?page=1`,
   );
   if (!response.ok) return null;
@@ -414,7 +551,7 @@ async function fetchGeckoPoolAddress(mint: string): Promise<string | null> {
   const want = `solana_${mint}`;
   let best: { address: string; reserve: number } | null = null;
   for (const row of data.data ?? []) {
-    if (row.relationships?.base_token?.data?.id !== want) continue;
+    if (!geckoPoolMatchesMint(mint, row) || row.relationships?.base_token?.data?.id !== want) continue;
     const address = row.attributes?.address?.trim();
     if (!address) continue;
     const reserve = Number(row.attributes?.reserve_in_usd) || 0;
@@ -427,8 +564,7 @@ async function fetchGeckoCandles(mint: string, range: PriceHistoryRange): Promis
   const pool = await fetchGeckoPoolAddress(mint);
   if (!pool) return [];
   const config = HISTORY_CONFIG[range];
-  const response = await fetchProvider(
-    "geckoterminal",
+  const response = await fetchGecko(
     `https://api.geckoterminal.com/api/v2/networks/solana/pools/${encodeURIComponent(pool)}/ohlcv/${config.geckoTimeframe}?aggregate=${config.geckoAggregate}&limit=${config.geckoLimit}&currency=usd`,
   );
   if (!response.ok) return [];
@@ -453,7 +589,33 @@ async function fetchGeckoCandles(mint: string, range: PriceHistoryRange): Promis
       ...(Number.isFinite(volume) && volume >= 0 ? { volumeUsd: volume } : {}),
     });
   }
-  return uniqueAscending(points);
+  const daily = uniqueAscending(points);
+  return range === "1W" ? foldWeeklyCandles(daily) : daily;
+}
+
+/** GeckoTerminal day candles only allow aggregate=1. Weekly bars are folded from those daily prints. */
+function foldWeeklyCandles(points: PriceHistoryPoint[]): PriceHistoryPoint[] {
+  const weeks = new Map<number, PriceHistoryPoint>();
+  for (const point of points) {
+    const weekMs = 7 * 24 * 60 * 60 * 1000;
+    const weekStart = Math.floor(point.timestamp / weekMs) * weekMs;
+    const prev = weeks.get(weekStart);
+    if (!prev) {
+      weeks.set(weekStart, { ...point, timestamp: weekStart });
+      continue;
+    }
+    weeks.set(weekStart, {
+      timestamp: weekStart,
+      open: prev.open ?? prev.priceUsd,
+      high: Math.max(prev.high ?? prev.priceUsd, point.high ?? point.priceUsd),
+      low: Math.min(prev.low ?? prev.priceUsd, point.low ?? point.priceUsd),
+      priceUsd: point.priceUsd,
+      ...(prev.volumeUsd != null || point.volumeUsd != null
+        ? { volumeUsd: (prev.volumeUsd ?? 0) + (point.volumeUsd ?? 0) }
+        : {}),
+    });
+  }
+  return [...weeks.values()].sort((a, b) => a.timestamp - b.timestamp);
 }
 
 export async function fetchTokenPriceHistory(
@@ -530,7 +692,7 @@ export async function fetchTokenPriceHistory(
   return empty;
 }
 
-const MVP_FEED_CACHE_KEY = "mvp:feed";
+const MVP_FEED_CACHE_KEY = "mvp:feed:identity-v3";
 const MVP_FEED_TTL_MS = nativeFeedCacheTtlMs(1_000);
 
 async function fetchMvpTokenFeedUncached() {
@@ -543,14 +705,17 @@ async function fetchMvpTokenFeedUncached() {
   ]);
 
   const mergedPatches: Record<string, TokenPatch> = { ...dexResult.patches };
-  for (const [symbol, patch] of Object.entries(birdeyePatches)) {
-    mergedPatches[symbol] = { ...mergedPatches[symbol], ...patch };
+  for (const [key, patch] of Object.entries(birdeyePatches)) {
+    mergedPatches[key] = { ...mergedPatches[key], ...patch };
   }
-  mergedPatches.SYN = { ...mergedPatches.SYN, ...solanaPatch };
+  mergedPatches[tokenIdentityKey("solana", SYN_MINT)] = {
+    ...mergedPatches[tokenIdentityKey("solana", SYN_MINT)],
+    ...solanaPatch,
+  };
 
   const all = applyPatches(baseTokens, mergedPatches);
   const trending = all
-    .slice()
+    .filter((token) => Number.isFinite(token.change24hPct) && token.priceUsd > 0)
     .sort((a, b) => b.change24hPct - a.change24hPct)
     .slice(0, 3);
   const alerts = all.filter((token) => token.guardianRisk !== "SAFE");
@@ -602,9 +767,8 @@ export async function lookupTokenByQuery(query: string, pool?: Token[]): Promise
   if (verifiedMint) return hits.find((token) => token.mintAddress === verifiedMint) ?? null;
   if (isSolanaMint(q)) return hits.find((token) => token.mintAddress === q) ?? null;
 
-  const exact = hits.filter((token) => token.symbol.toUpperCase() === q.toUpperCase());
-  const list = exact.length ? exact : hits;
-  return list.length === 1 ? (list[0] ?? null) : null;
+  // Unlisted tickers and names are not unique. Require a mint instead of guessing.
+  return null;
 }
 
 /** Lightweight token search for Trade — Dex + existing feed, no new APIs. */
@@ -628,61 +792,90 @@ function looksLikeCoinGeckoId(value: string): boolean {
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && !isSolanaMint(value);
 }
 
+async function enrichHitWithVerifiedProfile(hit: Token): Promise<Token> {
+  const { fetchCoinProfile, profileToToken } = await import("../lib/coinProfileClient");
+  const mint = hit.mintAddress?.trim() || canonicalSolanaMint(hit.symbol) || undefined;
+  if (mint && !hit.mintAddress) hit = { ...hit, mintAddress: mint };
+  const canonical = mint ? null : canonicalToken(hit.symbol);
+  const profile = mint
+    ? await fetchCoinProfile({ chain: "solana", contract: mint })
+    : hit.coingeckoId
+      ? await fetchCoinProfile({ id: hit.coingeckoId })
+      : canonical?.kind === "other"
+        ? canonical.address
+          ? await fetchCoinProfile({ chain: canonical.chain, contract: canonical.address })
+          : await fetchCoinProfile({ id: canonical.coingeckoId })
+        : looksLikeCoinGeckoId(hit.id)
+          ? await fetchCoinProfile({ id: hit.id })
+          : null;
+
+  const request = mint
+    ? { chain: "solana", contract: mint }
+    : hit.coingeckoId
+      ? { id: hit.coingeckoId }
+      : canonical?.kind === "other"
+        ? canonical.address
+          ? { chain: canonical.chain, contract: canonical.address }
+          : { id: canonical.coingeckoId }
+        : { id: hit.id };
+
+  if (!profile || !coinProfileMatchesRequest(profile, request)) {
+    return {
+      ...unverifiedTokenMetadata(hit),
+      description: hit.description?.trim() || VERIFIED_DATA_UNAVAILABLE,
+    };
+  }
+
+  const enriched = profileToToken(profile);
+  const verifiedLogo = mint
+    ? hit.logoUrl
+    : hit.logoUrl || enriched.logoUrl;
+  return {
+    ...hit,
+    description: enriched.description?.trim() || VERIFIED_DATA_UNAVAILABLE,
+    homepageUrl: enriched.homepageUrl,
+    twitterUrl: enriched.twitterUrl,
+    telegramUrl: enriched.telegramUrl,
+    categories: enriched.categories,
+    assetKind: (hit.mintAddress ? "solana" : enriched.assetKind) as Token["assetKind"],
+    high24hUsd: enriched.high24hUsd,
+    low24hUsd: enriched.low24hUsd,
+    athUsd: enriched.athUsd,
+    atlUsd: enriched.atlUsd,
+    circulatingSupply: enriched.circulatingSupply,
+    totalSupply: enriched.totalSupply,
+    genesisDate: enriched.genesisDate,
+    marketCapRank: enriched.marketCapRank,
+    coingeckoId: enriched.coingeckoId,
+    logoUrl: verifiedLogo,
+    marketCapUsd: hit.marketCapUsd ?? enriched.marketCapUsd,
+    volume24hUsd: hit.volume24hUsd ?? enriched.volume24hUsd,
+  };
+}
+
 export async function fetchTokenDetailById(tokenId: string) {
   const decoded = decodeURIComponent(tokenId).trim();
   const { fetchCoinProfile, profileToToken } = await import("../lib/coinProfileClient");
-
-  // Pulse top-100 uses CoinGecko ids (bitcoin, ethereum, …). Prefer that profile so a
-  // Solana meme ticker named "BITCOIN" never hijacks the market coin page.
-  if (looksLikeCoinGeckoId(decoded)) {
-    const profile = await fetchCoinProfile({ id: decoded });
-    if (profile) return profileToToken(profile);
-  }
 
   const feed = await fetchMvpTokenFeed();
   const hit =
     feed.all.find((token) => token.id === decoded) ??
     feed.all.find((token) => token.mintAddress === decoded);
-  if (hit) {
-    const profile = await fetchCoinProfile(
-      hit.coingeckoId
-        ? { id: hit.coingeckoId }
-        : hit.mintAddress
-          ? { q: hit.symbol }
-          : { id: hit.id, q: hit.symbol },
-    );
-    if (!profile) return hit;
-    const enriched = profileToToken(profile);
-    return {
-      ...hit,
-      description: enriched.description,
-      homepageUrl: enriched.homepageUrl,
-      twitterUrl: enriched.twitterUrl,
-      telegramUrl: enriched.telegramUrl,
-      categories: enriched.categories,
-      assetKind: (hit.mintAddress ? "solana" : enriched.assetKind) as Token["assetKind"],
-      high24hUsd: enriched.high24hUsd,
-      low24hUsd: enriched.low24hUsd,
-      athUsd: enriched.athUsd,
-      atlUsd: enriched.atlUsd,
-      circulatingSupply: enriched.circulatingSupply,
-      totalSupply: enriched.totalSupply,
-      genesisDate: enriched.genesisDate,
-      marketCapRank: enriched.marketCapRank,
-      coingeckoId: enriched.coingeckoId,
-      logoUrl: hit.logoUrl || enriched.logoUrl,
-      marketCapUsd: hit.marketCapUsd ?? enriched.marketCapUsd,
-      volume24hUsd: hit.volume24hUsd ?? enriched.volume24hUsd,
-    };
-  }
+  if (hit) return overlayVerifiedMintDetail(await enrichHitWithVerifiedProfile(hit));
 
   if (isSolanaMint(decoded)) {
-    return lookupTokenByQuery(decoded, feed.all);
+    const lookedUp = await lookupTokenByQuery(decoded, feed.all);
+    return lookedUp ? overlayVerifiedMintDetail(await enrichHitWithVerifiedProfile(lookedUp)) : null;
   }
 
-  const profile = await fetchCoinProfile({ q: decoded });
-  if (profile) return profileToToken(profile);
-  return lookupTokenByQuery(decoded, feed.all);
+  // Pulse top-100 uses CoinGecko ids (bitcoin, ethereum, …). Require an exact id match.
+  if (looksLikeCoinGeckoId(decoded)) {
+    const profile = await fetchCoinProfile({ id: decoded });
+    if (profile && coinProfileMatchesRequest(profile, { id: decoded })) return profileToToken(profile);
+  }
+
+  // Tickers and display names are not unique. A token page must be opened by mint, feed id, or CoinGecko id.
+  return null;
 }
 
 export async function previewTokensWithGuardianConfig(

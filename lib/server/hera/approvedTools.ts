@@ -327,9 +327,7 @@ export function defaultRunners(env: Record<string, string | undefined>): Approve
         if (directMint) {
           address = directMint;
         } else {
-          const pairs = await searchDexPairs(rawQuery, fetch, env);
-          const sol = pairs.find((p) => (p.chainId || "").toLowerCase() === "solana" && p.baseToken?.address);
-          address = sol?.baseToken?.address || pairs[0]?.baseToken?.address || "";
+          return `SynScan needs the chain and contract or mint. Ticker "${rawQuery}" is not a verified identity.`;
         }
       }
       if (!address) {

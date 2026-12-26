@@ -22,6 +22,7 @@ import { ScanHealthPanel } from "./ScanHealthPanel";
 import { TokenLogo } from "./TokenLogo";
 import { fetchAlchemySynScanAssist, looksLikeEvmAddress } from "../lib/alchemyWalletClient";
 import { applySynScanFacts } from "../lib/applySynScanFacts";
+import { canonicalSolanaMint } from "../lib/token/canonicalTokens";
 
 /** Token examples shown inside the SynScan search bar placeholder (display only, never auto-scanned). */
 const SEARCH_PLACEHOLDER_TOKENS = ["BONK", "WIF", "JUP"] as const;
@@ -185,24 +186,25 @@ export function ShouldIBuyPanel({ poolTokens = [], initialScan = "", synscan = f
         ? fetchAlchemySynScanAssist({ contract: mintQuery }).catch(() => null)
         : null;
       const hits = await searchTradeTokens(q, poolTokens);
-      if (hits.length > 1 && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q)) {
+      const verifiedMint = mintQuery || canonicalSolanaMint(q);
+      if (!verifiedMint) {
         const choices = hits
           .slice(0, 3)
-          .map((hit) => `${hit.symbol} ${hit.mintAddress?.slice(0, 4) ?? ""}…`)
+          .map((hit) => `${hit.symbol} ${hit.mintAddress ?? ""}`.trim())
           .join(", ");
         setError(
           isSimple
-            ? `A few coins share that name. Paste the full coin ID. ${choices}`
-            : `Several tokens use that name. Paste the mint. ${choices}`,
+            ? `Tickers are not unique. Paste the full coin ID.${choices ? ` ${choices}` : ""}`
+            : `Tickers are not unique. Paste the mint or contract.${choices ? ` ${choices}` : ""}`,
         );
         return;
       }
-      let token = hits[0];
-      if (!token) {
+      let token = hits.find((hit) => hit.mintAddress === verifiedMint);
+      if (!token || token.mintAddress !== verifiedMint) {
         setError(
           isSimple
-            ? "Coin not found. Try a name like BONK, or paste the full coin ID from the chart."
-            : "Token not found. Enter a token or mint address, or try a symbol such as BONK.",
+            ? "Coin not found. Paste the full coin ID from the chart."
+            : "Token not found. Enter the verified mint or contract address.",
         );
         return;
       }

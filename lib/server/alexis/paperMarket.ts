@@ -54,12 +54,19 @@ export async function measurePaperConditions(input: {
     fetchBirdeyePriceUsd(input.mint, input.env, fetchImpl),
   ]);
 
-  const liquidityUsd = positive(raydium.liquidityUsd) ?? positive(dex.pair?.liquidity?.usd);
-  const priceUsd = positive(raydium.priceUsd) ?? positive(dex.pair?.priceUsd) ?? positive(birdeye.priceUsd);
+  const dexMint = dex.pair?.baseToken?.address?.trim() || "";
+  const dexIdentityOk = !dex.pair || dexMint === input.mint;
+  const liquidityUsd = positive(raydium.liquidityUsd) ?? (dexIdentityOk ? positive(dex.pair?.liquidity?.usd) : null);
+  const priceUsd =
+    positive(raydium.priceUsd) ??
+    (dexIdentityOk ? positive(dex.pair?.priceUsd) : null) ??
+    positive(birdeye.priceUsd);
   const solPriceUsd = positive(solMarket.priceUsd);
-  const prices = [positive(raydium.priceUsd), positive(dex.pair?.priceUsd), positive(birdeye.priceUsd)].filter(
-    (value): value is number => value != null,
-  );
+  const prices = [
+    positive(raydium.priceUsd),
+    dexIdentityOk ? positive(dex.pair?.priceUsd) : null,
+    positive(birdeye.priceUsd),
+  ].filter((value): value is number => value != null);
   let conflict = false;
   if (prices.length >= 2) {
     const max = Math.max(...prices);
@@ -99,6 +106,9 @@ export async function measurePaperConditions(input: {
     note,
   });
 
+  if (!dexIdentityOk) {
+    return fail("DexScreener pair identity does not match the requested mint. Paper opportunity rejected.");
+  }
   if (!rug.ok) return fail("Critical security data unavailable: RugCheck did not return a report. Paper opportunity rejected.");
   if (rug.rugged === true) return fail("RugCheck reports this token as rugged. Paper opportunity rejected.");
   if (rug.scoreNormalised != null && rug.scoreNormalised >= RUG_SCORE_REJECT) {

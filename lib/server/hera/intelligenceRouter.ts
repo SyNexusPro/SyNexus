@@ -4,7 +4,6 @@
  * and returns evidence. It never trades, signs, or invents a missing reading.
  */
 import { defaultRunners } from "./approvedTools.js";
-import { searchDexPairs } from "../market/dexscreener.js";
 import { canonicalSolanaMint } from "../../../src/lib/token/canonicalTokens.js";
 import {
   buildDeploymentStatusReport,
@@ -72,31 +71,8 @@ async function resolveAddress(query: string, env: Env): Promise<{ address: strin
   const symbol = candidateSymbol(query);
   if (!symbol) return null;
   const known = KNOWN_SYMBOLS[symbol.toUpperCase()] ?? canonicalSolanaMint(symbol);
-  if (known) return { address: known, symbol: symbol.toUpperCase(), note: "Resolved from the known SyNexus symbol map." };
-  const pairs = await searchDexPairs(symbol, fetch, env);
-  const exact = pairs.filter(
-    (pair) =>
-      (pair.chainId || "").toLowerCase() === "solana" &&
-      pair.baseToken?.address &&
-      (pair.baseToken?.symbol || "").toLowerCase() === symbol.toLowerCase(),
-  );
-  const grouped = new Map<string, { count: number; liquidity: number; symbol: string }>();
-  for (const pair of exact) {
-    const address = pair.baseToken?.address;
-    if (!address) continue;
-    const current = grouped.get(address) ?? { count: 0, liquidity: 0, symbol: pair.baseToken?.symbol || symbol };
-    current.count += 1;
-    current.liquidity += Number(pair.liquidity?.usd ?? 0);
-    grouped.set(address, current);
-  }
-  const ranked = [...grouped.entries()].sort((a, b) => b[1].count - a[1].count || b[1].liquidity - a[1].liquidity);
-  const chosen = ranked[0];
-  if (!chosen) return null;
-  const lookalike = ranked.slice(1).sort((a, b) => b[1].liquidity - a[1].liquidity)[0];
-  const note = lookalike
-    ? `Another token also uses the symbol ${symbol}: ${lookalike[0]} across ${lookalike[1].count} pairs. Confirm the mint before treating them as the same asset.`
-    : "";
-  return { address: chosen[0], symbol: chosen[1].symbol, note };
+  if (known) return { address: known, symbol: symbol.toUpperCase(), note: "Resolved from the verified mint registry." };
+  return null;
 }
 
 async function coinGeckoPrice(address: string, env: Env = {}): Promise<string> {

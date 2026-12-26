@@ -58,7 +58,7 @@ export async function fetchRaydiumMarket(
 ): Promise<RaydiumMarketSnapshot> {
   const token = mint.trim();
   if (!token) return unavailable(token, "empty mint");
-  const cacheKey = `raydium:market:${token}`;
+  const cacheKey = `raydium:market:solana:${token}`;
   const liveFetch = fetchImpl === fetch;
   const cached = liveFetch ? cacheGetJson<RaydiumMarketSnapshot>(cacheKey, CACHE_TTL_MS) : null;
   if (cached) return { ...cached, freshness: "CACHED" };

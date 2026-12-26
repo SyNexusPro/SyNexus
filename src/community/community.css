@@ -639,14 +639,19 @@ html:has(.community) #root {
 
 .cx-markets li {
   display: grid;
-  grid-template-columns: 3.2rem 1fr auto;
+  grid-template-columns: minmax(3.2rem, max-content) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: 8px 12px;
   font-size: 0.85rem;
+  min-width: 0;
 }
 
 .cx-markets__sym {
   font-weight: 850;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cx-markets__price {

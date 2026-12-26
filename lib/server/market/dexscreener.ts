@@ -591,7 +591,12 @@ export async function buildDexMarketBrief(input: {
       fetchTokenBoosts("top", fetchImpl, env),
       fetchPaidOrders(chainId, address, fetchImpl, env),
     ]);
-    const pair = pickBestPair(pairs, chainId);
+    const identityPairs = pairs.filter((candidate) => {
+      const base = candidate.baseToken?.address?.trim();
+      if (!base) return false;
+      return chainId === "solana" ? base === address : base.toLowerCase() === address.toLowerCase();
+    });
+    const pair = pickBestPair(identityPairs, chainId);
     const readState = pairReadFreshness.get(address) ?? "LIVE";
     if (!pair) {
       return {

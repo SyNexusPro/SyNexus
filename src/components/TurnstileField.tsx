@@ -52,11 +52,12 @@ export function TurnstileField({ onToken, onExpire, resetKey = 0, disabled = fal
         setErrorText("");
         onTokenRef.current(token);
       },
-      onError: () => {
+      onError: (code) => {
         if (cancelled) return;
         window.clearTimeout(slowTimer);
         setStatus("error");
-        setErrorText("Security check could not verify. Tap Retry security check.");
+        const suffix = code ? ` (${code})` : "";
+        setErrorText(`Security check could not verify${suffix}. Tap Retry security check.`);
         onExpireRef.current?.();
       },
       onExpire: () => {

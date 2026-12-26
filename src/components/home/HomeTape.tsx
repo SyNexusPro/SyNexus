@@ -8,6 +8,7 @@ import type { TapeToken } from "../../lib/realtime/types";
 import { buildTokenFromPartial } from "../../data/tokens";
 import { searchTradeTokens } from "../../services/marketDataService";
 import { withTimeout } from "../../lib/withTimeout";
+import { canonicalSolanaMint } from "../../lib/token/canonicalTokens";
 
 const WATCH_KEY = "synexus_watchlist_ids";
 const SOLANA_MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
@@ -127,19 +128,13 @@ export function HomeTape() {
     const q = query.trim();
     if (!q || lookupBusyRef.current) return;
 
-    const localMatches = dash.tokens.filter((token) => {
-      const lower = q.toLowerCase();
-      return (
-        token.symbol.toLowerCase() === lower ||
-        token.mint.toLowerCase() === lower ||
-        token.name.toLowerCase() === lower
-      );
-    });
-    if (localMatches.length > 1 && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q)) {
-      setLookupError("Several tokens use that name. Enter the mint address.");
+    const mintQuery = SOLANA_MINT.test(q);
+    const verifiedMint = mintQuery ? q : canonicalSolanaMint(q);
+    if (!verifiedMint) {
+      setLookupError("Tickers are not unique. Enter the mint address.");
       return;
     }
-    const local = localMatches[0];
+    const local = dash.tokens.find((token) => token.mint === verifiedMint);
     if (local) {
       openToken(local);
       return;
@@ -150,16 +145,12 @@ export function HomeTape() {
     setLookupBusy(true);
     setLookupError(null);
     try {
-      const hits = await withTimeout(searchTradeTokens(q));
+      const hits = await withTimeout(searchTradeTokens(verifiedMint));
       if (gen !== lookupGen.current) return;
-      if (hits.length > 1 && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q)) {
-        setLookupError("Several tokens use that name. Enter the mint address.");
-        return;
-      }
-      const token = hits[0];
+      const token = hits.find((hit) => hit.mintAddress === verifiedMint);
       const routeId = solanaRouteId(token?.mintAddress);
       if (!token || !routeId) {
-        setLookupError(`No token found for “${q}”. Check the symbol or enter a token or mint address.`);
+        setLookupError(`No token found for “${q}”. Enter the verified mint address.`);
         return;
       }
       navigate(`/token/${encodeURIComponent(routeId)}`);
@@ -250,12 +241,13 @@ export function HomeTape() {
                   <small>{token.name}</small>
                 </span>
                 <span className="home-tape__price">{money(token.priceUsd)}</span>
-                <span className={token.change24hPct >= 0 ? "home-tape__up" : "home-tape__down"}>
-                  {token.change24hPct >= 0 ? "+" : ""}
-                  {token.change24hPct.toFixed(1)}%
+                <span className={Number.isFinite(token.change24hPct) ? (token.change24hPct >= 0 ? "home-tape__up" : "home-tape__down") : undefined}>
+                  {Number.isFinite(token.change24hPct)
+                    ? `${token.change24hPct >= 0 ? "+" : ""}${token.change24hPct.toFixed(1)}%`
+                    : "Unavailable"}
                 </span>
                 <span className={`home-tape__score home-tape__score--${token.risk.toLowerCase()}`}>
-                  {token.safetyScore}
+                  {token.safetyScore > 0 ? token.safetyScore : "—"}
                 </span>
               </button>
             </li>

@@ -30,6 +30,7 @@ const riskStyles: Record<
 };
 
 function formatUsd(n: number): string {
+  if (!Number.isFinite(n) || n <= 0) return "Unavailable";
   if (n >= 1) {
     return n.toLocaleString("en-US", {
       style: "currency",
@@ -61,7 +62,8 @@ export function TokenCard({ token }: Props) {
   const feeBps = getTradingFeeBps(plan);
   const swapOpts = { feeBps };
   const risk = riskStyles[token.guardianRisk];
-  const up = token.change24hPct >= 0;
+  const changeKnown = Number.isFinite(token.change24hPct);
+  const up = changeKnown && token.change24hPct >= 0;
   const isSynMint = token.mintAddress === SYN_MINT;
   const chartUrl = isSynMint ? SYN_PUMPFUN_URL : dexScreenerTokenUrl(token.mintAddress, token.symbol);
   const buyUrl = isSynMint ? SYN_PUMPFUN_URL : jupiterBuyWithSolUrl(token.mintAddress, swapOpts) ?? chartUrl;
@@ -95,9 +97,8 @@ export function TokenCard({ token }: Props) {
         </div>
         <div className="token-card__change-wrap">
           <p className="token-card__muted">24h</p>
-          <p className={`token-card__change ${up ? "is-up" : "is-down"}`}>
-            {up ? "+" : ""}
-            {token.change24hPct.toFixed(2)}%
+          <p className={`token-card__change ${changeKnown ? (up ? "is-up" : "is-down") : ""}`}>
+            {changeKnown ? `${up ? "+" : ""}${token.change24hPct.toFixed(2)}%` : "Unavailable"}
           </p>
         </div>
       </div>

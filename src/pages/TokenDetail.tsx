@@ -228,7 +228,7 @@ export function TokenDetail() {
       ? dexScreenerTokenUrl(token.mintAddress, token.symbol)
       : token.coingeckoId
         ? `https://www.coingecko.com/en/coins/${encodeURIComponent(token.coingeckoId)}`
-        : `https://www.coingecko.com/en/search?query=${encodeURIComponent(token.symbol)}`;
+        : "https://www.coingecko.com";
   const buySwapUrl = isSynMint
     ? SYN_PUMPFUN_URL
     : token.mintAddress
@@ -244,7 +244,7 @@ export function TokenDetail() {
     : token.coingeckoId
       ? `https://www.coingecko.com/en/coins/${encodeURIComponent(token.coingeckoId)}`
       : "https://www.coingecko.com";
-  const aboutText = token.description?.trim() || null;
+  const aboutText = token.description?.trim() || "Verified data unavailable";
   const chartSeries = historyToChartSeries(priceHistory?.points ?? []);
   const latestPoint = priceHistory?.points.at(-1);
   const firstPoint = priceHistory?.points[0];
@@ -293,18 +293,16 @@ export function TokenDetail() {
         </div>
       </section>
 
-      {aboutText ? (
-        <section className="detail-about" aria-label="About this coin">
-          <h2>About {token.name}</h2>
-          {token.categories?.length ? (
-            <p className="detail-about__tags">{token.categories.join(" · ")}</p>
-          ) : null}
-          <p className="detail-about__body">{aboutText}</p>
-          {token.genesisDate ? (
-            <p className="detail-about__meta">Genesis {token.genesisDate}</p>
-          ) : null}
-        </section>
-      ) : null}
+      <section className="detail-about" aria-label="About this coin">
+        <h2>About {token.name}</h2>
+        {token.categories?.length ? (
+          <p className="detail-about__tags">{token.categories.join(" · ")}</p>
+        ) : null}
+        <p className="detail-about__body">{aboutText}</p>
+        {token.genesisDate ? (
+          <p className="detail-about__meta">Genesis {token.genesisDate}</p>
+        ) : null}
+      </section>
 
       <section className="detail-chart">
         <div className="detail-chart__head">
@@ -367,13 +365,14 @@ export function TokenDetail() {
       <section className="detail-metrics">
         <article>
           <p>Price</p>
-          <h3>{formatUsd(token.priceUsd)}</h3>
+          <h3>{token.priceUsd > 0 ? formatUsd(token.priceUsd) : "Unavailable"}</h3>
         </article>
         <article>
           <p>24h change</p>
-          <h3 className={token.change24hPct >= 0 ? "is-up" : "is-down"}>
-            {token.change24hPct >= 0 ? "+" : ""}
-            {token.change24hPct.toFixed(2)}%
+          <h3 className={Number.isFinite(token.change24hPct) ? (token.change24hPct >= 0 ? "is-up" : "is-down") : undefined}>
+            {Number.isFinite(token.change24hPct)
+              ? `${token.change24hPct >= 0 ? "+" : ""}${token.change24hPct.toFixed(2)}%`
+              : "Unavailable"}
           </h3>
         </article>
         <article>

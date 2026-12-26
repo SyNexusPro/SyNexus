@@ -2,10 +2,11 @@
  * Verified live token snapshot for Hera (DexScreener).
  * Each field is tagged LIVE or UNAVAILABLE — never invent missing numbers.
  */
-import { fetchDexJson, fetchPairsForMints, pairsFromDexPayload } from "../market/dexscreener.js";
+import { fetchPairsForMints } from "../market/dexscreener.js";
 import { geckoBaseAndHeaders } from "../markets/pulseBoard.js";
 import { CANONICAL_OTHER } from "../../../src/lib/token/canonicalTokens.data.js";
 import { canonicalToken, normalizeTicker, type CanonicalToken } from "../../../src/lib/token/canonicalTokens.js";
+import { addressesMatch, geckoPoolMatchesMint } from "../../../src/lib/token/tokenIdentity.js";
 
 export const SYN_MINT_DEFAULT = "9naVtLAGKWYuEcGehe1BZ3DpiSLHjSNsaeFr2JPHpump";
 
@@ -45,14 +46,6 @@ type DexPair = {
   txns?: { h24?: { buys?: number; sells?: number } };
   baseToken?: { address?: string; name?: string; symbol?: string };
 };
-
-function synMint(): string {
-  return (
-    process.env.SYN_MINT?.trim() ||
-    process.env.VITE_SYN_MINT?.trim() ||
-    SYN_MINT_DEFAULT
-  );
-}
 
 export function extractSolanaMint(text: string): string | null {
   const m = text.match(/\b([1-9A-HJ-NP-Za-km-z]{32,44})\b/);
@@ -149,7 +142,7 @@ function pickPair(pairs: DexPair[], mint?: string | null, symbol?: string | null
   const pool = sol.length ? sol : pairs;
   const scored = pool
     .filter((p) => {
-      if (mint && p.baseToken?.address === mint) return true;
+      if (mint) return addressesMatch("solana", p.baseToken?.address, mint);
       if (symbol && p.baseToken?.symbol?.toUpperCase() === symbol.toUpperCase()) return true;
       if (!mint && !symbol) return true;
       return false;
@@ -250,7 +243,9 @@ async function fetchGeckoTokenSnapshot(
     const json = (await fetchJson(
       `https://api.geckoterminal.com/api/v2/networks/solana/tokens/${encodeURIComponent(mint)}/pools`,
     )) as { data?: GeckoPool[] };
-    const pool = Array.isArray(json.data) ? json.data[0] : null;
+    const pool = Array.isArray(json.data)
+      ? json.data.find((row) => geckoPoolMatchesMint(mint, row)) ?? null
+      : null;
     const a = pool?.attributes;
     if (!a?.address) return null;
 
@@ -348,17 +343,17 @@ export async function resolveLiveTokenQuery(
 ): Promise<{ mint?: string; symbol?: string }> {
   const mintFromText = extractSolanaMint(message);
   if (mintFromText) return { mint: mintFromText };
-  if (mentionsSyn(message) || isSynSymbol(focusSymbol)) return { mint: synMint(), symbol: "SYN" };
+  // Tickers are not unique. SYN can mean SyNexus, Synapse, or a copy — require a mint.
+  if (mentionsSyn(message) || isSynSymbol(focusSymbol)) return { symbol: "SYN" };
   const dollar = message.match(/\$([A-Za-z]{2,12})\b/);
   if (dollar?.[1]) {
     const symbol = dollar[1].toUpperCase();
-    if (symbol === "SYN") return { mint: synMint(), symbol: "SYN" };
     return { symbol };
   }
   const named = namedCanonicalTicker(message);
   if (named) return { symbol: named };
   if (focusMint) return { mint: focusMint, symbol: focusSymbol ?? undefined };
-  if (isSynSymbol(focusSymbol)) return { mint: synMint(), symbol: "SYN" };
+  if (isSynSymbol(focusSymbol)) return { symbol: "SYN" };
   if (focusSymbol) return { symbol: focusSymbol };
   return {};
 }
@@ -391,21 +386,22 @@ export async function fetchVerifiedTokenSnapshot(opts: {
   });
 
   try {
-    const canonical = opts.mint || isSynSymbol(opts.symbol) ? null : canonicalToken(opts.symbol);
+    const canonical = opts.mint ? null : canonicalToken(opts.symbol);
     if (canonical?.kind === "other") {
       const snapshot = await fetchOtherAssetSnapshot(canonical, asOfLocal, asOfIso, captured);
       return snapshot ?? unavailableMeta(`No live CoinGecko quote for ${canonical.name} ($${canonical.symbol}).`);
     }
-    const mint = opts.mint || (isSynSymbol(opts.symbol) ? synMint() : canonical?.mint ?? null);
-    const symbol = isSynSymbol(opts.symbol) ? "SYN" : normalizeTicker(opts.symbol) || null;
+    const mint = opts.mint || canonical?.mint || null;
+    const symbol = normalizeTicker(opts.symbol) || null;
     let pairs: DexPair[] = [];
     if (mint) {
       pairs = await fetchPairsForMints([mint]);
     }
-    // Never fuzzy-search "SYN" — DexScreener collides with Synapse and others.
+    // Ticker-only queries without a verified mint are refused. Duplicate symbols are different assets.
     if (!mint && symbol) {
-      const json = await fetchDexJson(`/latest/dex/search?q=${encodeURIComponent(symbol)}`);
-      pairs = pairsFromDexPayload(json);
+      return unavailableMeta(
+        `Ticker $${symbol} is not a verified identity. Provide the chain and contract or mint.`,
+      );
     }
     const pair = pickPair(pairs, mint, mint ? null : symbol);
     const otherMints = mint

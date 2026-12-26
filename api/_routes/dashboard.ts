@@ -56,18 +56,18 @@ function toToken(pair: Pair): DashboardToken | null {
   if ((pair.chainId ?? "").toLowerCase() !== "solana") return null;
   const priceUsd = Number(pair.priceUsd);
   if (!Number.isFinite(priceUsd) || priceUsd <= 0) return null;
-  const change24hPct = Number(pair.priceChange?.h24 ?? 0);
+  const change24hPct = Number(pair.priceChange?.h24);
   const liquidityUsd = Number(pair.liquidity?.usd ?? 0);
   const volume24hUsd = Number(pair.volume?.h24 ?? 0);
   const marketCapUsd = Number(pair.marketCap ?? pair.fdv ?? 0);
-  const band = safety(liquidityUsd, change24hPct);
+  const band = safety(liquidityUsd, Number.isFinite(change24hPct) ? change24hPct : 0);
   return {
     id: mint,
     symbol,
     name: pair.baseToken?.name?.trim() || symbol,
     mint,
     priceUsd,
-    change24hPct: Number.isFinite(change24hPct) ? change24hPct : 0,
+    change24hPct: Number.isFinite(change24hPct) ? change24hPct : Number.NaN,
     marketCapUsd: Number.isFinite(marketCapUsd) ? marketCapUsd : 0,
     liquidityUsd: Number.isFinite(liquidityUsd) ? liquidityUsd : 0,
     volume24hUsd: Number.isFinite(volume24hUsd) ? volume24hUsd : 0,
@@ -85,7 +85,6 @@ export async function loadDashboardTokens(): Promise<{ tokens: DashboardToken[];
     pairs = pairs.concat(await searchDexPairs("sol"));
   }
   const seenMint = new Set<string>();
-  const seenSymbol = new Set<string>();
   const tokens: DashboardToken[] = [];
   const ranked = pairs
     .filter((pair) => (pair.chainId ?? "").toLowerCase() === "solana")
@@ -94,9 +93,8 @@ export async function loadDashboardTokens(): Promise<{ tokens: DashboardToken[];
     const token = toToken(pair);
     const symbol = token?.symbol.toUpperCase() ?? "";
     if (!token || !symbol || symbol === "SOL" || symbol === "WSOL") continue;
-    if (seenMint.has(token.mint) || seenSymbol.has(symbol)) continue;
+    if (seenMint.has(token.mint)) continue;
     seenMint.add(token.mint);
-    seenSymbol.add(symbol);
     tokens.push(token);
     if (tokens.length >= 24) break;
   }

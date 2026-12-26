@@ -27,6 +27,7 @@ import { loadSwapHistory, recordSwapHistory, type SwapHistoryRecord } from "../l
 import { assessSwapToken, priceImpactGate, type SwapSafetyReport } from "../lib/swapSafety";
 import { calculateTradeFeeUsd, formatFeeUsd, getTradingFeeBps } from "../lib/tradingFees";
 import { fetchMvpTokenFeed, lookupTokenByQuery, searchTradeTokens } from "../services/marketDataService";
+import { canonicalSolanaMint } from "../lib/token/canonicalTokens";
 import type { Token } from "../data/tokens";
 
 type TokenPick = {
@@ -310,16 +311,18 @@ function TradeScreen() {
     setStatusKind("loading");
     setStatus("Looking up token…");
     const hits = await searchTradeTokens(q, tokenPool);
-    if (hits.length > 1 && !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q)) {
+    const isMintAddress = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(q);
+    const verifiedMint = isMintAddress ? q : canonicalSolanaMint(q);
+    if (!verifiedMint) {
       setSearchHits(hits);
       setStatusKind("idle");
-      setStatus("Several tokens use that name. Pick one by mint.");
+      setStatus("Tickers are not unique. Pick the token by mint.");
       return;
     }
-    const token = hits[0];
+    const token = hits.find((hit) => hit.mintAddress === verifiedMint);
     if (!token?.mintAddress) {
       setStatusKind("error");
-      setStatus("Token not found. Enter a token or mint address.");
+      setStatus("Token not found. Enter the verified mint address.");
       return;
     }
     applySearchToken(token);
@@ -425,7 +428,7 @@ function TradeScreen() {
           </p>
           <p className="trade-page__balance">{formatUsd(safetyToken.priceUsd)}</p>
           <ul className="trade-page__facts">
-            <li>24h {safetyToken.change24hPct >= 0 ? "+" : ""}{safetyToken.change24hPct.toFixed(2)}%</li>
+            <li>24h {Number.isFinite(safetyToken.change24hPct) ? `${safetyToken.change24hPct >= 0 ? "+" : ""}${safetyToken.change24hPct.toFixed(2)}%` : "Unavailable"}</li>
             <li>Liquidity {formatUsd(safetyToken.liquidityUsd ?? 0)}</li>
             <li>Volume 24h {formatUsd(safetyToken.volume24hUsd ?? 0)}</li>
             <li>Mkt cap {formatUsd(safetyToken.marketCapUsd ?? 0)}</li>

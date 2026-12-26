@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { TokenCard } from "../components/TokenCard";
 import { useAppIsActive } from "../hooks/useAppIsActive";
 import { useOracleMarketFeed } from "../lib/useOracleMarketFeed";
-import { sampleTokens } from "../data/tokens";
 
 const WATCH_KEY = "synexus_watchlist_ids";
 
@@ -28,7 +27,7 @@ function writeWatchIds(ids: string[]) {
 export function Watchlist() {
   const appActive = useAppIsActive();
   const { tokens, loading } = useOracleMarketFeed({ enabled: appActive, intervalMs: 90_000 });
-  const allTokens = tokens.length ? tokens : sampleTokens;
+  const allTokens = tokens;
   const [watchIds, setWatchIds] = useState<string[]>(() => readWatchIds());
   const [query, setQuery] = useState("");
 
